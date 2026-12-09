@@ -1,0 +1,442 @@
+group,level,name,all_articles,articles_with_any_KU,articles_with_label,prevalence_all_pct,mean_equal_label_share_among_KU_articles_pct
+overall,KA,Data Security,7744,4254,2677,34.569,54.948
+overall,KA,Software Security,7744,4254,1072,13.843,19.053
+overall,KA,Component Security,7744,4254,1145,14.786,19.538
+overall,KA,Connection Security,7744,4254,99,1.278,1.251
+overall,KA,System Security,7744,4254,340,4.39,4.672
+overall,KA,Human Security,7744,4254,37,0.478,0.459
+overall,KA,Organizational Security,7744,4254,3,0.039,0.043
+overall,KA,Societal Security,7744,4254,2,0.026,0.035
+overall,KU,Cryptography,7744,4254,1961,25.323,34.495
+overall,KU,Digital Forensics,7744,4254,674,8.704,11.064
+overall,KU,Data Integrity and Authentication,7744,4254,319,4.119,4.749
+overall,KU,Access Control,7744,4254,4,0.052,0.076
+overall,KU,Secure Communication Protocols,7744,4254,7,0.09,0.105
+overall,KU,Cryptanalysis,7744,4254,366,4.726,4.436
+overall,KU,Data Privacy,7744,4254,0,0.0,0.0
+overall,KU,Information Storage Security,7744,4254,1,0.013,0.024
+overall,KU,Fundamental Principles,7744,4254,0,0.0,0.0
+overall,KU,Design,7744,4254,0,0.0,0.0
+overall,KU,Implementation,7744,4254,894,11.544,16.787
+overall,KU,Analysis and Testing,7744,4254,121,1.562,1.473
+overall,KU,Deployment and Maintenance,7744,4254,69,0.891,0.664
+overall,KU,Documentation,7744,4254,0,0.0,0.0
+overall,KU,Ethics,7744,4254,10,0.129,0.129
+overall,KU,Component Design,7744,4254,0,0.0,0.0
+overall,KU,Component Procurement,7744,4254,3,0.039,0.024
+overall,KU,Component Testing,7744,4254,0,0.0,0.0
+overall,KU,Component Reverse Engineering,7744,4254,1142,14.747,19.515
+overall,KU,Physical Media,7744,4254,3,0.039,0.059
+overall,KU,Physical Interfaces and Connectors,7744,4254,0,0.0,0.0
+overall,KU,Hardware Architecture,7744,4254,0,0.0,0.0
+overall,KU,Distributed Systems Architecture,7744,4254,5,0.065,0.088
+overall,KU,Network Architecture,7744,4254,0,0.0,0.0
+overall,KU,Network Implementations,7744,4254,6,0.077,0.08
+overall,KU,Network Services,7744,4254,18,0.232,0.283
+overall,KU,Network Defense,7744,4254,68,0.878,0.741
+overall,KU,System Thinking,7744,4254,0,0.0,0.0
+overall,KU,System Management,7744,4254,0,0.0,0.0
+overall,KU,System Access,7744,4254,56,0.723,0.787
+overall,KU,System Control,7744,4254,241,3.112,3.29
+overall,KU,System Retirement,7744,4254,0,0.0,0.0
+overall,KU,System Testing,7744,4254,0,0.0,0.0
+overall,KU,Common Systems Architecture,7744,4254,50,0.646,0.594
+overall,KU,Identity Management,7744,4254,15,0.194,0.219
+overall,KU,Social Engineering,7744,4254,21,0.271,0.234
+overall,KU,Personal Compliance with Cybersecurity Rules/Policy/Ethical Norms,7744,4254,0,0.0,0.0
+overall,KU,Awareness and Understanding,7744,4254,1,0.013,0.006
+overall,KU,Social and Behavioral Privacy,7744,4254,0,0.0,0.0
+overall,KU,Personal Data Privacy and Security,7744,4254,0,0.0,0.0
+overall,KU,Usable Security and Privacy,7744,4254,0,0.0,0.0
+overall,KU,Risk Management,7744,4254,0,0.0,0.0
+overall,KU,Security Governance and Policy,7744,4254,0,0.0,0.0
+overall,KU,Analytical Tools,7744,4254,0,0.0,0.0
+overall,KU,Systems Administration,7744,4254,0,0.0,0.0
+overall,KU,Cybersecurity Planning,7744,4254,0,0.0,0.0
+overall,KU,"Business Continuity, Disaster Recovery, and Incident Management",7744,4254,2,0.026,0.02
+overall,KU,Security Program Management,7744,4254,0,0.0,0.0
+overall,KU,Personnel Security,7744,4254,1,0.013,0.024
+overall,KU,Security Operations,7744,4254,0,0.0,0.0
+overall,KU,Cybercrime,7744,4254,2,0.026,0.035
+overall,KU,Cyber Law,7744,4254,0,0.0,0.0
+overall,KU,Cyber Ethics,7744,4254,0,0.0,0.0
+overall,KU,Cyber Policy,7744,4254,0,0.0,0.0
+overall,KU,Privacy,7744,4254,0,0.0,0.0
+2021,KA,Data Security,3450,1944,1272,36.87,57.37
+2021,KA,Software Security,3450,1944,447,12.957,16.85
+2021,KA,Component Security,3450,1944,542,15.71,20.144
+2021,KA,Connection Security,3450,1944,46,1.333,1.309
+2021,KA,System Security,3450,1944,134,3.884,3.862
+2021,KA,Human Security,3450,1944,18,0.522,0.388
+2021,KA,Organizational Security,3450,1944,1,0.029,0.051
+2021,KA,Societal Security,3450,1944,1,0.029,0.026
+2021,KU,Cryptography,3450,1944,929,26.928,35.576
+2021,KU,Digital Forensics,3450,1944,300,8.696,10.193
+2021,KU,Data Integrity and Authentication,3450,1944,189,5.478,6.719
+2021,KU,Access Control,3450,1944,1,0.029,0.051
+2021,KU,Secure Communication Protocols,3450,1944,2,0.058,0.039
+2021,KU,Cryptanalysis,3450,1944,178,5.159,4.792
+2021,KU,Data Privacy,3450,1944,0,0.0,0.0
+2021,KU,Information Storage Security,3450,1944,0,0.0,0.0
+2021,KU,Fundamental Principles,3450,1944,0,0.0,0.0
+2021,KU,Design,3450,1944,0,0.0,0.0
+2021,KU,Implementation,3450,1944,358,10.377,14.375
+2021,KU,Analysis and Testing,3450,1944,65,1.884,1.772
+2021,KU,Deployment and Maintenance,3450,1944,25,0.725,0.472
+2021,KU,Documentation,3450,1944,0,0.0,0.0
+2021,KU,Ethics,3450,1944,9,0.261,0.231
+2021,KU,Component Design,3450,1944,0,0.0,0.0
+2021,KU,Component Procurement,3450,1944,3,0.087,0.051
+2021,KU,Component Testing,3450,1944,0,0.0,0.0
+2021,KU,Component Reverse Engineering,3450,1944,539,15.623,20.093
+2021,KU,Physical Media,3450,1944,2,0.058,0.077
+2021,KU,Physical Interfaces and Connectors,3450,1944,0,0.0,0.0
+2021,KU,Hardware Architecture,3450,1944,0,0.0,0.0
+2021,KU,Distributed Systems Architecture,3450,1944,3,0.087,0.129
+2021,KU,Network Architecture,3450,1944,0,0.0,0.0
+2021,KU,Network Implementations,3450,1944,1,0.029,0.017
+2021,KU,Network Services,3450,1944,6,0.174,0.214
+2021,KU,Network Defense,3450,1944,34,0.986,0.872
+2021,KU,System Thinking,3450,1944,0,0.0,0.0
+2021,KU,System Management,3450,1944,0,0.0,0.0
+2021,KU,System Access,3450,1944,18,0.522,0.51
+2021,KU,System Control,3450,1944,99,2.87,2.883
+2021,KU,System Retirement,3450,1944,0,0.0,0.0
+2021,KU,System Testing,3450,1944,0,0.0,0.0
+2021,KU,Common Systems Architecture,3450,1944,19,0.551,0.469
+2021,KU,Identity Management,3450,1944,4,0.116,0.103
+2021,KU,Social Engineering,3450,1944,13,0.377,0.272
+2021,KU,Personal Compliance with Cybersecurity Rules/Policy/Ethical Norms,3450,1944,0,0.0,0.0
+2021,KU,Awareness and Understanding,3450,1944,1,0.029,0.013
+2021,KU,Social and Behavioral Privacy,3450,1944,0,0.0,0.0
+2021,KU,Personal Data Privacy and Security,3450,1944,0,0.0,0.0
+2021,KU,Usable Security and Privacy,3450,1944,0,0.0,0.0
+2021,KU,Risk Management,3450,1944,0,0.0,0.0
+2021,KU,Security Governance and Policy,3450,1944,0,0.0,0.0
+2021,KU,Analytical Tools,3450,1944,0,0.0,0.0
+2021,KU,Systems Administration,3450,1944,0,0.0,0.0
+2021,KU,Cybersecurity Planning,3450,1944,0,0.0,0.0
+2021,KU,"Business Continuity, Disaster Recovery, and Incident Management",3450,1944,0,0.0,0.0
+2021,KU,Security Program Management,3450,1944,0,0.0,0.0
+2021,KU,Personnel Security,3450,1944,1,0.029,0.051
+2021,KU,Security Operations,3450,1944,0,0.0,0.0
+2021,KU,Cybercrime,3450,1944,1,0.029,0.026
+2021,KU,Cyber Law,3450,1944,0,0.0,0.0
+2021,KU,Cyber Ethics,3450,1944,0,0.0,0.0
+2021,KU,Cyber Policy,3450,1944,0,0.0,0.0
+2021,KU,Privacy,3450,1944,0,0.0,0.0
+2022,KA,Data Security,1450,781,471,32.483,50.888
+2022,KA,Software Security,1450,781,218,15.034,20.213
+2022,KA,Component Security,1450,781,234,16.138,22.746
+2022,KA,Connection Security,1450,781,21,1.448,1.24
+2022,KA,System Security,1450,781,57,3.931,4.08
+2022,KA,Human Security,1450,781,10,0.69,0.768
+2022,KA,Organizational Security,1450,781,1,0.069,0.064
+2022,KA,Societal Security,1450,781,0,0.0,0.0
+2022,KU,Cryptography,1450,781,327,22.552,31.394
+2022,KU,Digital Forensics,1450,781,126,8.69,11.34
+2022,KU,Data Integrity and Authentication,1450,781,61,4.207,3.803
+2022,KU,Access Control,1450,781,2,0.138,0.256
+2022,KU,Secure Communication Protocols,1450,781,3,0.207,0.282
+2022,KU,Cryptanalysis,1450,781,57,3.931,3.813
+2022,KU,Data Privacy,1450,781,0,0.0,0.0
+2022,KU,Information Storage Security,1450,781,0,0.0,0.0
+2022,KU,Fundamental Principles,1450,781,0,0.0,0.0
+2022,KU,Design,1450,781,0,0.0,0.0
+2022,KU,Implementation,1450,781,157,10.828,16.219
+2022,KU,Analysis and Testing,1450,781,26,1.793,1.701
+2022,KU,Deployment and Maintenance,1450,781,41,2.828,2.294
+2022,KU,Documentation,1450,781,0,0.0,0.0
+2022,KU,Ethics,1450,781,0,0.0,0.0
+2022,KU,Component Design,1450,781,0,0.0,0.0
+2022,KU,Component Procurement,1450,781,0,0.0,0.0
+2022,KU,Component Testing,1450,781,0,0.0,0.0
+2022,KU,Component Reverse Engineering,1450,781,234,16.138,22.746
+2022,KU,Physical Media,1450,781,1,0.069,0.128
+2022,KU,Physical Interfaces and Connectors,1450,781,0,0.0,0.0
+2022,KU,Hardware Architecture,1450,781,0,0.0,0.0
+2022,KU,Distributed Systems Architecture,1450,781,1,0.069,0.032
+2022,KU,Network Architecture,1450,781,0,0.0,0.0
+2022,KU,Network Implementations,1450,781,2,0.138,0.107
+2022,KU,Network Services,1450,781,6,0.414,0.367
+2022,KU,Network Defense,1450,781,12,0.828,0.606
+2022,KU,System Thinking,1450,781,0,0.0,0.0
+2022,KU,System Management,1450,781,0,0.0,0.0
+2022,KU,System Access,1450,781,5,0.345,0.427
+2022,KU,System Control,1450,781,44,3.034,3.067
+2022,KU,System Retirement,1450,781,0,0.0,0.0
+2022,KU,System Testing,1450,781,0,0.0,0.0
+2022,KU,Common Systems Architecture,1450,781,9,0.621,0.587
+2022,KU,Identity Management,1450,781,4,0.276,0.299
+2022,KU,Social Engineering,1450,781,6,0.414,0.469
+2022,KU,Personal Compliance with Cybersecurity Rules/Policy/Ethical Norms,1450,781,0,0.0,0.0
+2022,KU,Awareness and Understanding,1450,781,0,0.0,0.0
+2022,KU,Social and Behavioral Privacy,1450,781,0,0.0,0.0
+2022,KU,Personal Data Privacy and Security,1450,781,0,0.0,0.0
+2022,KU,Usable Security and Privacy,1450,781,0,0.0,0.0
+2022,KU,Risk Management,1450,781,0,0.0,0.0
+2022,KU,Security Governance and Policy,1450,781,0,0.0,0.0
+2022,KU,Analytical Tools,1450,781,0,0.0,0.0
+2022,KU,Systems Administration,1450,781,0,0.0,0.0
+2022,KU,Cybersecurity Planning,1450,781,0,0.0,0.0
+2022,KU,"Business Continuity, Disaster Recovery, and Incident Management",1450,781,1,0.069,0.064
+2022,KU,Security Program Management,1450,781,0,0.0,0.0
+2022,KU,Personnel Security,1450,781,0,0.0,0.0
+2022,KU,Security Operations,1450,781,0,0.0,0.0
+2022,KU,Cybercrime,1450,781,0,0.0,0.0
+2022,KU,Cyber Law,1450,781,0,0.0,0.0
+2022,KU,Cyber Ethics,1450,781,0,0.0,0.0
+2022,KU,Cyber Policy,1450,781,0,0.0,0.0
+2022,KU,Privacy,1450,781,0,0.0,0.0
+2023,KA,Data Security,1413,748,432,30.573,50.998
+2023,KA,Software Security,1413,748,186,13.163,20.12
+2023,KA,Component Security,1413,748,213,15.074,21.346
+2023,KA,Connection Security,1413,748,12,0.849,0.869
+2023,KA,System Security,1413,748,77,5.449,6.087
+2023,KA,Human Security,1413,748,4,0.283,0.401
+2023,KA,Organizational Security,1413,748,1,0.071,0.045
+2023,KA,Societal Security,1413,748,1,0.071,0.134
+2023,KU,Cryptography,1413,748,322,22.788,33.839
+2023,KU,Digital Forensics,1413,748,118,8.351,12.382
+2023,KU,Data Integrity and Authentication,1413,748,21,1.486,1.698
+2023,KU,Access Control,1413,748,0,0.0,0.0
+2023,KU,Secure Communication Protocols,1413,748,1,0.071,0.134
+2023,KU,Cryptanalysis,1413,748,45,3.185,2.946
+2023,KU,Data Privacy,1413,748,0,0.0,0.0
+2023,KU,Information Storage Security,1413,748,0,0.0,0.0
+2023,KU,Fundamental Principles,1413,748,0,0.0,0.0
+2023,KU,Design,1413,748,0,0.0,0.0
+2023,KU,Implementation,1413,748,173,12.243,19.151
+2023,KU,Analysis and Testing,1413,748,14,0.991,0.969
+2023,KU,Deployment and Maintenance,1413,748,0,0.0,0.0
+2023,KU,Documentation,1413,748,0,0.0,0.0
+2023,KU,Ethics,1413,748,0,0.0,0.0
+2023,KU,Component Design,1413,748,0,0.0,0.0
+2023,KU,Component Procurement,1413,748,0,0.0,0.0
+2023,KU,Component Testing,1413,748,0,0.0,0.0
+2023,KU,Component Reverse Engineering,1413,748,213,15.074,21.346
+2023,KU,Physical Media,1413,748,0,0.0,0.0
+2023,KU,Physical Interfaces and Connectors,1413,748,0,0.0,0.0
+2023,KU,Hardware Architecture,1413,748,0,0.0,0.0
+2023,KU,Distributed Systems Architecture,1413,748,0,0.0,0.0
+2023,KU,Network Architecture,1413,748,0,0.0,0.0
+2023,KU,Network Implementations,1413,748,2,0.142,0.267
+2023,KU,Network Services,1413,748,1,0.071,0.067
+2023,KU,Network Defense,1413,748,9,0.637,0.535
+2023,KU,System Thinking,1413,748,0,0.0,0.0
+2023,KU,System Management,1413,748,0,0.0,0.0
+2023,KU,System Access,1413,748,14,0.991,1.148
+2023,KU,System Control,1413,748,51,3.609,4.06
+2023,KU,System Retirement,1413,748,0,0.0,0.0
+2023,KU,System Testing,1413,748,0,0.0,0.0
+2023,KU,Common Systems Architecture,1413,748,12,0.849,0.88
+2023,KU,Identity Management,1413,748,3,0.212,0.334
+2023,KU,Social Engineering,1413,748,1,0.071,0.067
+2023,KU,Personal Compliance with Cybersecurity Rules/Policy/Ethical Norms,1413,748,0,0.0,0.0
+2023,KU,Awareness and Understanding,1413,748,0,0.0,0.0
+2023,KU,Social and Behavioral Privacy,1413,748,0,0.0,0.0
+2023,KU,Personal Data Privacy and Security,1413,748,0,0.0,0.0
+2023,KU,Usable Security and Privacy,1413,748,0,0.0,0.0
+2023,KU,Risk Management,1413,748,0,0.0,0.0
+2023,KU,Security Governance and Policy,1413,748,0,0.0,0.0
+2023,KU,Analytical Tools,1413,748,0,0.0,0.0
+2023,KU,Systems Administration,1413,748,0,0.0,0.0
+2023,KU,Cybersecurity Planning,1413,748,0,0.0,0.0
+2023,KU,"Business Continuity, Disaster Recovery, and Incident Management",1413,748,1,0.071,0.045
+2023,KU,Security Program Management,1413,748,0,0.0,0.0
+2023,KU,Personnel Security,1413,748,0,0.0,0.0
+2023,KU,Security Operations,1413,748,0,0.0,0.0
+2023,KU,Cybercrime,1413,748,1,0.071,0.134
+2023,KU,Cyber Law,1413,748,0,0.0,0.0
+2023,KU,Cyber Ethics,1413,748,0,0.0,0.0
+2023,KU,Cyber Policy,1413,748,0,0.0,0.0
+2023,KU,Privacy,1413,748,0,0.0,0.0
+2024,KA,Data Security,794,419,262,32.997,54.833
+2024,KA,Software Security,794,419,110,13.854,21.281
+2024,KA,Component Security,794,419,99,12.469,15.195
+2024,KA,Connection Security,794,419,11,1.385,1.213
+2024,KA,System Security,794,419,42,5.29,6.881
+2024,KA,Human Security,794,419,3,0.378,0.597
+2024,KA,Organizational Security,794,419,0,0.0,0.0
+2024,KA,Societal Security,794,419,0,0.0,0.0
+2024,KU,Cryptography,794,419,197,24.811,34.069
+2024,KU,Digital Forensics,794,419,80,10.076,13.146
+2024,KU,Data Integrity and Authentication,794,419,22,2.771,2.844
+2024,KU,Access Control,794,419,0,0.0,0.0
+2024,KU,Secure Communication Protocols,794,419,0,0.0,0.0
+2024,KU,Cryptanalysis,794,419,39,4.912,4.773
+2024,KU,Data Privacy,794,419,0,0.0,0.0
+2024,KU,Information Storage Security,794,419,0,0.0,0.0
+2024,KU,Fundamental Principles,794,419,0,0.0,0.0
+2024,KU,Design,794,419,0,0.0,0.0
+2024,KU,Implementation,794,419,103,12.972,20.008
+2024,KU,Analysis and Testing,794,419,7,0.882,0.756
+2024,KU,Deployment and Maintenance,794,419,3,0.378,0.278
+2024,KU,Documentation,794,419,0,0.0,0.0
+2024,KU,Ethics,794,419,1,0.126,0.239
+2024,KU,Component Design,794,419,0,0.0,0.0
+2024,KU,Component Procurement,794,419,0,0.0,0.0
+2024,KU,Component Testing,794,419,0,0.0,0.0
+2024,KU,Component Reverse Engineering,794,419,99,12.469,15.195
+2024,KU,Physical Media,794,419,0,0.0,0.0
+2024,KU,Physical Interfaces and Connectors,794,419,0,0.0,0.0
+2024,KU,Hardware Architecture,794,419,0,0.0,0.0
+2024,KU,Distributed Systems Architecture,794,419,1,0.126,0.239
+2024,KU,Network Architecture,794,419,0,0.0,0.0
+2024,KU,Network Implementations,794,419,1,0.126,0.06
+2024,KU,Network Services,794,419,0,0.0,0.0
+2024,KU,Network Defense,794,419,9,1.134,0.915
+2024,KU,System Thinking,794,419,0,0.0,0.0
+2024,KU,System Management,794,419,0,0.0,0.0
+2024,KU,System Access,794,419,8,1.008,1.452
+2024,KU,System Control,794,419,29,3.652,4.515
+2024,KU,System Retirement,794,419,0,0.0,0.0
+2024,KU,System Testing,794,419,0,0.0,0.0
+2024,KU,Common Systems Architecture,794,419,7,0.882,0.915
+2024,KU,Identity Management,794,419,2,0.252,0.477
+2024,KU,Social Engineering,794,419,1,0.126,0.119
+2024,KU,Personal Compliance with Cybersecurity Rules/Policy/Ethical Norms,794,419,0,0.0,0.0
+2024,KU,Awareness and Understanding,794,419,0,0.0,0.0
+2024,KU,Social and Behavioral Privacy,794,419,0,0.0,0.0
+2024,KU,Personal Data Privacy and Security,794,419,0,0.0,0.0
+2024,KU,Usable Security and Privacy,794,419,0,0.0,0.0
+2024,KU,Risk Management,794,419,0,0.0,0.0
+2024,KU,Security Governance and Policy,794,419,0,0.0,0.0
+2024,KU,Analytical Tools,794,419,0,0.0,0.0
+2024,KU,Systems Administration,794,419,0,0.0,0.0
+2024,KU,Cybersecurity Planning,794,419,0,0.0,0.0
+2024,KU,"Business Continuity, Disaster Recovery, and Incident Management",794,419,0,0.0,0.0
+2024,KU,Security Program Management,794,419,0,0.0,0.0
+2024,KU,Personnel Security,794,419,0,0.0,0.0
+2024,KU,Security Operations,794,419,0,0.0,0.0
+2024,KU,Cybercrime,794,419,0,0.0,0.0
+2024,KU,Cyber Law,794,419,0,0.0,0.0
+2024,KU,Cyber Ethics,794,419,0,0.0,0.0
+2024,KU,Cyber Policy,794,419,0,0.0,0.0
+2024,KU,Privacy,794,419,0,0.0,0.0
+2025,KA,Data Security,419,233,159,37.947,59.514
+2025,KA,Software Security,419,233,74,17.661,24.285
+2025,KA,Component Security,419,233,38,9.069,10.443
+2025,KA,Connection Security,419,233,2,0.477,0.429
+2025,KA,System Security,419,233,21,5.012,5.114
+2025,KA,Human Security,419,233,2,0.477,0.215
+2025,KA,Organizational Security,419,233,0,0.0,0.0
+2025,KA,Societal Security,419,233,0,0.0,0.0
+2025,KU,Cryptography,419,233,121,28.878,37.089
+2025,KU,Digital Forensics,419,233,32,7.637,9.764
+2025,KU,Data Integrity and Authentication,419,233,16,3.819,4.721
+2025,KU,Access Control,419,233,1,0.239,0.107
+2025,KU,Secure Communication Protocols,419,233,1,0.239,0.215
+2025,KU,Cryptanalysis,419,233,33,7.876,7.189
+2025,KU,Data Privacy,419,233,0,0.0,0.0
+2025,KU,Information Storage Security,419,233,1,0.239,0.429
+2025,KU,Fundamental Principles,419,233,0,0.0,0.0
+2025,KU,Design,419,233,0,0.0,0.0
+2025,KU,Implementation,419,233,68,16.229,22.783
+2025,KU,Analysis and Testing,419,233,7,1.671,1.502
+2025,KU,Deployment and Maintenance,419,233,0,0.0,0.0
+2025,KU,Documentation,419,233,0,0.0,0.0
+2025,KU,Ethics,419,233,0,0.0,0.0
+2025,KU,Component Design,419,233,0,0.0,0.0
+2025,KU,Component Procurement,419,233,0,0.0,0.0
+2025,KU,Component Testing,419,233,0,0.0,0.0
+2025,KU,Component Reverse Engineering,419,233,38,9.069,10.443
+2025,KU,Physical Media,419,233,0,0.0,0.0
+2025,KU,Physical Interfaces and Connectors,419,233,0,0.0,0.0
+2025,KU,Hardware Architecture,419,233,0,0.0,0.0
+2025,KU,Distributed Systems Architecture,419,233,0,0.0,0.0
+2025,KU,Network Architecture,419,233,0,0.0,0.0
+2025,KU,Network Implementations,419,233,0,0.0,0.0
+2025,KU,Network Services,419,233,0,0.0,0.0
+2025,KU,Network Defense,419,233,2,0.477,0.429
+2025,KU,System Thinking,419,233,0,0.0,0.0
+2025,KU,System Management,419,233,0,0.0,0.0
+2025,KU,System Access,419,233,10,2.387,2.289
+2025,KU,System Control,419,233,11,2.625,2.539
+2025,KU,System Retirement,419,233,0,0.0,0.0
+2025,KU,System Testing,419,233,0,0.0,0.0
+2025,KU,Common Systems Architecture,419,233,2,0.477,0.286
+2025,KU,Identity Management,419,233,2,0.477,0.215
+2025,KU,Social Engineering,419,233,0,0.0,0.0
+2025,KU,Personal Compliance with Cybersecurity Rules/Policy/Ethical Norms,419,233,0,0.0,0.0
+2025,KU,Awareness and Understanding,419,233,0,0.0,0.0
+2025,KU,Social and Behavioral Privacy,419,233,0,0.0,0.0
+2025,KU,Personal Data Privacy and Security,419,233,0,0.0,0.0
+2025,KU,Usable Security and Privacy,419,233,0,0.0,0.0
+2025,KU,Risk Management,419,233,0,0.0,0.0
+2025,KU,Security Governance and Policy,419,233,0,0.0,0.0
+2025,KU,Analytical Tools,419,233,0,0.0,0.0
+2025,KU,Systems Administration,419,233,0,0.0,0.0
+2025,KU,Cybersecurity Planning,419,233,0,0.0,0.0
+2025,KU,"Business Continuity, Disaster Recovery, and Incident Management",419,233,0,0.0,0.0
+2025,KU,Security Program Management,419,233,0,0.0,0.0
+2025,KU,Personnel Security,419,233,0,0.0,0.0
+2025,KU,Security Operations,419,233,0,0.0,0.0
+2025,KU,Cybercrime,419,233,0,0.0,0.0
+2025,KU,Cyber Law,419,233,0,0.0,0.0
+2025,KU,Cyber Ethics,419,233,0,0.0,0.0
+2025,KU,Cyber Policy,419,233,0,0.0,0.0
+2025,KU,Privacy,419,233,0,0.0,0.0
+2026,KA,Data Security,218,129,81,37.156,58.075
+2026,KA,Software Security,218,129,37,16.972,22.351
+2026,KA,Component Security,218,129,19,8.716,11.047
+2026,KA,Connection Security,218,129,7,3.211,4.264
+2026,KA,System Security,218,129,9,4.128,4.264
+2026,KA,Human Security,218,129,0,0.0,0.0
+2026,KA,Organizational Security,218,129,0,0.0,0.0
+2026,KA,Societal Security,218,129,0,0.0,0.0
+2026,KU,Cryptography,218,129,65,29.817,37.468
+2026,KU,Digital Forensics,218,129,18,8.257,10.465
+2026,KU,Data Integrity and Authentication,218,129,10,4.587,4.716
+2026,KU,Access Control,218,129,0,0.0,0.0
+2026,KU,Secure Communication Protocols,218,129,0,0.0,0.0
+2026,KU,Cryptanalysis,218,129,14,6.422,5.426
+2026,KU,Data Privacy,218,129,0,0.0,0.0
+2026,KU,Information Storage Security,218,129,0,0.0,0.0
+2026,KU,Fundamental Principles,218,129,0,0.0,0.0
+2026,KU,Design,218,129,0,0.0,0.0
+2026,KU,Implementation,218,129,35,16.055,21.576
+2026,KU,Analysis and Testing,218,129,2,0.917,0.775
+2026,KU,Deployment and Maintenance,218,129,0,0.0,0.0
+2026,KU,Documentation,218,129,0,0.0,0.0
+2026,KU,Ethics,218,129,0,0.0,0.0
+2026,KU,Component Design,218,129,0,0.0,0.0
+2026,KU,Component Procurement,218,129,0,0.0,0.0
+2026,KU,Component Testing,218,129,0,0.0,0.0
+2026,KU,Component Reverse Engineering,218,129,19,8.716,11.047
+2026,KU,Physical Media,218,129,0,0.0,0.0
+2026,KU,Physical Interfaces and Connectors,218,129,0,0.0,0.0
+2026,KU,Hardware Architecture,218,129,0,0.0,0.0
+2026,KU,Distributed Systems Architecture,218,129,0,0.0,0.0
+2026,KU,Network Architecture,218,129,0,0.0,0.0
+2026,KU,Network Implementations,218,129,0,0.0,0.0
+2026,KU,Network Services,218,129,5,2.294,3.488
+2026,KU,Network Defense,218,129,2,0.917,0.775
+2026,KU,System Thinking,218,129,0,0.0,0.0
+2026,KU,System Management,218,129,0,0.0,0.0
+2026,KU,System Access,218,129,1,0.459,0.194
+2026,KU,System Control,218,129,7,3.211,3.682
+2026,KU,System Retirement,218,129,0,0.0,0.0
+2026,KU,System Testing,218,129,0,0.0,0.0
+2026,KU,Common Systems Architecture,218,129,1,0.459,0.388
+2026,KU,Identity Management,218,129,0,0.0,0.0
+2026,KU,Social Engineering,218,129,0,0.0,0.0
+2026,KU,Personal Compliance with Cybersecurity Rules/Policy/Ethical Norms,218,129,0,0.0,0.0
+2026,KU,Awareness and Understanding,218,129,0,0.0,0.0
+2026,KU,Social and Behavioral Privacy,218,129,0,0.0,0.0
+2026,KU,Personal Data Privacy and Security,218,129,0,0.0,0.0
+2026,KU,Usable Security and Privacy,218,129,0,0.0,0.0
+2026,KU,Risk Management,218,129,0,0.0,0.0
+2026,KU,Security Governance and Policy,218,129,0,0.0,0.0
+2026,KU,Analytical Tools,218,129,0,0.0,0.0
+2026,KU,Systems Administration,218,129,0,0.0,0.0
+2026,KU,Cybersecurity Planning,218,129,0,0.0,0.0
+2026,KU,"Business Continuity, Disaster Recovery, and Incident Management",218,129,0,0.0,0.0
+2026,KU,Security Program Management,218,129,0,0.0,0.0
+2026,KU,Personnel Security,218,129,0,0.0,0.0
+2026,KU,Security Operations,218,129,0,0.0,0.0
+2026,KU,Cybercrime,218,129,0,0.0,0.0
+2026,KU,Cyber Law,218,129,0,0.0,0.0
+2026,KU,Cyber Ethics,218,129,0,0.0,0.0
+2026,KU,Cyber Policy,218,129,0,0.0,0.0
+2026,KU,Privacy,218,129,0,0.0,0.0

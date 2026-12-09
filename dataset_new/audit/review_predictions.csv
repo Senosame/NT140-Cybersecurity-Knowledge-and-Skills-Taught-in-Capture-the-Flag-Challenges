@@ -1,0 +1,61 @@
+id,pilot_match,pilot_KA,pilot_KU
+28791,1,Component Security,Component Reverse Engineering
+25940,1,Component Security,Component Reverse Engineering
+27550,1,Data Security,Cryptography; Digital Forensics
+31320,1,Component Security,Component Reverse Engineering
+29668,1,Data Security,Cryptography
+28467,0,,
+31120,0,,
+28749,0,,
+28981,0,,
+29343,0,,
+32341,0,,
+33725,0,,
+34294,1,Component Security,Component Reverse Engineering
+32720,1,Software Security,Implementation
+36363,0,,
+33138,0,,
+32521,0,,
+34483,1,Software Security; System Security,Implementation; System Control
+34873,1,Data Security,Cryptography
+34143,1,Component Security,Component Reverse Engineering
+37943,1,Data Security,Cryptography
+36860,1,Data Security,Cryptography
+37109,1,Component Security,Component Reverse Engineering
+36772,0,,
+38362,1,Component Security,Component Reverse Engineering
+37851,0,,
+36671,0,,
+36077,1,Software Security; Component Security,Implementation; Component Reverse Engineering
+37383,0,,
+36827,0,,
+39633,1,Data Security,Cryptography
+40243,0,,
+38392,0,,
+39032,0,,
+39074,0,,
+38974,1,Data Security,Cryptography
+38701,0,,
+38926,1,Data Security,Cryptography
+39398,1,Software Security,Implementation
+38839,1,Data Security,Cryptography
+40450,0,,
+39934,0,,
+40444,0,,
+40481,1,Data Security,Cryptography
+40114,0,,
+40451,0,,
+40285,1,System Security,System Access
+40065,1,Data Security,Cryptography
+40007,1,Data Security,Cryptography
+40448,1,Data Security,Cryptography; Cryptanalysis
+41122,1,Software Security,Analysis and Testing
+40576,0,,
+40772,0,,
+40728,0,,
+40589,1,Data Security,Cryptography; Cryptanalysis
+40699,0,,
+40568,0,,
+40705,1,Data Security,Cryptography
+40591,1,Data Security,Cryptography
+40730,1,Data Security,Cryptography

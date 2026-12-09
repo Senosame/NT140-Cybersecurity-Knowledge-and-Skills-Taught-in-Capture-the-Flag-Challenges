@@ -1,0 +1,18 @@
+id,KA,KU,CTF_skill,evidence,status
+25940,Component Security,Component Reverse Engineering,,Phân tích ELF bằng Cutter và angr để lấy khóa,group_reviewed_not_independent
+27550,Data Security,Digital Forensics,,Dùng Volatility đọc memory dump và thu hồi khóa SSH,group_reviewed_not_independent
+31320,Component Security,Component Reverse Engineering,,Đọc assembly kiểm tra PIN để suy ra chuỗi đúng,group_reviewed_not_independent
+29668,Data Security,Digital Forensics,,Điều tra dữ liệu SMS Discord và ghi chú trên máy tính bảng,group_reviewed_not_independent
+29343,Data Security,Digital Forensics,OSINT,Tra bản ghi DNS lịch sử công khai để phục dựng IP cũ theo quy ước forensic mở rộng,group_reviewed_not_independent
+32521,Data Security,Digital Forensics,OSINT,Tìm tài khoản và tweet cũ rồi giải thông điệp ẩn trong Unicode của tweet,group_reviewed_not_independent
+37383,,,OSINT,Tìm hồ sơ mạng xã hội và nhà hàng từ nguồn công khai,group_reviewed_not_independent
+39032,Data Security,Digital Forensics,,Dùng Wireshark đọc PCAP và tìm chứng cứ trong frame 6,group_reviewed_not_independent
+40772,Component Security,Component Reverse Engineering,,Dùng strings và grep kiểm tra tĩnh ELF lấy flag theo quy ước reverse cơ bản,group_reviewed_not_independent
+36772,Software Security,Implementation,,Lần từ robots.txt đến tobors.txt rồi crawl các đường dẫn web theo quy ước content discovery,group_reviewed_not_independent
+38701,Software Security; System Security,Implementation; System Access,,Đọc mã xử lý cookie và xóa cookie để vượt quy tắc truy cập,group_reviewed_not_independent
+36363,Data Security; Connection Security,Digital Forensics; Network Implementations,,Đọc PCAP để tìm chuỗi SYN rồi phát lại để mở backdoor; bài ngắn cần rà toàn văn,group_reviewed_not_independent
+40705,Data Security; Component Security,Cryptography; Component Reverse Engineering,,Phân tích netlist Verilog và bảng AES để khôi phục khóa và giải mã,group_reviewed_not_independent
+40114,Data Security,Digital Forensics; Cryptography,,Lần theo email shortcut script và giải Base64 lấy flag theo nghĩa CTF mở rộng,group_reviewed_not_independent
+40450,Data Security; Software Security; System Security,Data Integrity and Authentication; Implementation; System Access,,JWT secret yếu và lỗi kiểm soát quyền ảnh hoặc hồ sơ,group_reviewed_not_independent
+36077,Software Security; Component Security,Implementation; Component Reverse Engineering,,Phân tích mã giả Ghidra và khai thác tràn bộ đệm với canary,group_reviewed_not_independent
+37943,Data Security; Software Security; System Security,Cryptography; Cryptanalysis; Implementation; System Access,,Phá XOR của tin nhắn và truy cập tệp người khác qua endpoint thiếu kiểm tra quyền,group_reviewed_not_independent

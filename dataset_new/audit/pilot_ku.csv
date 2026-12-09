@@ -1,0 +1,1046 @@
+group,KU,documents_with_KU_hit,document_prevalence_pct,mean_KU_share_among_matched_pct
+2021,Cryptography,658,19.072,43.661
+2021,Digital Forensics,52,1.507,2.872
+2021,Data Integrity and Authentication,186,5.391,9.934
+2021,Access Control,1,0.029,0.072
+2021,Secure Communication Protocols,2,0.058,0.027
+2021,Cryptanalysis,24,0.696,0.719
+2021,Data Privacy,0,0.0,0.0
+2021,Information Storage Security,0,0.0,0.0
+2021,Fundamental Principles,0,0.0,0.0
+2021,Design,0,0.0,0.0
+2021,Implementation,207,6.0,11.724
+2021,Analysis and Testing,65,1.884,2.908
+2021,Deployment and Maintenance,25,0.725,0.446
+2021,Documentation,0,0.0,0.0
+2021,Ethics,9,0.261,0.519
+2021,Component Design,0,0.0,0.0
+2021,Component Procurement,3,0.087,0.216
+2021,Component Testing,0,0.0,0.0
+2021,Component Reverse Engineering,307,8.899,17.542
+2021,Physical Media,2,0.058,0.144
+2021,Physical Interfaces and Connectors,0,0.0,0.0
+2021,Hardware Architecture,0,0.0,0.0
+2021,Distributed Systems Architecture,3,0.087,0.154
+2021,Network Architecture,0,0.0,0.0
+2021,Network Implementations,1,0.029,0.072
+2021,Network Services,6,0.174,0.294
+2021,Network Defense,34,0.986,1.94
+2021,System Thinking,0,0.0,0.0
+2021,System Management,0,0.0,0.0
+2021,System Access,13,0.377,0.649
+2021,System Control,99,2.87,4.752
+2021,System Retirement,0,0.0,0.0
+2021,System Testing,0,0.0,0.0
+2021,Common Systems Architecture,19,0.551,0.631
+2021,Identity Management,4,0.116,0.198
+2021,Social Engineering,13,0.377,0.369
+2021,Personal Compliance with Cybersecurity Rules/Policy/Ethical Norms,0,0.0,0.0
+2021,Awareness and Understanding,1,0.029,0.012
+2021,Social and Behavioral Privacy,0,0.0,0.0
+2021,Personal Data Privacy and Security,0,0.0,0.0
+2021,Usable Security and Privacy,0,0.0,0.0
+2021,Risk Management,0,0.0,0.0
+2021,Security Governance and Policy,0,0.0,0.0
+2021,Analytical Tools,0,0.0,0.0
+2021,Systems Administration,0,0.0,0.0
+2021,Cybersecurity Planning,0,0.0,0.0
+2021,"Business Continuity, Disaster Recovery, and Incident Management",0,0.0,0.0
+2021,Security Program Management,0,0.0,0.0
+2021,Personnel Security,1,0.029,0.072
+2021,Security Operations,0,0.0,0.0
+2021,Cybercrime,1,0.029,0.072
+2021,Cyber Law,0,0.0,0.0
+2021,Cyber Ethics,0,0.0,0.0
+2021,Cyber Policy,0,0.0,0.0
+2021,Privacy,0,0.0,0.0
+2021/Attack-Defense,Cryptography,1,10.0,33.333
+2021/Attack-Defense,Digital Forensics,0,0.0,0.0
+2021/Attack-Defense,Data Integrity and Authentication,0,0.0,0.0
+2021/Attack-Defense,Access Control,0,0.0,0.0
+2021/Attack-Defense,Secure Communication Protocols,0,0.0,0.0
+2021/Attack-Defense,Cryptanalysis,0,0.0,0.0
+2021/Attack-Defense,Data Privacy,0,0.0,0.0
+2021/Attack-Defense,Information Storage Security,0,0.0,0.0
+2021/Attack-Defense,Fundamental Principles,0,0.0,0.0
+2021/Attack-Defense,Design,0,0.0,0.0
+2021/Attack-Defense,Implementation,0,0.0,0.0
+2021/Attack-Defense,Analysis and Testing,1,10.0,6.061
+2021/Attack-Defense,Deployment and Maintenance,0,0.0,0.0
+2021/Attack-Defense,Documentation,0,0.0,0.0
+2021/Attack-Defense,Ethics,0,0.0,0.0
+2021/Attack-Defense,Component Design,0,0.0,0.0
+2021/Attack-Defense,Component Procurement,0,0.0,0.0
+2021/Attack-Defense,Component Testing,0,0.0,0.0
+2021/Attack-Defense,Component Reverse Engineering,2,20.0,48.485
+2021/Attack-Defense,Physical Media,0,0.0,0.0
+2021/Attack-Defense,Physical Interfaces and Connectors,0,0.0,0.0
+2021/Attack-Defense,Hardware Architecture,0,0.0,0.0
+2021/Attack-Defense,Distributed Systems Architecture,0,0.0,0.0
+2021/Attack-Defense,Network Architecture,0,0.0,0.0
+2021/Attack-Defense,Network Implementations,0,0.0,0.0
+2021/Attack-Defense,Network Services,0,0.0,0.0
+2021/Attack-Defense,Network Defense,0,0.0,0.0
+2021/Attack-Defense,System Thinking,0,0.0,0.0
+2021/Attack-Defense,System Management,0,0.0,0.0
+2021/Attack-Defense,System Access,0,0.0,0.0
+2021/Attack-Defense,System Control,1,10.0,9.091
+2021/Attack-Defense,System Retirement,0,0.0,0.0
+2021/Attack-Defense,System Testing,0,0.0,0.0
+2021/Attack-Defense,Common Systems Architecture,1,10.0,3.03
+2021/Attack-Defense,Identity Management,0,0.0,0.0
+2021/Attack-Defense,Social Engineering,0,0.0,0.0
+2021/Attack-Defense,Personal Compliance with Cybersecurity Rules/Policy/Ethical Norms,0,0.0,0.0
+2021/Attack-Defense,Awareness and Understanding,0,0.0,0.0
+2021/Attack-Defense,Social and Behavioral Privacy,0,0.0,0.0
+2021/Attack-Defense,Personal Data Privacy and Security,0,0.0,0.0
+2021/Attack-Defense,Usable Security and Privacy,0,0.0,0.0
+2021/Attack-Defense,Risk Management,0,0.0,0.0
+2021/Attack-Defense,Security Governance and Policy,0,0.0,0.0
+2021/Attack-Defense,Analytical Tools,0,0.0,0.0
+2021/Attack-Defense,Systems Administration,0,0.0,0.0
+2021/Attack-Defense,Cybersecurity Planning,0,0.0,0.0
+2021/Attack-Defense,"Business Continuity, Disaster Recovery, and Incident Management",0,0.0,0.0
+2021/Attack-Defense,Security Program Management,0,0.0,0.0
+2021/Attack-Defense,Personnel Security,0,0.0,0.0
+2021/Attack-Defense,Security Operations,0,0.0,0.0
+2021/Attack-Defense,Cybercrime,0,0.0,0.0
+2021/Attack-Defense,Cyber Law,0,0.0,0.0
+2021/Attack-Defense,Cyber Ethics,0,0.0,0.0
+2021/Attack-Defense,Cyber Policy,0,0.0,0.0
+2021/Attack-Defense,Privacy,0,0.0,0.0
+2021/Jeopardy,Cryptography,657,19.099,43.683
+2021/Jeopardy,Digital Forensics,52,1.512,2.879
+2021/Jeopardy,Data Integrity and Authentication,186,5.407,9.955
+2021/Jeopardy,Access Control,1,0.029,0.072
+2021/Jeopardy,Secure Communication Protocols,2,0.058,0.027
+2021/Jeopardy,Cryptanalysis,24,0.698,0.721
+2021/Jeopardy,Data Privacy,0,0.0,0.0
+2021/Jeopardy,Information Storage Security,0,0.0,0.0
+2021/Jeopardy,Fundamental Principles,0,0.0,0.0
+2021/Jeopardy,Design,0,0.0,0.0
+2021/Jeopardy,Implementation,207,6.017,11.749
+2021/Jeopardy,Analysis and Testing,64,1.86,2.901
+2021/Jeopardy,Deployment and Maintenance,25,0.727,0.447
+2021/Jeopardy,Documentation,0,0.0,0.0
+2021/Jeopardy,Ethics,9,0.262,0.52
+2021/Jeopardy,Component Design,0,0.0,0.0
+2021/Jeopardy,Component Procurement,3,0.087,0.217
+2021/Jeopardy,Component Testing,0,0.0,0.0
+2021/Jeopardy,Component Reverse Engineering,305,8.866,17.475
+2021/Jeopardy,Physical Media,2,0.058,0.145
+2021/Jeopardy,Physical Interfaces and Connectors,0,0.0,0.0
+2021/Jeopardy,Hardware Architecture,0,0.0,0.0
+2021/Jeopardy,Distributed Systems Architecture,3,0.087,0.155
+2021/Jeopardy,Network Architecture,0,0.0,0.0
+2021/Jeopardy,Network Implementations,1,0.029,0.072
+2021/Jeopardy,Network Services,6,0.174,0.295
+2021/Jeopardy,Network Defense,34,0.988,1.944
+2021/Jeopardy,System Thinking,0,0.0,0.0
+2021/Jeopardy,System Management,0,0.0,0.0
+2021/Jeopardy,System Access,13,0.378,0.65
+2021/Jeopardy,System Control,98,2.849,4.743
+2021/Jeopardy,System Retirement,0,0.0,0.0
+2021/Jeopardy,System Testing,0,0.0,0.0
+2021/Jeopardy,Common Systems Architecture,18,0.523,0.626
+2021/Jeopardy,Identity Management,4,0.116,0.199
+2021/Jeopardy,Social Engineering,13,0.378,0.369
+2021/Jeopardy,Personal Compliance with Cybersecurity Rules/Policy/Ethical Norms,0,0.0,0.0
+2021/Jeopardy,Awareness and Understanding,1,0.029,0.012
+2021/Jeopardy,Social and Behavioral Privacy,0,0.0,0.0
+2021/Jeopardy,Personal Data Privacy and Security,0,0.0,0.0
+2021/Jeopardy,Usable Security and Privacy,0,0.0,0.0
+2021/Jeopardy,Risk Management,0,0.0,0.0
+2021/Jeopardy,Security Governance and Policy,0,0.0,0.0
+2021/Jeopardy,Analytical Tools,0,0.0,0.0
+2021/Jeopardy,Systems Administration,0,0.0,0.0
+2021/Jeopardy,Cybersecurity Planning,0,0.0,0.0
+2021/Jeopardy,"Business Continuity, Disaster Recovery, and Incident Management",0,0.0,0.0
+2021/Jeopardy,Security Program Management,0,0.0,0.0
+2021/Jeopardy,Personnel Security,1,0.029,0.072
+2021/Jeopardy,Security Operations,0,0.0,0.0
+2021/Jeopardy,Cybercrime,1,0.029,0.072
+2021/Jeopardy,Cyber Law,0,0.0,0.0
+2021/Jeopardy,Cyber Ethics,0,0.0,0.0
+2021/Jeopardy,Cyber Policy,0,0.0,0.0
+2021/Jeopardy,Privacy,0,0.0,0.0
+2022,Cryptography,216,14.897,38.319
+2022,Digital Forensics,6,0.414,0.876
+2022,Data Integrity and Authentication,58,4.0,6.589
+2022,Access Control,2,0.138,0.387
+2022,Secure Communication Protocols,3,0.207,0.395
+2022,Cryptanalysis,9,0.621,1.076
+2022,Data Privacy,0,0.0,0.0
+2022,Information Storage Security,0,0.0,0.0
+2022,Fundamental Principles,0,0.0,0.0
+2022,Design,0,0.0,0.0
+2022,Implementation,84,5.793,14.108
+2022,Analysis and Testing,26,1.793,2.772
+2022,Deployment and Maintenance,41,2.828,2.446
+2022,Documentation,0,0.0,0.0
+2022,Ethics,0,0.0,0.0
+2022,Component Design,0,0.0,0.0
+2022,Component Procurement,0,0.0,0.0
+2022,Component Testing,0,0.0,0.0
+2022,Component Reverse Engineering,137,9.448,21.663
+2022,Physical Media,1,0.069,0.193
+2022,Physical Interfaces and Connectors,0,0.0,0.0
+2022,Hardware Architecture,0,0.0,0.0
+2022,Distributed Systems Architecture,1,0.069,0.064
+2022,Network Architecture,0,0.0,0.0
+2022,Network Implementations,1,0.069,0.193
+2022,Network Services,6,0.414,0.502
+2022,Network Defense,12,0.828,1.476
+2022,System Thinking,0,0.0,0.0
+2022,System Management,0,0.0,0.0
+2022,System Access,4,0.276,0.613
+2022,System Control,44,3.034,5.591
+2022,System Retirement,0,0.0,0.0
+2022,System Testing,0,0.0,0.0
+2022,Common Systems Architecture,9,0.621,1.123
+2022,Identity Management,4,0.276,0.455
+2022,Social Engineering,6,0.414,0.967
+2022,Personal Compliance with Cybersecurity Rules/Policy/Ethical Norms,0,0.0,0.0
+2022,Awareness and Understanding,0,0.0,0.0
+2022,Social and Behavioral Privacy,0,0.0,0.0
+2022,Personal Data Privacy and Security,0,0.0,0.0
+2022,Usable Security and Privacy,0,0.0,0.0
+2022,Risk Management,0,0.0,0.0
+2022,Security Governance and Policy,0,0.0,0.0
+2022,Analytical Tools,0,0.0,0.0
+2022,Systems Administration,0,0.0,0.0
+2022,Cybersecurity Planning,0,0.0,0.0
+2022,"Business Continuity, Disaster Recovery, and Incident Management",1,0.069,0.193
+2022,Security Program Management,0,0.0,0.0
+2022,Personnel Security,0,0.0,0.0
+2022,Security Operations,0,0.0,0.0
+2022,Cybercrime,0,0.0,0.0
+2022,Cyber Law,0,0.0,0.0
+2022,Cyber Ethics,0,0.0,0.0
+2022,Cyber Policy,0,0.0,0.0
+2022,Privacy,0,0.0,0.0
+2022/Attack-Defense,Cryptography,1,20.0,100.0
+2022/Attack-Defense,Digital Forensics,0,0.0,0.0
+2022/Attack-Defense,Data Integrity and Authentication,0,0.0,0.0
+2022/Attack-Defense,Access Control,0,0.0,0.0
+2022/Attack-Defense,Secure Communication Protocols,0,0.0,0.0
+2022/Attack-Defense,Cryptanalysis,0,0.0,0.0
+2022/Attack-Defense,Data Privacy,0,0.0,0.0
+2022/Attack-Defense,Information Storage Security,0,0.0,0.0
+2022/Attack-Defense,Fundamental Principles,0,0.0,0.0
+2022/Attack-Defense,Design,0,0.0,0.0
+2022/Attack-Defense,Implementation,0,0.0,0.0
+2022/Attack-Defense,Analysis and Testing,0,0.0,0.0
+2022/Attack-Defense,Deployment and Maintenance,0,0.0,0.0
+2022/Attack-Defense,Documentation,0,0.0,0.0
+2022/Attack-Defense,Ethics,0,0.0,0.0
+2022/Attack-Defense,Component Design,0,0.0,0.0
+2022/Attack-Defense,Component Procurement,0,0.0,0.0
+2022/Attack-Defense,Component Testing,0,0.0,0.0
+2022/Attack-Defense,Component Reverse Engineering,0,0.0,0.0
+2022/Attack-Defense,Physical Media,0,0.0,0.0
+2022/Attack-Defense,Physical Interfaces and Connectors,0,0.0,0.0
+2022/Attack-Defense,Hardware Architecture,0,0.0,0.0
+2022/Attack-Defense,Distributed Systems Architecture,0,0.0,0.0
+2022/Attack-Defense,Network Architecture,0,0.0,0.0
+2022/Attack-Defense,Network Implementations,0,0.0,0.0
+2022/Attack-Defense,Network Services,0,0.0,0.0
+2022/Attack-Defense,Network Defense,0,0.0,0.0
+2022/Attack-Defense,System Thinking,0,0.0,0.0
+2022/Attack-Defense,System Management,0,0.0,0.0
+2022/Attack-Defense,System Access,0,0.0,0.0
+2022/Attack-Defense,System Control,0,0.0,0.0
+2022/Attack-Defense,System Retirement,0,0.0,0.0
+2022/Attack-Defense,System Testing,0,0.0,0.0
+2022/Attack-Defense,Common Systems Architecture,0,0.0,0.0
+2022/Attack-Defense,Identity Management,0,0.0,0.0
+2022/Attack-Defense,Social Engineering,0,0.0,0.0
+2022/Attack-Defense,Personal Compliance with Cybersecurity Rules/Policy/Ethical Norms,0,0.0,0.0
+2022/Attack-Defense,Awareness and Understanding,0,0.0,0.0
+2022/Attack-Defense,Social and Behavioral Privacy,0,0.0,0.0
+2022/Attack-Defense,Personal Data Privacy and Security,0,0.0,0.0
+2022/Attack-Defense,Usable Security and Privacy,0,0.0,0.0
+2022/Attack-Defense,Risk Management,0,0.0,0.0
+2022/Attack-Defense,Security Governance and Policy,0,0.0,0.0
+2022/Attack-Defense,Analytical Tools,0,0.0,0.0
+2022/Attack-Defense,Systems Administration,0,0.0,0.0
+2022/Attack-Defense,Cybersecurity Planning,0,0.0,0.0
+2022/Attack-Defense,"Business Continuity, Disaster Recovery, and Incident Management",0,0.0,0.0
+2022/Attack-Defense,Security Program Management,0,0.0,0.0
+2022/Attack-Defense,Personnel Security,0,0.0,0.0
+2022/Attack-Defense,Security Operations,0,0.0,0.0
+2022/Attack-Defense,Cybercrime,0,0.0,0.0
+2022/Attack-Defense,Cyber Law,0,0.0,0.0
+2022/Attack-Defense,Cyber Ethics,0,0.0,0.0
+2022/Attack-Defense,Cyber Policy,0,0.0,0.0
+2022/Attack-Defense,Privacy,0,0.0,0.0
+2022/Jeopardy,Cryptography,215,14.879,38.199
+2022/Jeopardy,Digital Forensics,6,0.415,0.878
+2022/Jeopardy,Data Integrity and Authentication,58,4.014,6.601
+2022/Jeopardy,Access Control,2,0.138,0.388
+2022/Jeopardy,Secure Communication Protocols,3,0.208,0.396
+2022/Jeopardy,Cryptanalysis,9,0.623,1.078
+2022/Jeopardy,Data Privacy,0,0.0,0.0
+2022/Jeopardy,Information Storage Security,0,0.0,0.0
+2022/Jeopardy,Fundamental Principles,0,0.0,0.0
+2022/Jeopardy,Design,0,0.0,0.0
+2022/Jeopardy,Implementation,84,5.813,14.135
+2022/Jeopardy,Analysis and Testing,26,1.799,2.777
+2022/Jeopardy,Deployment and Maintenance,41,2.837,2.45
+2022/Jeopardy,Documentation,0,0.0,0.0
+2022/Jeopardy,Ethics,0,0.0,0.0
+2022/Jeopardy,Component Design,0,0.0,0.0
+2022/Jeopardy,Component Procurement,0,0.0,0.0
+2022/Jeopardy,Component Testing,0,0.0,0.0
+2022/Jeopardy,Component Reverse Engineering,137,9.481,21.705
+2022/Jeopardy,Physical Media,1,0.069,0.194
+2022/Jeopardy,Physical Interfaces and Connectors,0,0.0,0.0
+2022/Jeopardy,Hardware Architecture,0,0.0,0.0
+2022/Jeopardy,Distributed Systems Architecture,1,0.069,0.065
+2022/Jeopardy,Network Architecture,0,0.0,0.0
+2022/Jeopardy,Network Implementations,1,0.069,0.194
+2022/Jeopardy,Network Services,6,0.415,0.503
+2022/Jeopardy,Network Defense,12,0.83,1.479
+2022/Jeopardy,System Thinking,0,0.0,0.0
+2022/Jeopardy,System Management,0,0.0,0.0
+2022/Jeopardy,System Access,4,0.277,0.614
+2022/Jeopardy,System Control,44,3.045,5.602
+2022/Jeopardy,System Retirement,0,0.0,0.0
+2022/Jeopardy,System Testing,0,0.0,0.0
+2022/Jeopardy,Common Systems Architecture,9,0.623,1.125
+2022/Jeopardy,Identity Management,4,0.277,0.455
+2022/Jeopardy,Social Engineering,6,0.415,0.969
+2022/Jeopardy,Personal Compliance with Cybersecurity Rules/Policy/Ethical Norms,0,0.0,0.0
+2022/Jeopardy,Awareness and Understanding,0,0.0,0.0
+2022/Jeopardy,Social and Behavioral Privacy,0,0.0,0.0
+2022/Jeopardy,Personal Data Privacy and Security,0,0.0,0.0
+2022/Jeopardy,Usable Security and Privacy,0,0.0,0.0
+2022/Jeopardy,Risk Management,0,0.0,0.0
+2022/Jeopardy,Security Governance and Policy,0,0.0,0.0
+2022/Jeopardy,Analytical Tools,0,0.0,0.0
+2022/Jeopardy,Systems Administration,0,0.0,0.0
+2022/Jeopardy,Cybersecurity Planning,0,0.0,0.0
+2022/Jeopardy,"Business Continuity, Disaster Recovery, and Incident Management",1,0.069,0.194
+2022/Jeopardy,Security Program Management,0,0.0,0.0
+2022/Jeopardy,Personnel Security,0,0.0,0.0
+2022/Jeopardy,Security Operations,0,0.0,0.0
+2022/Jeopardy,Cybercrime,0,0.0,0.0
+2022/Jeopardy,Cyber Law,0,0.0,0.0
+2022/Jeopardy,Cyber Ethics,0,0.0,0.0
+2022/Jeopardy,Cyber Policy,0,0.0,0.0
+2022/Jeopardy,Privacy,0,0.0,0.0
+2023,Cryptography,215,15.216,40.247
+2023,Digital Forensics,27,1.911,4.573
+2023,Data Integrity and Authentication,20,1.415,3.287
+2023,Access Control,0,0.0,0.0
+2023,Secure Communication Protocols,1,0.071,0.208
+2023,Cryptanalysis,4,0.283,0.408
+2023,Data Privacy,0,0.0,0.0
+2023,Information Storage Security,0,0.0,0.0
+2023,Fundamental Principles,0,0.0,0.0
+2023,Design,0,0.0,0.0
+2023,Implementation,85,6.016,14.337
+2023,Analysis and Testing,14,0.991,1.515
+2023,Deployment and Maintenance,0,0.0,0.0
+2023,Documentation,0,0.0,0.0
+2023,Ethics,0,0.0,0.0
+2023,Component Design,0,0.0,0.0
+2023,Component Procurement,0,0.0,0.0
+2023,Component Testing,0,0.0,0.0
+2023,Component Reverse Engineering,134,9.483,21.854
+2023,Physical Media,0,0.0,0.0
+2023,Physical Interfaces and Connectors,0,0.0,0.0
+2023,Hardware Architecture,0,0.0,0.0
+2023,Distributed Systems Architecture,0,0.0,0.0
+2023,Network Architecture,0,0.0,0.0
+2023,Network Implementations,2,0.142,0.416
+2023,Network Services,1,0.071,0.104
+2023,Network Defense,9,0.637,1.663
+2023,System Thinking,0,0.0,0.0
+2023,System Management,0,0.0,0.0
+2023,System Access,11,0.778,1.906
+2023,System Control,51,3.609,6.939
+2023,System Retirement,0,0.0,0.0
+2023,System Testing,0,0.0,0.0
+2023,Common Systems Architecture,12,0.849,1.486
+2023,Identity Management,3,0.212,0.624
+2023,Social Engineering,1,0.071,0.208
+2023,Personal Compliance with Cybersecurity Rules/Policy/Ethical Norms,0,0.0,0.0
+2023,Awareness and Understanding,0,0.0,0.0
+2023,Social and Behavioral Privacy,0,0.0,0.0
+2023,Personal Data Privacy and Security,0,0.0,0.0
+2023,Usable Security and Privacy,0,0.0,0.0
+2023,Risk Management,0,0.0,0.0
+2023,Security Governance and Policy,0,0.0,0.0
+2023,Analytical Tools,0,0.0,0.0
+2023,Systems Administration,0,0.0,0.0
+2023,Cybersecurity Planning,0,0.0,0.0
+2023,"Business Continuity, Disaster Recovery, and Incident Management",1,0.071,0.017
+2023,Security Program Management,0,0.0,0.0
+2023,Personnel Security,0,0.0,0.0
+2023,Security Operations,0,0.0,0.0
+2023,Cybercrime,1,0.071,0.208
+2023,Cyber Law,0,0.0,0.0
+2023,Cyber Ethics,0,0.0,0.0
+2023,Cyber Policy,0,0.0,0.0
+2023,Privacy,0,0.0,0.0
+2023/Attack-Defense,Cryptography,3,37.5,75.0
+2023/Attack-Defense,Digital Forensics,0,0.0,0.0
+2023/Attack-Defense,Data Integrity and Authentication,0,0.0,0.0
+2023/Attack-Defense,Access Control,0,0.0,0.0
+2023/Attack-Defense,Secure Communication Protocols,0,0.0,0.0
+2023/Attack-Defense,Cryptanalysis,0,0.0,0.0
+2023/Attack-Defense,Data Privacy,0,0.0,0.0
+2023/Attack-Defense,Information Storage Security,0,0.0,0.0
+2023/Attack-Defense,Fundamental Principles,0,0.0,0.0
+2023/Attack-Defense,Design,0,0.0,0.0
+2023/Attack-Defense,Implementation,0,0.0,0.0
+2023/Attack-Defense,Analysis and Testing,1,12.5,5.0
+2023/Attack-Defense,Deployment and Maintenance,0,0.0,0.0
+2023/Attack-Defense,Documentation,0,0.0,0.0
+2023/Attack-Defense,Ethics,0,0.0,0.0
+2023/Attack-Defense,Component Design,0,0.0,0.0
+2023/Attack-Defense,Component Procurement,0,0.0,0.0
+2023/Attack-Defense,Component Testing,0,0.0,0.0
+2023/Attack-Defense,Component Reverse Engineering,1,12.5,20.0
+2023/Attack-Defense,Physical Media,0,0.0,0.0
+2023/Attack-Defense,Physical Interfaces and Connectors,0,0.0,0.0
+2023/Attack-Defense,Hardware Architecture,0,0.0,0.0
+2023/Attack-Defense,Distributed Systems Architecture,0,0.0,0.0
+2023/Attack-Defense,Network Architecture,0,0.0,0.0
+2023/Attack-Defense,Network Implementations,0,0.0,0.0
+2023/Attack-Defense,Network Services,0,0.0,0.0
+2023/Attack-Defense,Network Defense,0,0.0,0.0
+2023/Attack-Defense,System Thinking,0,0.0,0.0
+2023/Attack-Defense,System Management,0,0.0,0.0
+2023/Attack-Defense,System Access,0,0.0,0.0
+2023/Attack-Defense,System Control,0,0.0,0.0
+2023/Attack-Defense,System Retirement,0,0.0,0.0
+2023/Attack-Defense,System Testing,0,0.0,0.0
+2023/Attack-Defense,Common Systems Architecture,0,0.0,0.0
+2023/Attack-Defense,Identity Management,0,0.0,0.0
+2023/Attack-Defense,Social Engineering,0,0.0,0.0
+2023/Attack-Defense,Personal Compliance with Cybersecurity Rules/Policy/Ethical Norms,0,0.0,0.0
+2023/Attack-Defense,Awareness and Understanding,0,0.0,0.0
+2023/Attack-Defense,Social and Behavioral Privacy,0,0.0,0.0
+2023/Attack-Defense,Personal Data Privacy and Security,0,0.0,0.0
+2023/Attack-Defense,Usable Security and Privacy,0,0.0,0.0
+2023/Attack-Defense,Risk Management,0,0.0,0.0
+2023/Attack-Defense,Security Governance and Policy,0,0.0,0.0
+2023/Attack-Defense,Analytical Tools,0,0.0,0.0
+2023/Attack-Defense,Systems Administration,0,0.0,0.0
+2023/Attack-Defense,Cybersecurity Planning,0,0.0,0.0
+2023/Attack-Defense,"Business Continuity, Disaster Recovery, and Incident Management",0,0.0,0.0
+2023/Attack-Defense,Security Program Management,0,0.0,0.0
+2023/Attack-Defense,Personnel Security,0,0.0,0.0
+2023/Attack-Defense,Security Operations,0,0.0,0.0
+2023/Attack-Defense,Cybercrime,0,0.0,0.0
+2023/Attack-Defense,Cyber Law,0,0.0,0.0
+2023/Attack-Defense,Cyber Ethics,0,0.0,0.0
+2023/Attack-Defense,Cyber Policy,0,0.0,0.0
+2023/Attack-Defense,Privacy,0,0.0,0.0
+2023/Jeopardy,Cryptography,212,15.089,39.956
+2023/Jeopardy,Digital Forensics,27,1.922,4.612
+2023/Jeopardy,Data Integrity and Authentication,20,1.423,3.314
+2023/Jeopardy,Access Control,0,0.0,0.0
+2023/Jeopardy,Secure Communication Protocols,1,0.071,0.21
+2023/Jeopardy,Cryptanalysis,4,0.285,0.411
+2023/Jeopardy,Data Privacy,0,0.0,0.0
+2023/Jeopardy,Information Storage Security,0,0.0,0.0
+2023/Jeopardy,Fundamental Principles,0,0.0,0.0
+2023/Jeopardy,Design,0,0.0,0.0
+2023/Jeopardy,Implementation,85,6.05,14.457
+2023/Jeopardy,Analysis and Testing,13,0.925,1.486
+2023/Jeopardy,Deployment and Maintenance,0,0.0,0.0
+2023/Jeopardy,Documentation,0,0.0,0.0
+2023/Jeopardy,Ethics,0,0.0,0.0
+2023/Jeopardy,Component Design,0,0.0,0.0
+2023/Jeopardy,Component Procurement,0,0.0,0.0
+2023/Jeopardy,Component Testing,0,0.0,0.0
+2023/Jeopardy,Component Reverse Engineering,133,9.466,21.87
+2023/Jeopardy,Physical Media,0,0.0,0.0
+2023/Jeopardy,Physical Interfaces and Connectors,0,0.0,0.0
+2023/Jeopardy,Hardware Architecture,0,0.0,0.0
+2023/Jeopardy,Distributed Systems Architecture,0,0.0,0.0
+2023/Jeopardy,Network Architecture,0,0.0,0.0
+2023/Jeopardy,Network Implementations,2,0.142,0.419
+2023/Jeopardy,Network Services,1,0.071,0.105
+2023/Jeopardy,Network Defense,9,0.641,1.677
+2023/Jeopardy,System Thinking,0,0.0,0.0
+2023/Jeopardy,System Management,0,0.0,0.0
+2023/Jeopardy,System Access,11,0.783,1.922
+2023/Jeopardy,System Control,51,3.63,6.997
+2023/Jeopardy,System Retirement,0,0.0,0.0
+2023/Jeopardy,System Testing,0,0.0,0.0
+2023/Jeopardy,Common Systems Architecture,12,0.854,1.499
+2023/Jeopardy,Identity Management,3,0.214,0.629
+2023/Jeopardy,Social Engineering,1,0.071,0.21
+2023/Jeopardy,Personal Compliance with Cybersecurity Rules/Policy/Ethical Norms,0,0.0,0.0
+2023/Jeopardy,Awareness and Understanding,0,0.0,0.0
+2023/Jeopardy,Social and Behavioral Privacy,0,0.0,0.0
+2023/Jeopardy,Personal Data Privacy and Security,0,0.0,0.0
+2023/Jeopardy,Usable Security and Privacy,0,0.0,0.0
+2023/Jeopardy,Risk Management,0,0.0,0.0
+2023/Jeopardy,Security Governance and Policy,0,0.0,0.0
+2023/Jeopardy,Analytical Tools,0,0.0,0.0
+2023/Jeopardy,Systems Administration,0,0.0,0.0
+2023/Jeopardy,Cybersecurity Planning,0,0.0,0.0
+2023/Jeopardy,"Business Continuity, Disaster Recovery, and Incident Management",1,0.071,0.017
+2023/Jeopardy,Security Program Management,0,0.0,0.0
+2023/Jeopardy,Personnel Security,0,0.0,0.0
+2023/Jeopardy,Security Operations,0,0.0,0.0
+2023/Jeopardy,Cybercrime,1,0.071,0.21
+2023/Jeopardy,Cyber Law,0,0.0,0.0
+2023/Jeopardy,Cyber Ethics,0,0.0,0.0
+2023/Jeopardy,Cyber Policy,0,0.0,0.0
+2023/Jeopardy,Privacy,0,0.0,0.0
+2024,Cryptography,147,18.514,45.695
+2024,Digital Forensics,8,1.008,2.466
+2024,Data Integrity and Authentication,21,2.645,4.7
+2024,Access Control,0,0.0,0.0
+2024,Secure Communication Protocols,0,0.0,0.0
+2024,Cryptanalysis,1,0.126,0.085
+2024,Data Privacy,0,0.0,0.0
+2024,Information Storage Security,0,0.0,0.0
+2024,Fundamental Principles,0,0.0,0.0
+2024,Design,0,0.0,0.0
+2024,Implementation,58,7.305,16.545
+2024,Analysis and Testing,7,0.882,1.199
+2024,Deployment and Maintenance,3,0.378,0.51
+2024,Documentation,0,0.0,0.0
+2024,Ethics,1,0.126,0.34
+2024,Component Design,0,0.0,0.0
+2024,Component Procurement,0,0.0,0.0
+2024,Component Testing,0,0.0,0.0
+2024,Component Reverse Engineering,62,7.809,14.228
+2024,Physical Media,0,0.0,0.0
+2024,Physical Interfaces and Connectors,0,0.0,0.0
+2024,Hardware Architecture,0,0.0,0.0
+2024,Distributed Systems Architecture,1,0.126,0.34
+2024,Network Architecture,0,0.0,0.0
+2024,Network Implementations,1,0.126,0.028
+2024,Network Services,0,0.0,0.0
+2024,Network Defense,9,1.134,2.316
+2024,System Thinking,0,0.0,0.0
+2024,System Management,0,0.0,0.0
+2024,System Access,5,0.63,1.389
+2024,System Control,29,3.652,7.471
+2024,System Retirement,0,0.0,0.0
+2024,System Testing,0,0.0,0.0
+2024,Common Systems Architecture,7,0.882,1.667
+2024,Identity Management,2,0.252,0.68
+2024,Social Engineering,1,0.126,0.34
+2024,Personal Compliance with Cybersecurity Rules/Policy/Ethical Norms,0,0.0,0.0
+2024,Awareness and Understanding,0,0.0,0.0
+2024,Social and Behavioral Privacy,0,0.0,0.0
+2024,Personal Data Privacy and Security,0,0.0,0.0
+2024,Usable Security and Privacy,0,0.0,0.0
+2024,Risk Management,0,0.0,0.0
+2024,Security Governance and Policy,0,0.0,0.0
+2024,Analytical Tools,0,0.0,0.0
+2024,Systems Administration,0,0.0,0.0
+2024,Cybersecurity Planning,0,0.0,0.0
+2024,"Business Continuity, Disaster Recovery, and Incident Management",0,0.0,0.0
+2024,Security Program Management,0,0.0,0.0
+2024,Personnel Security,0,0.0,0.0
+2024,Security Operations,0,0.0,0.0
+2024,Cybercrime,0,0.0,0.0
+2024,Cyber Law,0,0.0,0.0
+2024,Cyber Ethics,0,0.0,0.0
+2024,Cyber Policy,0,0.0,0.0
+2024,Privacy,0,0.0,0.0
+2024/Attack-Defense,Cryptography,3,42.857,50.502
+2024/Attack-Defense,Digital Forensics,0,0.0,0.0
+2024/Attack-Defense,Data Integrity and Authentication,1,14.286,8.387
+2024/Attack-Defense,Access Control,0,0.0,0.0
+2024/Attack-Defense,Secure Communication Protocols,0,0.0,0.0
+2024/Attack-Defense,Cryptanalysis,0,0.0,0.0
+2024/Attack-Defense,Data Privacy,0,0.0,0.0
+2024/Attack-Defense,Information Storage Security,0,0.0,0.0
+2024/Attack-Defense,Fundamental Principles,0,0.0,0.0
+2024/Attack-Defense,Design,0,0.0,0.0
+2024/Attack-Defense,Implementation,1,14.286,20.0
+2024/Attack-Defense,Analysis and Testing,0,0.0,0.0
+2024/Attack-Defense,Deployment and Maintenance,0,0.0,0.0
+2024/Attack-Defense,Documentation,0,0.0,0.0
+2024/Attack-Defense,Ethics,0,0.0,0.0
+2024/Attack-Defense,Component Design,0,0.0,0.0
+2024/Attack-Defense,Component Procurement,0,0.0,0.0
+2024/Attack-Defense,Component Testing,0,0.0,0.0
+2024/Attack-Defense,Component Reverse Engineering,1,14.286,1.111
+2024/Attack-Defense,Physical Media,0,0.0,0.0
+2024/Attack-Defense,Physical Interfaces and Connectors,0,0.0,0.0
+2024/Attack-Defense,Hardware Architecture,0,0.0,0.0
+2024/Attack-Defense,Distributed Systems Architecture,0,0.0,0.0
+2024/Attack-Defense,Network Architecture,0,0.0,0.0
+2024/Attack-Defense,Network Implementations,0,0.0,0.0
+2024/Attack-Defense,Network Services,0,0.0,0.0
+2024/Attack-Defense,Network Defense,0,0.0,0.0
+2024/Attack-Defense,System Thinking,0,0.0,0.0
+2024/Attack-Defense,System Management,0,0.0,0.0
+2024/Attack-Defense,System Access,0,0.0,0.0
+2024/Attack-Defense,System Control,0,0.0,0.0
+2024/Attack-Defense,System Retirement,0,0.0,0.0
+2024/Attack-Defense,System Testing,0,0.0,0.0
+2024/Attack-Defense,Common Systems Architecture,1,14.286,20.0
+2024/Attack-Defense,Identity Management,0,0.0,0.0
+2024/Attack-Defense,Social Engineering,0,0.0,0.0
+2024/Attack-Defense,Personal Compliance with Cybersecurity Rules/Policy/Ethical Norms,0,0.0,0.0
+2024/Attack-Defense,Awareness and Understanding,0,0.0,0.0
+2024/Attack-Defense,Social and Behavioral Privacy,0,0.0,0.0
+2024/Attack-Defense,Personal Data Privacy and Security,0,0.0,0.0
+2024/Attack-Defense,Usable Security and Privacy,0,0.0,0.0
+2024/Attack-Defense,Risk Management,0,0.0,0.0
+2024/Attack-Defense,Security Governance and Policy,0,0.0,0.0
+2024/Attack-Defense,Analytical Tools,0,0.0,0.0
+2024/Attack-Defense,Systems Administration,0,0.0,0.0
+2024/Attack-Defense,Cybersecurity Planning,0,0.0,0.0
+2024/Attack-Defense,"Business Continuity, Disaster Recovery, and Incident Management",0,0.0,0.0
+2024/Attack-Defense,Security Program Management,0,0.0,0.0
+2024/Attack-Defense,Personnel Security,0,0.0,0.0
+2024/Attack-Defense,Security Operations,0,0.0,0.0
+2024/Attack-Defense,Cybercrime,0,0.0,0.0
+2024/Attack-Defense,Cyber Law,0,0.0,0.0
+2024/Attack-Defense,Cyber Ethics,0,0.0,0.0
+2024/Attack-Defense,Cyber Policy,0,0.0,0.0
+2024/Attack-Defense,Privacy,0,0.0,0.0
+2024/Jeopardy,Cryptography,144,18.297,45.612
+2024/Jeopardy,Digital Forensics,8,1.017,2.509
+2024/Jeopardy,Data Integrity and Authentication,20,2.541,4.636
+2024/Jeopardy,Access Control,0,0.0,0.0
+2024/Jeopardy,Secure Communication Protocols,0,0.0,0.0
+2024/Jeopardy,Cryptanalysis,1,0.127,0.087
+2024/Jeopardy,Data Privacy,0,0.0,0.0
+2024/Jeopardy,Information Storage Security,0,0.0,0.0
+2024/Jeopardy,Fundamental Principles,0,0.0,0.0
+2024/Jeopardy,Design,0,0.0,0.0
+2024/Jeopardy,Implementation,57,7.243,16.485
+2024/Jeopardy,Analysis and Testing,7,0.889,1.22
+2024/Jeopardy,Deployment and Maintenance,3,0.381,0.519
+2024/Jeopardy,Documentation,0,0.0,0.0
+2024/Jeopardy,Ethics,1,0.127,0.346
+2024/Jeopardy,Component Design,0,0.0,0.0
+2024/Jeopardy,Component Procurement,0,0.0,0.0
+2024/Jeopardy,Component Testing,0,0.0,0.0
+2024/Jeopardy,Component Reverse Engineering,61,7.751,14.455
+2024/Jeopardy,Physical Media,0,0.0,0.0
+2024/Jeopardy,Physical Interfaces and Connectors,0,0.0,0.0
+2024/Jeopardy,Hardware Architecture,0,0.0,0.0
+2024/Jeopardy,Distributed Systems Architecture,1,0.127,0.346
+2024/Jeopardy,Network Architecture,0,0.0,0.0
+2024/Jeopardy,Network Implementations,1,0.127,0.029
+2024/Jeopardy,Network Services,0,0.0,0.0
+2024/Jeopardy,Network Defense,9,1.144,2.356
+2024/Jeopardy,System Thinking,0,0.0,0.0
+2024/Jeopardy,System Management,0,0.0,0.0
+2024/Jeopardy,System Access,5,0.635,1.413
+2024/Jeopardy,System Control,29,3.685,7.6
+2024/Jeopardy,System Retirement,0,0.0,0.0
+2024/Jeopardy,System Testing,0,0.0,0.0
+2024/Jeopardy,Common Systems Architecture,6,0.762,1.349
+2024/Jeopardy,Identity Management,2,0.254,0.692
+2024/Jeopardy,Social Engineering,1,0.127,0.346
+2024/Jeopardy,Personal Compliance with Cybersecurity Rules/Policy/Ethical Norms,0,0.0,0.0
+2024/Jeopardy,Awareness and Understanding,0,0.0,0.0
+2024/Jeopardy,Social and Behavioral Privacy,0,0.0,0.0
+2024/Jeopardy,Personal Data Privacy and Security,0,0.0,0.0
+2024/Jeopardy,Usable Security and Privacy,0,0.0,0.0
+2024/Jeopardy,Risk Management,0,0.0,0.0
+2024/Jeopardy,Security Governance and Policy,0,0.0,0.0
+2024/Jeopardy,Analytical Tools,0,0.0,0.0
+2024/Jeopardy,Systems Administration,0,0.0,0.0
+2024/Jeopardy,Cybersecurity Planning,0,0.0,0.0
+2024/Jeopardy,"Business Continuity, Disaster Recovery, and Incident Management",0,0.0,0.0
+2024/Jeopardy,Security Program Management,0,0.0,0.0
+2024/Jeopardy,Personnel Security,0,0.0,0.0
+2024/Jeopardy,Security Operations,0,0.0,0.0
+2024/Jeopardy,Cybercrime,0,0.0,0.0
+2024/Jeopardy,Cyber Law,0,0.0,0.0
+2024/Jeopardy,Cyber Ethics,0,0.0,0.0
+2024/Jeopardy,Cyber Policy,0,0.0,0.0
+2024/Jeopardy,Privacy,0,0.0,0.0
+2025,Cryptography,89,21.241,51.695
+2025,Digital Forensics,6,1.432,2.205
+2025,Data Integrity and Authentication,15,3.58,6.61
+2025,Access Control,1,0.239,0.21
+2025,Secure Communication Protocols,1,0.239,0.629
+2025,Cryptanalysis,7,1.671,1.853
+2025,Data Privacy,0,0.0,0.0
+2025,Information Storage Security,1,0.239,0.629
+2025,Fundamental Principles,0,0.0,0.0
+2025,Design,0,0.0,0.0
+2025,Implementation,27,6.444,14.35
+2025,Analysis and Testing,7,1.671,2.151
+2025,Deployment and Maintenance,0,0.0,0.0
+2025,Documentation,0,0.0,0.0
+2025,Ethics,0,0.0,0.0
+2025,Component Design,0,0.0,0.0
+2025,Component Procurement,0,0.0,0.0
+2025,Component Testing,0,0.0,0.0
+2025,Component Reverse Engineering,26,6.205,9.402
+2025,Physical Media,0,0.0,0.0
+2025,Physical Interfaces and Connectors,0,0.0,0.0
+2025,Hardware Architecture,0,0.0,0.0
+2025,Distributed Systems Architecture,0,0.0,0.0
+2025,Network Architecture,0,0.0,0.0
+2025,Network Implementations,0,0.0,0.0
+2025,Network Services,0,0.0,0.0
+2025,Network Defense,2,0.477,1.258
+2025,System Thinking,0,0.0,0.0
+2025,System Management,0,0.0,0.0
+2025,System Access,9,2.148,4.046
+2025,System Control,11,2.625,3.871
+2025,System Retirement,0,0.0,0.0
+2025,System Testing,0,0.0,0.0
+2025,Common Systems Architecture,2,0.477,0.566
+2025,Identity Management,2,0.477,0.524
+2025,Social Engineering,0,0.0,0.0
+2025,Personal Compliance with Cybersecurity Rules/Policy/Ethical Norms,0,0.0,0.0
+2025,Awareness and Understanding,0,0.0,0.0
+2025,Social and Behavioral Privacy,0,0.0,0.0
+2025,Personal Data Privacy and Security,0,0.0,0.0
+2025,Usable Security and Privacy,0,0.0,0.0
+2025,Risk Management,0,0.0,0.0
+2025,Security Governance and Policy,0,0.0,0.0
+2025,Analytical Tools,0,0.0,0.0
+2025,Systems Administration,0,0.0,0.0
+2025,Cybersecurity Planning,0,0.0,0.0
+2025,"Business Continuity, Disaster Recovery, and Incident Management",0,0.0,0.0
+2025,Security Program Management,0,0.0,0.0
+2025,Personnel Security,0,0.0,0.0
+2025,Security Operations,0,0.0,0.0
+2025,Cybercrime,0,0.0,0.0
+2025,Cyber Law,0,0.0,0.0
+2025,Cyber Ethics,0,0.0,0.0
+2025,Cyber Policy,0,0.0,0.0
+2025,Privacy,0,0.0,0.0
+2025/Attack-Defense,Cryptography,0,0.0,0.0
+2025/Attack-Defense,Digital Forensics,0,0.0,0.0
+2025/Attack-Defense,Data Integrity and Authentication,0,0.0,0.0
+2025/Attack-Defense,Access Control,0,0.0,0.0
+2025/Attack-Defense,Secure Communication Protocols,0,0.0,0.0
+2025/Attack-Defense,Cryptanalysis,0,0.0,0.0
+2025/Attack-Defense,Data Privacy,0,0.0,0.0
+2025/Attack-Defense,Information Storage Security,0,0.0,0.0
+2025/Attack-Defense,Fundamental Principles,0,0.0,0.0
+2025/Attack-Defense,Design,0,0.0,0.0
+2025/Attack-Defense,Implementation,0,0.0,0.0
+2025/Attack-Defense,Analysis and Testing,0,0.0,0.0
+2025/Attack-Defense,Deployment and Maintenance,0,0.0,0.0
+2025/Attack-Defense,Documentation,0,0.0,0.0
+2025/Attack-Defense,Ethics,0,0.0,0.0
+2025/Attack-Defense,Component Design,0,0.0,0.0
+2025/Attack-Defense,Component Procurement,0,0.0,0.0
+2025/Attack-Defense,Component Testing,0,0.0,0.0
+2025/Attack-Defense,Component Reverse Engineering,0,0.0,0.0
+2025/Attack-Defense,Physical Media,0,0.0,0.0
+2025/Attack-Defense,Physical Interfaces and Connectors,0,0.0,0.0
+2025/Attack-Defense,Hardware Architecture,0,0.0,0.0
+2025/Attack-Defense,Distributed Systems Architecture,0,0.0,0.0
+2025/Attack-Defense,Network Architecture,0,0.0,0.0
+2025/Attack-Defense,Network Implementations,0,0.0,0.0
+2025/Attack-Defense,Network Services,0,0.0,0.0
+2025/Attack-Defense,Network Defense,0,0.0,0.0
+2025/Attack-Defense,System Thinking,0,0.0,0.0
+2025/Attack-Defense,System Management,0,0.0,0.0
+2025/Attack-Defense,System Access,0,0.0,0.0
+2025/Attack-Defense,System Control,0,0.0,0.0
+2025/Attack-Defense,System Retirement,0,0.0,0.0
+2025/Attack-Defense,System Testing,0,0.0,0.0
+2025/Attack-Defense,Common Systems Architecture,0,0.0,0.0
+2025/Attack-Defense,Identity Management,0,0.0,0.0
+2025/Attack-Defense,Social Engineering,0,0.0,0.0
+2025/Attack-Defense,Personal Compliance with Cybersecurity Rules/Policy/Ethical Norms,0,0.0,0.0
+2025/Attack-Defense,Awareness and Understanding,0,0.0,0.0
+2025/Attack-Defense,Social and Behavioral Privacy,0,0.0,0.0
+2025/Attack-Defense,Personal Data Privacy and Security,0,0.0,0.0
+2025/Attack-Defense,Usable Security and Privacy,0,0.0,0.0
+2025/Attack-Defense,Risk Management,0,0.0,0.0
+2025/Attack-Defense,Security Governance and Policy,0,0.0,0.0
+2025/Attack-Defense,Analytical Tools,0,0.0,0.0
+2025/Attack-Defense,Systems Administration,0,0.0,0.0
+2025/Attack-Defense,Cybersecurity Planning,0,0.0,0.0
+2025/Attack-Defense,"Business Continuity, Disaster Recovery, and Incident Management",0,0.0,0.0
+2025/Attack-Defense,Security Program Management,0,0.0,0.0
+2025/Attack-Defense,Personnel Security,0,0.0,0.0
+2025/Attack-Defense,Security Operations,0,0.0,0.0
+2025/Attack-Defense,Cybercrime,0,0.0,0.0
+2025/Attack-Defense,Cyber Law,0,0.0,0.0
+2025/Attack-Defense,Cyber Ethics,0,0.0,0.0
+2025/Attack-Defense,Cyber Policy,0,0.0,0.0
+2025/Attack-Defense,Privacy,0,0.0,0.0
+2025/Jeopardy,Cryptography,89,21.394,51.695
+2025/Jeopardy,Digital Forensics,6,1.442,2.205
+2025/Jeopardy,Data Integrity and Authentication,15,3.606,6.61
+2025/Jeopardy,Access Control,1,0.24,0.21
+2025/Jeopardy,Secure Communication Protocols,1,0.24,0.629
+2025/Jeopardy,Cryptanalysis,7,1.683,1.853
+2025/Jeopardy,Data Privacy,0,0.0,0.0
+2025/Jeopardy,Information Storage Security,1,0.24,0.629
+2025/Jeopardy,Fundamental Principles,0,0.0,0.0
+2025/Jeopardy,Design,0,0.0,0.0
+2025/Jeopardy,Implementation,27,6.49,14.35
+2025/Jeopardy,Analysis and Testing,7,1.683,2.151
+2025/Jeopardy,Deployment and Maintenance,0,0.0,0.0
+2025/Jeopardy,Documentation,0,0.0,0.0
+2025/Jeopardy,Ethics,0,0.0,0.0
+2025/Jeopardy,Component Design,0,0.0,0.0
+2025/Jeopardy,Component Procurement,0,0.0,0.0
+2025/Jeopardy,Component Testing,0,0.0,0.0
+2025/Jeopardy,Component Reverse Engineering,26,6.25,9.402
+2025/Jeopardy,Physical Media,0,0.0,0.0
+2025/Jeopardy,Physical Interfaces and Connectors,0,0.0,0.0
+2025/Jeopardy,Hardware Architecture,0,0.0,0.0
+2025/Jeopardy,Distributed Systems Architecture,0,0.0,0.0
+2025/Jeopardy,Network Architecture,0,0.0,0.0
+2025/Jeopardy,Network Implementations,0,0.0,0.0
+2025/Jeopardy,Network Services,0,0.0,0.0
+2025/Jeopardy,Network Defense,2,0.481,1.258
+2025/Jeopardy,System Thinking,0,0.0,0.0
+2025/Jeopardy,System Management,0,0.0,0.0
+2025/Jeopardy,System Access,9,2.163,4.046
+2025/Jeopardy,System Control,11,2.644,3.871
+2025/Jeopardy,System Retirement,0,0.0,0.0
+2025/Jeopardy,System Testing,0,0.0,0.0
+2025/Jeopardy,Common Systems Architecture,2,0.481,0.566
+2025/Jeopardy,Identity Management,2,0.481,0.524
+2025/Jeopardy,Social Engineering,0,0.0,0.0
+2025/Jeopardy,Personal Compliance with Cybersecurity Rules/Policy/Ethical Norms,0,0.0,0.0
+2025/Jeopardy,Awareness and Understanding,0,0.0,0.0
+2025/Jeopardy,Social and Behavioral Privacy,0,0.0,0.0
+2025/Jeopardy,Personal Data Privacy and Security,0,0.0,0.0
+2025/Jeopardy,Usable Security and Privacy,0,0.0,0.0
+2025/Jeopardy,Risk Management,0,0.0,0.0
+2025/Jeopardy,Security Governance and Policy,0,0.0,0.0
+2025/Jeopardy,Analytical Tools,0,0.0,0.0
+2025/Jeopardy,Systems Administration,0,0.0,0.0
+2025/Jeopardy,Cybersecurity Planning,0,0.0,0.0
+2025/Jeopardy,"Business Continuity, Disaster Recovery, and Incident Management",0,0.0,0.0
+2025/Jeopardy,Security Program Management,0,0.0,0.0
+2025/Jeopardy,Personnel Security,0,0.0,0.0
+2025/Jeopardy,Security Operations,0,0.0,0.0
+2025/Jeopardy,Cybercrime,0,0.0,0.0
+2025/Jeopardy,Cyber Law,0,0.0,0.0
+2025/Jeopardy,Cyber Ethics,0,0.0,0.0
+2025/Jeopardy,Cyber Policy,0,0.0,0.0
+2025/Jeopardy,Privacy,0,0.0,0.0
+2026,Cryptography,38,17.431,53.813
+2026,Digital Forensics,1,0.459,1.471
+2026,Data Integrity and Authentication,9,4.128,11.227
+2026,Access Control,0,0.0,0.0
+2026,Secure Communication Protocols,0,0.0,0.0
+2026,Cryptanalysis,4,1.835,0.768
+2026,Data Privacy,0,0.0,0.0
+2026,Information Storage Security,0,0.0,0.0
+2026,Fundamental Principles,0,0.0,0.0
+2026,Design,0,0.0,0.0
+2026,Implementation,4,1.835,3.431
+2026,Analysis and Testing,3,1.376,3.431
+2026,Deployment and Maintenance,0,0.0,0.0
+2026,Documentation,0,0.0,0.0
+2026,Ethics,0,0.0,0.0
+2026,Component Design,0,0.0,0.0
+2026,Component Procurement,0,0.0,0.0
+2026,Component Testing,0,0.0,0.0
+2026,Component Reverse Engineering,7,3.211,6.985
+2026,Physical Media,0,0.0,0.0
+2026,Physical Interfaces and Connectors,0,0.0,0.0
+2026,Hardware Architecture,0,0.0,0.0
+2026,Distributed Systems Architecture,0,0.0,0.0
+2026,Network Architecture,0,0.0,0.0
+2026,Network Implementations,0,0.0,0.0
+2026,Network Services,5,2.294,7.353
+2026,Network Defense,2,0.917,1.838
+2026,System Thinking,0,0.0,0.0
+2026,System Management,0,0.0,0.0
+2026,System Access,0,0.0,0.0
+2026,System Control,7,3.211,9.314
+2026,System Retirement,0,0.0,0.0
+2026,System Testing,0,0.0,0.0
+2026,Common Systems Architecture,1,0.459,0.368
+2026,Identity Management,0,0.0,0.0
+2026,Social Engineering,0,0.0,0.0
+2026,Personal Compliance with Cybersecurity Rules/Policy/Ethical Norms,0,0.0,0.0
+2026,Awareness and Understanding,0,0.0,0.0
+2026,Social and Behavioral Privacy,0,0.0,0.0
+2026,Personal Data Privacy and Security,0,0.0,0.0
+2026,Usable Security and Privacy,0,0.0,0.0
+2026,Risk Management,0,0.0,0.0
+2026,Security Governance and Policy,0,0.0,0.0
+2026,Analytical Tools,0,0.0,0.0
+2026,Systems Administration,0,0.0,0.0
+2026,Cybersecurity Planning,0,0.0,0.0
+2026,"Business Continuity, Disaster Recovery, and Incident Management",0,0.0,0.0
+2026,Security Program Management,0,0.0,0.0
+2026,Personnel Security,0,0.0,0.0
+2026,Security Operations,0,0.0,0.0
+2026,Cybercrime,0,0.0,0.0
+2026,Cyber Law,0,0.0,0.0
+2026,Cyber Ethics,0,0.0,0.0
+2026,Cyber Policy,0,0.0,0.0
+2026,Privacy,0,0.0,0.0
+2026/Attack-Defense,Cryptography,0,0.0,0.0
+2026/Attack-Defense,Digital Forensics,0,0.0,0.0
+2026/Attack-Defense,Data Integrity and Authentication,0,0.0,0.0
+2026/Attack-Defense,Access Control,0,0.0,0.0
+2026/Attack-Defense,Secure Communication Protocols,0,0.0,0.0
+2026/Attack-Defense,Cryptanalysis,0,0.0,0.0
+2026/Attack-Defense,Data Privacy,0,0.0,0.0
+2026/Attack-Defense,Information Storage Security,0,0.0,0.0
+2026/Attack-Defense,Fundamental Principles,0,0.0,0.0
+2026/Attack-Defense,Design,0,0.0,0.0
+2026/Attack-Defense,Implementation,0,0.0,0.0
+2026/Attack-Defense,Analysis and Testing,1,100.0,100.0
+2026/Attack-Defense,Deployment and Maintenance,0,0.0,0.0
+2026/Attack-Defense,Documentation,0,0.0,0.0
+2026/Attack-Defense,Ethics,0,0.0,0.0
+2026/Attack-Defense,Component Design,0,0.0,0.0
+2026/Attack-Defense,Component Procurement,0,0.0,0.0
+2026/Attack-Defense,Component Testing,0,0.0,0.0
+2026/Attack-Defense,Component Reverse Engineering,0,0.0,0.0
+2026/Attack-Defense,Physical Media,0,0.0,0.0
+2026/Attack-Defense,Physical Interfaces and Connectors,0,0.0,0.0
+2026/Attack-Defense,Hardware Architecture,0,0.0,0.0
+2026/Attack-Defense,Distributed Systems Architecture,0,0.0,0.0
+2026/Attack-Defense,Network Architecture,0,0.0,0.0
+2026/Attack-Defense,Network Implementations,0,0.0,0.0
+2026/Attack-Defense,Network Services,0,0.0,0.0
+2026/Attack-Defense,Network Defense,0,0.0,0.0
+2026/Attack-Defense,System Thinking,0,0.0,0.0
+2026/Attack-Defense,System Management,0,0.0,0.0
+2026/Attack-Defense,System Access,0,0.0,0.0
+2026/Attack-Defense,System Control,0,0.0,0.0
+2026/Attack-Defense,System Retirement,0,0.0,0.0
+2026/Attack-Defense,System Testing,0,0.0,0.0
+2026/Attack-Defense,Common Systems Architecture,0,0.0,0.0
+2026/Attack-Defense,Identity Management,0,0.0,0.0
+2026/Attack-Defense,Social Engineering,0,0.0,0.0
+2026/Attack-Defense,Personal Compliance with Cybersecurity Rules/Policy/Ethical Norms,0,0.0,0.0
+2026/Attack-Defense,Awareness and Understanding,0,0.0,0.0
+2026/Attack-Defense,Social and Behavioral Privacy,0,0.0,0.0
+2026/Attack-Defense,Personal Data Privacy and Security,0,0.0,0.0
+2026/Attack-Defense,Usable Security and Privacy,0,0.0,0.0
+2026/Attack-Defense,Risk Management,0,0.0,0.0
+2026/Attack-Defense,Security Governance and Policy,0,0.0,0.0
+2026/Attack-Defense,Analytical Tools,0,0.0,0.0
+2026/Attack-Defense,Systems Administration,0,0.0,0.0
+2026/Attack-Defense,Cybersecurity Planning,0,0.0,0.0
+2026/Attack-Defense,"Business Continuity, Disaster Recovery, and Incident Management",0,0.0,0.0
+2026/Attack-Defense,Security Program Management,0,0.0,0.0
+2026/Attack-Defense,Personnel Security,0,0.0,0.0
+2026/Attack-Defense,Security Operations,0,0.0,0.0
+2026/Attack-Defense,Cybercrime,0,0.0,0.0
+2026/Attack-Defense,Cyber Law,0,0.0,0.0
+2026/Attack-Defense,Cyber Ethics,0,0.0,0.0
+2026/Attack-Defense,Cyber Policy,0,0.0,0.0
+2026/Attack-Defense,Privacy,0,0.0,0.0
+2026/Jeopardy,Cryptography,38,17.512,54.617
+2026/Jeopardy,Digital Forensics,1,0.461,1.493
+2026/Jeopardy,Data Integrity and Authentication,9,4.147,11.395
+2026/Jeopardy,Access Control,0,0.0,0.0
+2026/Jeopardy,Secure Communication Protocols,0,0.0,0.0
+2026/Jeopardy,Cryptanalysis,4,1.843,0.779
+2026/Jeopardy,Data Privacy,0,0.0,0.0
+2026/Jeopardy,Information Storage Security,0,0.0,0.0
+2026/Jeopardy,Fundamental Principles,0,0.0,0.0
+2026/Jeopardy,Design,0,0.0,0.0
+2026/Jeopardy,Implementation,4,1.843,3.483
+2026/Jeopardy,Analysis and Testing,2,0.922,1.99
+2026/Jeopardy,Deployment and Maintenance,0,0.0,0.0
+2026/Jeopardy,Documentation,0,0.0,0.0
+2026/Jeopardy,Ethics,0,0.0,0.0
+2026/Jeopardy,Component Design,0,0.0,0.0
+2026/Jeopardy,Component Procurement,0,0.0,0.0
+2026/Jeopardy,Component Testing,0,0.0,0.0
+2026/Jeopardy,Component Reverse Engineering,7,3.226,7.09
+2026/Jeopardy,Physical Media,0,0.0,0.0
+2026/Jeopardy,Physical Interfaces and Connectors,0,0.0,0.0
+2026/Jeopardy,Hardware Architecture,0,0.0,0.0
+2026/Jeopardy,Distributed Systems Architecture,0,0.0,0.0
+2026/Jeopardy,Network Architecture,0,0.0,0.0
+2026/Jeopardy,Network Implementations,0,0.0,0.0
+2026/Jeopardy,Network Services,5,2.304,7.463
+2026/Jeopardy,Network Defense,2,0.922,1.866
+2026/Jeopardy,System Thinking,0,0.0,0.0
+2026/Jeopardy,System Management,0,0.0,0.0
+2026/Jeopardy,System Access,0,0.0,0.0
+2026/Jeopardy,System Control,7,3.226,9.453
+2026/Jeopardy,System Retirement,0,0.0,0.0
+2026/Jeopardy,System Testing,0,0.0,0.0
+2026/Jeopardy,Common Systems Architecture,1,0.461,0.373
+2026/Jeopardy,Identity Management,0,0.0,0.0
+2026/Jeopardy,Social Engineering,0,0.0,0.0
+2026/Jeopardy,Personal Compliance with Cybersecurity Rules/Policy/Ethical Norms,0,0.0,0.0
+2026/Jeopardy,Awareness and Understanding,0,0.0,0.0
+2026/Jeopardy,Social and Behavioral Privacy,0,0.0,0.0
+2026/Jeopardy,Personal Data Privacy and Security,0,0.0,0.0
+2026/Jeopardy,Usable Security and Privacy,0,0.0,0.0
+2026/Jeopardy,Risk Management,0,0.0,0.0
+2026/Jeopardy,Security Governance and Policy,0,0.0,0.0
+2026/Jeopardy,Analytical Tools,0,0.0,0.0
+2026/Jeopardy,Systems Administration,0,0.0,0.0
+2026/Jeopardy,Cybersecurity Planning,0,0.0,0.0
+2026/Jeopardy,"Business Continuity, Disaster Recovery, and Incident Management",0,0.0,0.0
+2026/Jeopardy,Security Program Management,0,0.0,0.0
+2026/Jeopardy,Personnel Security,0,0.0,0.0
+2026/Jeopardy,Security Operations,0,0.0,0.0
+2026/Jeopardy,Cybercrime,0,0.0,0.0
+2026/Jeopardy,Cyber Law,0,0.0,0.0
+2026/Jeopardy,Cyber Ethics,0,0.0,0.0
+2026/Jeopardy,Cyber Policy,0,0.0,0.0
+2026/Jeopardy,Privacy,0,0.0,0.0
+overall,Cryptography,1363,17.601,43.028
+overall,Digital Forensics,100,1.291,2.688
+overall,Data Integrity and Authentication,309,3.99,7.557
+overall,Access Control,4,0.052,0.115
+overall,Secure Communication Protocols,7,0.09,0.152
+overall,Cryptanalysis,49,0.633,0.73
+overall,Data Privacy,0,0.0,0.0
+overall,Information Storage Security,1,0.013,0.034
+overall,Fundamental Principles,0,0.0,0.0
+overall,Design,0,0.0,0.0
+overall,Implementation,465,6.005,13.018
+overall,Analysis and Testing,122,1.575,2.451
+overall,Deployment and Maintenance,69,0.891,0.7
+overall,Documentation,0,0.0,0.0
+overall,Ethics,10,0.129,0.282
+overall,Component Design,0,0.0,0.0
+overall,Component Procurement,3,0.039,0.103
+overall,Component Testing,0,0.0,0.0
+overall,Component Reverse Engineering,673,8.691,17.961
+overall,Physical Media,3,0.039,0.103
+overall,Physical Interfaces and Connectors,0,0.0,0.0
+overall,Hardware Architecture,0,0.0,0.0
+overall,Distributed Systems Architecture,5,0.065,0.12
+overall,Network Architecture,0,0.0,0.0
+overall,Network Implementations,5,0.065,0.141
+overall,Network Services,18,0.232,0.419
+overall,Network Defense,68,0.878,1.81
+overall,System Thinking,0,0.0,0.0
+overall,System Management,0,0.0,0.0
+overall,System Access,42,0.542,1.096
+overall,System Control,241,3.112,5.597
+overall,System Retirement,0,0.0,0.0
+overall,System Testing,0,0.0,0.0
+overall,Common Systems Architecture,50,0.646,0.955
+overall,Identity Management,15,0.194,0.376
+overall,Social Engineering,21,0.271,0.417
+overall,Personal Compliance with Cybersecurity Rules/Policy/Ethical Norms,0,0.0,0.0
+overall,Awareness and Understanding,1,0.013,0.006
+overall,Social and Behavioral Privacy,0,0.0,0.0
+overall,Personal Data Privacy and Security,0,0.0,0.0
+overall,Usable Security and Privacy,0,0.0,0.0
+overall,Risk Management,0,0.0,0.0
+overall,Security Governance and Policy,0,0.0,0.0
+overall,Analytical Tools,0,0.0,0.0
+overall,Systems Administration,0,0.0,0.0
+overall,Cybersecurity Planning,0,0.0,0.0
+overall,"Business Continuity, Disaster Recovery, and Incident Management",2,0.026,0.037
+overall,Security Program Management,0,0.0,0.0
+overall,Personnel Security,1,0.013,0.034
+overall,Security Operations,0,0.0,0.0
+overall,Cybercrime,2,0.026,0.069
+overall,Cyber Law,0,0.0,0.0
+overall,Cyber Ethics,0,0.0,0.0
+overall,Cyber Policy,0,0.0,0.0
+overall,Privacy,0,0.0,0.0

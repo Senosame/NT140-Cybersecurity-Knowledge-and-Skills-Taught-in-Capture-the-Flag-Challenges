@@ -1,0 +1,18 @@
+id,reviewed_KA,reviewed_KU,reviewed_CTF_skill,pilot_v0_KU,KU_seen_in_both,KU_missed_by_v0,KU_extra_in_v0,status
+25940,Component Security,Component Reverse Engineering,,Component Reverse Engineering,Component Reverse Engineering,,,group_reviewed_not_independent
+27550,Data Security,Digital Forensics,,Cryptography; Digital Forensics,Digital Forensics,,Cryptography,group_reviewed_not_independent
+31320,Component Security,Component Reverse Engineering,,Component Reverse Engineering,Component Reverse Engineering,,,group_reviewed_not_independent
+29668,Data Security,Digital Forensics,,Cryptography,,Digital Forensics,Cryptography,group_reviewed_not_independent
+29343,Data Security,Digital Forensics,OSINT,,,Digital Forensics,,group_reviewed_not_independent
+32521,Data Security,Digital Forensics,OSINT,,,Digital Forensics,,group_reviewed_not_independent
+37383,,,OSINT,,,,,group_reviewed_not_independent
+39032,Data Security,Digital Forensics,,,,Digital Forensics,,group_reviewed_not_independent
+40772,Component Security,Component Reverse Engineering,,,,Component Reverse Engineering,,group_reviewed_not_independent
+36772,Software Security,Implementation,,,,Implementation,,group_reviewed_not_independent
+38701,Software Security; System Security,Implementation; System Access,,,,Implementation; System Access,,group_reviewed_not_independent
+36363,Data Security; Connection Security,Digital Forensics; Network Implementations,,,,Digital Forensics; Network Implementations,,group_reviewed_not_independent
+40705,Data Security; Component Security,Cryptography; Component Reverse Engineering,,Cryptography,Cryptography,Component Reverse Engineering,,group_reviewed_not_independent
+40114,Data Security,Digital Forensics; Cryptography,,,,Cryptography; Digital Forensics,,group_reviewed_not_independent
+40450,Data Security; Software Security; System Security,Data Integrity and Authentication; Implementation; System Access,,,,Data Integrity and Authentication; Implementation; System Access,,group_reviewed_not_independent
+36077,Software Security; Component Security,Implementation; Component Reverse Engineering,,Implementation; Component Reverse Engineering,Component Reverse Engineering; Implementation,,,group_reviewed_not_independent
+37943,Data Security; Software Security; System Security,Cryptography; Cryptanalysis; Implementation; System Access,,Cryptography,Cryptography,Cryptanalysis; Implementation; System Access,,group_reviewed_not_independent

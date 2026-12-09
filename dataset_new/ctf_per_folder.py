@@ -6,7 +6,7 @@ from bs4 import BeautifulSoup
 from curl_cffi import requests
 
 OUTPUT_DIR = "writeups"
-MIN_WRITEUP_ID = 25000   # Mốc đầu năm 2021
+MIN_WRITEUP_ID = 25000   # Ngưỡng ID để giới hạn phạm vi tải, KHÔNG phải mốc năm 2021.
 DELAY_PER_PAGE = 0.3
 
 def main():
@@ -46,7 +46,7 @@ def main():
             w_id = int(w_match.group(1))
 
             if w_id < MIN_WRITEUP_ID:
-                print(f"\n[✓] ID {w_id} < {MIN_WRITEUP_ID} (trước 2021). Dừng!")
+                print(f"\n[✓] ID {w_id} < {MIN_WRITEUP_ID} (dưới ngưỡng ID). Dừng!")
                 reach_end = True
                 break
 

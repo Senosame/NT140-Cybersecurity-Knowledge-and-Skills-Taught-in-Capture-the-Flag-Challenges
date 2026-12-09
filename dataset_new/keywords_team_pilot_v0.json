@@ -1,0 +1,846 @@
+[
+  {
+    "name": "Data Security",
+    "Knowledge Units": [
+      {
+        "name": "Cryptography",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "cipher",
+              "cryptography",
+              "AES",
+              "RSA",
+              "Diffie-Hellman",
+              "elliptic curve",
+              "encryption",
+              "decrypt"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Digital Forensics",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "digital forensics",
+              "file carving",
+              "memory dump",
+              "Volatility",
+              "disk image",
+              "forensic artifact"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Data Integrity and Authentication",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "HMAC",
+              "digital signature",
+              "password hash",
+              "authentication token",
+              "bcrypt",
+              "hash collision"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Access Control",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "access control list",
+              "RBAC",
+              "ABAC",
+              "discretionary access control",
+              "authorization bypass"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Secure Communication Protocols",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "TLS handshake",
+              "SSL certificate",
+              "IPsec",
+              "secure communication protocol",
+              "certificate authority"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Cryptanalysis",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "cryptanalysis",
+              "frequency analysis",
+              "chosen plaintext",
+              "padding oracle",
+              "lattice attack",
+              "Wiener attack"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Data Privacy",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "data anonymization",
+              "privacy preserving",
+              "data privacy",
+              "personal data leakage"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Information Storage Security",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "disk encryption",
+              "database encryption",
+              "secure deletion",
+              "data masking",
+              "encrypted storage"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Software Security",
+    "Knowledge Units": [
+      {
+        "name": "Fundamental Principles",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "least privilege",
+              "fail-safe defaults",
+              "complete mediation",
+              "separation of duties",
+              "defense in depth"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Design",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "secure design",
+              "threat modeling",
+              "security requirements",
+              "trust boundary",
+              "secure architecture"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Implementation",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "buffer overflow",
+              "SQL injection",
+              "cross-site scripting",
+              "command injection",
+              "integer overflow",
+              "use after free",
+              "input validation"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Analysis and Testing",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "static analysis",
+              "dynamic analysis",
+              "fuzzing",
+              "unit test",
+              "integration test",
+              "SAST"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Deployment and Maintenance",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "security patch",
+              "vulnerability patch",
+              "secure configuration",
+              "patch management",
+              "DevSecOps"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Documentation",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "security documentation",
+              "installation guide",
+              "security manual",
+              "assurance documentation"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Ethics",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "responsible disclosure",
+              "ethical hacking",
+              "software ethics",
+              "coordinated disclosure"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Component Security",
+    "Knowledge Units": [
+      {
+        "name": "Component Design",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "hardware trojan",
+              "secure component design",
+              "physical unclonable function",
+              "anti tamper",
+              "hardware side channel"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Component Procurement",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "supply chain attack",
+              "supplier vetting",
+              "component supply chain",
+              "split manufacturing"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Component Testing",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "component testing",
+              "hardware fuzzing",
+              "security unit testing",
+              "component verification"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Component Reverse Engineering",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "reverse engineering",
+              "decompile",
+              "disassembler",
+              "Ghidra",
+              "IDA Pro",
+              "binary analysis"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Connection Security",
+    "Knowledge Units": [
+      {
+        "name": "Physical Media",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "coaxial cable",
+              "fiber optic",
+              "wireless signal",
+              "radio frequency",
+              "physical medium"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Physical Interfaces and Connectors",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "RJ45 connector",
+              "physical connector",
+              "serial connector",
+              "USB connector"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Hardware Architecture",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "PCI express",
+              "hardware architecture",
+              "motherboard",
+              "firmware interface"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Distributed Systems Architecture",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "distributed systems",
+              "cloud computing",
+              "microservices",
+              "hypervisor",
+              "web architecture"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Network Architecture",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "network topology",
+              "OSI model",
+              "routing protocol",
+              "spanning tree protocol"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Network Implementations",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "TCP/IP",
+              "ARP spoofing",
+              "packet forwarding",
+              "network protocol implementation"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Network Services",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "DNS server",
+              "SMTP server",
+              "remote procedure call",
+              "client server",
+              "network service"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Network Defense",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "intrusion detection",
+              "firewall",
+              "packet capture",
+              "network hardening",
+              "honeypot",
+              "network traffic analysis"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "System Security",
+    "Knowledge Units": [
+      {
+        "name": "System Thinking",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "system threat model",
+              "system trust boundary",
+              "system lifecycle",
+              "system-level risk"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "System Management",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "system configuration",
+              "system administration policy",
+              "system monitoring",
+              "vulnerability lifecycle"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "System Access",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "single sign-on",
+              "login bypass",
+              "user authentication",
+              "privilege escalation"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "System Control",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "penetration testing",
+              "ASLR",
+              "ransomware",
+              "malware",
+              "exploit chain",
+              "intrusion prevention"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "System Retirement",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "decommissioning",
+              "media sanitization",
+              "system retirement",
+              "secure disposal"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "System Testing",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "system testing",
+              "formal verification",
+              "system security test",
+              "validation testing"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Common Systems Architecture",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "industrial control system",
+              "SCADA",
+              "Internet of Things",
+              "embedded system",
+              "virtual machine"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Human Security",
+    "Knowledge Units": [
+      {
+        "name": "Identity Management",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "identity management",
+              "biometric authentication",
+              "identity provider",
+              "multifactor authentication",
+              "IAM"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Social Engineering",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "phishing",
+              "spear phishing",
+              "vishing",
+              "pretexting",
+              "impersonation attack"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Personal Compliance with Cybersecurity Rules/Policy/Ethical Norms",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "user misconduct",
+              "policy compliance",
+              "acceptable use policy",
+              "user misbehavior"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Awareness and Understanding",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "security awareness training",
+              "cyber hygiene",
+              "end user education",
+              "risk perception"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Social and Behavioral Privacy",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "social media privacy",
+              "online disclosure",
+              "social privacy",
+              "privacy behavior"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Personal Data Privacy and Security",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "personally identifiable information",
+              "personal data protection",
+              "identity theft",
+              "digital footprint"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Usable Security and Privacy",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "usable security",
+              "privacy usability",
+              "security user experience",
+              "usability testing"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Organizational Security",
+    "Knowledge Units": [
+      {
+        "name": "Risk Management",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "risk assessment",
+              "risk register",
+              "risk mitigation",
+              "residual risk"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Security Governance and Policy",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "security governance",
+              "information security policy",
+              "regulatory compliance",
+              "security policy development"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Analytical Tools",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "security information and event management",
+              "SIEM",
+              "threat intelligence",
+              "security analytics"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Systems Administration",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "server hardening",
+              "system administration",
+              "cloud administration",
+              "configuration management"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Cybersecurity Planning",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "cybersecurity strategy",
+              "security planning",
+              "security roadmap",
+              "cybersecurity plan"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Business Continuity, Disaster Recovery, and Incident Management",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "disaster recovery",
+              "incident response",
+              "business continuity",
+              "incident handling",
+              "backup recovery"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Security Program Management",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "security program management",
+              "security program budget",
+              "security program metrics"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Personnel Security",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "background check",
+              "security clearance",
+              "insider threat",
+              "security personnel training"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Security Operations",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "security operations center",
+              "SOC analyst",
+              "security operations",
+              "incident triage"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Societal Security",
+    "Knowledge Units": [
+      {
+        "name": "Cybercrime",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "cybercrime",
+              "cybercriminal",
+              "dark web marketplace",
+              "cyber fraud"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Cyber Law",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "cyber law",
+              "digital millennium copyright act",
+              "computer fraud and abuse act",
+              "cyber legislation"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Cyber Ethics",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "cyber ethics",
+              "ethical responsibility",
+              "professional code of ethics",
+              "ethical dilemma"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Cyber Policy",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "national cybersecurity policy",
+              "international cyber policy",
+              "cyber diplomacy",
+              "cybersecurity regulation"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Privacy",
+        "topics": [
+          {
+            "name": "Pilot terms (group review required)",
+            "keywords": [
+              "privacy rights",
+              "data protection regulation",
+              "surveillance law",
+              "privacy legislation"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

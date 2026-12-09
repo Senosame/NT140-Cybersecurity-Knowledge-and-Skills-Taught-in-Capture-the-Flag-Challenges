@@ -1,0 +1,112 @@
+# Bản đồ tệp và thư mục dự án NT140
+
+**Cập nhật: 09/12/2026.** Tài liệu này dành cho người kiểm tra repository sau khi clone. Phân biệt rõ **dữ liệu tham khảo của bài báo**, **dữ liệu nhóm thu thập**, **mã xử lý** và **kết quả thăm dò chưa kiểm định**. Các số liệu 2021–2026 hiện chỉ nói về **7.744 bài ứng viên sơ bộ**, không phải 7.744 lời giải đã được xác nhận thủ công.
+
+## 1. Tại gốc repository
+
+| Tệp/thư mục | Công dụng |
+|---|---|
+| `README.md` | Giới thiệu ngắn về đề tài. |
+| `.gitignore` | Ngăn đưa `dataset_new/downloaded/` và `dataset_new/analysis_ready/` (có nội dung write-up bên thứ ba) vào Git. **Không dùng `git add -f` cho hai thư mục này.** |
+| `dataset/` | Mã, ví dụ từ điển và chỉ mục URL do tác giả bài báo phát hành. |
+| `dataset_new/` | Bộ công cụ và kết quả tập write-up 2021–2026 do nhóm xây dựng. |
+| `PROJECT_FILES.md` | Tài liệu bạn đang đọc: chỉ đường tới từng tệp quan trọng và giới hạn kiểm chứng. |
+
+Các tệp `ProjectNT140_draft.md`, `slide_progress_notes.md`, `project_file_audit.md`, `slidev3.md` và bài báo `2101.01421.pdf` hiện nằm ở **thư mục cha bên ngoài repo**; chúng **không được đưa lên GitHub qua commit của repo này**.
+
+## 2. Tài liệu/bản phát hành của bài báo: `dataset/`
+
+| Đường dẫn | Công dụng và điều không được suy diễn |
+|---|---|
+| `README.md` | Mô tả gói tài liệu tác giả công bố và giới hạn bản quyền. |
+| `LICENSE` | Giấy phép MIT của mã trong phần bài báo. |
+| `requirements.txt` | Thư viện cho analyzer cũ; không nhất thiết tương thích môi trường crawler mới. |
+| `src/writeup_analyzer.py` | Mã phân tích KA/KU gốc; cần toàn văn và từ điển đủ 8 KA/55 KU. Không dùng kết quả thử mới để gọi là chạy lại đúng phương pháp gốc. |
+| `src/writeup_downloader.py` | **Mã giả/placeholder**, không phải crawler gốc đầy đủ. |
+| `data/schema.json` | Schema hình dạng JSON của từ điển KA/KU. |
+| `data/keywords.json` | Chỉ là **ví dụ 1 KA/1 KU**; bộ 1.623 từ khóa gốc **không được tác giả phát hành**. |
+| `data_urls_only/writeups/<năm>/<thể thức>/<ID>.txt` | **15.963 tệp chỉ chứa URL** của tập bài báo; **không phải toàn văn**. Repo không có `dataset/data/writeups/` để chạy lại phép đo của bài báo. |
+| `figures/ctf-counts.pdf`, `figures/ctf-counts.tex` | Biểu đồ số giải CTF và nguồn LaTeX. |
+| `figures/graphical-abstract.pdf`, `figures/graphical-abstract.tex` | Tóm tắt đồ họa và nguồn LaTeX. |
+| `figures/missing-knowledge-units.txt` | Danh sách KU tác giả báo là không khớp trong nghiên cứu gốc, không phải kết quả v1/v2. |
+
+## 3. Tập dữ liệu mới: `dataset_new/`
+
+| Đường dẫn | Công dụng và trạng thái Git |
+|---|---|
+| `README.md` | Hướng dẫn công cụ tải, cấu trúc dữ liệu, các phép thử v0/v1/v2 và giới hạn. |
+| `comparability_audit.md` | Vì sao không được coi kết quả giai đoạn mới và số bài báo là cùng một pipeline. |
+| `writeups/<ID>/<ID>.txt` | **14.713 tệp URL-only**, đã được Git theo dõi; ID write-up không phải năm diễn ra CTF. Không nhầm với toàn văn. |
+| `downloaded/metadata/<ID>.json` | Metadata/trạng thái tải từng ID (năm sự kiện, thể thức, nguồn, hash); **chỉ nằm cục bộ, không được Git theo dõi**. |
+| `downloaded/events/` | Cache thông tin sự kiện; **cục bộ**. |
+| `downloaded/writeups/<năm>/<thể thức>/<ID>.txt` | **11.836 tệp văn bản gốc đã tải**; một số chỉ là tóm tắt/liên kết và nhiều tệp chứa đoạn rác. **Cục bộ, không push.** |
+| `downloaded/quarantine_2026-12-09/`, `downloaded/*.log` | Tệp tách riêng và log đợt thu thập; **cục bộ**, không phải nguồn thống kê chủ đề chính thức. |
+| `analysis_ready/writeups/<năm>/<thể thức>/<ID>.txt` | **7.744 bản dẫn xuất sạch** từ tập ID ưu tiên, bản tải về vẫn nguyên vẹn; **cục bộ, không push**. Vẫn có thể còn bài thiếu toàn văn chưa phát hiện. |
+| `__pycache__/` | Cache Python, không phải dữ liệu nghiên cứu và không cần đưa lên Git. |
+
+**Lưu ý cho người kiểm chứng:** Vì bản quyền/nguồn nội dung bên thứ ba, repository chỉ cung cấp **mã, URL, metadata tổng hợp, bảng kết quả và dấu vết phương pháp**. Sau khi clone sẽ **không có corpus văn bản tải về**; không thể tự chạy lại toàn bộ pipeline phân loại chỉ từ các tệp GitHub. Nếu cần kiểm tra từng lời giải, sử dụng URL gốc hợp pháp và cân nhắc nội dung CTFtime có thể thay đổi; không thực hiện lệnh nằm trong write-up không tin cậy.
+
+## 4. Mã Python trong `dataset_new/` — dùng theo thứ tự
+
+| Tệp | Công dụng |
+|---|---|
+| `ctf_per_folder.py` | Liệt kê URL write-up CTFtime tới ngưỡng ID; **không tải toàn văn**. Ngưỡng ID 25000 **không** tương đương năm 2021. |
+| `download_full_text.py` | Tải từng trang, suy năm/thể thức từ sự kiện, lấy văn bản CTFtime hoặc tệp GitHub trực tiếp, lưu metadata và văn bản tách riêng; không bảo đảm mọi `ok` là lời giải đầy đủ. |
+| `test_download_full_text.py` | Ba kiểm thử đơn vị cho việc suy năm sự kiện, file GitHub trực tiếp và từ chối một số URL không hỗ trợ; không phải kiểm thử chất lượng tất cả 14.713 URL. |
+| `stop_at_progress.py` | Tiện ích cũ dừng **đúng một PID crawler** tại ngưỡng metadata; **không cần chạy** sau khi crawler đã hoàn tất. |
+| `audit_corpus.py` | Kiểm toán offline; phát hiện/loại đoạn `ctftimecanary` **trong bộ nhớ** và chia nhóm ưu tiên/đợi duyệt/loại tạm, không sửa tệp gốc. |
+| `analyze_priority_corpus.py` | Tạo danh sách ID ưu tiên sau sàng lọc và thống kê năm/thể thức, sự kiện/thử thách; không chứng nhận toàn văn. |
+| `prepare_priority_texts.py` | Kiểm tra hash, tạo corpus dẫn xuất sạch ở `analysis_ready/` từ ID ưu tiên, không ghi đè bản gốc. |
+| `prepare_analyzer.py` | Kiểm tra 8 KA/55 KU và thư mục đầu vào cho analyzer cũ; **không kiểm chứng ngữ nghĩa từ khóa**. `--install` chỉ dùng sau khi chốt phiên bản. |
+| `build_pilot_keywords.py` | Nguồn tạo `keywords_team_pilot_v0.json` (254 từ/cụm từ thử nghiệm của nhóm); không tạo bộ từ khóa của bài báo. |
+| `analyze_pilot_topics.py` | Phép dò v0 trên corpus sạch; ghi tổng hợp KA/KU theo năm/thể thức vào `pilot_ka.csv` và `pilot_ku.csv`. |
+| `make_review_sample.py` | Chọn cố định 60 bài theo năm và trạng thái có/không khớp v0; tạo phiếu và bảng dự đoán riêng. |
+| `compare_reviewed_cases.py` | So 17 nhãn nhóm trao đổi với v0; **không** báo độ chính xác trên tập ngẫu nhiên/độc lập. |
+| `classify_all_v1_exploratory.py` | Phân loại thử **từng ID trong 7.744 bài**, bổ sung quy tắc ngữ cảnh và OSINT tách riêng; giữ nguyên kết quả v0. |
+| `classify_all_v2_exploratory.py` | Từ kết quả v1, bổ sung có giới hạn các cách viết `SQLi`, lỗi vượt kiểm tra, một số injection tiếng Trung, OSINT và tách bốn bài đã biết thiếu toàn văn; giữ nguyên v0/v1. |
+| `summarize_classifications.py` | Tính % theo KA/KU cho v1 hoặc v2, ghi rõ mẫu số và phép chia đều nhãn (khác cách đếm từ khóa của bài báo). |
+| `keywords_team_pilot_v0.json` | Từ điển 8 KA/55 KU, **254 từ/cụm từ bản v0**, chưa kiểm định; v1/v2 dựa vào JSON này **cộng quy tắc trong mã**, không có tệp JSON gốc của bài báo. |
+
+## 5. Kết quả/phiếu trong `dataset_new/audit/`
+
+| Tệp | Công dụng |
+|---|---|
+| `quality_report.md` | Số lượng và chất lượng tập tải: 14.713 URL → 11.836 tệp có văn bản → 7.744 ID ưu tiên sơ bộ; giới hạn của bộ lọc. |
+| `manifest.csv` | Bảng **14.713 ID** với trạng thái tải/nhóm kiểm toán/năm/thể thức và nguồn; không chứa nguyên văn bài. |
+| `manual_sample.csv` | 41 bài lấy mẫu trong bước kiểm toán chất lượng ban đầu; khác mẫu 60 bài gán KU. |
+| `priority_ids.csv` | Danh sách **7.744 ID** dùng tạo corpus sạch và chạy các phép thử. |
+| `pilot_method.md` | Nguồn từ điển, công thức v0, quy tắc nhóm đã trao đổi, giới hạn/không so trực tiếp với bài báo. |
+| `pilot_ka.csv`, `pilot_ku.csv` | Bảng **v0 chỉ dò từ khóa**; 2.906/7.744 bài khớp ít nhất một từ, không phải tỷ lệ phân loại đúng. |
+| `keywords_reference.md` | Bảng đọc được của 8 KA/55 KU và từ v0. |
+| `review_sample.md` | Danh sách 60 ID và URL gốc; các liên kết **tệp sạch cục bộ sẽ không mở sau khi clone** vì `analysis_ready/` không được push. |
+| `review_sample.csv` | Phiếu 60 bài dành cho hai người gán nhãn độc lập; **các cột reviewer hiện còn trống**, đừng coi là nhãn đã kiểm định. |
+| `review_predictions.csv` | Nhãn máy v0 cho mẫu 60; chỉ xem **sau khi** người duyệt độc lập để tránh ảnh hưởng đánh giá. |
+| `preliminary_manual_review.md` | Rà sơ bộ 60 bài của trợ lý và những nhãn nhóm đã chọn trong hội thoại; không phải tập nhãn chuẩn 60 bài. |
+| `group_reviewed_cases.csv` | **17 ca** nhóm đã trao đổi, nhãn đa KU và OSINT riêng, có căn cứ ngắn; trạng thái `group_reviewed_not_independent`. |
+| `group_reviewed_vs_pilot_v0.csv` | So nhãn 17 ca đã trao đổi với dự đoán v0; **không suy ra precision/recall toàn corpus**. |
+| `classified_all_v1_exploratory.csv`, `classified_all_v1_exploratory.md` | **7.744 dòng** phân loại thăm dò v1 kèm trạng thái/chú giải và tóm tắt. Một dòng có thể để trống KU. |
+| `classified_all_v2_exploratory.csv`, `classified_all_v2_exploratory.md` | **7.744 dòng** phân loại thăm dò v2; các ID chờ toàn văn mang `needs_full_text_review`. |
+| `v1_percentages.csv`, `v2_percentages.csv` | Tỷ lệ cho **8 KA/55 KU** theo toàn tập và từng năm; có cả % bài có nhãn và tỷ trọng chia đều nhãn trong bài có KU. **Không phải cùng phép đo % của bài báo.** |
+| `topic_percentages_v1_v2.md` | Bảng dễ đọc để thuyết trình: 8 KA, KU nổi bật, hai mẫu số, so v1/v2 và giới hạn diễn giải. |
+
+## 6. Chạy được gì sau khi clone?
+
+Từ **gốc repo**, có thể kiểm tra *bảng kết quả đã công bố trong repo* mà **không cần corpus cục bộ**:
+
+```sh
+python -B dataset_new/compare_reviewed_cases.py
+python -B dataset_new/summarize_classifications.py v1
+python -B dataset_new/summarize_classifications.py v2
+python -B dataset_new/test_download_full_text.py
+```
+
+Kiểm thử downloader yêu cầu `beautifulsoup4`. Các script có `classify_all`/`audit_corpus`/`prepare_priority_texts` **cần dữ liệu văn bản cục bộ** và sẽ không chạy end-to-end ngay sau khi clone. **Không chạy crawler toàn tập tự động chỉ để kiểm chứng bảng**: trang bên ngoài có thể thay đổi, cần tôn trọng quyền sử dụng và giới hạn tải.
+
+## 7. Diễn giải số liệu đúng cách
+
+- V0: **2.906/7.744** bài khớp ít nhất một từ; v1: **4.254/7.744** bài có ít nhất một KU gợi ý; v2: **4.287/7.744** bài có ít nhất một KU gợi ý. **Độ phủ tăng không chứng minh độ chính xác tăng.**
+- KA/KU có thể **đa nhãn**. `prevalence_all_pct` dùng mẫu số **7.744 bài**, nên cộng các KA có thể vượt 100%. `mean_equal_label_share_among_KU_articles_pct` chia đều điểm giữa KU của từng bài **chỉ trong bài đã gán KU**; **không phải** tỷ trọng tần suất từ khóa trong bài như tác giả.
+- OSINT là **kỹ năng CTF bổ sung**, **không phải** KU thứ 56. Một số mapping (ví dụ Base64→Cryptography, DNS history→Digital Forensics, web content discovery→Implementation) là **quy ước mở rộng của nhóm**, phải ghi rõ khi báo cáo.
+- Chỉ **17 trường hợp** được nhóm trao đổi; phần còn lại tự động, chưa có hai người gán nhãn độc lập. **Không công bố precision/recall hoặc xu hướng so với bài báo như đã được kiểm chứng.**
+
+**Nguồn chi tiết:** `dataset_new/audit/quality_report.md`, `pilot_method.md`, `topic_percentages_v1_v2.md` và `dataset_new/comparability_audit.md`.
