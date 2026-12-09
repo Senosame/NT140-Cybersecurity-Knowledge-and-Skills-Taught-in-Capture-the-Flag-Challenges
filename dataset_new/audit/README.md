@@ -6,6 +6,8 @@ Thư mục này chứa **danh sách ID, bảng kiểm toán, phiếu rà và k�
 
 ## Đọc gì trước?
 
+**Nếu bạn là người gán nhãn độc lập:** trước tiên mở [`blind_validation_guide.md`](blind_validation_guide.md) và nhận **một** trong hai phiếu [`blind_validation_reviewer_1.csv`](blind_validation_reviewer_1.csv) / [`blind_validation_reviewer_2.csv`](blind_validation_reviewer_2.csv). **Không đọc phần kết quả/dự đoán ở dưới trước khi nộp phiếu.**
+
 1. **Xem một bài:** mở [`classified_all_v1_exploratory.csv`](classified_all_v1_exploratory.csv), tìm theo `id`. `KA`/`KU` có thể có nhiều nhãn cách nhau bằng dấu `;`; ô trống nghĩa là **quy tắc hiện tại chưa gán được**, không chứng minh bài không có kiến thức.
 2. **Hiểu kết quả v1:** đọc [`classified_all_v1_exploratory.md`](classified_all_v1_exploratory.md) và [`pilot_method.md`](pilot_method.md) trước khi trích số.
 3. **Xem tỷ lệ v1:** dùng [`v1_percentages.csv`](v1_percentages.csv). [`topic_percentages_v1_v2.md`](topic_percentages_v1_v2.md) có bảng dễ đọc và giải thích mẫu số, nhưng cũng chứa số của bản thử v2.
@@ -15,6 +17,8 @@ Thư mục này chứa **danh sách ID, bảng kiểm toán, phiếu rà và k�
 
 | Tệp | Nội dung và cách dùng |
 |---|---|
+| [`blind_validation_guide.md`](blind_validation_guide.md) | Hướng dẫn gán nhãn mù trên **mẫu mới 120 ID**, cách ghi chất lượng văn bản, KA/KU/OSINT và giữ hai người rà độc lập. |
+| [`blind_validation_reviewer_1.csv`](blind_validation_reviewer_1.csv), [`blind_validation_reviewer_2.csv`](blind_validation_reviewer_2.csv) | Hai phiếu **giống nhau về ID nhưng để trống toàn bộ nhãn**, mỗi người chỉ điền phiếu của mình. Chưa có nhãn con người. |
 | [`classified_all_v1_exploratory.csv`](classified_all_v1_exploratory.csv) | **Bảng chính để rà hiện tại:** mỗi ID ứng viên một dòng (7.744 dòng dữ liệu), gồm năm, thể thức, KA/KU, kỹ năng OSINT riêng, trạng thái và tín hiệu máy khớp. **Nhãn thăm dò**, không phải kết quả đã kiểm định. |
 | [`classified_all_v1_exploratory.md`](classified_all_v1_exploratory.md) | Tóm tắt cách tạo v1, độ phủ, thống kê theo năm và giới hạn của phép dò. |
 | [`classified_all_v2_exploratory.csv`](classified_all_v2_exploratory.csv) | **Bản thử thêm quy tắc sau v1**, vẫn 7.744 ID, có thêm cột `v2_changes`. **Chưa phải đợt lọc v2 được nhóm kiểm chứng hay kết quả chính thức.** Không dùng để khẳng định đã cải thiện độ đúng. |
