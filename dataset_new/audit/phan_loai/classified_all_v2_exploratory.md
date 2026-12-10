@@ -10,7 +10,7 @@ Phiên bản `team_rules_v2_exploratory_2026-12-09`. Bắt đầu từ bảng v1
 - Nhãn nhóm đã trao đổi: **17**; nhãn chỉ do máy gợi ý: **4414**.
 - So với v1, **81** bài đổi nhãn; **69** bài trước đó không nhãn nay có gợi ý. Đây KHÔNG phải số bài được sửa đúng.
 
-Tính bảng KA/KU theo năm và toàn tập bằng `python -B dataset_new/summarize_classifications.py v2` → `audit/v2_percentages.csv`. V1: lệnh tương tự với `v1`.
+Tính bảng KA/KU theo năm và toàn tập bằng `python -B dataset_new/summarize_classifications.py v2` → `audit/phan_loai/v2_percentages.csv`. V1: lệnh tương tự với `v1`.
 
 ## Giới hạn bắt buộc khi trình bày
 

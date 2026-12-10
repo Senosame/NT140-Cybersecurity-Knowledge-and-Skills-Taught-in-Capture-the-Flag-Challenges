@@ -1,0 +1,7 @@
+year,known_year_urls,saved_text_ok,no_full_text,http_error,candidate_before_manual,short_review,link_stub,under_40_after_clean,selected_articles,candidate_excluded_manually,selected_per_known_year_urls_pct,selected_with_any_KU,selected_without_KU,selected_with_any_KU_pct
+2021,6104,5270,814,20,3450,398,1010,412,3450,0,56.52,1944,1506,56.35
+2022,2917,2313,602,2,1452,181,472,208,1450,2,49.71,781,669,53.86
+2023,2239,1968,271,0,1413,105,385,65,1413,0,63.11,748,665,52.94
+2024,1325,1106,218,1,794,46,155,111,794,0,59.92,419,375,52.77
+2025,667,627,40,0,419,30,137,41,419,0,62.82,233,186,55.61
+2026,611,552,59,0,218,5,326,3,218,0,35.68,129,89,59.17

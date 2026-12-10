@@ -75,22 +75,22 @@ kiểm tra và đặt vào đúng thư mục mà không ghi đè từ điển c�
 toán 09/12/2026 phát hiện nhiều bài chỉ là liên kết/tóm tắt và đoạn rác
 `ctftimecanary` ở cuối. Tập ứng viên sạch sơ bộ 7.744 bài (dữ liệu gốc vẫn
 được giữ nguyên) nằm tại `dataset_new/analysis_ready/writeups/`; cách tạo,
-phân bố và giới hạn tại `dataset_new/audit/quality_report.md`.
+phân bố và giới hạn tại `dataset_new/audit/du_lieu/quality_report.md`.
 
 `dataset_new/keywords_team_pilot_v0.json` là **từ điển nhóm tự khởi tạo thử
 nghiệm** (8 KA/55 KU, 254 từ) chứ không phải bộ từ 1.623 từ của bài báo.
 Phép thử ban đầu chỉ khớp 2.906/7.744 bài và 28/55 KU chưa có lượt khớp;
-**chưa dùng nó để kết luận xu hướng**. Xem `dataset_new/audit/pilot_method.md`
+**chưa dùng nó để kết luận xu hướng**. Xem `dataset_new/audit/phuong_phap/pilot_method.md`
 để chạy lại và rà từ khóa trước khi dùng cho báo cáo chủ đề.
 
 **Bảng xem từng bài (thử nghiệm v1, chưa kiểm định):**
-`dataset_new/audit/classified_all_v1_exploratory.csv` có **đủ 7.744 ID**,
+`dataset_new/audit/phan_loai/classified_all_v1_exploratory.csv` có **đủ 7.744 ID**,
 gồm KA/KU, `CTF_skill` (OSINT riêng), `label_status`, `quality_warning`
 và dấu vết `automatic_signals`. Lọc theo `id`, `year` hay `label_status`
 để đọc; ô KU trống nghĩa là **chưa gán bằng quy tắc hiện tại**, không có
 nghĩa bài thiếu kiến thức. Có **17 ID đã được nhóm trao đổi** và ghi đè
 nhãn thăm dò; phần lớn còn lại chỉ là gợi ý tự động.
-Xem `dataset_new/audit/classified_all_v1_exploratory.md` để hiểu mẫu số
+Xem `dataset_new/audit/phan_loai/classified_all_v1_exploratory.md` để hiểu mẫu số
 và giới hạn; tạo lại bằng `python -B dataset_new/classify_all_v1_exploratory.py`.
 Kết quả v0 không bị ghi đè. **Không xem bảng v1 là kết quả nghiên cứu
 KA/KU đã được kiểm định.**
@@ -98,7 +98,7 @@ KA/KU đã được kiểm định.**
 **Bảng v2 và phần trăm để xem thử:** chạy
 `python -B dataset_new/classify_all_v2_exploratory.py`, rồi
 `python -B dataset_new/summarize_classifications.py v1` hoặc `v2`.
-Tệp `dataset_new/audit/topic_percentages_v1_v2.md` giải thích hai mẫu số,
+Tệp `dataset_new/audit/phan_loai/topic_percentages_v1_v2.md` giải thích hai mẫu số,
 bảng 8 KA và 12 KU phổ biến của v1, và các thay đổi thăm dò ở v2.
 Từng ID ở `classified_all_v2_exploratory.csv`; bốn tóm tắt/liên kết đã
 biết bị gắn `needs_full_text_review`. **Độ phủ tăng không phải bằng

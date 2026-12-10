@@ -17,7 +17,7 @@ python -B dataset_new/prepare_priority_texts.py
 python -B dataset_new/analyze_pilot_topics.py
 ```
 
-Kết quả tổng hợp không chứa nguyên văn bài được ghi vào `dataset_new/audit/pilot_ka.csv` và `pilot_ku.csv`. Các tệp trong `analysis_ready/` là bản dẫn xuất nội bộ, không được Git theo dõi. **Không chạy analyzer gốc với từ điển thử nghiệm và diễn giải như tái hiện bài báo**; nếu chạy thử, phải lưu phiên bản/thuật toán và nhấn mạnh khác biệt từ khóa.
+Kết quả tổng hợp không chứa nguyên văn bài được ghi vào `dataset_new/audit/phan_loai/pilot_ka.csv` và `pilot_ku.csv`. Các tệp trong `analysis_ready/` là bản dẫn xuất nội bộ, không được Git theo dõi. **Không chạy analyzer gốc với từ điển thử nghiệm và diễn giải như tái hiện bài báo**; nếu chạy thử, phải lưu phiên bản/thuật toán và nhấn mạnh khác biệt từ khóa.
 
 ## Kết quả thử v0 (chỉ chẩn đoán từ điển)
 
@@ -37,8 +37,8 @@ SHA-256 của `keywords_team_pilot_v0.json`: `58ce26dd8854721db915aa6a172dea5ffa
 **Cần nhóm rà soát trước phiên bản v1:** (1) lấy mẫu phân tầng bài khớp và không khớp, ít nhất một người kiểm tra bằng chứng gán nhãn và một người phản biện; (2) rà 28 KU có 0 khớp và từ đa nghĩa trong KU lớn, xem có thiếu thuật ngữ hay KU thực sự ít xuất hiện; (3) thêm từ đồng nghĩa/biến thể dựa trên CSEC2017 và mẫu viết thực tế, kiểm tra khớp URL, mã nguồn và ngữ cảnh; (4) khóa danh sách v1, kiểm tra mẫu độc lập trước khi trình bày kết quả chủ đề. Không dùng số liệu v0 để so sánh tỷ trọng với bài báo năm 2020.
 
 **Bộ tài liệu giao nhóm:** `python -B dataset_new/make_review_sample.py` tạo
-[`review_sample.md`](review_sample.md) (liên kết tới 60 tệp đã làm sạch),
-[`review_sample.csv`](review_sample.csv) (phiếu trống cho hai người),
+[`review_sample.md`](../kiem_dinh/review_sample.md) (liên kết tới 60 tệp đã làm sạch),
+[`review_sample.csv`](../kiem_dinh/review_sample.csv) (phiếu trống cho hai người),
 [`keywords_reference.md`](keywords_reference.md) (8 KA/55 KU và từ khóa dễ đọc)
 và `review_predictions.csv` (nhãn v0, **chỉ xem sau khi gán nhãn độc lập**).
 Mỗi năm có 5 bài khớp và 5 bài không khớp; ít nhất 1 Attack-Defense/năm;

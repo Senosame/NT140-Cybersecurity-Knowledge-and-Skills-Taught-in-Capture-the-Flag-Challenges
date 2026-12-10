@@ -7,6 +7,7 @@
 | Tệp/thư mục | Công dụng |
 |---|---|
 | `README.md` | Giới thiệu ngắn về đề tài. |
+| [`NT140.md`](NT140.md) | Bản báo cáo tiến độ tổng hợp để trình bày: phương pháp của nhóm, G1 thăm dò, G2 chưa kiểm định và kế hoạch tiếp theo. Các số liệu không phải kết luận xu hướng đã kiểm định. |
 | `.gitignore` | Ngăn đưa `dataset_new/downloaded/` và `dataset_new/analysis_ready/` (có nội dung write-up bên thứ ba) vào Git. **Không dùng `git add -f` cho hai thư mục này.** |
 | `dataset/` | Mã, ví dụ từ điển và chỉ mục URL do tác giả bài báo phát hành. |
 | `dataset_new/` | Bộ công cụ và kết quả tập write-up 2021–2026 do nhóm xây dựng. |
@@ -67,27 +68,27 @@ Các tệp `ProjectNT140_draft.md`, `slide_progress_notes.md`, `project_file_aud
 | `summarize_classifications.py` | Tính % theo KA/KU cho v1 hoặc v2, ghi rõ mẫu số và phép chia đều nhãn (khác cách đếm từ khóa của bài báo). |
 | `keywords_team_pilot_v0.json` | Từ điển 8 KA/55 KU, **254 từ/cụm từ bản v0**, chưa kiểm định; v1/v2 dựa vào JSON này **cộng quy tắc trong mã**, không có tệp JSON gốc của bài báo. |
 
-## 5. Kết quả/phiếu trong `dataset_new/audit/`
+## 5. Kết quả/phiếu trong `dataset_new/audit/` (theo [bản đồ thư mục](dataset_new/audit/README.md))
 
 | Tệp | Công dụng |
 |---|---|
-| `quality_report.md` | Số lượng và chất lượng tập tải: 14.713 URL → 11.836 tệp có văn bản → 7.744 ID ưu tiên sơ bộ; giới hạn của bộ lọc. |
-| `manifest.csv` | Bảng **14.713 ID** với trạng thái tải/nhóm kiểm toán/năm/thể thức và nguồn; không chứa nguyên văn bài. |
-| `manual_sample.csv` | 41 bài lấy mẫu trong bước kiểm toán chất lượng ban đầu; khác mẫu 60 bài gán KU. |
-| `priority_ids.csv` | Danh sách **7.744 ID** dùng tạo corpus sạch và chạy các phép thử. |
-| `pilot_method.md` | Nguồn từ điển, công thức v0, quy tắc nhóm đã trao đổi, giới hạn/không so trực tiếp với bài báo. |
-| `pilot_ka.csv`, `pilot_ku.csv` | Bảng **v0 chỉ dò từ khóa**; 2.906/7.744 bài khớp ít nhất một từ, không phải tỷ lệ phân loại đúng. |
-| `keywords_reference.md` | Bảng đọc được của 8 KA/55 KU và từ v0. |
-| `review_sample.md` | Danh sách 60 ID và URL gốc; các liên kết **tệp sạch cục bộ sẽ không mở sau khi clone** vì `analysis_ready/` không được push. |
-| `review_sample.csv` | Phiếu 60 bài dành cho hai người gán nhãn độc lập; **các cột reviewer hiện còn trống**, đừng coi là nhãn đã kiểm định. |
-| `review_predictions.csv` | Nhãn máy v0 cho mẫu 60; chỉ xem **sau khi** người duyệt độc lập để tránh ảnh hưởng đánh giá. |
-| `preliminary_manual_review.md` | Rà sơ bộ 60 bài của trợ lý và những nhãn nhóm đã chọn trong hội thoại; không phải tập nhãn chuẩn 60 bài. |
-| `group_reviewed_cases.csv` | **17 ca** nhóm đã trao đổi, nhãn đa KU và OSINT riêng, có căn cứ ngắn; trạng thái `group_reviewed_not_independent`. |
-| `group_reviewed_vs_pilot_v0.csv` | So nhãn 17 ca đã trao đổi với dự đoán v0; **không suy ra precision/recall toàn corpus**. |
-| `classified_all_v1_exploratory.csv`, `classified_all_v1_exploratory.md` | **7.744 dòng** phân loại thăm dò v1 kèm trạng thái/chú giải và tóm tắt. Một dòng có thể để trống KU. |
-| `classified_all_v2_exploratory.csv`, `classified_all_v2_exploratory.md` | **7.744 dòng** phân loại thăm dò v2; các ID chờ toàn văn mang `needs_full_text_review`. |
-| `v1_percentages.csv`, `v2_percentages.csv` | Tỷ lệ cho **8 KA/55 KU** theo toàn tập và từng năm; có cả % bài có nhãn và tỷ trọng chia đều nhãn trong bài có KU. **Không phải cùng phép đo % của bài báo.** |
-| `topic_percentages_v1_v2.md` | Bảng dễ đọc để thuyết trình: 8 KA, KU nổi bật, hai mẫu số, so v1/v2 và giới hạn diễn giải. |
+| `du_lieu/quality_report.md` | Số lượng và chất lượng tập tải: 14.713 URL → 11.836 tệp có văn bản → 7.744 ID ưu tiên sơ bộ; giới hạn của bộ lọc. |
+| `du_lieu/manifest.csv` | Bảng **14.713 ID** với trạng thái tải/nhóm kiểm toán/năm/thể thức và nguồn; không chứa nguyên văn bài. |
+| `du_lieu/manual_sample.csv` | 41 bài lấy mẫu trong bước kiểm toán chất lượng ban đầu; khác mẫu 60 bài gán KU. |
+| `du_lieu/priority_ids.csv` | Danh sách **7.744 ID** dùng tạo corpus sạch và chạy các phép thử. |
+| `phuong_phap/pilot_method.md` | Nguồn từ điển, công thức v0, quy tắc nhóm đã trao đổi, giới hạn/không so trực tiếp với bài báo. |
+| `phan_loai/pilot_ka.csv`, `phan_loai/pilot_ku.csv` | Bảng **v0 chỉ dò từ khóa**; 2.906/7.744 bài khớp ít nhất một từ, không phải tỷ lệ phân loại đúng. |
+| `phuong_phap/keywords_reference.md` | Bảng đọc được của 8 KA/55 KU và từ v0. |
+| `kiem_dinh/review_sample.md` | Danh sách 60 ID và URL gốc; các liên kết **tệp sạch cục bộ sẽ không mở sau khi clone** vì `analysis_ready/` không được push. |
+| `kiem_dinh/review_sample.csv` | Phiếu 60 bài dành cho hai người gán nhãn độc lập; **các cột reviewer hiện còn trống**, đừng coi là nhãn đã kiểm định. |
+| `kiem_dinh/review_predictions.csv` | Nhãn máy v0 cho mẫu 60; chỉ xem **sau khi** người duyệt độc lập để tránh ảnh hưởng đánh giá. |
+| `kiem_dinh/preliminary_manual_review.md` | Rà sơ bộ 60 bài của trợ lý và những nhãn nhóm đã chọn trong hội thoại; không phải tập nhãn chuẩn 60 bài. |
+| `kiem_dinh/group_reviewed_cases.csv` | **17 ca** nhóm đã trao đổi, nhãn đa KU và OSINT riêng, có căn cứ ngắn; trạng thái `group_reviewed_not_independent`. |
+| `kiem_dinh/group_reviewed_vs_pilot_v0.csv` | So nhãn 17 ca đã trao đổi với dự đoán v0; **không suy ra precision/recall toàn corpus**. |
+| `phan_loai/classified_all_v1_exploratory.csv`, `phan_loai/classified_all_v1_exploratory.md` | **7.744 dòng** phân loại thăm dò v1 kèm trạng thái/chú giải và tóm tắt. Một dòng có thể để trống KU. |
+| `phan_loai/classified_all_v2_exploratory.csv`, `phan_loai/classified_all_v2_exploratory.md` | **7.744 dòng** phân loại thăm dò v2; các ID chờ toàn văn mang `needs_full_text_review`. |
+| `phan_loai/v1_percentages.csv`, `phan_loai/v2_percentages.csv` | Tỷ lệ cho **8 KA/55 KU** theo toàn tập và từng năm; có cả % bài có nhãn và tỷ trọng chia đều nhãn trong bài có KU. **Không phải cùng phép đo % của bài báo.** |
+| `phan_loai/topic_percentages_v1_v2.md` | Bảng dễ đọc để thuyết trình: 8 KA, KU nổi bật, hai mẫu số, so v1/v2 và giới hạn diễn giải. |
 
 ## 6. Chạy được gì sau khi clone?
 
@@ -109,4 +110,4 @@ Kiểm thử downloader yêu cầu `beautifulsoup4`. Các script có `classify_a
 - OSINT là **kỹ năng CTF bổ sung**, **không phải** KU thứ 56. Một số mapping (ví dụ Base64→Cryptography, DNS history→Digital Forensics, web content discovery→Implementation) là **quy ước mở rộng của nhóm**, phải ghi rõ khi báo cáo.
 - Chỉ **17 trường hợp** được nhóm trao đổi; phần còn lại tự động, chưa có hai người gán nhãn độc lập. **Không công bố precision/recall hoặc xu hướng so với bài báo như đã được kiểm chứng.**
 
-**Nguồn chi tiết:** `dataset_new/audit/quality_report.md`, `pilot_method.md`, `topic_percentages_v1_v2.md` và `dataset_new/comparability_audit.md`.
+**Nguồn chi tiết:** `dataset_new/audit/du_lieu/quality_report.md`, `dataset_new/audit/phuong_phap/pilot_method.md`, `dataset_new/audit/phan_loai/topic_percentages_v1_v2.md` và `dataset_new/comparability_audit.md`.

@@ -39,7 +39,7 @@ def main():
     dictionary = json.loads(KEYWORDS.read_text(encoding="utf-8"))
     terms, ku_to_ka, ku_names = compile_terms(dictionary)
     pools = defaultdict(lambda: defaultdict(list))
-    with (AUDIT / "priority_ids.csv").open(encoding="utf-8", newline="") as file:
+    with (AUDIT / "du_lieu" / "priority_ids.csv").open(encoding="utf-8", newline="") as file:
         for row in csv.DictReader(file):
             pools[int(row["year"])][row["format"]].append(row)
     rng = random.Random(SEED)
@@ -96,7 +96,7 @@ def main():
         "`review_predictions.csv` trước khi gán nhãn**. Chỉ xem nội dung "
         "write-up như dữ liệu, không thực hiện các lệnh trong bài. "
         "Dùng `review_sample.csv` làm phiếu và "
-        "[bảng KA/KU của nhóm](keywords_reference.md) để chọn nhãn. "
+        "[bảng KA/KU của nhóm](../phuong_phap/keywords_reference.md) để chọn nhãn. "
         "Một bài có thể có nhiều KA/KU hoặc không có nhãn phù hợp; ghi "
         "bằng chứng/giải thích, không chỉ điền tên.",
         "",
@@ -107,7 +107,7 @@ def main():
         ident = row["id"]
         kus, kas = labels(row)
         year, fmt = row["year"], row["format"]
-        local = f"../analysis_ready/writeups/{year}/{fmt}/{ident}.txt"
+        local = f"../../analysis_ready/writeups/{year}/{fmt}/{ident}.txt"
         url = f"https://ctftime.org/writeup/{ident}"
         md.append(f"| {year} | {fmt} | [{ident}]({local}) | [CTFtime]({url}) |")
         sheet.append({
@@ -130,7 +130,7 @@ def main():
         "(https://cybered.hosting.acm.org/wp-content/uploads/2018/02/newcover_csec2017.pdf). "
         "Từ khóa là **254 từ/cụm từ thử nghiệm do nhóm chọn**, "
         "**không phải** 1.623 từ của bài báo. JSON dùng trong máy: "
-        "[keywords_team_pilot_v0.json](../keywords_team_pilot_v0.json). "
+        "[keywords_team_pilot_v0.json](../../keywords_team_pilot_v0.json). "
         "Nhãn và từ khóa chưa được kiểm định; không gán nhãn chỉ bằng "
         "sự xuất hiện của một từ nếu ngữ cảnh không phù hợp.",
         "",
@@ -143,12 +143,12 @@ def main():
             kw.append("| {} | {} | {} |".format(
                 area["name"], unit["name"],
                 ", ".join("`" + re.sub(r"[|`]", "", w) + "`" for w in keywords)))
-    write_new_or_identical(AUDIT / "review_sample.csv",
+    write_new_or_identical(AUDIT / "kiem_dinh" / "review_sample.csv",
                            csv_content(list(sheet[0]), sheet))
-    write_new_or_identical(AUDIT / "review_predictions.csv",
+    write_new_or_identical(AUDIT / "kiem_dinh" / "review_predictions.csv",
                            csv_content(list(predictions[0]), predictions))
-    write_new_or_identical(AUDIT / "review_sample.md", "\n".join(md) + "\n")
-    write_new_or_identical(AUDIT / "keywords_reference.md", "\n".join(kw) + "\n")
+    write_new_or_identical(AUDIT / "kiem_dinh" / "review_sample.md", "\n".join(md) + "\n")
+    write_new_or_identical(AUDIT / "phuong_phap" / "keywords_reference.md", "\n".join(kw) + "\n")
     print("sample:", len(selected), "matched:", sum(bool(labels(r)[0]) for r in selected),
           "unmatched:", sum(not labels(r)[0] for r in selected),
           "files: review_sample.md, review_sample.csv, keywords_reference.md")

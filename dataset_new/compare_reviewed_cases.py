@@ -15,9 +15,9 @@ from prepare_analyzer import KA_NAMES, validate_keywords
 
 ROOT = Path(__file__).resolve().parent
 AUDIT = ROOT / "audit"
-REVIEWED = AUDIT / "group_reviewed_cases.csv"
-PREDICTIONS = AUDIT / "review_predictions.csv"
-OUTPUT = AUDIT / "group_reviewed_vs_pilot_v0.csv"
+REVIEWED = AUDIT / "kiem_dinh" / "group_reviewed_cases.csv"
+PREDICTIONS = AUDIT / "kiem_dinh" / "review_predictions.csv"
+OUTPUT = AUDIT / "kiem_dinh" / "group_reviewed_vs_pilot_v0.csv"
 
 
 def labels(value):

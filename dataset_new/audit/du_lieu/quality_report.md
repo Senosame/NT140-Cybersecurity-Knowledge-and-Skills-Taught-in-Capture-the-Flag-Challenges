@@ -1,6 +1,6 @@
 # Kiểm toán chất lượng tập write-up 2021–2026
 
-Ngày kiểm tra: 09/12/2026. Dữ liệu gốc **không bị sửa**, không truy cập URL bên ngoài. Chạy lại kiểm kê bằng `python -B dataset_new/audit_corpus.py` từ thư mục gốc của repository. Kết quả từng ID: `dataset_new/audit/manifest.csv`.
+Ngày kiểm tra: 09/12/2026. Dữ liệu gốc **không bị sửa**, không truy cập URL bên ngoài. Chạy lại kiểm kê bằng `python -B dataset_new/audit_corpus.py` từ thư mục gốc của repository. Kết quả từng ID: `dataset_new/audit/du_lieu/manifest.csv`.
 
 ## Kết quả
 
@@ -61,7 +61,7 @@ Quy tắc kiểm toán tự động: sau khi loại đoạn rác đã nhận d�
 
 ## Phân tích trước nhóm ưu tiên (quyết định của nhóm)
 
-Theo yêu cầu, **ưu tiên nhóm ứng viên** và để các nhóm ngắn/liên kết cho đợt sau. Đã bỏ thêm 2 ID được đọc mẫu và xác định không phải lời giải (`33968`, `32537`) khỏi 7.746 ứng viên, còn **7.744 bài trong danh sách ưu tiên sơ bộ**; không xóa dữ liệu gốc. Chạy lại bằng `python -B dataset_new/analyze_priority_corpus.py`; chỉ mục ID tại `dataset_new/audit/priority_ids.csv`. Script chỉ đọc và loại đoạn rác trong bộ nhớ khi tính thống kê; **chưa xuất bản sao văn bản đã làm sạch**.
+Theo yêu cầu, **ưu tiên nhóm ứng viên** và để các nhóm ngắn/liên kết cho đợt sau. Đã bỏ thêm 2 ID được đọc mẫu và xác định không phải lời giải (`33968`, `32537`) khỏi 7.746 ứng viên, còn **7.744 bài trong danh sách ưu tiên sơ bộ**; không xóa dữ liệu gốc. Chạy lại bằng `python -B dataset_new/analyze_priority_corpus.py`; chỉ mục ID tại `dataset_new/audit/du_lieu/priority_ids.csv`. Script chỉ đọc và loại đoạn rác trong bộ nhớ khi tính thống kê; **chưa xuất bản sao văn bản đã làm sạch**.
 
 | Năm sự kiện | Jeopardy | Attack-Defense | Tổng ưu tiên |
 |---|---:|---:|---:|

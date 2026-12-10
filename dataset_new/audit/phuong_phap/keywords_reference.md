@@ -1,6 +1,6 @@
 # Từ điển thử nghiệm KA/KU v0 của nhóm
 
-Nguồn danh mục KA/KU: [CSEC2017 chính thức](https://cybered.hosting.acm.org/wp-content/uploads/2018/02/newcover_csec2017.pdf). Từ khóa là **254 từ/cụm từ thử nghiệm do nhóm chọn**, **không phải** 1.623 từ của bài báo. JSON dùng trong máy: [keywords_team_pilot_v0.json](../keywords_team_pilot_v0.json). Nhãn và từ khóa chưa được kiểm định; không gán nhãn chỉ bằng sự xuất hiện của một từ nếu ngữ cảnh không phù hợp.
+Nguồn danh mục KA/KU: [CSEC2017 chính thức](https://cybered.hosting.acm.org/wp-content/uploads/2018/02/newcover_csec2017.pdf). Từ khóa là **254 từ/cụm từ thử nghiệm do nhóm chọn**, **không phải** 1.623 từ của bài báo. JSON dùng trong máy: [keywords_team_pilot_v0.json](../../keywords_team_pilot_v0.json). Nhãn và từ khóa chưa được kiểm định; không gán nhãn chỉ bằng sự xuất hiện của một từ nếu ngữ cảnh không phù hợp.
 
 | KA | KU | Từ khóa thử nghiệm |
 |---|---|---|

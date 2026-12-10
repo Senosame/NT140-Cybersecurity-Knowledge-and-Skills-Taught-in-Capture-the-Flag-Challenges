@@ -45,7 +45,7 @@ def main():
     validate_keywords(KEYWORDS)
     dictionary = json.loads(KEYWORDS.read_text(encoding="utf-8"))
     terms, ku_to_ka, ku_names = compile_terms(dictionary)
-    with (AUDIT / "priority_ids.csv").open(encoding="utf-8", newline="") as file:
+    with (AUDIT / "du_lieu" / "priority_ids.csv").open(encoding="utf-8", newline="") as file:
         records = list(csv.DictReader(file))
     if len(records) != 7744 or len({r["id"] for r in records}) != len(records):
         raise ValueError("priority IDs changed; inspect before running")
@@ -104,7 +104,7 @@ def main():
                     100 * agg["ku_share"][index] / max(1, agg["matched"]), 3),
             })
     for name, data in (("pilot_ka.csv", report), ("pilot_ku.csv", ku_report)):
-        with (AUDIT / name).open("w", encoding="utf-8", newline="") as file:
+        with (AUDIT / "phan_loai" / name).open("w", encoding="utf-8", newline="") as file:
             writer = csv.DictWriter(file, fieldnames=list(data[0]))
             writer.writeheader()
             writer.writerows(data)

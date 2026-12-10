@@ -31,8 +31,8 @@ def main():
     parser.add_argument("version", choices=("v1", "v2"))
     args = parser.parse_args()
     prefix = f"classified_all_{args.version}_exploratory"
-    source = AUDIT / (prefix + ".csv")
-    output = AUDIT / (f"{args.version}_percentages.csv")
+    source = AUDIT / "phan_loai" / (prefix + ".csv")
+    output = AUDIT / "phan_loai" / (f"{args.version}_percentages.csv")
     dictionary = json.loads(DICTIONARY.read_text(encoding="utf-8"))
     ku_ka = {ku["name"]: area["name"] for area in dictionary
              for ku in area["Knowledge Units"]}

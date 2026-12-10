@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+<title id="title">G1: hai phép đo khác nhau, chỉ đối chiếu mô tả</title>
+<desc id="desc">Bài báo 2012-2020: tỷ trọng lượt từ khóa chuẩn hóa; nhóm 2021-2026: tỷ lệ bài ưu tiên được v1 gán nhãn. Không được tính chênh lệch phần trăm để suy xu hướng.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#202124}.title{font-size:19px;font-weight:bold}.card-title{font-size:17px;font-weight:bold}.caption{font-size:12px}.measure{font-size:12px;font-weight:bold}.label{font-size:12px;font-weight:bold}.value{font-size:14px}.warning{font-size:13px;font-weight:bold;fill:#aa321f}</style>
+<rect width="960" height="560" fill="white"/>
+<text x="24" y="38" class="title">G1 · Đối chiếu mô tả, KHÔNG phải cùng phép đo</text>
+<text x="24" y="63" class="caption">Hai giai đoạn được trình bày riêng; không nối đường / trừ tỷ lệ.</text>
+<rect x="24" y="93" width="440" height="331" rx="12" fill="#f6f8fa" stroke="#bdc1c6"/>
+<text x="42" y="121" class="card-title">BÀI BÁO (mốc công bố)</text>
+<text x="42" y="144" class="caption">2012–09/10/2020</text>
+<text x="42" y="164" class="caption">15.963 write-up; 8.688 có từ khóa</text>
+<text x="42" y="187" class="measure">Đơn vị: tỷ trọng từ khóa chuẩn hóa</text>
+<text x="42" y="217" class="label">Ba KA đứng đầu theo phép đo riêng:</text>
+<text x="49" y="245" class="value">1. Data Security — 27.56%</text>
+<text x="49" y="276" class="value">2. Connection Security — 19.72%</text>
+<text x="49" y="307" class="value">3. System Security — 12.71%</text>
+<text x="42" y="354" class="label">KU dẫn đầu:</text>
+<text x="49" y="379" class="value">Cryptography — 14.90%</text>
+<text x="42" y="405" class="caption">Nguồn: bài báo §5.1, Hình 7, Bảng 3.</text>
+<rect x="496" y="93" width="440" height="331" rx="12" fill="#f6f8fa" stroke="#bdc1c6"/>
+<text x="514" y="121" class="card-title">NHÓM (v1 thăm dò)</text>
+<text x="514" y="144" class="caption">2021–2026*; 2026 chưa trọn kỳ</text>
+<text x="514" y="164" class="caption">7.744 ứng viên; 4.254 bài có KU</text>
+<text x="514" y="187" class="measure">Đơn vị: % bài mang nhãn / 7.744</text>
+<text x="514" y="217" class="label">Ba KA đứng đầu theo phép đo riêng:</text>
+<text x="521" y="245" class="value">1. Data Security — 34.57% (2677 bài)</text>
+<text x="521" y="276" class="value">2. Component Security — 14.79% (1145 bài)</text>
+<text x="521" y="307" class="value">3. Software Security — 13.84% (1072 bài)</text>
+<text x="514" y="354" class="label">KU dẫn đầu:</text>
+<text x="521" y="379" class="value">Cryptography — 25.32% (1.961 bài)</text>
+<text x="514" y="405" class="caption">Phần lớn nhãn tự động; chưa kiểm định độ đúng.</text>
+<text x="24" y="462" class="warning">KHÔNG suy “tăng/giảm” từ chênh lệch hai %: dữ liệu, từ điển và đơn vị đo khác nhau.</text>
+<text x="24" y="490" class="caption">Nhóm chỉ phân tích phần write-up thu thập/chọn được; không tuyên bố toàn bộ CTF 2021–2026.</text>
+<text x="24" y="512" class="caption">2012–2020: số bài báo công bố; 2021–2026: bảng v1_percentages.csv của nhóm (chưa có nhãn chuẩn).</text>
+</svg>

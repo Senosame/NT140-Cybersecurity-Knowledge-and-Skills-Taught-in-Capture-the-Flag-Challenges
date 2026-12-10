@@ -2,7 +2,7 @@
 
 Phiên bản: `team_rules_v1_exploratory_2026-12-09`; từ điển đầu vào: `keywords_team_pilot_v0.json` (SHA-256 `58ce26dd8854721db915aa6a172dea5ffa9938b4ab2a50a54b9962df8b8ebe43`); quy tắc bổ sung: `classify_all_v1_exploratory.py`. Chạy lại bằng `python -B dataset_new/classify_all_v1_exploratory.py`.
 
-**Đây là sàng lọc tự động CHƯA kiểm định**, không phải tái hiện từ điển/thuật toán của bài báo. Tất cả 7.744 ID đều có một dòng trong `classified_all_v1_exploratory.csv`, kể cả bài không gán được nhãn. Các nhãn nhóm chọn thủ công chỉ ghi đè trên 17 ID ở `group_reviewed_cases.csv` và được đánh dấu `group_reviewed_not_independent`; không phải nhãn chuẩn độc lập. OSINT nằm ở cột kỹ năng riêng, **không phải KU thứ 56**.
+**Đây là sàng lọc tự động CHƯA kiểm định**, không phải tái hiện từ điển/thuật toán của bài báo. Tất cả 7.744 ID đều có một dòng trong `classified_all_v1_exploratory.csv`, kể cả bài không gán được nhãn. Các nhãn nhóm chọn thủ công chỉ ghi đè trên 17 ID ở `../kiem_dinh/group_reviewed_cases.csv` và được đánh dấu `group_reviewed_not_independent`; không phải nhãn chuẩn độc lập. OSINT nằm ở cột kỹ năng riêng, **không phải KU thứ 56**.
 
 ## Độ phủ theo năm (đây KHÔNG phải precision/recall)
 

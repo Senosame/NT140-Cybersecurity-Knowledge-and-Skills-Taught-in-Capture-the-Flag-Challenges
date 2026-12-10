@@ -21,9 +21,9 @@ ROOT = Path(__file__).resolve().parent
 AUDIT = ROOT / "audit"
 CORPUS = ROOT / "analysis_ready" / "writeups"
 DICTIONARY = ROOT / "keywords_team_pilot_v0.json"
-REVIEWED = AUDIT / "group_reviewed_cases.csv"
-OUTPUT = AUDIT / "classified_all_v1_exploratory.csv"
-REPORT = AUDIT / "classified_all_v1_exploratory.md"
+REVIEWED = AUDIT / "kiem_dinh" / "group_reviewed_cases.csv"
+OUTPUT = AUDIT / "phan_loai" / "classified_all_v1_exploratory.csv"
+REPORT = AUDIT / "phan_loai" / "classified_all_v1_exploratory.md"
 VERSION = "team_rules_v1_exploratory_2026-12-09"
 
 # Explicit additions from the reviewed cases. These are not CSEC2017's
@@ -182,7 +182,7 @@ def main():
     matcher, by_word = build_matcher(dictionary, ku_to_ka)
     rules = [(ku, source, re.compile(regex, re.IGNORECASE))
              for ku, source, regex in CONTEXT_RULES]
-    with (AUDIT / "priority_ids.csv").open(encoding="utf-8", newline="") as handle:
+    with (AUDIT / "du_lieu" / "priority_ids.csv").open(encoding="utf-8", newline="") as handle:
         priority = list(csv.DictReader(handle))
     with REVIEWED.open(encoding="utf-8", newline="") as handle:
         reviewed = {row["id"]: row for row in csv.DictReader(handle)}
@@ -264,7 +264,7 @@ def main():
         "điển/thuật toán của bài báo. Tất cả 7.744 ID đều có một dòng trong "
         "`classified_all_v1_exploratory.csv`, kể cả bài không gán được nhãn. "
         "Các nhãn nhóm chọn thủ công chỉ ghi đè trên 17 ID ở "
-        "`group_reviewed_cases.csv` và được đánh dấu "
+        "`../kiem_dinh/group_reviewed_cases.csv` và được đánh dấu "
         "`group_reviewed_not_independent`; không phải nhãn chuẩn độc lập. "
         "OSINT nằm ở cột kỹ năng riêng, **không phải KU thứ 56**.",
         "",

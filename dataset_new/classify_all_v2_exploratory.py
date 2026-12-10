@@ -18,10 +18,10 @@ from classify_all_v1_exploratory import LOW_QUALITY_REVIEW, save_new_or_identica
 ROOT = Path(__file__).resolve().parent
 AUDIT = ROOT / "audit"
 TEXTS = ROOT / "analysis_ready" / "writeups"
-SOURCE = AUDIT / "classified_all_v1_exploratory.csv"
-REVIEWED = AUDIT / "group_reviewed_cases.csv"
-TARGET = AUDIT / "classified_all_v2_exploratory.csv"
-REPORT = AUDIT / "classified_all_v2_exploratory.md"
+SOURCE = AUDIT / "phan_loai" / "classified_all_v1_exploratory.csv"
+REVIEWED = AUDIT / "kiem_dinh" / "group_reviewed_cases.csv"
+TARGET = AUDIT / "phan_loai" / "classified_all_v2_exploratory.csv"
+REPORT = AUDIT / "phan_loai" / "classified_all_v2_exploratory.md"
 VERSION = "team_rules_v2_exploratory_2026-12-09"
 
 # Review a held-out, independently annotated sample before claiming
@@ -167,7 +167,7 @@ def main():
         "",
         "Tính bảng KA/KU theo năm và toàn tập bằng "
         "`python -B dataset_new/summarize_classifications.py v2` "
-        "→ `audit/v2_percentages.csv`. V1: lệnh tương tự với `v1`.",
+        "→ `audit/phan_loai/v2_percentages.csv`. V1: lệnh tương tự với `v1`.",
         "",
         "## Giới hạn bắt buộc khi trình bày",
         "",

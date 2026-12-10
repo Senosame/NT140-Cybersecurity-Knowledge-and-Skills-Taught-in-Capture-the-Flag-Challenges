@@ -18,8 +18,8 @@ FIELDS = (
 )
 
 
-def read_csv(name):
-    with (AUDIT / name).open(encoding="utf-8", newline="") as handle:
+def read_csv(folder, name):
+    with (AUDIT / folder / name).open(encoding="utf-8", newline="") as handle:
         return list(csv.DictReader(handle))
 
 
@@ -30,8 +30,8 @@ def save_new_or_identical(path, text):
 
 
 def main():
-    priority = read_csv("priority_ids.csv")
-    v1 = read_csv("classified_all_v1_exploratory.csv")
+    priority = read_csv("du_lieu", "priority_ids.csv")
+    v1 = read_csv("phan_loai", "classified_all_v1_exploratory.csv")
     if (len(priority), len(v1)) != (7744, 7744):
         raise ValueError("input size changed; inspect the frozen corpus first")
     metadata = {row["id"]: row for row in priority}
@@ -40,8 +40,8 @@ def main():
 
     # Both the previously selected 60 and all 17 discussed cases are excluded,
     # whether or not they overlap. The previous sample may have informed rules.
-    excluded = {r["id"] for r in read_csv("review_sample.csv")}
-    excluded.update(r["id"] for r in read_csv("group_reviewed_cases.csv"))
+    excluded = {r["id"] for r in read_csv("kiem_dinh", "review_sample.csv")}
+    excluded.update(r["id"] for r in read_csv("kiem_dinh", "group_reviewed_cases.csv"))
     pools = defaultdict(list)
     for row in v1:
         if row["id"] not in excluded:
@@ -81,7 +81,7 @@ def main():
     writer.writerows(rows)
     sheet = stream.getvalue()
     for reviewer in (1, 2):
-        save_new_or_identical(AUDIT / f"blind_validation_reviewer_{reviewer}.csv", sheet)
+        save_new_or_identical(AUDIT / "kiem_dinh" / f"blind_validation_reviewer_{reviewer}.csv", sheet)
     print("120 IDs: 20 per year (10 v1-with-KU, 10 v1-without-KU); "
           "excluded", len(excluded), "previously selected/discussed IDs")
     print("wrote two identical, prediction-free reviewer forms")

@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DOWNLOADED = ROOT / "downloaded"
-DEST = ROOT / "audit"
+DEST = ROOT / "audit" / "du_lieu"
 CANARY = re.compile(
     r"""\s*if\s+you\s+see\s+string\s+ctftimecanary\s+or
     \s+6fc9b35adab50fbbacb1d44cf61727db54554218
