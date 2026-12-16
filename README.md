@@ -11,7 +11,7 @@ Bài báo nền tảng: Švábenský, Čeleda, Vykopal và Brišáková, *Cybers
 **Đây là kết quả thăm dò, chưa phải kết luận nghiên cứu đã kiểm định.** Nhóm đã có tập đầu vào, từ điển thử nghiệm và bảng phân loại **v1**; **chưa có** nhãn tham chiếu độc lập nên **chưa công bố precision/recall/F1**, **chưa kết luận chủ đề tăng/giảm so với giai đoạn 2012–2020**.
 
 - **G1 — Chủ đề trong tập mới:** đã có bảng/biểu đồ thăm dò theo năm, chưa kiểm định nhãn và chưa so sánh hai giai đoạn.
-- **G2 — Độ đúng nhãn KA/KU:** từ 16/12/2026 dùng **phiếu rà gọn 25 case** (`dataset_new/audit/kiem_dinh/blind_validation_25.csv`, hướng dẫn riêng `blind_validation_25_guide.md`). Phiếu 120 v2 được giữ làm lịch sử; 10 dòng đầu phiếu người 1 đã điền qua thảo luận (`assisted_review`), không phải nhãn mù độc lập và không nằm trong 25 case.
+- **G2 — Độ đúng nhãn KA/KU:** từ 16/12/2026 dùng **phiếu rà mù 100 case** (`dataset_new/audit/kiem_dinh/blind_validation_100.csv`, hướng dẫn `blind_validation_100_guide.md`), chọn ngẫu nhiên phân bổ theo năm (45/19/18/10/5/3) từ 7.520 ID còn đủ điều kiện. Lịch sử: phiếu gọn 25 và phiếu 120 v2 không điền tiếp; 10 dòng đầu phiếu người 1 đã điền qua thảo luận (`assisted_review`), không phải nhãn mù độc lập và bị loại khỏi mẫu 100.
 - **G3 — Jeopardy vs Attack-Defense:** chỉ có **34 Attack-Defense** trong 7.744 ứng viên, nên chỉ mô tả, không khẳng định khác biệt thống kê.
 - **G4 — Quan sát kỹ năng:** mới có quy ước phân biệt chủ đề với thao tác; chưa hoàn tất phiếu minh họa/rubric.
 
@@ -58,7 +58,7 @@ Chi tiết và ranh giới so sánh: [`dataset_new/audit/phuong_phap/`](dataset_
         ├── du_lieu/           # manifest, chất lượng, 7.744 ID ưu tiên
         ├── phuong_phap/       # từ điển, quy ước nhãn, đối chiếu bài báo
         ├── phan_loai/         # bảng v0/v1 và bản thử v2
-        ├── kiem_dinh/         # phiếu mù 25 case, phiếu 60 và 17 ca nhóm đã trao đổi
+        ├── kiem_dinh/         # phiếu mù 100 case, phiếu 60, lịch sử phiếu 120/25, 17 ca nhóm
         └── g1/                # bảng/biểu đồ G1 thăm dò theo năm
 ```
 
@@ -91,7 +91,7 @@ Các script `classify_all_*`, `audit_corpus.py`, `prepare_priority_texts.py` **c
 - **Thiên lệch chọn bài:** chỉ theo danh sách CTFtime và liên kết GitHub trực tiếp; blog/PDF/link ngoài có thể không vào tập.
 - **Văn bản không đồng nhất:** nhiều bài chỉ có đề, script, tóm tắt hoặc liên kết; chưa xác nhận thủ công toàn bộ 7.744 bài.
 - **Nhãn chưa kiểm định:** từ đa nghĩa, câu phủ định và tên công cụ có thể gây gán nhầm/bỏ sót; KU trống **không** có nghĩa bài không chứa kiến thức an ninh mạng.
-- **Mẫu rà 25 case rất nhỏ:** chọn theo năm từ mẫu phân tầng, toàn Jeopardy; **không suy ra độ chính xác toàn corpus 7.744 bài**, không đủ mẫu cho precision/recall/F1 tin cậy của từng KU. Chỉ dùng như số đo thăm dò/đếm lỗi định tính.
+- **Mẫu rà 100 case:** chọn ngẫu nhiên phân bổ theo tỷ lệ năm, toàn Jeopardy; nếu dùng được toàn bộ chỉ cho ước lượng tổng thể thăm dò với sai số lấy mẫu worst-case khoảng ±10 điểm % (95%), và sai số lớn hơn nếu loại bài thiếu chất lượng; **không đủ mẫu cho precision/recall/F1 tin cậy theo từng KU**, không suy rộng cho 239 ID đã bị loại/thảo luận.
 - **Không tái lập đầy đủ bài báo:** repo chỉ có 15.963 URL của tập cũ và từ điển ví dụ 1 KA/1 KU; bộ **1.623 từ khóa gốc không được phát hành**.
 - **Bản quyền:** chỉ chia sẻ mã, URL, metadata và bảng tổng hợp; không công bố lại toàn văn write-up khi chưa rõ quyền.
 - **An toàn:** nội dung write-up là dữ liệu không tin cậy; **không thực thi** lệnh hoặc mã nằm trong bài.
@@ -100,8 +100,8 @@ Các script `classify_all_*`, `audit_corpus.py`, `prepare_priority_texts.py` **c
 
 1. ~~Khóa phiên bản đầu vào~~ — **đã có** `corpus_sha256_manifest_v1.csv`.
 2. ~~Thay 9 ID đã lộ nhãn trong mẫu 120~~ — **đã thay** bằng 9 ID cùng tầng, giữ 111 ID (phiếu v2; lưu lịch sử).
-3. ~~Rà 120 case~~ — **giảm còn 25 case**: điền `blind_validation_25.csv` (16/12/2026), loại toàn bộ 10 ca đã trao đổi/assisted; đọc định nghĩa `dataset_new/KA_KU_DEFINITIONS.md` và `KA_KU_REVIEW_GUIDE.md`.
-4. Khóa phiếu 25, đối chiếu với v1 (chỉ thăm dò vì n=25) rồi mới diễn giải G1/G3 và hoàn thiện phiếu kỹ năng G4.
+3. ~~Rà 120/25 case~~ — **dùng phiếu mù 100 case** `blind_validation_100.csv` (16/12/2026), chọn ngẫu nhiên phân bổ theo năm, loại toàn bộ 239 ID đã dùng/thảo luận trước; đọc định nghĩa `dataset_new/KA_KU_DEFINITIONS.md` và `KA_KU_REVIEW_GUIDE.md`.
+4. Khóa phiếu 100, đối chiếu với v1 (ước lượng tổng thể thăm dò; không metric theo từng KU) rồi mới diễn giải G1/G3 và hoàn thiện phiếu kỹ năng G4.
 
 Nếu thay tập 7.744 tệp sau ngày chốt, phải tạo **phiên bản corpus mới** và chạy lại các thống kê liên quan, không sửa âm thầm kết quả v1.
 

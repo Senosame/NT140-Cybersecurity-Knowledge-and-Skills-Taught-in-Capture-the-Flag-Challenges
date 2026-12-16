@@ -1,6 +1,6 @@
 # Gán nhãn độc lập trên mẫu mới (chưa phải kết quả kiểm định)
 
-> **Lưu trữ 16/12/2026:** hướng dẫn này thuộc **phiếu 120 v2 (lịch sử)**. Phương án rà hiện hành đã giảm còn **25 case**: xem [`blind_validation_25_guide.md`](blind_validation_25_guide.md) và [`blind_validation_25.csv`](blind_validation_25.csv). Mười dòng đầu phiếu người 1 đã điền qua thảo luận (`assisted_review`), không phải nhãn mù độc lập và không nằm trong 25 case; các dòng còn lại không cần điền tiếp.
+> **Lưu trữ 16/12/2026:** hướng dẫn này thuộc **phiếu 120 v2 (lịch sử)**. Phương án rà hiện hành là **phiếu 100 case**: xem [`blind_validation_100_guide.md`](blind_validation_100_guide.md) và [`blind_validation_100.csv`](blind_validation_100.csv). Mười dòng đầu phiếu người 1 đã điền qua thảo luận (`assisted_review`), không phải nhãn mù độc lập; các dòng còn lại không cần điền tiếp.
 
 Hai phiếu: [`blind_validation_reviewer_1.csv`](blind_validation_reviewer_1.csv) và [`blind_validation_reviewer_2.csv`](blind_validation_reviewer_2.csv) — **bản v2, cập nhật 15/12/2026**. **Mỗi người lấy một bản riêng**; cả hai bản cùng 120 ID và thứ tự để dễ đối chiếu sau khi khóa nhãn. Không điền chung một file, không đọc câu trả lời của người kia trước khi nộp. Các cột KA/KU/OSINT đều để trống, **không chứa dự đoán v1/v2**.
 
