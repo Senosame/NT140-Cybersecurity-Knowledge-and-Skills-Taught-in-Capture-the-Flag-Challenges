@@ -11,7 +11,7 @@ Bài báo nền tảng: Švábenský, Čeleda, Vykopal và Brišáková, *Cybers
 **Đây là kết quả thăm dò, chưa phải kết luận nghiên cứu đã kiểm định.** Nhóm đã có tập đầu vào, từ điển thử nghiệm và bảng phân loại **v1**; **chưa có** nhãn tham chiếu độc lập nên **chưa công bố precision/recall/F1**, **chưa kết luận chủ đề tăng/giảm so với giai đoạn 2012–2020**.
 
 - **G1 — Chủ đề trong tập mới:** đã có bảng/biểu đồ thăm dò theo năm, chưa kiểm định nhãn và chưa so sánh hai giai đoạn.
-- **G2 — Độ đúng nhãn KA/KU:** hai phiếu 120 ID đã chuẩn bị; còn **9 ID đã lộ nhãn phải thay** trước khi hai người gán độc lập.
+- **G2 — Độ đúng nhãn KA/KU:** từ 16/12/2026 dùng **phiếu rà gọn 25 case** (`dataset_new/audit/kiem_dinh/blind_validation_25.csv`, hướng dẫn riêng `blind_validation_25_guide.md`). Phiếu 120 v2 được giữ làm lịch sử; 10 dòng đầu phiếu người 1 đã điền qua thảo luận (`assisted_review`), không phải nhãn mù độc lập và không nằm trong 25 case.
 - **G3 — Jeopardy vs Attack-Defense:** chỉ có **34 Attack-Defense** trong 7.744 ứng viên, nên chỉ mô tả, không khẳng định khác biệt thống kê.
 - **G4 — Quan sát kỹ năng:** mới có quy ước phân biệt chủ đề với thao tác; chưa hoàn tất phiếu minh họa/rubric.
 
@@ -58,7 +58,7 @@ Chi tiết và ranh giới so sánh: [`dataset_new/audit/phuong_phap/`](dataset_
         ├── du_lieu/           # manifest, chất lượng, 7.744 ID ưu tiên
         ├── phuong_phap/       # từ điển, quy ước nhãn, đối chiếu bài báo
         ├── phan_loai/         # bảng v0/v1 và bản thử v2
-        ├── kiem_dinh/         # phiếu 120 ID và 17 ca nhóm đã trao đổi
+        ├── kiem_dinh/         # phiếu mù 25 case, phiếu 60 và 17 ca nhóm đã trao đổi
         └── g1/                # bảng/biểu đồ G1 thăm dò theo năm
 ```
 
@@ -75,6 +75,8 @@ python -B dataset_new/build_g1_exploratory.py
 python -B dataset_new/test_download_full_text.py
 ```
 
+Kiểm tra bản corpus dẫn xuất cục bộ có khớp phiên bản v1 không: so SHA-256 tệp với `dataset_new/audit/du_lieu/corpus_sha256_manifest_v1.csv` (tạo lại bằng `python -B dataset_new/build_corpus_manifest.py` khi có đủ 7.744 tệp cục bộ).
+
 Muốn tải lại dữ liệu cần `beautifulsoup4` và phải tự chịu trách nhiệm về quyền sử dụng:
 
 ```sh
@@ -89,15 +91,18 @@ Các script `classify_all_*`, `audit_corpus.py`, `prepare_priority_texts.py` **c
 - **Thiên lệch chọn bài:** chỉ theo danh sách CTFtime và liên kết GitHub trực tiếp; blog/PDF/link ngoài có thể không vào tập.
 - **Văn bản không đồng nhất:** nhiều bài chỉ có đề, script, tóm tắt hoặc liên kết; chưa xác nhận thủ công toàn bộ 7.744 bài.
 - **Nhãn chưa kiểm định:** từ đa nghĩa, câu phủ định và tên công cụ có thể gây gán nhầm/bỏ sót; KU trống **không** có nghĩa bài không chứa kiến thức an ninh mạng.
+- **Mẫu rà 25 case rất nhỏ:** chọn theo năm từ mẫu phân tầng, toàn Jeopardy; **không suy ra độ chính xác toàn corpus 7.744 bài**, không đủ mẫu cho precision/recall/F1 tin cậy của từng KU. Chỉ dùng như số đo thăm dò/đếm lỗi định tính.
 - **Không tái lập đầy đủ bài báo:** repo chỉ có 15.963 URL của tập cũ và từ điển ví dụ 1 KA/1 KU; bộ **1.623 từ khóa gốc không được phát hành**.
 - **Bản quyền:** chỉ chia sẻ mã, URL, metadata và bảng tổng hợp; không công bố lại toàn văn write-up khi chưa rõ quyền.
 - **An toàn:** nội dung write-up là dữ liệu không tin cậy; **không thực thi** lệnh hoặc mã nằm trong bài.
 
 ## Bước tiếp theo
 
-1. Khóa phiên bản đầu vào bằng SHA-256 từng tệp.
-2. Thay **9 ID đã lộ nhãn** trong mẫu 120 bằng ID mới cùng tầng.
-3. Hai người gán nhãn độc lập, khóa phiếu rồi mới đo lỗi v1.
-4. Chỉ sau đó mới diễn giải G1/G3 và hoàn thiện phiếu kỹ năng G4.
+1. ~~Khóa phiên bản đầu vào~~ — **đã có** `corpus_sha256_manifest_v1.csv`.
+2. ~~Thay 9 ID đã lộ nhãn trong mẫu 120~~ — **đã thay** bằng 9 ID cùng tầng, giữ 111 ID (phiếu v2; lưu lịch sử).
+3. ~~Rà 120 case~~ — **giảm còn 25 case**: điền `blind_validation_25.csv` (16/12/2026), loại toàn bộ 10 ca đã trao đổi/assisted; đọc định nghĩa `dataset_new/KA_KU_DEFINITIONS.md` và `KA_KU_REVIEW_GUIDE.md`.
+4. Khóa phiếu 25, đối chiếu với v1 (chỉ thăm dò vì n=25) rồi mới diễn giải G1/G3 và hoàn thiện phiếu kỹ năng G4.
 
 Nếu thay tập 7.744 tệp sau ngày chốt, phải tạo **phiên bản corpus mới** và chạy lại các thống kê liên quan, không sửa âm thầm kết quả v1.
+
+Định hướng chi tiết sau bước kiểm định (quy trình khóa phiếu, đo đồng thuận, metric, phát triển v3, G1/G3/G4, phân công và rủi ro): [`dataset_new/ROADMAP_SAU_KIEM_DINH.md`](dataset_new/ROADMAP_SAU_KIEM_DINH.md).

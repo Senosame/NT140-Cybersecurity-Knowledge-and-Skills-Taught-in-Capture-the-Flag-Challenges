@@ -1,6 +1,6 @@
 # Hướng dẫn nhận diện 8 KA / 55 KU khi đọc write-up CTF
 
-**Mục đích:** tài liệu giải thích **đặc điểm và ranh giới gán nhãn**, để người đọc không phải suy KU chỉ từ tên thử thách hoặc một từ khóa. Danh mục tên KA/KU lấy theo [CSEC2017](https://cybered.hosting.acm.org/wp-content/uploads/2018/02/newcover_csec2017.pdf), đúng cấu trúc 8 KA/55 KU trong [`keywords_team_pilot_v0.json`](keywords_team_pilot_v0.json). **Các mô tả và ví dụ CTF dưới đây do nhóm diễn giải để rà bài**, không phải trích nguyên văn định nghĩa CSEC2017, không phải bộ 1.623 từ khóa chưa công bố của bài báo và chưa được kiểm định làm rubric chuẩn.
+**Mục đích:** tài liệu giải thích **đặc điểm và ranh giới gán nhãn**, để người đọc không phải suy KU chỉ từ tên thử thách hoặc một từ khóa. Danh mục tên KA/KU lấy theo [CSEC2017](https://www.acm.org/binaries/content/assets/education/curricula-recommendations/csec2017.pdf), đúng cấu trúc 8 KA/55 KU trong [`keywords_team_pilot_v0.json`](keywords_team_pilot_v0.json); **định nghĩa gốc tham khảo** ở [`KA_KU_DEFINITIONS.md`](KA_KU_DEFINITIONS.md). **Các mô tả và ví dụ CTF dưới đây do nhóm diễn giải để rà bài**, không phải trích nguyên văn định nghĩa CSEC2017, không phải bộ 1.623 từ khóa chưa công bố của bài báo và chưa được kiểm định làm rubric chuẩn.
 
 **KA** (Knowledge Area) là mảng kiến thức lớn; **KU** (Knowledge Unit) là đơn vị kiến thức nằm trong KA. Một bài có thể có **nhiều KU, kể cả từ các KA khác nhau**; KA được suy từ những KU có bằng chứng. Tên loại đề **Pwn/Web/Crypto/Rev/Forensics/Misc/OSINT không tự động là KU**. `OSINT` trong dự án là **kỹ năng CTF ở cột `CTF_skill` riêng, ngoài 55 KU**.
 
@@ -142,7 +142,7 @@ Trong các bảng dưới, **“Cần thấy”** là dấu hiệu thao tác đ�
 
 ## Khi dùng tài liệu này để nghiên cứu
 
-- Danh mục tên chuẩn và **mô tả năng lực chính thức**: tra CSEC2017 ở nguồn trên; bảng này là **hướng dẫn thao tác của nhóm**, không thay thế văn bản gốc.
+- Danh mục tên chuẩn và **mô tả năng lực chính thức**: tra CSEC2017 ở nguồn trên hoặc bản dịch tham khảo có ghi nguồn tại [`KA_KU_DEFINITIONS.md`](KA_KU_DEFINITIONS.md); bảng này là **hướng dẫn thao tác của nhóm**, không thay thế văn bản gốc.
 - [`audit/phuong_phap/keywords_reference.md`](audit/phuong_phap/keywords_reference.md) liệt kê **từ khóa v0 của nhóm**; từ khóa chỉ để tìm ứng viên, **không phải nhãn chuẩn**.
 - [`audit/phuong_phap/pilot_method.md`](audit/phuong_phap/pilot_method.md) ghi rõ các quy ước CTF mở rộng và ca đã trao đổi. [`audit/kiem_dinh/blind_validation_guide.md`](audit/kiem_dinh/blind_validation_guide.md) là quy trình hai người gán nhãn; **đừng xem dự đoán v1/v2 hoặc nhãn người kia trước khi khóa phiếu**.
 - Nếu có bất đồng: mỗi người ghi KU và chứng cứ độc lập, sau đó thống nhất **lý do giữ/bỏ từng KU**, không ép mọi bài có một KA. Các ví dụ nhóm từng trao đổi **không phải** tập kiểm định độc lập; v1/v2 là sàng lọc tự động chưa kiểm định.

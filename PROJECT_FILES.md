@@ -37,6 +37,9 @@ Các tệp `ProjectNT140_draft.md`, `slide_progress_notes.md`, `project_file_aud
 |---|---|
 | `README.md` | Hướng dẫn công cụ tải, cấu trúc dữ liệu, các phép thử v0/v1/v2 và giới hạn. |
 | `comparability_audit.md` | Vì sao không được coi kết quả giai đoạn mới và số bài báo là cùng một pipeline. |
+| `KA_KU_DEFINITIONS.md` | Định nghĩa tham khảo tiếng Việt cho 8 KA/55 KU theo CSEC2017, có ghi nguồn và phân biệt phần dịch mô tả KU với phần tổng hợp từ topic. |
+| `ROADMAP_SAU_KIEM_DINH.md` | Định hướng sau kiểm định v1: quy trình khóa phiếu, đồng thuận, metric, phát triển v3, G1–G4, phân công và rủi ro. |
+| `KA_KU_REVIEW_GUIDE.md` | Hướng dẫn nhận diện và ranh giới gán nhãn KU theo quy ước CTF của nhóm. |
 | `writeups/<ID>/<ID>.txt` | **14.713 tệp URL-only**, đã được Git theo dõi; ID write-up không phải năm diễn ra CTF. Không nhầm với toàn văn. |
 | `downloaded/metadata/<ID>.json` | Metadata/trạng thái tải từng ID (năm sự kiện, thể thức, nguồn, hash); **chỉ nằm cục bộ, không được Git theo dõi**. |
 | `downloaded/events/` | Cache thông tin sự kiện; **cục bộ**. |
@@ -62,6 +65,9 @@ Các tệp `ProjectNT140_draft.md`, `slide_progress_notes.md`, `project_file_aud
 | `build_pilot_keywords.py` | Nguồn tạo `keywords_team_pilot_v0.json` (254 từ/cụm từ thử nghiệm của nhóm); không tạo bộ từ khóa của bài báo. |
 | `analyze_pilot_topics.py` | Phép dò v0 trên corpus sạch; ghi tổng hợp KA/KU theo năm/thể thức vào `pilot_ka.csv` và `pilot_ku.csv`. |
 | `make_review_sample.py` | Chọn cố định 60 bài theo năm và trạng thái có/không khớp v0; tạo phiếu và bảng dự đoán riêng. |
+| `make_blind_validation_sample.py` | Tạo mẫu mù gốc 120 ID (20 bài/năm: 10 v1 có KU + 10 chưa có KU; seed `14020261209`) và hai phiếu trống; từ chối ghi đè phiếu đã sửa. |
+| `replace_exposed_blind_ids.py` | Thay 9 ID đã lộ nhãn trong mẫu gốc bằng 9 ID mới cùng tầng (seed `14020261215`), giữ 111 ID; ghi nhật ký đổi và từ chối ghi đè nếu phiếu đã có chú giải. |
+| `build_corpus_manifest.py` | Tính SHA-256 từng tệp trong 7.744 bản dẫn xuất cục bộ và ghi `audit/du_lieu/corpus_sha256_manifest_v1.csv`. |
 | `compare_reviewed_cases.py` | So 17 nhãn nhóm trao đổi với v0; **không** báo độ chính xác trên tập ngẫu nhiên/độc lập. |
 | `classify_all_v1_exploratory.py` | Phân loại thử **từng ID trong 7.744 bài**, bổ sung quy tắc ngữ cảnh và OSINT tách riêng; giữ nguyên kết quả v0. |
 | `classify_all_v2_exploratory.py` | Từ kết quả v1, bổ sung có giới hạn các cách viết `SQLi`, lỗi vượt kiểm tra, một số injection tiếng Trung, OSINT và tách bốn bài đã biết thiếu toàn văn; giữ nguyên v0/v1. |
@@ -76,6 +82,7 @@ Các tệp `ProjectNT140_draft.md`, `slide_progress_notes.md`, `project_file_aud
 | `du_lieu/manifest.csv` | Bảng **14.713 ID** với trạng thái tải/nhóm kiểm toán/năm/thể thức và nguồn; không chứa nguyên văn bài. |
 | `du_lieu/manual_sample.csv` | 41 bài lấy mẫu trong bước kiểm toán chất lượng ban đầu; khác mẫu 60 bài gán KU. |
 | `du_lieu/priority_ids.csv` | Danh sách **7.744 ID** dùng tạo corpus sạch và chạy các phép thử. |
+| `du_lieu/corpus_sha256_manifest_v1.csv` | SHA-256, số byte và đường dẫn của **7.744 tệp dẫn xuất** khóa phiên bản đầu vào v1 (không chứa văn bản). |
 | `phuong_phap/pilot_method.md` | Nguồn từ điển, công thức v0, quy tắc nhóm đã trao đổi, giới hạn/không so trực tiếp với bài báo. |
 | `phan_loai/pilot_ka.csv`, `phan_loai/pilot_ku.csv` | Bảng **v0 chỉ dò từ khóa**; 2.906/7.744 bài khớp ít nhất một từ, không phải tỷ lệ phân loại đúng. |
 | `phuong_phap/keywords_reference.md` | Bảng đọc được của 8 KA/55 KU và từ v0. |
@@ -85,6 +92,9 @@ Các tệp `ProjectNT140_draft.md`, `slide_progress_notes.md`, `project_file_aud
 | `kiem_dinh/preliminary_manual_review.md` | Rà sơ bộ 60 bài của trợ lý và những nhãn nhóm đã chọn trong hội thoại; không phải tập nhãn chuẩn 60 bài. |
 | `kiem_dinh/group_reviewed_cases.csv` | **17 ca** nhóm đã trao đổi, nhãn đa KU và OSINT riêng, có căn cứ ngắn; trạng thái `group_reviewed_not_independent`. |
 | `kiem_dinh/group_reviewed_vs_pilot_v0.csv` | So nhãn 17 ca đã trao đổi với dự đoán v0; **không suy ra precision/recall toàn corpus**. |
+| `kiem_dinh/blind_validation_25_guide.md`, `blind_validation_25.csv` | **Phiếu rà mù hiện hành 25 case (16/12/2026)**: chọn cố định từ 110 dòng còn trống của phiếu 120 v2 (seed `14020261216`), loại 10 ca đã điền/assisted; 4–5 ca/năm, toàn Jeopardy; các cột chú giải còn trống. Với n=25 chỉ thăm dò, không đủ metric theo KU, không suy rộng 7.744 bài. |
+| `kiem_dinh/blind_validation_guide.md`, `blind_validation_reviewer_1.csv`, `blind_validation_reviewer_2.csv` | **Lịch sử phiếu 120 v2**: đã thay 9 ID lộ nhãn bằng ID cùng tầng, giữ 111 ID. Từ 16/12, 10 dòng đầu phiếu người 1 đã điền qua thảo luận (`assisted_review`), không phải nhãn mù độc lập; không nằm trong mẫu 25. |
+| `kiem_dinh/blind_validation_sample_v2_changes.csv` | Nhật ký công khai 9 vị trí đổi ID trong phiếu 120 (vị trí, ID cũ/mới, năm, thể thức; không ghi trạng thái KU v1 của ID mới). |
 | `phan_loai/classified_all_v1_exploratory.csv`, `phan_loai/classified_all_v1_exploratory.md` | **7.744 dòng** phân loại thăm dò v1 kèm trạng thái/chú giải và tóm tắt. Một dòng có thể để trống KU. |
 | `phan_loai/classified_all_v2_exploratory.csv`, `phan_loai/classified_all_v2_exploratory.md` | **7.744 dòng** phân loại thăm dò v2; các ID chờ toàn văn mang `needs_full_text_review`. |
 | `phan_loai/v1_percentages.csv`, `phan_loai/v2_percentages.csv` | Tỷ lệ cho **8 KA/55 KU** theo toàn tập và từng năm; có cả % bài có nhãn và tỷ trọng chia đều nhãn trong bài có KU. **Không phải cùng phép đo % của bài báo.** |
