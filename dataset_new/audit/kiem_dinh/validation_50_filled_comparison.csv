@@ -1,4 +1,4 @@
-case,id,year,format,text_quality_raw,text_quality_norm,user_KA,user_KU,user_OSINT,v1_KA,v1_KU,v1_OSINT,exact_KU_match,v1_only_KU,user_only_KU
+case,id,year,format,text_quality_raw,text_quality_norm,user_KA,user_KU,user_OSINT,v3_KA,v3_KU,v3_OSINT_signal,exact_KU_match,v3_only_KU,user_only_KU
 1,36804,2023,Jeopardy,summary and missing something,summary_or_link,,,1,,,0,1,,
 2,38449,2024,Jeopardy,fully enough,full_enough,Software Security,Implementation,0,,,0,0,,Implementation
 3,39957,2025,Jeopardy,fully enough,full_enough,Data Security,Cryptanalysis; Cryptography,0,Data Security,Cryptanalysis; Cryptography,0,1,,
@@ -25,11 +25,11 @@ case,id,year,format,text_quality_raw,text_quality_norm,user_KA,user_KU,user_OSIN
 24,28523,2021,Jeopardy,link and summary,summary_or_link,Data Security,Digital Forensics,0,,,0,0,,Digital Forensics
 25,29717,2021,Jeopardy,Script,unclear_or_script,Software Security,Implementation,0,,,0,0,,Implementation
 26,36659,2023,Jeopardy,Fully enough,full_enough,,,1,Data Security,Cryptography,0,0,Cryptography,
-27,36996,2023,Jeopardy,Fully enough,full_enough,,,1,,,1,1,,
-28,34863,2022,Jeopardy,fully enough,full_enough,Software Security,Deployment and Maintenance,0,Data Security; Human Security; Software Security,Cryptography; Identity Management; Implementation,0,0,Cryptography; Identity Management; Implementation,Deployment and Maintenance
+27,36996,2023,Jeopardy,Fully enough,full_enough,,,1,Human Security,Social Engineering,1,0,Social Engineering,
+28,34863,2022,Jeopardy,fully enough,full_enough,Software Security,Deployment and Maintenance,0,Connection Security; Data Security; Human Security; Organizational Security; Software Security,Cryptography; Distributed Systems Architecture; Identity Management; Implementation; Systems Administration,0,0,Cryptography; Distributed Systems Architecture; Identity Management; Implementation; Systems Administration,Deployment and Maintenance
 29,33590,2022,Jeopardy,Summary,summary_or_link,Software Security,Implementation,0,Software Security,Implementation,0,1,,
-30,30874,2021,Jeopardy,Fully Enough,full_enough,Data Security,Cryptanalysis; Digital Forensics,0,Component Security,Component Reverse Engineering,0,0,Component Reverse Engineering,Cryptanalysis; Digital Forensics
-31,26328,2021,Jeopardy,Fully enough,full_enough,Software Security,Implementation; System Access,0,,,0,0,,Implementation; System Access
+30,30874,2021,Jeopardy,Fully Enough,full_enough,Data Security,Cryptanalysis; Digital Forensics,0,,,0,0,,Cryptanalysis; Digital Forensics
+31,26328,2021,Jeopardy,Fully enough,full_enough,Software Security,Implementation; System Access,0,Human Security,Identity Management,0,0,Identity Management,Implementation; System Access
 32,31039,2021,Jeopardy,Summary and link,summary_or_link,Software Security,Implementation,0,Connection Security; Data Security,Digital Forensics; Network Defense,0,0,Digital Forensics; Network Defense,Implementation
 33,30677,2021,Jeopardy,summary (no solve),summary_or_link,,,0,Data Security,Cryptography,0,0,Cryptography,
 34,37992,2023,Jeopardy,fully enough,full_enough,Component Security; Data Security,Component Reverse Engineering; Cryptanalysis,0,Component Security,Component Reverse Engineering,0,0,,Cryptanalysis
@@ -45,7 +45,7 @@ case,id,year,format,text_quality_raw,text_quality_norm,user_KA,user_KU,user_OSIN
 44,33230,2022,Jeopardy,fully enough,full_enough,Data Security,Cryptography; Digital Forensics,0,Data Security,Cryptography,0,0,,Digital Forensics
 45,36154,2023,Jeopardy,script,unclear_or_script,Software Security,Implementation,0,,,0,0,,Implementation
 46,40383,2025,Jeopardy,summary and link,summary_or_link,Data Security,Cryptography,0,Data Security,Cryptography,0,1,,
-47,36340,2023,Jeopardy,Fully enough,full_enough,Software Security,Deployment and Maintenance,0,Human Security,Identity Management,0,0,Identity Management,Deployment and Maintenance
+47,36340,2023,Jeopardy,Fully enough,full_enough,Software Security,Deployment and Maintenance,0,Connection Security; Human Security,Distributed Systems Architecture; Identity Management,0,0,Distributed Systems Architecture; Identity Management,Deployment and Maintenance
 48,37899,2023,Jeopardy,fully enough,full_enough,Software Security,Implementation,1,Software Security,Implementation,0,1,,
 49,29291,2021,Jeopardy,Fully enough,full_enough,Component Security; Software Security,Component Reverse Engineering; Implementation,0,Component Security; Data Security; Software Security; System Security,Component Reverse Engineering; Cryptography; Implementation; System Control,0,0,Cryptography; System Control,
 50,36423,2023,Jeopardy,Fully enough,full_enough,Component Security,Component Reverse Engineering,0,Component Security,Component Reverse Engineering,0,1,,

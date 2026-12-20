@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""V3 DEV exploratory classifier — independent of v1, for human review first.
+"""V3 exploratory classifier — current official version replacing v1.
 
-Changes prepared for v3-dev:
+V1 and its outputs were archived outside the repository; v3 keeps the same
+8 KA/55 KU schema and uses the v3 rules documented below. This remains an
+UNVALIDATED exploratory screening version, not a CSEC2017 gold standard.
+
+Changes in v3:
 - OSINT (CTF skill) is mapped into Human Security / Social Engineering.
   CSEC2017 has no OSINT KU, so no 56th KU is created.
 - Dictionary terms match common plural/verb variants instead of only the
@@ -12,7 +16,8 @@ Changes prepared for v3-dev:
   `strings` + binary-artifact rule; `grep` and generic `strings ... flag`
   no longer imply Component Reverse Engineering by themselves.
 - No labels from v1/group_reviewed_cases or 50-case validation are applied.
-  This is a DEV script only: run it, inspect candidates, then edit rules.
+  Output labels are automatic only; this is still an exploratory rule-based
+  screening version, not a validated ground truth.
 
 This script never writes full text to output. It only reads local write-ups
 and writes per-ID metadata/labels + aggregate Markdown.
@@ -31,7 +36,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 BASE_DICTIONARY = ROOT / "keywords_team_pilot_v0.json"
 DEFAULT_NEW_INPUT = ROOT / "analysis_ready" / "writeups"
-VERSION = "team_rules_v3_dev_2026-12-20"
+VERSION = "team_rules_v3_exploratory_2026-12-20"
 
 # Remove the reproduction-corpus canary line, including the stripped-URL form.
 OLD_CANARY = re.compile(
@@ -653,7 +658,7 @@ def classify_text(text, trie, max_depth, rules):
             hits[ku].add("rule:" + source)
     osint_signal = bool(OSINT.search(clean) and OSINT_ACTION.search(clean))
     if osint_signal:
-        # OSINT is folded into Human Security / Social Engineering in v3-dev.
+        # OSINT is folded into Human Security / Social Engineering in v3.
         hits["Social Engineering"].add("rule:osint_to_human_social_engineering")
     return hits, osint_signal
 
@@ -687,7 +692,7 @@ def main():
     parser.add_argument("--input", type=Path, default=None,
                         help="root containing <year>/<format>/<id>.txt (new default: dataset_new/analysis_ready/writeups)")
     parser.add_argument("--outdir", type=Path, default=None,
-                        help="output directory (default: dataset_new/audit/phan_loai_v3_dev/<mode>)")
+                        help="output directory (default: audit/phan_loai for new; audit/phan_loai_old for old)")
     parser.add_argument("--limit", type=int, default=None,
                         help="only classify first N sorted files (for smoke tests; not for final results)")
     args = parser.parse_args()
@@ -696,7 +701,9 @@ def main():
     if input_root is None:
         parser.error("--input is required for --mode old")
     input_root = input_root.resolve()
-    outdir = args.outdir or (ROOT / "audit" / "phan_loai_v3_dev" / args.mode)
+    default_out = (ROOT / "audit" / "phan_loai" if args.mode == "new"
+                   else ROOT / "audit" / "phan_loai_old")
+    outdir = args.outdir or default_out
     outdir.mkdir(parents=True, exist_ok=True)
     if args.limit:
         outdir = outdir / f"smoke_{args.limit}"
@@ -765,7 +772,9 @@ def main():
         ka_counts.update(selected_ka)
         ku_counts.update(selected_ku)
 
-    csv_path = outdir / "classified_v3_dev.csv"
+    stem = ("classified_all_v3_exploratory" if args.mode == "new"
+            else "classified_old_v3_exploratory")
+    csv_path = outdir / (stem + ".csv")
     with csv_path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
@@ -775,10 +784,10 @@ def main():
         return f"{a / b * 100:.2f}%" if b else "0.00%"
 
     lines = [
-        f"# Phân loại v3-dev trên tập {args.mode} ({len(rows):,} bài)",
+        f"# Phân loại v3 thăm dò trên tập {args.mode} ({len(rows):,} bài)",
         "",
-        "**Kết quả DEV chưa kiểm định — chỉ dùng để rà/quy tắc chỉnh sửa; không phải kết quả "
-        "chính thức, không thay thế v1.**",
+        "**Kết quả thăm dò CHƯA KIỂM ĐỊNH ĐỘC LẬP — v3 thay thế v1 làm phiên bản hiện hành, "
+        "nhưng không phải kết quả chính thức/ground truth và không dùng để kết luận xu hướng.**",
         "",
         f"- Phiên bản: `{VERSION}`",
         f"- Từ điển nền: `keywords_team_pilot_v0.json` (SHA-256 "
@@ -798,7 +807,7 @@ def main():
         "",
         "| Chỉ tiêu | Số bài | Tỷ lệ |",
         "|---|---:|---:|",
-        f"| Có ≥1 KU v3-dev | {overall['has_KU']:,} | {pct(overall['has_KU'], len(rows))} |",
+        f"| Có ≥1 KU v3 | {overall['has_KU']:,} | {pct(overall['has_KU'], len(rows))} |",
         f"| Không KU | {overall['unclassified']:,} | {pct(overall['unclassified'], len(rows))} |",
         f"| Có tín hiệu OSINT | {osint_count:,} | {pct(osint_count, len(rows))} |",
         "",
@@ -851,7 +860,7 @@ def main():
         lines.append(f"| {ku} | {count:,} |")
     lines.extend([
         "",
-        "## 3. Thay đổi v3-dev so với v1 (cần rà trước khi dùng)",
+        "## 3. Thay đổi v3 so với v1 (v1 đã được lưu trữ ngoài repo)",
         "",
         "- OSINT → Human Security / Social Engineering; không còn là lớp `CTF_skill` riêng trong script này.",
         "- Matching từ điển có biến thể số nhiều/động từ (ví dụ `network service` khớp `network services`).",
@@ -860,11 +869,11 @@ def main():
         "- Bỏ `static_binary_inspection` cũ; chỉ dùng `strings` khi gần artifact nhị phân và giữ các công cụ/hành động RE rõ ràng; bỏ `grep` khỏi rule CRE.",
         "- Không áp dụng 17 nhãn `group_reviewed` của tập 2021–2026; tất cả dòng là tự động.",
         "",
-        "**Giới hạn:** đây là DEV script; cần rà thủ công các rule mới trên mẫu phân tầng, đặc biệt "
-        "Connection/Organizational/Human/Societal và CRE, trước khi tạo v3 chính thức hay so sánh xu hướng.",
+        "**Giới hạn:** v3 vẫn là bộ quy tắc thăm dò chưa kiểm định độc lập; kết quả phụ thuộc "
+        "từ điển/quy tắc nhóm tự xây và chỉ nên dùng như gợi ý có ghi rõ giới hạn.",
         "",
     ])
-    report_path = outdir / "classified_v3_dev.md"
+    report_path = outdir / (stem + ".md")
     report_path.write_text("\n".join(lines), encoding="utf-8")
     print("rows", len(rows), "with_KU", overall["has_KU"], "unclassified", overall["unclassified"],
           "osint", osint_count)

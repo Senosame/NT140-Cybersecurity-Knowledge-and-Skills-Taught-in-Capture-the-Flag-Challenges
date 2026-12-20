@@ -2,7 +2,7 @@
 
 **Mục đích:** tài liệu giải thích **đặc điểm và ranh giới gán nhãn**, để người đọc không phải suy KU chỉ từ tên thử thách hoặc một từ khóa. Danh mục tên KA/KU lấy theo [CSEC2017](https://www.acm.org/binaries/content/assets/education/curricula-recommendations/csec2017.pdf), đúng cấu trúc 8 KA/55 KU trong [`keywords_team_pilot_v0.json`](keywords_team_pilot_v0.json); **định nghĩa gốc tham khảo** ở [`KA_KU_DEFINITIONS.md`](KA_KU_DEFINITIONS.md). **Các mô tả và ví dụ CTF dưới đây do nhóm diễn giải để rà bài**, không phải trích nguyên văn định nghĩa CSEC2017, không phải bộ 1.623 từ khóa chưa công bố của bài báo và chưa được kiểm định làm rubric chuẩn.
 
-**KA** (Knowledge Area) là mảng kiến thức lớn; **KU** (Knowledge Unit) là đơn vị kiến thức nằm trong KA. Một bài có thể có **nhiều KU, kể cả từ các KA khác nhau**; KA được suy từ những KU có bằng chứng. Tên loại đề **Pwn/Web/Crypto/Rev/Forensics/Misc/OSINT không tự động là KU**. `OSINT` trong dự án là **kỹ năng CTF ở cột `CTF_skill` riêng, ngoài 55 KU**.
+**KA** (Knowledge Area) là mảng kiến thức lớn; **KU** (Knowledge Unit) là đơn vị kiến thức nằm trong KA. Một bài có thể có **nhiều KU, kể cả từ các KA khác nhau**; KA được suy từ những KU có bằng chứng. Tên loại đề **Pwn/Web/Crypto/Rev/Forensics/Misc/OSINT không tự động là KU**. Từ v3 (20/12/2026), `OSINT` được gộp vào **Human Security / Social Engineering** (không tạo KU thứ 56); vẫn lưu `osint_signal` để truy vết.
 
 ## Cách gán nhãn cho một bài
 
@@ -127,7 +127,7 @@ Trong các bảng dưới, **“Cần thấy”** là dấu hiệu thao tác đ�
 
 ## OSINT và những ranh giới cần chú ý
 
-**OSINT (kỹ năng CTF riêng):** thực sự **tra cứu nguồn công khai** (ảnh, bản đồ, bài đăng, lưu trữ web, lịch sử DNS, tra cứu hash trên dịch vụ công cộng...) để xác minh/suy ra manh mối. Đây là nhãn trong **`CTF_skill`**, không phải KU thứ 56 và không bắt buộc phải có thêm KU. Nếu bài đồng thời điều tra một hiện vật PCAP/ảnh hoặc phân tích cơ chế mạng, có thể gán KU tương ứng **khi có bằng chứng riêng**.
+**OSINT (gộp vào Human Security / Social Engineering từ v3):** thực sự **tra cứu nguồn công khai** (ảnh, bản đồ, bài đăng, lưu trữ web, lịch sử DNS, tra cứu hash trên dịch vụ công cộng...) để xác minh/suy ra manh mối. V3 ánh xạ tín hiệu này vào `Human Security → Social Engineering` (không tạo KU thứ 56) và lưu `osint_signal`; nếu bài đồng thời điều tra hiện vật PCAP/ảnh hoặc phân tích cơ chế mạng, gán thêm KU tương ứng khi có bằng chứng riêng.
 
 | Dễ nhầm | Cách phân biệt khi rà bài |
 |---|---|
@@ -137,7 +137,7 @@ Trong các bảng dưới, **“Cần thấy”** là dấu hiệu thao tác đ�
 | Analysis and Testing vs dùng công cụ giải bài | Ghidra/Burp/GDB xuất hiện chưa đủ; phải có **hoạt động kiểm thử/phân tích an ninh** là một bước có ý nghĩa, không chỉ là tên tool hoặc thử lệnh đơn giản. |
 | Network Implementations vs Digital Forensics | Phân tích **giao thức/trạng thái gói** để tái tạo hành vi khác với đọc **PCAP như hiện vật chứng cứ**. Có thể cùng xuất hiện. |
 | Data Integrity and Authentication vs System Access | Tạo/kiểm chứng **token/chữ ký/MAC** khác với kết quả **đăng nhập/leo thang quyền**; JWT secret yếu được khai thác có thể có hai KU nếu cả hai được trình bày. |
-| OSINT vs Analytical Tools/Forensics | Tra nguồn công khai để tìm đáp án chỉ là **OSINT riêng**; không tự động là vận hành SIEM/threat intelligence cấp tổ chức hoặc điều tra hiện vật số. |
+| OSINT vs Analytical Tools/Forensics | Tra nguồn công khai để tìm đáp án được gộp vào **Human Security / Social Engineering** (không tự động là vận hành SIEM/threat intelligence cấp tổ chức hoặc điều tra hiện vật số). |
 | CTF tag “rev/web/pwn/crypto/misc” vs KU | Tag mô tả **loại thử thách**, KU phải bám vào **thao tác giải thực tế**. Tên bài có thể cố ý đánh lạc hướng. |
 
 ## Khi dùng tài liệu này để nghiên cứu

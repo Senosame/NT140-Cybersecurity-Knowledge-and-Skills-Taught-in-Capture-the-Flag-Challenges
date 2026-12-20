@@ -1,5 +1,7 @@
 # Thử nghiệm từ khóa CSEC2017 của nhóm — chưa phải kết quả bài báo
 
+> **Cập nhật 20/12/2026:** v3 đã thay thế v1 làm phiên bản hiện hành; v1 và các bảng v1 cũ được lưu trữ ngoài repo. V3 giữ từ điển v0 254 từ, bổ sung matching biến thể, luật ngữ cảnh cho Connection/Organizational/Human/Societal, siết rule CRE và **gộp OSINT vào Human Security / Social Engineering** (không tạo KU thứ 56). Các đoạn mô tả OSINT như `CTF_skill` riêng và số liệu v1 dưới đây là lịch sử phương pháp v0/v1; quy tắc hiện hành ở `dataset_new/classify_all_v3_exploratory.py`.
+
 Ngày lập: 09/12/2026. Phạm vi: 7.744 tệp **ứng viên sơ bộ** đã loại đoạn rác nhận dạng được tại `dataset_new/analysis_ready/writeups/`. Giữ nguyên dữ liệu gốc.
 
 ## Xuất xứ và giới hạn
@@ -34,7 +36,7 @@ SHA-256 của `keywords_team_pilot_v0.json`: `58ce26dd8854721db915aa6a172dea5ffa
 
 `pilot_ka.csv` và `pilot_ku.csv` chứa **số đo thử** theo năm, thể thức và tổng; không phải bằng chứng rằng Data Security, Cryptography hay bất kỳ KA/KU nào tăng/giảm so với bài báo. Ví dụ Connection Security có ít từ đặc trưng trong từ điển v0 nên có nguy cơ bỏ sót lớn. Tổng % `mean_KA_share_among_matched_pct` là phân bố **trong 2.906 bài khớp**, không bao gồm 4.838 bài còn lại; tỷ lệ bài mang KA/KU trong CSV sử dụng mẫu số 7.744 bài. Hai loại mẫu số phải được ghi riêng.
 
-**Cần nhóm rà soát trước phiên bản v1:** (1) lấy mẫu phân tầng bài khớp và không khớp, ít nhất một người kiểm tra bằng chứng gán nhãn và một người phản biện; (2) rà 28 KU có 0 khớp và từ đa nghĩa trong KU lớn, xem có thiếu thuật ngữ hay KU thực sự ít xuất hiện; (3) thêm từ đồng nghĩa/biến thể dựa trên CSEC2017 và mẫu viết thực tế, kiểm tra khớp URL, mã nguồn và ngữ cảnh; (4) khóa danh sách v1, kiểm tra mẫu độc lập trước khi trình bày kết quả chủ đề. Không dùng số liệu v0 để so sánh tỷ trọng với bài báo năm 2020.
+**Cần nhóm rà soát trước phiên bản v3:** (1) lấy mẫu phân tầng bài khớp và không khớp, ít nhất một người kiểm tra bằng chứng gán nhãn và một người phản biện; (2) rà 28 KU có 0 khớp và từ đa nghĩa trong KU lớn, xem có thiếu thuật ngữ hay KU thực sự ít xuất hiện; (3) thêm từ đồng nghĩa/biến thể dựa trên CSEC2017 và mẫu viết thực tế, kiểm tra khớp URL, mã nguồn và ngữ cảnh; (4) khóa danh sách v1, kiểm tra mẫu độc lập trước khi trình bày kết quả chủ đề. Không dùng số liệu v0 để so sánh tỷ trọng với bài báo năm 2020.
 
 **Bộ tài liệu giao nhóm:** `python -B dataset_new/make_review_sample.py` tạo
 [`review_sample.md`](../kiem_dinh/review_sample.md) (liên kết tới 60 tệp đã làm sạch),
@@ -52,7 +54,7 @@ chẳng hạn `36827`, `38974`, `40699`. Về mặt kỹ thuật encoding không
 encryption; quy ước (2) **không được mô tả là định nghĩa mật mã nguyên bản của
 CSEC2017 hoặc bài báo**, và cần tách chú giải/báo cáo khi đối chiếu. Chỉ nhắc
 đến những kỹ thuật này trong đề bài, URL hoặc một bước phụ không đủ để gán nhãn.
-Các bảng CSV v0 **chưa áp dụng** quy ước mới: cần lập từ điển v1 riêng, kiểm tra
+Các bảng CSV v0 **chưa áp dụng** quy ước mới: cần lập từ điển v3 riêng, kiểm tra
 trên mẫu độc lập, rồi chạy lại trước khi công bố thống kê cập nhật.
 
 ### Quy tắc bổ sung: nhãn kỹ năng CTF `OSINT` (ngoài CSEC2017)
@@ -163,13 +165,11 @@ bỏ sót, 2 bài có KU v0 gán thêm không được nhóm chọn và 3 bài m
 nhãn OSINT riêng. **Các con số này chỉ mô tả ca đã trao đổi**, không phải
 precision/recall/tỷ lệ sai trên 7.744 bài; nhiều quyết định được thảo
 luận sau khi đã xem dự đoán v0. Muốn phân loại lại toàn bộ corpus cần
-phiên bản v1 riêng và một tập kiểm tra độc lập trước khi diễn giải.
+phiên bản v3 hiện hành và một tập kiểm tra độc lập trước khi diễn giải.
 
 **Đã tạo bảng toàn tập để xem xét (không phải kết luận):**
-`classified_all_v1_exploratory.csv` có 7.744 dòng từ
-`classify_all_v1_exploratory.py`. Các quy tắc mới dựa trên ca đã rà,
-giữ OSINT tách riêng và ghi đè đúng 17 bài đã trao đổi, còn nhãn của
-những bài khác là **tự động/thăm dò**. Báo cáo thống kê và giới hạn tại
-`classified_all_v1_exploratory.md`; 3.381 dòng hiện không có cả KU lẫn
-OSINT theo phép dò này. Đây là **độ phủ quy tắc**, không phải độ đúng;
-cần tập gán nhãn độc lập trước khi dùng bảng v1 làm kết quả đồ án.
+`classified_all_v3_exploratory.csv` có 7.744 dòng từ
+`classify_all_v3_exploratory.py`. Các quy tắc mới dựa trên ca đã rà,
+v3 gộp OSINT vào Human Security / Social Engineering và **không áp dụng 17 nhãn nhóm lịch sử v1**; toàn bộ nhãn là **tự động/thăm dò**. Báo cáo thống kê và giới hạn tại
+`classified_all_v3_exploratory.md`; 3.150 dòng hiện không có KU theo phép dò này. Đây là **độ phủ quy tắc**, không phải độ đúng;
+cần tập gán nhãn độc lập trước khi dùng bảng v3 làm kết quả đồ án.

@@ -8,10 +8,10 @@ Bài báo nền tảng: Švábenský, Čeleda, Vykopal và Brišáková, *Cybers
 
 ## Trạng thái hiện tại
 
-**Đây là kết quả thăm dò, chưa phải kết luận nghiên cứu đã kiểm định.** Nhóm đã có tập đầu vào, từ điển thử nghiệm và bảng phân loại **v1**; **chưa có** bộ nhãn tham chiếu độc lập đầy đủ nên **chưa công bố precision/recall/F1 chính thức** (chỉ có đối chiếu thăm dò 50 case tại mục G2), **chưa kết luận chủ đề tăng/giảm so với giai đoạn 2012–2020**.
+**Đây là kết quả thăm dò, chưa phải kết luận nghiên cứu đã kiểm định.** Nhóm đã có tập đầu vào, từ điển thử nghiệm và bảng phân loại **v3**; **chưa có** bộ nhãn tham chiếu độc lập đầy đủ nên **chưa công bố precision/recall/F1 chính thức** (chỉ có đối chiếu thăm dò 50 case tại mục G2), **chưa kết luận chủ đề tăng/giảm so với giai đoạn 2012–2020**.
 
 - **G1 — Chủ đề trong tập mới:** đã có bảng/biểu đồ thăm dò theo năm, chưa kiểm định nhãn và chưa so sánh hai giai đoạn.
-- **G2 — Độ đúng nhãn KA/KU:** phiếu rà mù 100 case (`dataset_new/audit/kiem_dinh/blind_validation_100.csv`, hướng dẫn `blind_validation_100_guide.md`) đã được người rà điền **50 case** (2021–2025). Đối chiếu thăm dò v1 trên 50 case: khớp đúng tập KU **16/50 (32,0%)**; trên 37 case tạm xếp `full_enough`: **13/37 (35,1%)**, micro P/R/F1 **0,533/0,390/0,451**. Đây chỉ là kết quả thăm dò nội bộ, chưa phải precision/recall chính thức; chi tiết `dataset_new/audit/kiem_dinh/validation_50_filled_summary.md`.
+- **G2 — Độ đúng nhãn KA/KU:** phiếu rà mù 100 case (`dataset_new/audit/kiem_dinh/blind_validation_100.csv`, hướng dẫn `blind_validation_100_guide.md`) đã được người rà điền **50 case** (2021–2025). Đối chiếu thăm dò v3 trên 50 case: khớp đúng tập KU **15/50 (30,0%)**; trên 37 case tạm xếp `full_enough`: **12/37 (32,4%)**, micro P/R/F1 **0,471/0,390/0,427**. Đây chỉ là kết quả thăm dò nội bộ, chưa phải precision/recall chính thức; chi tiết `dataset_new/audit/kiem_dinh/validation_50_filled_summary.md`.
 - **G3 — Jeopardy vs Attack-Defense:** chỉ có **34 Attack-Defense** trong 7.744 ứng viên, nên chỉ mô tả, không khẳng định khác biệt thống kê.
 - **G4 — Quan sát kỹ năng:** mới có quy ước phân biệt chủ đề với thao tác; chưa hoàn tất phiếu minh họa/rubric.
 
@@ -21,8 +21,8 @@ Bài báo nền tảng: Švábenský, Čeleda, Vykopal và Brišáková, *Cybers
 |---|---:|
 | URL write-up đã xử lý | **14.713** |
 | Tệp có văn bản tải về (`ok`) | **11.836** |
-| Tệp dẫn xuất sạch, chốt làm đầu vào v1 | **7.744** (7.710 Jeopardy / 34 Attack-Defense, 624 sự kiện) |
-| Bài có ≥1 KU gợi ý — v1 thăm dò | **4.254 / 7.744** (54,93%) |
+| Tệp dẫn xuất sạch, chốt làm đầu vào corpus v1 | **7.744** (7.710 Jeopardy / 34 Attack-Defense, 624 sự kiện) |
+| Bài có ≥1 KU gợi ý — v3 thăm dò | **4.594 / 7.744** (59,32%) |
 | Bài khớp ≥1 từ — v0 dò từ | **2.906 / 7.744** (37,53%) |
 
 **Theo năm sự kiện của 7.744 tệp ưu tiên:** 2021: 3.450 · 2022: 1.450 · 2023: 1.413 · 2024: 794 · 2025: 419 · 2026: 218 (2026 chưa trọn kỳ).
@@ -30,15 +30,15 @@ Bài báo nền tảng: Švábenský, Čeleda, Vykopal và Brišáková, *Cybers
 Ba điểm cần đọc đúng:
 
 1. `ok` **không** chứng minh bài có lời giải đầy đủ; 7.744 là **ứng viên ưu tiên**, chưa được người xác nhận toàn văn từng bài.
-2. Tỷ lệ **54,93% là độ phủ gợi ý**, không phải độ đúng; tăng so với v0 không chứng minh chính xác hơn.
+2. Tỷ lệ **59,32% là độ phủ gợi ý**, không phải độ đúng; tăng so với v0 không chứng minh chính xác hơn.
 3. Tỷ lệ của nhóm (**số bài mang nhãn / tổng bài**) **không cùng phép đo** với bài báo (**tỷ trọng lượt khớp từ khóa chuẩn hóa**), nên **không trừ hai bên để nói tăng/giảm**.
 
 ## Phương pháp tóm tắt
 
 - **Thu thập:** liệt kê URL write-up theo trang CTFtime, tải văn bản bằng BeautifulSoup, lấy năm/thể thức từ metadata sự kiện (ID không phải năm), lưu metadata + hash và **giữ nguyên bản tải về gốc**.
 - **Kiểm toán:** phát hiện và loại đoạn rác `ctftimecanary` **trong bản dẫn xuất**; chia nhóm theo độ dài, ưu tiên bản ≥200 ký tự sau khi làm sạch.
-- **Phân loại:** từ điển **254 từ/cụm từ** do nhóm xây dựng theo **8 KA/55 KU** cộng quy tắc ngữ cảnh trong Python; cho phép **đa KU**. `OSINT` là **kỹ năng CTF riêng**, không phải KU thứ 56.
-- **Vai trò AI:** chỉ hỗ trợ thảo luận một số ca; **17 ID nhóm đã trao đổi** được đánh dấu `group_reviewed_not_independent`, **không phải nhãn kiểm định độc lập**. Không dùng AI gán nhãn hàng loạt 7.744 bài.
+- **Phân loại:** từ điển **254 từ/cụm từ** do nhóm xây dựng theo **8 KA/55 KU** cộng quy tắc ngữ cảnh trong Python; cho phép **đa KU**. `OSINT` được gộp vào **Human Security / Social Engineering** từ v3, không phải KU thứ 56.
+- **Vai trò AI:** chỉ hỗ trợ thảo luận một số ca; **17 ID nhóm đã trao đổi** của v1 được đánh dấu `group_reviewed_not_independent` (không áp dụng trong v3; v3 tự động hoàn toàn), **không phải nhãn kiểm định độc lập**. Không dùng AI gán nhãn hàng loạt 7.744 bài.
 
 Chi tiết và ranh giới so sánh: [`dataset_new/audit/phuong_phap/`](dataset_new/audit/phuong_phap/), [`dataset_new/comparability_audit.md`](dataset_new/comparability_audit.md).
 
@@ -57,7 +57,7 @@ Chi tiết và ranh giới so sánh: [`dataset_new/audit/phuong_phap/`](dataset_
     └── audit/
         ├── du_lieu/           # manifest, chất lượng, 7.744 ID ưu tiên
         ├── phuong_phap/       # từ điển, quy ước nhãn, đối chiếu bài báo
-        ├── phan_loai/         # bảng v0 và v1 thăm dò
+        ├── phan_loai/         # bảng v0 và v3 thăm dò
         ├── kiem_dinh/         # bộ kiểm định 50 case, phiếu mẫu, mẫu 60 & 17 ca nhóm
         └── g1/                # bảng/biểu đồ G1 thăm dò theo năm
 ```
@@ -70,7 +70,7 @@ Từ gốc repo, có thể kiểm tra các **bảng kết quả đã công bố*
 
 ```sh
 python -B dataset_new/compare_reviewed_cases.py
-python -B dataset_new/summarize_classifications.py v1
+python -B dataset_new/summarize_classifications.py v3
 python -B dataset_new/build_g1_exploratory.py
 python -B dataset_new/test_download_full_text.py
 ```
@@ -101,8 +101,8 @@ Các script `classify_all_*`, `audit_corpus.py`, `prepare_priority_texts.py` **c
 1. ~~Khóa phiên bản đầu vào~~ — **đã có** `corpus_sha256_manifest_v1.csv`.
 2. ~~Thay 9 ID đã lộ nhãn trong mẫu 120~~ — **đã thay** bằng 9 ID cùng tầng, giữ 111 ID (phiếu v2; lưu lịch sử).
 3. ~~Rà 120/25 case~~ — **dùng phiếu mù 100 case** `blind_validation_100.csv` (16/12/2026), chọn ngẫu nhiên phân bổ theo năm, loại toàn bộ 239 ID đã dùng/thảo luận trước; đọc định nghĩa `dataset_new/KA_KU_DEFINITIONS.md` và `KA_KU_REVIEW_GUIDE.md`.
-4. **Tính đến 19/12/2026:** đã điền 50 case và có đối chiếu thăm dò v1 (`validation_50_filled_summary.md`). Nếu còn thời gian mới chuẩn hóa/bổ sung 50 case còn lại và `evidence`/`notes`; mọi diễn giải G1/G3/G4 vẫn phải ghi rõ giới hạn mẫu và chưa kết luận xu hướng 2012–2020 vs 2021–2026.
+4. **Tính đến 20/12/2026:** đã điền 50 case và có đối chiếu thăm dò v3 (`validation_50_filled_summary.md`); cần kiểm định độc lập v3 trên mẫu mù mới. Mọi diễn giải G1/G3/G4 vẫn phải ghi rõ giới hạn mẫu và chưa kết luận xu hướng 2012–2020 vs 2021–2026.
 
-Nếu thay tập 7.744 tệp sau ngày chốt, phải tạo **phiên bản corpus mới** và chạy lại các thống kê liên quan, không sửa âm thầm kết quả v1.
+Nếu thay tập 7.744 tệp sau ngày chốt, phải tạo **phiên bản corpus mới** và chạy lại các thống kê liên quan, không sửa âm thầm kết quả v3.
 
-Định hướng chi tiết sau bước kiểm định (quy trình khóa phiếu, đo đồng thuận, metric, phát triển v3, G1/G3/G4, phân công và rủi ro): [`dataset_new/ROADMAP_SAU_KIEM_DINH.md`](dataset_new/ROADMAP_SAU_KIEM_DINH.md).
+Định hướng chi tiết sau bước kiểm định (quy trình khóa phiếu, đo đồng thuận, metric, kiểm định độc lập v3, G1/G3/G4, phân công và rủi ro): [`dataset_new/ROADMAP_SAU_KIEM_DINH.md`](dataset_new/ROADMAP_SAU_KIEM_DINH.md).

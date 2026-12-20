@@ -17,7 +17,7 @@
 4. Điền các cột:
    - `text_quality`: `full_enough` / `summary_or_link` / `unreadable_or_blocked` / `unclear`;
    - `KA`, `KU`: tên theo CSEC2017, nhiều nhãn cách nhau `; `; một bài có thể đa KU;
-   - `CTF_skill`: `OSINT` nếu có bằng chứng, đây là kỹ năng riêng **ngoài 55 KU**;
+   - `CTF_skill`: `OSINT` nếu có bằng chứng. **Lưu ý từ 20/12/2026:** v3 đã gộp OSINT vào **Human Security / Social Engineering** (KU `Social Engineering`), không tạo KU thứ 56; các nhãn 50 case đã điền theo quy ước cũ được giữ nguyên để đối chiếu lịch sử.
    - `evidence`: giải thích ngắn bằng lời (không chép payload/lệnh);
    - `notes`: ghi rõ `no_supported_KU` khi đọc được lời giải nhưng không có KU phù hợp; ghi thiếu toàn văn/script-only/chất lượng nếu có.
 5. Không ép nhãn cho bài thiếu chứng cứ; bài không đủ dữ liệu khác với bài đủ nội dung nhưng không có KU.

@@ -28,7 +28,7 @@ def write_if_unchanged(path, contents):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("version", choices=("v1", "v2"))
+    parser.add_argument("version", choices=("v1", "v2", "v3"))
     args = parser.parse_args()
     prefix = f"classified_all_{args.version}_exploratory"
     source = AUDIT / "phan_loai" / (prefix + ".csv")
@@ -51,14 +51,20 @@ def main():
         kas = {ku_ka[ku] for ku in kus}
         if kas != labels(record["KA"]):
             raise ValueError("inconsistent KA/KU in " + record["id"])
-        skill = labels(record["CTF_skill"])
-        if skill - {"OSINT"}:
-            raise ValueError("unknown skill in " + record["id"])
+        if "osint_signal" in record:
+            if record["osint_signal"] not in {"0", "1"}:
+                raise ValueError("bad osint_signal in " + record["id"])
+            osint_flag = record["osint_signal"] == "1"
+        else:
+            skill = labels(record["CTF_skill"])
+            if skill - {"OSINT"}:
+                raise ValueError("unknown skill in " + record["id"])
+            osint_flag = "OSINT" in skill
         for group in ("overall", record["year"]):
             total = groups[group]
             total["n"] += 1
             total["labelled"] += bool(kus)
-            total["osint"] += "OSINT" in skill
+            total["osint"] += osint_flag
             for ku in kus:
                 total["doc_ku"][ku] += 1
                 total["share_ku"][ku] += 1 / len(kus)
@@ -83,7 +89,7 @@ def main():
                         100 * share[name] / max(1, stat["labelled"]), 3),
                 })
     stream = io.StringIO(newline="")
-    writer = csv.DictWriter(stream, fieldnames=list(records[0]))
+    writer = csv.DictWriter(stream, fieldnames=list(records[0]), lineterminator="\n")
     writer.writeheader()
     writer.writerows(records)
     write_if_unchanged(output, stream.getvalue())
