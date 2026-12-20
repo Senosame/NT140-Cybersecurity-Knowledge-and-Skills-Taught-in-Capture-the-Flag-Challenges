@@ -9,7 +9,7 @@
 **Trạng thái:** Đã có báo cáo tái hiện 2012–2020 kèm log đầu ra; corpus 2021–2026 đã khóa SHA-256; bộ phân loại v3 là kết quả **thăm dò**; đã có **đối chiếu thăm dò 50 case** với nhãn người rà; chưa có kiểm định chính thức và chưa kết luận xu hướng trước–sau 2020.<br>
 **Tài liệu chi tiết về tái hiện:** [`BAO_CAO_TAI_HIEN_2012_2020.md`](BAO_CAO_TAI_HIEN_2012_2020.md) — log gốc tại [`dataset_new/audit/tai_hien/analysis_output_64bit.txt`](dataset_new/audit/tai_hien/analysis_output_64bit.txt) (SHA-256 `c05f07b313cf63978ed5336a9eec7d1d2c07be48c151963465183142247a66d2`).
 
-> **Tóm tắt điều hành:** Đồ án xây dựng quy trình có thể kiểm toán để thu thập, làm sạch và phân loại write-up CTF 2021–2026 theo **8 KA/55 KU CSEC2017**, đồng thời tái hiện bài báo 2012–2020 để có mốc đối chiếu. Trên **7.744 tệp dẫn xuất** (14.713 URL ban đầu), bộ phân loại v3 gợi ý ít nhất một KU cho **4.594 bài (59,32%)** — đây là **độ phủ gợi ý, không phải độ đúng**. Đối chiếu thăm dò trên **50 case** cho thấy v3 khớp đúng tập KU ở **15/50 case (30,0%)**; trên 37 case tạm xếp `full_enough` là **12/37 (32,4%)**. Phần tái hiện 2012–2020 chạy trên **14.383 write-up** với **1.162 từ khóa** (số công bố của bài báo là 15.963 write-up và 1.623 từ khóa), cho kết quả định tính tương đồng ở RQ1/RQ3 nhưng khác ở nhiều tỷ lệ và ở kiểm định RQ2 (p = 0,0534 so với 0,02 của bài báo). Các kết quả tái hiện **không được trộn** với dataset 2021–2026 và **không dùng để kết luận xu hướng chủ đề sau 2020**.
+> **Tóm tắt điều hành:** Đồ án xây dựng quy trình có thể kiểm toán để thu thập, làm sạch và phân loại write-up CTF 2021–2026 theo **8 KA/55 KU CSEC2017**, đồng thời tái hiện bài báo 2012–2020 để có mốc đối chiếu. Trên **7.744 tệp dẫn xuất** (14.713 URL ban đầu), bộ phân loại v3 gợi ý ít nhất một KU cho **4.594 bài (59,32%)** — đây là **độ phủ gợi ý, không phải độ đúng**. Đối chiếu thăm dò trên **50 case** cho thấy v3 khớp đúng tập KU ở **15/50 case (30,0%)**; trên 37 case tạm xếp `full_enough` là **12/37 (32,4%)**. Phần tái hiện 2012–2020 chạy trên **14.383 write-up** với **1.162 từ khóa** (số công bố của bài báo là 15.963 write-up và 1.623 từ khóa), cho kết quả định tính tương đồng ở RQ1/RQ3 nhưng khác ở nhiều tỷ lệ và ở kiểm định RQ2 (p = 0,0534 so với 0,02 của bài báo). Các kết quả tái hiện **không được trộn** với dataset 2021–2026 và **không dùng để kết luận xu hướng chủ đề sau 2020**. Ngoài ra, đối chiếu thăm dò có hỗ trợ AI trên **100 case mới** (assisted review) cho **27/100 case khớp đúng tập KU** (21/83 `full_enough`); đây là kết quả thăm dò có hỗ trợ AI, **không phải kiểm định độc lập**.
 
 **Ba câu chốt bắt buộc khi trình bày:**
 
@@ -47,7 +47,7 @@ Bài báo nền tảng khảo sát **15.963 write-up** trên CTFtime giai đoạ
 | Mã | Câu hỏi | Trạng thái hiện tại |
 |---|---|---|
 | **G1** | Phân bố KA/KU trong write-up 2021–2026 và thay đổi so với 2012–2020? | Có bảng/biểu đồ v3 **thăm dò**; chưa kiểm định nhãn; **chưa kết luận tăng/giảm hai giai đoạn** |
-| **G2** | Nhãn KA/KU của bộ phân loại có đúng không; sai kiểu gì? | Đã có **đối chiếu thăm dò 50 case chẩn đoán cũ**; đã tạo **phiếu mù mới 50 case** (chưa điền). Nếu dùng LLM hỗ trợ gán nhãn thì chỉ gọi là **assisted review/thăm dò có hỗ trợ AI**, không phải hold-out độc lập; chưa đủ kiểm định chính thức |
+| **G2** | Nhãn KA/KU của bộ phân loại có đúng không; sai kiểu gì? | Đã có **đối chiếu thăm dò 50 case chẩn đoán cũ** và **đối chiếu thăm dò có hỗ trợ AI trên 100 case mới (assisted review)**: 27/100 case khớp đúng tập KU, 21/83 `full_enough`. Không gọi là kiểm định độc lập; phiếu mù 50 case vẫn để trống cho kiểm định độc lập sau; chưa đủ kiểm định chính thức |
 | **G3** | Jeopardy và Attack–Defense khác nhau thế nào? | Tập 7.744 chỉ có **34 Attack–Defense**; chỉ mô tả, không khẳng định thống kê |
 | **G4** | Có thể quan sát kỹ năng/thao tác nào từ write-up? | Có quy ước phân biệt kiến thức/kỹ năng; **chưa hoàn tất 2–3 phiếu minh họa** |
 
@@ -252,7 +252,7 @@ Nếu dùng LLM gợi ý nhãn cho 50 case mới, gọi kết quả là **“đ�
 
 ---
 
-## 5. Giai đoạn 3 — Kiểm định mù và đối chiếu thăm dò 50 case (G2)
+## 5. Giai đoạn 3 — Kiểm định mù và đối chiếu thăm dò (G2)
 
 ### 5.1. Thiết kế mẫu kiểm định 100 case
 
@@ -318,6 +318,21 @@ Nếu dùng LLM gợi ý nhãn cho 50 case mới, gọi kết quả là **“đ�
 - **Nếu dùng LLM gợi ý nhãn (assisted review):** người rà vẫn quyết định cuối; LLM chỉ gợi ý `KA/KU/osint_signal` từ văn bản + rubric, không xem trước kết quả v3; mọi case có gợi ý phải ghi `assisted_review_<ngày>` vào `notes`; nên tách bản `_assisted` riêng. Nếu cả 50 case đều được gợi ý trước khi khóa thì **không còn hold-out độc lập** và kết quả chỉ được gọi là **“đối chiếu thăm dò có hỗ trợ AI”**. Nếu chỉ một phần được hỗ trợ, báo cáo tách riêng phần không hỗ trợ và phần có hỗ trợ.
 - **Hệ quả cho báo cáo:** dù có assisted review, v3 vẫn chưa được kiểm định độc lập chính thức; không gọi 59,32% là độ đúng, không gọi các chỉ số trên 50 case là precision/recall/F1 chính thức, không suy rộng cho 7.744 bài và không kết luận xu hướng 2012–2020 vs 2021–2026.
 
+### 5.7. Kết quả G2 — 100 case mới theo assisted review (20/12/2026)
+
+- **Mẫu:** 100 ID mới, rút ngẫu nhiên không lặp bằng seed `14020261221` từ **7.370 ID đủ điều kiện** trong corpus 7.744 (loại 374 ID trong corpus: 339 ID lịch sử và 50 ID của phiếu mù 50 case đang để trống); phân bổ năm **45/19/18/10/5/3**; cả 100 là Jeopardy. Phiếu mù 50 case (`blind_validation_v3_holdout_50.csv`) vẫn **để trống, chưa dùng LLM**, dành cho kiểm định độc lập sau.
+- **Cách làm:** LLM đọc văn bản + rubric và gợi ý `text_quality`, `KA`, `KU`, `osint_signal`, `notes`, `evidence`; người rà đã kiểm tra và chốt nhãn; mọi case gắn `assisted_review_2026-12-20`. Đây là **đối chiếu thăm dò có hỗ trợ AI (assisted review)**, không phải kiểm định độc lập trên mẫu mù.
+- **Khóa phiếu:** [`dataset_new/audit/kiem_dinh/g2_assisted_100_locked.csv`](dataset_new/audit/kiem_dinh/g2_assisted_100_locked.csv), SHA-256 `bca873e874063819c71dbfe175b2e656ef6be8ed26302f96fb0c551a7ae14f0d`; bảng từng case [`g2_assisted_100_comparison.csv`](dataset_new/audit/kiem_dinh/g2_assisted_100_comparison.csv); tóm tắt [`g2_assisted_100_summary.md`](dataset_new/audit/kiem_dinh/g2_assisted_100_summary.md).
+
+| Tập so sánh | n | Khớp đúng tập KU | Khớp đúng tập KA | TP / FP / FN | Micro P | Micro R | Micro F1 | OSINT signal đồng thuận |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Tất cả 100 case mới** | 100 | **27 (27,0%)** | 38 (38,0%) | **55 / 39 / 82** | **0,585** | **0,401** | **0,476** | 93/100 |
+| **Chỉ 83 case `full_enough`** | 83 | **21 (25,3%)** | 31 (37,3%) | **54 / 32 / 75** | **0,628** | **0,419** | **0,502** | 76/83 |
+
+- Người rà chốt có ≥1 KU: **88/100**; v3 gợi ý ≥1 KU: **60/100**. Chất lượng văn bản: **83 `full_enough`**, **8 `summary_or_link`**, **7 `unclear`**, **2 `unreadable_or_blocked`**.
+- **Lỗi nổi bật:** v3 bỏ sót `Implementation` (FN 36), `System Access` (11), `Cryptanalysis` (9), `Social Engineering` (6), `Digital Forensics` (5), `Data Integrity and Authentication` (3), `System Control` (3), `Component Reverse Engineering` (2), `Cryptography` (2); v3 gán thừa `Cryptography` (FP 10), `Data Integrity and Authentication` (7), `Network Services` (5), `Component Reverse Engineering` (3), `Analysis and Testing` (3), `Network Defense` (3), `Personal Data Privacy and Security` (2).
+- **Giới hạn:** n=100 chỉ là mẫu thăm dò (sai số worst-case 95% khoảng ±10 điểm % cho một tỷ lệ chung), không đủ P/R/F1 tin cậy theo từng KU, không kết luận theo năm (2025–2026 chỉ 5/3 case); nhãn cuối có thể chịu ảnh hưởng của gợi ý LLM; **không** so trực tiếp với 50 case chẩn đoán cũ để nói v3 tăng/giảm độ chính xác; **không** gọi là precision/recall/F1 chính thức, không suy rộng cho 7.744 bài, không kết luận xu hướng 2012–2020 vs 2021–2026.
+
 ---
 
 ## 6. Những gì đã làm được và các phần còn thiếu
@@ -327,7 +342,7 @@ Nếu dùng LLM gợi ý nhãn cho 50 case mới, gọi kết quả là **“đ�
 - Chuyển từ danh sách URL sang **corpus phân tích có kiểm toán**: 7.744 tệp dẫn xuất, giữ nguyên bản gốc, manifest SHA-256 từng tệp, ghi nhận 141 tệp trùng nội dung; không đưa toàn văn lên GitHub.
 - Có **kết quả tái hiện 2012–2020** từ log `analysis_output_64bit.txt` và báo cáo chi tiết `BAO_CAO_TAI_HIEN_2012_2020.md`: 14.383 bài, 1.162 từ khóa, đầy đủ RQ1–RQ3 và so sánh với bài báo.
 - Có định nghĩa và hướng dẫn **8 KA/55 KU**, bộ phân loại **v0/v3** giải thích được, đa KU, OSINT→Human Security/Social Engineering, có bảng từng ID và dấu vết quy tắc.
-- Có **thiết kế kiểm định mù 100 case** (seed, 7.520 ID đủ điều kiện, phân bổ năm), **đối chiếu thăm dò 50 case chẩn đoán cũ** với bảng TP/FP/FN, và **phiếu mù mới 50 case** (seed `14020261220`, 7.420 ID đủ điều kiện, phân bổ 22/9/9/5/3/2) kèm hướng dẫn/quy ước `assisted_review`.
+- Có **thiết kế kiểm định mù 100 case** (seed, 7.520 ID đủ điều kiện, phân bổ năm), **đối chiếu thăm dò 50 case chẩn đoán cũ** với bảng TP/FP/FN, **phiếu mù mới 50 case** (seed `14020261220`, 7.420 ID đủ điều kiện, phân bổ 22/9/9/5/3/2, hiện để trống), và **đối chiếu thăm dò có hỗ trợ AI trên 100 case mới** (assisted review, seed `14020261221`, khóa SHA-256) với bảng TP/FP/FN và tóm tắt lỗi.
 - Có báo cáo, bảng/biểu đồ G1 thăm dò, tài liệu demo, README, sơ đồ luồng và tài liệu giới hạn; đã tách lịch sử các mẫu thử cũ khỏi repo.
 
 ### 6.2. Còn thiếu — phân loại theo mức ưu tiên
@@ -348,7 +363,7 @@ Nếu dùng LLM gợi ý nhãn cho 50 case mới, gọi kết quả là **“đ�
 |---|---|---|
 | **G4 — quan sát kỹ năng/thao tác** | **Chưa có** 2–3 phiếu kỹ năng minh họa (đề + lời giải + thao tác + tiêu chí) | Nêu rõ G4 là hướng phát triển; không tuyên bố đã đo được kỹ năng từ write-up |
 | **G3 — so sánh Jeopardy/Attack–Defense** | Tập 7.744 chỉ có **34 Attack–Defense**; chưa có phân tích riêng/kiểm định | Chỉ trình bày mô tả và giới hạn; không khẳng định khác biệt thống kê giữa hai thể thức ở tập mới |
-| **Kiểm định độc lập cho v3** | v3 đã thay thế v1; đã tạo **phiếu mù mới 50 case** nhưng **chưa điền**; v2 và v1 cũ đã lưu trữ ngoài repo | Nếu người rà độc lập điền đủ 50 case và khóa phiếu: báo cáo “kiểm định độc lập bước đầu, thăm dò n=50”. Nếu có LLM gợi ý nhãn: ghi `assisted_review_<ngày>`, gọi là “đối chiếu thăm dò có hỗ trợ AI”, không phải hold-out độc lập; không đưa ra kết luận phân bố chính thức |
+| **Kiểm định độc lập cho v3** | Đã có **assisted review trên 100 case mới** (27/100 khớp tập KU; khóa SHA-256) — **không phải hold-out độc lập**; **phiếu mù 50 case vẫn để trống**, chưa dùng LLM; v2 và v1 cũ đã lưu trữ ngoài repo | Nếu người rà độc lập điền đủ 50 case và khóa phiếu: báo cáo “kiểm định độc lập bước đầu, thăm dò n=50”. Nếu có LLM gợi ý nhãn: ghi `assisted_review_<ngày>`, gọi là “đối chiếu thăm dò có hỗ trợ AI”, không phải hold-out độc lập; không đưa ra kết luận phân bố chính thức |
 | **Giới hạn của bộ 50 case** | 50 case, không cân năm (2026: 0), một người rà, nhãn chưa chuẩn hóa hoàn toàn, `text_quality` tự do, chưa có `evidence`/`notes`, chưa đo đồng thuận giữa 2 người | Luôn gọi là **đối chiếu thăm dò**; nêu rõ khi Q&A; không suy rộng cho 7.744 bài; theo quyết định nhóm không đặt nhiệm vụ bổ sung `evidence`/`notes` |
 | **Kết luận xu hướng trước–sau 2020** | Không thể thực hiện đầy đủ vì thiếu toàn văn tập cũ và bộ 1.623 từ khóa gốc; tái hiện dùng 14.383 bài/1.162 từ | Không kết luận tăng/giảm; chỉ đặt hai bảng mô tả cạnh nhau kèm giới hạn khác phép đo |
 | **Dữ liệu 2026 và 141 tệp trùng** | 2026 chưa trọn kỳ (218 bài ưu tiên); 141 tệp trùng nội dung vẫn được tính trong thống kê v3 | Ghi nhận là hạn chế của corpus; không suy rộng; nếu có dịp làm corpus phiên bản mới phải tách phiên bản và không trộn với corpus v1 |
@@ -412,7 +427,8 @@ Nếu dùng LLM gợi ý nhãn cho 50 case mới, gọi kết quả là **“đ�
 - [ ] **Dataset 2021–2026:** 14.713 → 11.836 → 7.744; 7.710 Jeopardy / 34 Attack–Defense; 624 sự kiện; 7.603 hash khác nhau → 141 tệp trùng; 2026: 218 bài ưu tiên (chưa trọn kỳ).
 - [ ] **v0/v3:** v0 2.906/7.744 (37,53%); v3 4.594/7.744 (59,32%); 3.150 bài chưa có KU; tín hiệu OSINT 166 bài đã gộp vào Human Security / Social Engineering.
 - [ ] **Kiểm định mù:** seed `14020261217`; 7.520 ID đủ điều kiện sau loại 239 ID; phân bổ 45/19/18/10/5/3; đã điền 50 case (23/9/12/2/4/0); 37 `full_enough`, 10 `summary_or_link`, 3 `script/unclear`.
-- [ ] **50 case:** 15/50 khớp tập KU (30,0%); TP/FP/FN 18/23/34; P/R/F1 0,439/0,346/0,387; 37 `full_enough`: 12/37 (32,4%), 16/18/25, 0,471/0,390/0,427; KA 22/50 (19/37); OSINT signal đồng thuận 44/50 (v3 đã gộp OSINT vào Social Engineering); người rà có KU 41/50, v3 có KU 29/50.
+- [ ] **50 case chẩn đoán cũ:** 15/50 khớp tập KU (30,0%); TP/FP/FN 18/23/34; P/R/F1 0,439/0,346/0,387; 37 `full_enough`: 12/37 (32,4%), 16/18/25, 0,471/0,390/0,427; KA 22/50 (19/37); OSINT signal đồng thuận 44/50 (v3 đã gộp OSINT vào Social Engineering); người rà có KU 41/50, v3 có KU 29/50.
+- [ ] **100 case mới — assisted review:** 27/100 khớp tập KU (27,0%); TP/FP/FN 55/39/82; P/R/F1 0,585/0,401/0,476; 83 `full_enough`: 21/83 (25,3%), 54/32/75, 0,628/0,419/0,502; KA 38/100 (31/83); OSINT đồng thuận 93/100; người rà chốt có KU 88/100, v3 có KU 60/100; khóa SHA-256 `bca873e8...14f0d`. **Không gọi đây là kiểm định độc lập.**
 - [ ] **Ghi rõ giới hạn:** 50 case không cân năm (2026: 0), một người rà, chưa chuẩn hóa `text_quality` về 4 mã, chưa điền `evidence`/`notes`; không gọi là precision/recall chính thức.
 - [ ] **Không đưa lên slide các câu:** “v3 chính xác 30%”, “59,32% là độ đúng”, “đã kiểm định chính thức”, “AI phân loại đúng 7.744 bài”, “tái hiện khớp hoàn toàn bài báo”, “KA/KU tăng/giảm so với 2020”.
 - [ ] **Không trộn số liệu** tái hiện 2012–2020 với dataset 2021–2026; không ghép hai giai đoạn thành biểu đồ xu hướng.
@@ -430,6 +446,7 @@ Nếu dùng LLM gợi ý nhãn cho 50 case mới, gọi kết quả là **“đ�
 - **Dataset 2021–2026 & kiểm toán:** [`dataset_new/audit/du_lieu/quality_report.md`](dataset_new/audit/du_lieu/quality_report.md), `corpus_sha256_manifest_v1.csv`, `dataset_new/README.md`.
 - **Định nghĩa & hướng dẫn gán nhãn:** [`dataset_new/KA_KU_DEFINITIONS.md`](dataset_new/KA_KU_DEFINITIONS.md), [`dataset_new/KA_KU_REVIEW_GUIDE.md`](dataset_new/KA_KU_REVIEW_GUIDE.md).
 - **Phân loại & G1:** [`dataset_new/audit/phan_loai/classified_all_v3_exploratory.md`](dataset_new/audit/phan_loai/classified_all_v3_exploratory.md), `v3_percentages.csv`; [`dataset_new/audit/g1/g1_exploratory_v3.md`](dataset_new/audit/g1/g1_exploratory_v3.md), `g1_exploratory_v3.svg`.
-- **Kiểm định 50 case:** [`dataset_new/audit/kiem_dinh/validation_50_filled_summary.md`](dataset_new/audit/kiem_dinh/validation_50_filled_summary.md), `validation_50_filled_comparison.csv`, `blind_validation_100.csv`, `blind_validation_100_guide.md`.
+- **Kiểm định 50 case chẩn đoán cũ:** [`dataset_new/audit/kiem_dinh/validation_50_filled_summary.md`](dataset_new/audit/kiem_dinh/validation_50_filled_summary.md), `validation_50_filled_comparison.csv`, `blind_validation_100.csv`, `blind_validation_100_guide.md`.
+- **G2 — 100 case mới (assisted review):** [`dataset_new/audit/kiem_dinh/g2_assisted_100_summary.md`](dataset_new/audit/kiem_dinh/g2_assisted_100_summary.md), `g2_assisted_100_locked.csv`, `g2_assisted_100_comparison.csv`, `g2_assisted_100_lock.txt`; phiếu mù 50 case để trống: `blind_validation_v3_holdout_50.csv`, `blind_validation_v3_holdout_50_guide.md`.
 - **Luồng, kế hoạch, demo:** [`dataset_new/FLOW_DO_AN.md`](dataset_new/FLOW_DO_AN.md), [`dataset_new/KE_HOACH_DU_AN.md`](dataset_new/KE_HOACH_DU_AN.md), [`dataset_new/HUONG_DAN_DEMO.md`](dataset_new/HUONG_DAN_DEMO.md).
 - **Tài liệu tổng hợp liên quan (đã đồng bộ trạng thái tái hiện và v3):** [`BAO_CAO_DU_AN.md`](BAO_CAO_DU_AN.md), [`NT140.md`](NT140.md), [`README.md`](README.md), [`PROJECT_FILES.md`](PROJECT_FILES.md).
