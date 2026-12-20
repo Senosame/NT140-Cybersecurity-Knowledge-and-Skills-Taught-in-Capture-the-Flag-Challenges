@@ -1,4 +1,4 @@
-# Phiếu rà mù 50 case mới cho kiểm định độc lập v3 (20/12/2026)
+# Phiếu rà mù 50 case mới cho kiểm định chính thức v3 (20/12/2026)
 
 **Mục đích:** tạo một mẫu giữ riêng (hold-out) mới để kiểm định v3 sau khi v3 đã được chốt thay v1. Mẫu này **không được dùng để phát triển/tinh chỉnh quy tắc v3**. Kết quả trên 50 case này chỉ là ước lượng thăm dò ban đầu, không phải precision/recall/F1 chính thức.
 
@@ -28,13 +28,13 @@
 
 ## 2b. Nếu dùng LLM hỗ trợ gán nhãn (assisted review)
 
-- **Được phép nhưng không còn là hold-out độc lập.** Người rà vẫn là người đọc bài và quyết định nhãn cuối; LLM chỉ gợi ý `KA`, `KU`, `osint_signal` dựa trên văn bản + bảng KA/KU/rubric.
+- **Được phép nhưng không còn là tập kiểm định chính thức.** Người rà vẫn là người đọc bài và quyết định nhãn cuối; LLM chỉ gợi ý `KA`, `KU`, `osint_signal` dựa trên văn bản + bảng KA/KU/rubric.
 - **Không đưa kết quả v3 của 50 case này cho LLM** (và không đưa nhãn người rà) trước khi khóa, để tránh neo nhãn.
 - **Ghi dấu từng case:** mọi case có LLM gợi ý trước khi khóa phải ghi `assisted_review_<ngày>` vào `notes`. Nên sao phiếu gốc thành một bản riêng (ví dụ `..._assisted.csv`) để không trộn với phiếu mù độc lập.
 - **Cách báo cáo:**
-  - Nếu **cả 50 case** đều được LLM gợi ý trước khi khóa → gọi là **“đối chiếu thăm dò có hỗ trợ AI (assisted review)”**, không gọi “kiểm định độc lập trên mẫu mù”.
+  - Nếu **cả 50 case** đều được LLM gợi ý trước khi khóa → gọi là **“đối chiếu thăm dò có hỗ trợ AI (assisted review)”**, không gọi “kiểm định chính thức trên mẫu mù”.
   - Nếu chỉ **một phần** được hỗ trợ → báo cáo tách riêng: phần không có `assisted_review` và phần có `assisted_review`.
-- **Không** dùng kết quả assisted review để tinh chỉnh v3 rồi vẫn gọi là hold-out; muốn có kiểm định độc lập thật cần một mẫu mù mới với ID chưa từng xem.
+- **Không** dùng kết quả assisted review để tinh chỉnh v3 rồi vẫn gọi là hold-out; muốn có kiểm định chính thức thật cần một mẫu mù mới với ID chưa từng xem.
 
 ## 3. Khóa phiếu và báo cáo
 

@@ -1,6 +1,6 @@
 # Phiếu rà mù 100 case (16/12/2026)
 
-**Phiếu chẩn đoán 100 case (16/12/2026):** [`blind_validation_100.csv`](blind_validation_100.csv) — đã điền 50 case và dùng làm chẩn đoán nội bộ v3, không phải hold-out độc lập. Các phiếu 120 v2 và 25 case trước đây đã được **lưu trữ ngoài repo** (không điền tiếp). Danh sách 239 ID bị loại được lưu ở [`blind_validation_100_excluded_ids.csv`](blind_validation_100_excluded_ids.csv). **Mẫu mù mới cho v3 (20/12/2026):** xem [`blind_validation_v3_holdout_50_guide.md`](blind_validation_v3_holdout_50_guide.md) và [`blind_validation_v3_holdout_50.csv`](blind_validation_v3_holdout_50.csv) (50 case, chưa điền); nếu dùng LLM hỗ trợ nhãn thì gọi là assisted review, ghi `assisted_review_<ngày>`.
+**Phiếu chẩn đoán 100 case (16/12/2026):** [`blind_validation_100.csv`](blind_validation_100.csv) — đã điền 50 case và dùng làm chẩn đoán nội bộ v3, không phải tập kiểm định chính thức. Các phiếu 120 v2 và 25 case trước đây đã được **lưu trữ ngoài repo** (không điền tiếp). Danh sách 239 ID bị loại được lưu ở [`blind_validation_100_excluded_ids.csv`](blind_validation_100_excluded_ids.csv). **Mẫu mù mới cho v3 (20/12/2026):** xem [`blind_validation_v3_holdout_50_guide.md`](blind_validation_v3_holdout_50_guide.md) và [`blind_validation_v3_holdout_50.csv`](blind_validation_v3_holdout_50.csv) (50 case, chưa điền); nếu dùng LLM hỗ trợ nhãn thì gọi là assisted review, ghi `assisted_review_<ngày>`.
 
 ## Thiết kế mẫu
 

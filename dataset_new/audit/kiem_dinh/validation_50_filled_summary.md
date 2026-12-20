@@ -8,7 +8,7 @@
 - **Nguồn nhãn:** 50 nhãn KA/KU/OSINT do người rà tự điền trong `blind_validation_100.csv`; file đối chiếu chuẩn hóa cách viết (hoa/thường, dấu `/`, `;`, vài lỗi gõ) **không sửa nhãn gốc**.
 - **Lưu ý quy ước OSINT:** nhãn người rà được điền theo quy ước cũ (OSINT ở cột `CTF_skill` riêng, không tự động thành KU). V3 đã **gộp OSINT vào Human Security / Social Engineering** theo quyết định chốt ngày 20/12/2026; vì vậy khi so sánh KU, case người rà ghi OSINT nhưng không ghi KU có thể bị tính là FP `Social Engineering` nếu v3 bật tín hiệu OSINT. Cột `v3_OSINT_signal` vẫn lưu tín hiệu OSINT để truy vết; đồng thuận tín hiệu OSINT là 44/50 (người rà 7 case, v3 1 case).
 - `text_quality` trong phiếu là văn bản tự do chưa chuẩn hóa. Khi tổng hợp tạm chia: **37 case `full_enough`** (có chữ "enough"), **10 `summary_or_link`** (summary/link/thiếu), **3 `unclear_or_script`** (chỉ script); tất cả 50 **chưa điền `evidence` và `notes`**.
-- Không có nhãn tham chiếu vàng cho từng KU; các chỉ số dưới đây là **đồng thuận giữa v3 và nhãn người rà** dưới điều kiện đã nêu, không phải precision/recall chuẩn thống kê. V3 được phát triển sau khi nhóm đã xem các nhóm lỗi của v1 trên cùng 50 case, nên đây **không phải tập hold-out độc lập**; muốn kiểm chứng v3 cần một mẫu mù mới.
+- Không có nhãn tham chiếu vàng cho từng KU; các chỉ số dưới đây là **đồng thuận giữa v3 và nhãn người rà** dưới điều kiện đã nêu, không phải precision/recall chuẩn thống kê. V3 được phát triển sau khi nhóm đã xem các nhóm lỗi của v1 trên cùng 50 case, nên đây **không phải tập tập kiểm định chính thức**; muốn kiểm chứng v3 cần một mẫu mù mới.
 
 ## 2. Kết quả đối chiếu v3
 
@@ -51,4 +51,4 @@
 - Bảng đối chiếu từng case: `dataset_new/audit/kiem_dinh/validation_50_filled_comparison.csv` (gồm nhãn người rà, v3, FP/FN, `v3_OSINT_signal`).
 - Nhãn v3 toàn tập: `dataset_new/audit/phan_loai/classified_all_v3_exploratory.csv`.
 - Bản v1 cũ (phân loại, bảng đối chiếu 50 case cũ) đã được lưu trữ ngoài repo, không dùng trong kết luận hiện hành.
-- Nếu dùng trong báo cáo/slide: ghi rõ **50 case, 37 case tạm xếp `full_enough`, không đại diện tỷ lệ năm, chưa có `evidence`/`notes`, v3 chưa được kiểm định độc lập** → chỉ gọi là **đối chiếu thăm dò**.
+- Nếu dùng trong báo cáo/slide: ghi rõ **50 case, 37 case tạm xếp `full_enough`, không đại diện tỷ lệ năm, chưa có `evidence`/`notes`, v3 chưa được kiểm định chính thức** → chỉ gọi là **đối chiếu thăm dò**.

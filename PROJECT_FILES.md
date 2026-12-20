@@ -42,7 +42,7 @@ Các tệp `ProjectNT140_draft.md`, `slide_progress_notes.md`, `project_file_aud
 | `KE_HOACH_DU_AN.md` | Kế hoạch dự án 3 giai đoạn: tái hiện bài báo → nâng cấp dataset/bộ quét/phương pháp → so sánh, phân tích; mốc, vai trò, rủi ro và checklist hoàn thành. |
 | `HUONG_DAN_DEMO.md` | Kịch bản demo 6 phút: mở đầu, phễu dữ liệu, phương pháp, G1, kiểm định mù 100 case, lệnh tái chạy, câu hỏi phản biện và giới hạn an toàn. |
 | `KA_KU_DEFINITIONS.md` | Định nghĩa tham khảo tiếng Việt cho 8 KA/55 KU theo CSEC2017, có ghi nguồn và phân biệt phần dịch mô tả KU với phần tổng hợp từ topic. |
-| `ROADMAP_SAU_KIEM_DINH.md` | Định hướng lịch sử sau kiểm định v1 (cập nhật chú thích v3 thay v1): quy trình khóa phiếu, đồng thuận, metric, kiểm định độc lập v3, G1–G4, phân công và rủi ro. |
+| `ROADMAP_SAU_KIEM_DINH.md` | Định hướng lịch sử sau kiểm định v1 (cập nhật chú thích v3 thay v1): quy trình khóa phiếu, đồng thuận, metric, kiểm định chính thức v3, G1–G4, phân công và rủi ro. |
 | `KA_KU_REVIEW_GUIDE.md` | Hướng dẫn nhận diện và ranh giới gán nhãn KU theo quy ước CTF của nhóm. |
 | `writeups/<ID>/<ID>.txt` | **14.713 tệp URL-only**, đã được Git theo dõi; ID write-up không phải năm diễn ra CTF. Không nhầm với toàn văn. |
 | `downloaded/metadata/<ID>.json` | Metadata/trạng thái tải từng ID (năm sự kiện, thể thức, nguồn, hash); **chỉ nằm cục bộ, không được Git theo dõi**. |

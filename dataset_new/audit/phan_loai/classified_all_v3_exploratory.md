@@ -1,6 +1,6 @@
 # Phân loại v3 thăm dò trên tập new (7,744 bài)
 
-**Kết quả thăm dò CHƯA KIỂM ĐỊNH ĐỘC LẬP — v3 thay thế v1 làm phiên bản hiện hành, nhưng không phải kết quả chính thức/ground truth và không dùng để kết luận xu hướng.**
+**Kết quả thăm dò CHƯA KIỂM ĐỊNH CHÍNH THỨC — v3 thay thế v1 làm phiên bản hiện hành, nhưng không phải kết quả chính thức/ground truth và không dùng để kết luận xu hướng.**
 
 - Phiên bản: `team_rules_v3_exploratory_2026-12-20`
 - Từ điển nền: `keywords_team_pilot_v0.json` (SHA-256 `58ce26dd8854721db915aa6a172dea5ffa9938b4ab2a50a54b9962df8b8ebe43`) + `V3_EXTRA_TERMS`
@@ -85,4 +85,4 @@
 - Bỏ `static_binary_inspection` cũ; chỉ dùng `strings` khi gần artifact nhị phân và giữ các công cụ/hành động RE rõ ràng; bỏ `grep` khỏi rule CRE.
 - Không áp dụng 17 nhãn `group_reviewed` của tập 2021–2026; tất cả dòng là tự động.
 
-**Giới hạn:** v3 vẫn là bộ quy tắc thăm dò chưa kiểm định độc lập; kết quả phụ thuộc từ điển/quy tắc nhóm tự xây và chỉ nên dùng như gợi ý có ghi rõ giới hạn.
+**Giới hạn:** v3 vẫn là bộ quy tắc thăm dò chưa kiểm định chính thức; kết quả phụ thuộc từ điển/quy tắc nhóm tự xây và chỉ nên dùng như gợi ý có ghi rõ giới hạn.

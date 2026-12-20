@@ -21,7 +21,7 @@
 
 ### Câu có thể nói khi báo cáo
 
-> “Nhóm phân tích trên **7.744 ứng viên** thu thập được giai đoạn **2021–2026** và đặt kết quả gợi ý v3 bên cạnh số liệu bài báo 2012–2020 **để tham khảo về cách biểu hiện chủ đề**. Mỗi bên dùng dữ liệu và phép đo riêng; hiện chưa có nhãn tập mới được kiểm định độc lập, cũng không có toàn văn/từ điển cũ để chạy cùng pipeline. Vì thế nhóm **chưa kết luận** chủ đề nào tăng hay giảm giữa hai giai đoạn.”
+> “Nhóm phân tích trên **7.744 ứng viên** thu thập được giai đoạn **2021–2026** và đặt kết quả gợi ý v3 bên cạnh số liệu bài báo 2012–2020 **để tham khảo về cách biểu hiện chủ đề**. Mỗi bên dùng dữ liệu và phép đo riêng; hiện chưa có nhãn tập mới được kiểm định chính thức, cũng không có toàn văn/từ điển cũ để chạy cùng pipeline. Vì thế nhóm **chưa kết luận** chủ đề nào tăng hay giảm giữa hai giai đoạn.”
 
 **Ghi chú bắt buộc:** `*` năm 2026 chưa trọn kỳ; nhóm chỉ có **34 Attack-Defense** trong tập ưu tiên. Nhãn v3 cho phép nhiều KU/KA, có các quy ước CTF mở rộng (ví dụ encoding→Cryptography), chưa biết precision/recall. Thứ hạng trong từng bảng chỉ mô tả **đầu ra của phép đo đó**; không suy diễn chênh lệch thứ hạng là bằng chứng xu hướng thực. Các tỷ lệ năm 2021–2026 và độ phủ đầu vào ở [`g1_exploratory_v3.md`](g1_exploratory_v3.md).
 

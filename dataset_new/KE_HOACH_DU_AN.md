@@ -20,7 +20,7 @@
 - **Không đánh đồng độ phủ với độ đúng.** 59,32% bài có KU v3 là độ phủ gợi ý, không phải precision/recall.
 - **Không suy rộng quá mẫu.** Mẫu 100 case chỉ cho ước lượng tổng thể thăm dò (sai số lý thuyết ~±10 điểm % nếu dùng được toàn bộ); không đủ cho precision/recall/F1 tin cậy theo từng KU, không suy rộng cho 239 ID đã loại hay toàn bộ 7.744 bài.
 - **Không kết luận xu hướng 2012–2020 vs 2021–2026** nếu hai giai đoạn không được chạy bằng cùng một pipeline trên dữ liệu kiểm chứng tương đương.
-- **Không dùng AI/hội thoại thay cho người rà độc lập.** Ca đã đưa lên chat để xin gợi ý phải ghi `assisted_review_<ngày>` và loại khỏi mẫu số chính; nhãn tự động, nhãn nhóm trao đổi và nhãn kiểm định độc lập phải tách riêng.
+- **Không dùng AI/hội thoại thay cho người rà độc lập.** Ca đã đưa lên chat để xin gợi ý phải ghi `assisted_review_<ngày>` và loại khỏi mẫu số chính; nhãn tự động, nhãn nhóm trao đổi và nhãn kiểm định chính thức phải tách riêng.
 
 ## Hiện trạng đầu vào (17/12/2026)
 
@@ -29,7 +29,7 @@
 | Tái hiện bài báo | Bạn cùng nhóm đã thực hiện; repo có mã analyzer gốc, 15.963 URL và tài liệu phương pháp | **Bàn giao/chốt hồ sơ tái hiện**: mã, nhật ký, bảng kết quả, từ điển tái hiện, khác biệt và nguồn kiểm chứng |
 | Dataset mới | 14.713 URL → 11.836 tệp có văn bản → **7.744 tệp dẫn xuất chốt** (7.710 Jeopardy / 34 Attack-Defense; 624 sự kiện); manifest SHA-256 từng tệp | Kiểm tra chất lượng toàn văn còn thiếu; xử lý 141 tệp trùng nội dung; định rõ phạm vi nâng cấp nếu thêm nguồn mới |
 | Bộ quét | Script tải/extract hiện có (`download_full_text.py`, `prepare_priority_texts.py`, `audit_corpus.py`...), có kiểm thử đơn vị cho downloader | Bổ sung kiểm thử hồi quy, báo cáo lỗi link/stub, giới hạn host/rate-limit, ghi phiên bản; **không tải lại/ghi đè bừa bãi** |
-| Cách phân loại | Từ điển v0 254 từ/cụm từ cho 8 KA/55 KU; v3 quy tắc ngữ cảnh, đa KU, OSINT→Human Security/Social Engineering (thay v1 từ 20/12/2026); bản thử v2 cũ đã bỏ khỏi repo; định nghĩa KA/KU từ CSEC2017 | Nhãn người còn thiếu; **phiếu mù 100 case** đang chờ rà; cần **kiểm định độc lập v3** trên tập giữ riêng mới |
+| Cách phân loại | Từ điển v0 254 từ/cụm từ cho 8 KA/55 KU; v3 quy tắc ngữ cảnh, đa KU, OSINT→Human Security/Social Engineering (thay v1 từ 20/12/2026); bản thử v2 cũ đã bỏ khỏi repo; định nghĩa KA/KU từ CSEC2017 | Nhãn người còn thiếu; **phiếu mù 100 case** đang chờ rà; cần **kiểm định chính thức v3** trên tập giữ riêng mới |
 | Đánh giá | Đã loại 17 ca nhóm, 9 ID lộ nhãn cũ, 10 ca assisted; tạo phiếu mù 100 case từ 7.520 ID đủ điều kiện (seed `14020261217`) | **Khóa phiếu 100**, thống kê `text_quality`, đối chiếu v1, phân tích lỗi; nếu muốn metric theo KU cần lấy mẫu chuyên biệt lớn hơn |
 | Tài liệu | `NT140.md`, `README.md`, `PROJECT_FILES.md`, `KA_KU_DEFINITIONS.md`, `ROADMAP_SAU_KIEM_DINH.md`, slide notes | Cập nhật sau từng mốc; chốt số liệu trước khi thuyết trình |
 
@@ -75,8 +75,8 @@
 ### 2C. Cách quét & phân loại KA/KU (phương pháp)
 
 1. **Chốt kiểm định v3:** hoàn tất phiếu mù **100 case hiện hành** (`blind_validation_100.csv`) — khóa phiếu, ghi hash/thời gian, thống kê `text_quality`, đối chiếu v3, đếm FP/FN và viết báo cáo lỗi. Không xem `phan_loai/`/dự đoán trước khi khóa.
-2. **Tách rõ các loại nhãn:** tự động v3, 17 ca nhóm trao đổi là lịch sử v1 (`group_reviewed_not_independent`), nhãn người rà 50 case đã điền, nhãn kiểm định độc lập dự kiến; OSINT được gộp vào Human Security / Social Engineering từ v3, không phải KU thứ 56.
-3. **Kiểm định độc lập v3 / phát triển phiên bản kế tiếp:** lập **tập giữ riêng mới** (ID chưa từng dùng) → khóa quy tắc v3 → đo lỗi theo KA/KU; không tối ưu trực tiếp trên 50 case đã dùng. Chỉ sửa quy tắc thành phiên bản mới sau khi có bằng chứng trên tập phát triển riêng.
+2. **Tách rõ các loại nhãn:** tự động v3, 17 ca nhóm trao đổi là lịch sử v1 (`group_reviewed_not_independent`), nhãn người rà 50 case đã điền, nhãn kiểm định chính thức dự kiến; OSINT được gộp vào Human Security / Social Engineering từ v3, không phải KU thứ 56.
+3. **Kiểm định chính thức v3 / phát triển phiên bản kế tiếp:** lập **tập giữ riêng mới** (ID chưa từng dùng) → khóa quy tắc v3 → đo lỗi theo KA/KU; không tối ưu trực tiếp trên 50 case đã dùng. Chỉ sửa quy tắc thành phiên bản mới sau khi có bằng chứng trên tập phát triển riêng.
 4. **Nếu muốn metric theo từng KU:** lập kế hoạch lấy mẫu chuyên biệt (đủ ca dương tính cho từng KU, thường hàng chục–hàng trăm ca/KU), ghi rõ nguồn lực; nếu không làm, chỉ báo cáo tổng thể thăm dò + đếm lỗi/ví dụ.
 5. **Phương pháp phù hợp để nâng cấp:** ưu tiên bộ quy tắc có bằng chứng/trích dẫn; AI chỉ hỗ trợ thảo luận ca mới (ghi `assisted_review`), không tự gán nhãn hàng loạt; nếu thử trained model phải có tập phát triển/kiểm định tách biệt và công khai giới hạn.
 
@@ -85,7 +85,7 @@
 - [ ] Báo cáo kiểm định v3 trên 100 ca (hoặc mẫu mù mới): chất lượng văn bản, kết quả khóa phiếu, FP/FN, ví dụ lỗi, giới hạn.
 - [ ] Dataset/phiên bản ghi rõ (v1 giữ nguyên; nếu có v2: manifest/khác biệt/lý do).
 - [ ] Bộ test quét/parse chạy được; log nâng cấp bộ quét; không push văn bản nguồn.
-- [ ] Quy tắc dictionary v3 hiện hành + kết quả đối chiếu thăm dò 50 case; kế hoạch kiểm định độc lập trên tập giữ riêng mới.
+- [ ] Quy tắc dictionary v3 hiện hành + kết quả đối chiếu thăm dò 50 case; kế hoạch kiểm định chính thức trên tập giữ riêng mới.
 
 ## Giai đoạn 3 — So sánh và phân tích kết quả
 

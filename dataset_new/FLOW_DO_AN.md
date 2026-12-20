@@ -12,7 +12,7 @@ flowchart TD
     D["Phương pháp phân loại<br/>CSEC2017 8 KA/55 KU + định nghĩa<br/>Từ điển v0 (254 từ) → quy tắc v3 đa KU + OSINT→Human Security/Social Engineering<br/>bản thử v2 cũ đã bỏ khỏi repo, không dùng kết luận"]
     E["Kiểm định mù<br/>Mẫu 100 case chọn từ 7.520 ID đủ điều kiện<br/>(loại 239 ID đã dùng/thảo luận)<br/>Người rà tự điền: 50 case (tính đến 19/12/2026)"]
     F["Đối chiếu v3 với 50 nhãn đã điền<br/>Tất cả 50: khớp đúng tập KU 15/50 (30,0%)<br/>37 case full_enough: 12/37 (32,4%), micro P/R/F1 = 0,471/0,390/0,427"]
-    G["Phân tích & sản phẩm cuối<br/>Báo cáo · slide · biểu đồ G1 thăm dò · giới hạn<br/>Kiểm định độc lập v3/G4 (nếu còn thời gian)"]
+    G["Phân tích & sản phẩm cuối<br/>Báo cáo · slide · biểu đồ G1 thăm dò · giới hạn<br/>Hoàn thiện kiểm định v3/G4 (nếu còn thời gian)"]
     A -->|"Bàn giao artifact + bảng đối chiếu RQ1–RQ3"| G
     B --> C --> D --> E --> F --> G
     A -. "Mốc tham khảo mô tả, không trộn hai phép đo" .-> G
@@ -30,9 +30,9 @@ flowchart TD
 | **5** | CSEC2017 + 7.744 tệp + từ điển v0 254 từ/cụm từ | Định nghĩa KA/KU; dò từ v0 (2.906/7.744 bài khớp); bổ sung quy tắc ngữ cảnh/đa KU/OSINT→Human Security/Social Engineering → v3 (4.594/7.744 bài có ≥1 KU gợi ý = **59,32% độ phủ**); v1 cũ đã lưu trữ, v2 chỉ là thử thêm quy tắc | `KA_KU_DEFINITIONS.md`, `KA_KU_REVIEW_GUIDE.md`, `keywords_reference.md`, `classified_all_v3_exploratory.csv`, `v3_percentages.csv` | Đã có bản thăm dò; **59,32% là độ phủ, không phải độ đúng** |
 | **6** | 7.744 ID v1; loại các mẫu/ID đã dùng | Chọn mẫu mù **100 case**: seed `14020261217`, phân bổ năm 45/19/18/10/5/3 từ 7.520 ID đủ điều kiện; loại 239 ID đã dùng/thảo luận; toàn Jeopardy | `audit/kiem_dinh/blind_validation_100.csv`, `blind_validation_100_guide.md`, script `make_blind_validation_sample_100.py` | Đã tạo phiếu; lịch sử 120/25 lưu riêng |
 | **7** | Phiếu 100 case + văn bản cục bộ | Người rà tự đọc, điền `text_quality`, KA, KU, OSINT; **không xem dự đoán v3/v2/phiếu người khác** | 50 case dòng đã điền (2021: 23, 2022: 9, 2023: 12, 2024: 2, 2025: 4, 2026: 0; 37 case tạm xếp `full_enough`, 10 `summary_or_link`, 3 `script/unclear`) | **Đã điền 50 case**; chưa điền `evidence`/`notes`; 50 dòng còn trống |
-| **8** | 50 nhãn người rà + nhãn v3 | Chuẩn hóa cách viết (hoa/thường, `/`→`;`, lỗi gõ), so sánh tập KU cấp bài (đa nhãn), đếm TP/FP/FN và OSINT | `audit/kiem_dinh/validation_50_filled_summary.md`, `validation_50_filled_comparison.csv` | Đã hoàn tất đối chiếu **thăm dò**; không phải precision/recall chính thức; v3 không phải hold-out độc lập |
+| **8** | 50 nhãn người rà + nhãn v3 | Chuẩn hóa cách viết (hoa/thường, `/`→`;`, lỗi gõ), so sánh tập KU cấp bài (đa nhãn), đếm TP/FP/FN và OSINT | `audit/kiem_dinh/validation_50_filled_summary.md`, `validation_50_filled_comparison.csv` | Đã hoàn tất đối chiếu **thăm dò**; không phải precision/recall chính thức; v3 không phải tập kiểm định chính thức |
 | **9** | Kết quả bước 1, 5, 8 | Phân tích 3 mạch: (a) bài báo vs tái hiện; (b) dataset mới vs mốc tham khảo — **chỉ mô tả**; (c) nội bộ v3, năm, thể thức, chất lượng | `NT140.md` §5–§6, biểu đồ `audit/g1/`, báo cáo tóm tắt 50 case | Đã có bản thăm dò; chưa kết luận xu hướng 2012–2020 vs 2021–2026 |
-| **10** | Tất cả artifact trên | Đóng gói báo cáo, slide, hướng dẫn demo, checklist tái chạy; rà bản quyền và giới hạn | `NT140.md`, `README.md`, `KE_HOACH_DU_AN.md`, `HUONG_DAN_DEMO.md`, slide | Đã đưa kết quả v3/50 case vào báo cáo; cần dựng lại slide và kiểm định độc lập v3 |
+| **10** | Tất cả artifact trên | Đóng gói báo cáo, slide, hướng dẫn demo, checklist tái chạy; rà bản quyền và giới hạn | `NT140.md`, `README.md`, `KE_HOACH_DU_AN.md`, `HUONG_DAN_DEMO.md`, slide | Đã đưa kết quả v3/50 case vào báo cáo; cần dựng lại slide và kiểm định chính thức v3 |
 
 ## 3. Kết quả kiểm định hiện có (thăm dò, 50 case)
 
@@ -68,7 +68,7 @@ flowchart TD
 1. **P0:** đưa kết quả v3/50 case vào slide/thuyết trình (hiện đã có trong `NT140.md` §5.5 và báo cáo tóm tắt); thống nhất câu chữ “thăm dò, 50 case, không kết luận xu hướng”.
 2. **P0:** rà `NT140.md`, `README.md`, `PROJECT_FILES.md`; kiểm tra lại thuật ngữ/KA/KU và không còn câu khẳng định quá mức.
 3. **P1:** viết 5–8 ví dụ lỗi tiêu biểu từ `validation_50_filled_comparison.csv` (Implementation, Cryptanalysis vs Cryptography, Digital Forensics, Component RE).
-4. **P1:** kiểm định độc lập v3 trên mẫu mù mới; **không** tối ưu trực tiếp trên 50 case đã dùng.
+4. **P1:** kiểm định chính thức v3 trên mẫu mù mới; **không** tối ưu trực tiếp trên 50 case đã dùng.
 5. **P1:** 2–3 phiếu kỹ năng G4; ghi rõ G3 chỉ mô tả 34 Attack-Defense.
 6. **P2:** nếu còn thời gian: điền nốt 50 case còn trống, chuẩn hóa `text_quality`, hoặc lấy mẫu mới cân theo năm.
 

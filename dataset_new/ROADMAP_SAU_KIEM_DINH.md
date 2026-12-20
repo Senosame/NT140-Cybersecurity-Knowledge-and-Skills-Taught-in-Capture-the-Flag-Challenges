@@ -1,10 +1,10 @@
 # Định hướng đồ án sau bước đánh giá v1 (tài liệu lịch sử; v3 đã thay v1)
 
-**Cập nhật:** 16/12/2026; **chú thích 20/12/2026:** v3 đã thay thế v1 (OSINT→Human Security/Social Engineering, tự động hoàn toàn); các mục “v1” dưới đây là lịch sử, hiện hành dùng v3 và cần kiểm định độc lập v3. **Phạm vi:** đồ án NT140 — phân tích write-up CTF 2021–2026 theo CSEC2017. Tài liệu này trả lời câu hỏi *“đánh giá xong thì làm gì tiếp?”* và định nghĩa thứ tự công việc, sản phẩm kiểm tra được, vai trò và giới hạn cần giữ.
+**Cập nhật:** 16/12/2026; **chú thích 20/12/2026:** v3 đã thay thế v1 (OSINT→Human Security/Social Engineering, tự động hoàn toàn); các mục “v1” dưới đây là lịch sử, hiện hành dùng v3 và cần kiểm định chính thức v3. **Phạm vi:** đồ án NT140 — phân tích write-up CTF 2021–2026 theo CSEC2017. Tài liệu này trả lời câu hỏi *“đánh giá xong thì làm gì tiếp?”* và định nghĩa thứ tự công việc, sản phẩm kiểm tra được, vai trò và giới hạn cần giữ.
 
 **Điều chỉnh 16/12/2026:** mẫu rà chẩn đoán là **100 case** (`audit/kiem_dinh/blind_validation_100_guide.md`, `blind_validation_100.csv`), chọn ngẫu nhiên phân bổ theo năm từ 7.520 ID đủ điều kiện. Phiếu 120 v2 và phiếu gọn 25 chỉ còn là lịch sử. Với n=100, nếu dùng được toàn bộ, sai số lấy mẫu worst-case 95% cho một tỷ lệ chung khoảng **±10 điểm %** — chỉ là ước lượng tổng thể **thăm dò**; không đủ mẫu cho precision/recall/F1 tin cậy theo từng KU.
 
-**Cập nhật 20/12/2026:** đã tạo thêm **phiếu mù mới 50 case** cho kiểm định độc lập v3 (`audit/kiem_dinh/blind_validation_v3_holdout_50_guide.md`, `blind_validation_v3_holdout_50.csv`): seed `14020261220`, 50 ID từ 7.420 ID đủ điều kiện (loại 324 ID đã dùng), phân bổ 22/9/9/5/3/2, cả 50 Jeopardy, hiện trống chú giải. Nếu dùng LLM gợi ý nhãn, ghi `assisted_review_<ngày>` và gọi là **assisted review**, không phải hold-out độc lập; xem mục 2b trong hướng dẫn.
+**Cập nhật 20/12/2026:** đã tạo thêm **phiếu mù mới 50 case** cho kiểm định chính thức v3 (`audit/kiem_dinh/blind_validation_v3_holdout_50_guide.md`, `blind_validation_v3_holdout_50.csv`): seed `14020261220`, 50 ID từ 7.420 ID đủ điều kiện (loại 324 ID đã dùng), phân bổ 22/9/9/5/3/2, cả 50 Jeopardy, hiện trống chú giải. Nếu dùng LLM gợi ý nhãn, ghi `assisted_review_<ngày>` và gọi là **assisted review**, không phải tập kiểm định chính thức; xem mục 2b trong hướng dẫn.
 
 ## 0. Mốc đã chốt trước khi đánh giá
 
@@ -111,7 +111,7 @@
 | Tuần 2 | Nếu kịp: tập phát triển riêng → v3; chuẩn bị 2–3 ca G4 | v3 (đang thử) + phiếu G4 nháp |
 | Tuần 3 | Kiểm tra giữ riêng, cập nhật G1/G3, chốt báo cáo/slide, rà repo & quyền dữ liệu | Bản trình bày cuối |
 
-**Ưu tiên tối thiểu nếu thiếu thời gian:** hoàn tất **bước 1–4 (khóa phiếu + chất lượng + đồng thuận + G2 v3)** và cập nhật slide; kiểm định độc lập v3 chỉ làm khi còn thời gian và phải tách khỏi kết quả kiểm định v1. Không bỏ bước 1–3 để chạy nhanh v3.
+**Ưu tiên tối thiểu nếu thiếu thời gian:** hoàn tất **bước 1–4 (khóa phiếu + chất lượng + đồng thuận + G2 v3)** và cập nhật slide; kiểm định chính thức v3 chỉ làm khi còn thời gian và phải tách khỏi kết quả kiểm định v1. Không bỏ bước 1–3 để chạy nhanh v3.
 
 ## 6. Rủi ro và cách xử lý
 

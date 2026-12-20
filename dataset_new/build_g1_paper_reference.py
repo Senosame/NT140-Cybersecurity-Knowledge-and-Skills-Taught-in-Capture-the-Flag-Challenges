@@ -125,7 +125,7 @@ def main():
         "**2021–2026** và đặt kết quả gợi ý v3 bên cạnh số liệu bài báo "
         "2012–2020 **để tham khảo về cách biểu hiện chủ đề**. Mỗi bên "
         "dùng dữ liệu và phép đo riêng; hiện chưa có nhãn tập mới được "
-        "kiểm định độc lập, cũng không có toàn văn/từ điển cũ để chạy "
+        "kiểm định chính thức, cũng không có toàn văn/từ điển cũ để chạy "
         "cùng pipeline. Vì thế nhóm **chưa kết luận** chủ đề nào tăng "
         "hay giảm giữa hai giai đoạn.”",
         "",

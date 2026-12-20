@@ -1,6 +1,6 @@
 # Tóm tắt G2 — Đối chiếu thăm dò có hỗ trợ AI trên 100 case mới (assisted review, 20/12/2026)
 
-**Trạng thái:** nhãn cuối do người rà chốt sau khi xem gợi ý LLM; mọi case được gắn `assisted_review_2026-12-20`. **Đây là đối chiếu thăm dò có hỗ trợ AI, không phải kiểm định độc lập trên mẫu mù, không phải precision/recall/F1 chính thức.** Phiếu mù 50 case (`blind_validation_v3_holdout_50.csv`) vẫn để trống, chưa dùng LLM, để dành cho kiểm định độc lập sau.
+**Trạng thái:** nhãn cuối do người rà chốt sau khi xem gợi ý LLM; mọi case được gắn `assisted_review_2026-12-20`. **Đây là đối chiếu thăm dò có hỗ trợ AI, không phải kiểm định chính thức trên mẫu mù, không phải precision/recall/F1 chính thức.** Phiếu mù 50 case (`blind_validation_v3_holdout_50.csv`) vẫn để trống, chưa dùng LLM, để dành cho kiểm định chính thức sau.
 
 ## 1. Thiết kế mẫu
 
@@ -54,8 +54,8 @@
 
 ## 4. Giới hạn bắt buộc
 
-- Đây là **assisted review** (LLM gợi ý nhãn, người rà kiểm tra/chốt), không phải kiểm định độc lập trên mẫu mù; không gọi các chỉ số P/R/F1 là chính thức.
+- Đây là **assisted review** (LLM gợi ý nhãn, người rà kiểm tra/chốt), không phải kiểm định chính thức trên mẫu mù; không gọi các chỉ số P/R/F1 là chính thức.
 - n=100 là mẫu thăm dò; sai số lấy mẫu worst-case 95% xấp xỉ ±10 điểm % cho một tỷ lệ chung nếu dùng cả 100 case; không đủ mẫu cho precision/recall/F1 tin cậy theo từng KU, không kết luận theo năm (2025–2026 chỉ có 5 và 3 case).
 - Mẫu 100 case mới khác với 50 case chẩn đoán cũ; không so trực tiếp hai bộ để tuyên bố v3 tăng/giảm độ chính xác.
 - Không gọi 59,32% là độ đúng; không suy rộng cho 7.744 bài; không kết luận xu hướng 2012–2020 vs 2021–2026; không dùng kết quả này để tinh chỉnh v3 rồi vẫn gọi là hold-out.
-- Nhãn cuối được chốt sau khi xem gợi ý LLM nên có thể chịu ảnh hưởng của gợi ý; muốn kiểm định độc lập cần người rà tự điền mẫu mù mới (phiếu 50 case hiện đang để trống).
+- Nhãn cuối được chốt sau khi xem gợi ý LLM nên có thể chịu ảnh hưởng của gợi ý; muốn kiểm định chính thức cần người rà tự điền mẫu mù mới (phiếu 50 case hiện đang để trống).
