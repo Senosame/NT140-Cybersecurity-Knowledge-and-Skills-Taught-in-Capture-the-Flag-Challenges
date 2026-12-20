@@ -4,7 +4,7 @@
 
 Bài báo nền tảng: Švábenský, Čeleda, Vykopal và Brišáková, *Cybersecurity Knowledge and Skills Taught in Capture the Flag Challenges* (2020), DOI [10.1016/j.cose.2020.102154](https://doi.org/10.1016/j.cose.2020.102154).
 
-> **Đọc nhanh:** kế hoạch dự án 3 giai đoạn ở [`dataset_new/KE_HOACH_DU_AN.md`](dataset_new/KE_HOACH_DU_AN.md); hướng dẫn demo 6 phút ở [`dataset_new/HUONG_DAN_DEMO.md`](dataset_new/HUONG_DAN_DEMO.md); báo cáo đầy đủ ở [`NT140.md`](NT140.md); bản đồ từng tệp ở [`PROJECT_FILES.md`](PROJECT_FILES.md); hướng dẫn công cụ ở [`dataset_new/README.md`](dataset_new/README.md); sơ đồ kết quả kiểm toán ở [`dataset_new/audit/README.md`](dataset_new/audit/README.md).
+> **Đọc nhanh:** báo cáo dự án để làm slide ở [`BAO_CAO_DU_AN.md`](BAO_CAO_DU_AN.md); luồng đồ án ở [`dataset_new/FLOW_DO_AN.md`](dataset_new/FLOW_DO_AN.md); kế hoạch dự án 3 giai đoạn ở [`dataset_new/KE_HOACH_DU_AN.md`](dataset_new/KE_HOACH_DU_AN.md); hướng dẫn demo 6 phút ở [`dataset_new/HUONG_DAN_DEMO.md`](dataset_new/HUONG_DAN_DEMO.md); báo cáo chi tiết ở [`NT140.md`](NT140.md); bản đồ từng tệp ở [`PROJECT_FILES.md`](PROJECT_FILES.md); hướng dẫn công cụ ở [`dataset_new/README.md`](dataset_new/README.md); sơ đồ kết quả kiểm toán ở [`dataset_new/audit/README.md`](dataset_new/audit/README.md).
 
 ## Trạng thái hiện tại
 

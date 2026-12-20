@@ -7,6 +7,8 @@
 | Tệp/thư mục | Công dụng |
 |---|---|
 | `README.md` | Trang giới thiệu dự án: mục tiêu, trạng thái, số liệu chính, cấu trúc repo và cách chạy nhanh. |
+| [`BAO_CAO_DU_AN.md`](BAO_CAO_DU_AN.md) | Báo cáo dự án tổng hợp để chuẩn bị slide: bối cảnh, 3 giai đoạn, kết quả 50 case, giới hạn, kết luận và gợi ý bố cục 14–15 slide. |
+| [`dataset_new/FLOW_DO_AN.md`](dataset_new/FLOW_DO_AN.md) | Sơ đồ và luồng công việc thực tế của đồ án từ tái hiện đến phân tích kết quả. |
 | [`NT140.md`](NT140.md) | Bản báo cáo tiến độ tổng hợp để trình bày: phương pháp của nhóm, G1 thăm dò, G2 chưa kiểm định và kế hoạch tiếp theo. Các số liệu không phải kết luận xu hướng đã kiểm định. |
 | `.gitignore` | Ngăn đưa `dataset_new/downloaded/` và `dataset_new/analysis_ready/` (có nội dung write-up bên thứ ba) vào Git. **Không dùng `git add -f` cho hai thư mục này.** |
 | `dataset/` | Mã, ví dụ từ điển và chỉ mục URL do tác giả bài báo phát hành. |
