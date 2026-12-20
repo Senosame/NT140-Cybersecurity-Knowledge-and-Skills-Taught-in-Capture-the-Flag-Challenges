@@ -57,8 +57,8 @@ Chi tiết và ranh giới so sánh: [`dataset_new/audit/phuong_phap/`](dataset_
     └── audit/
         ├── du_lieu/           # manifest, chất lượng, 7.744 ID ưu tiên
         ├── phuong_phap/       # từ điển, quy ước nhãn, đối chiếu bài báo
-        ├── phan_loai/         # bảng v0/v1 và bản thử v2
-        ├── kiem_dinh/         # phiếu mù 100 case, phiếu 60, lịch sử phiếu 120/25, 17 ca nhóm
+        ├── phan_loai/         # bảng v0 và v1 thăm dò
+        ├── kiem_dinh/         # phiếu mù 100 case (đã điền 50), kết quả 50 case, mẫu 60 & 17 ca nhóm
         └── g1/                # bảng/biểu đồ G1 thăm dò theo năm
 ```
 

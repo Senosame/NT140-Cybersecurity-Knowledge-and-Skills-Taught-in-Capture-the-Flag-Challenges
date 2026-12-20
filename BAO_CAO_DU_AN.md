@@ -82,7 +82,7 @@ Phân bố theo năm của 7.744 tệp ưu tiên: 2021: **3.450**; 2022: **1.450
 - **v0 — dò từ khóa:** từ điển nhóm tự xây **254 từ/cụm từ** thuộc 8 KA/55 KU (không phải bộ 1.623 từ của bài báo). Kết quả: **2.906/7.744** bài khớp ≥1 từ (**37,53% độ phủ từ khóa**); 4.838 bài không khớp; 28/55 KU chưa có lượt khớp. Đây là **độ phủ từ khóa**, không phải precision/recall.
 - **v1 — quy tắc ngữ cảnh:** từ điển v0 + quy tắc bổ sung trong mã Python, cho phép **đa KU**, giữ **OSINT** ở cột `CTF_skill` riêng (**không phải KU thứ 56**), tín hiệu/evidence tự động, lưu từng ID. Kết quả: **4.254/7.744** bài có ≥1 KU gợi ý (**54,93% độ phủ gợi ý**); **3.490** bài chưa có KU, gồm **109** bài chỉ OSINT; tổng số bài có OSINT là 167.
 - **Quy ước mở rộng của nhóm (cần ghi rõ khi dùng):** đọc PCAP → `Digital Forensics`; giải Base64/hex/đổi cơ số để lấy flag → `Cryptography` theo nghĩa nhập môn; khám phá đường dẫn/nội dung web → `Implementation` theo nghĩa mở rộng. Đây **không phải định nghĩa gốc CSEC2017**.
-- **V2:** `classify_all_v2_exploratory.py` và bảng v2 chỉ là **thử thêm quy tắc**, chưa được kiểm định/chốt, không dùng thay v1 trong kết luận.
+- **V2:** bản thử thêm quy tắc trước đây **chưa được kiểm định/chốt** và đã được **lưu trữ ngoài repo**; không dùng thay v1 trong kết luận.
 - **Vai trò AI:** không dùng AI/LLM gán nhãn hàng loạt 7.744 bài. Trợ lý chỉ hỗ trợ thảo luận một số ca ở bước phát triển; 17 ca nhóm trao đổi được đánh dấu riêng (`group_reviewed_not_independent`), không dùng tính độ chính xác. **50 nhãn KA/KU/OSINT của phiếu 100 case là do người rà tự điền.**
 
 #### c) Kết quả phân loại thăm dò v1 (chưa kiểm định)
@@ -120,7 +120,7 @@ Bốn KU có số bài gợi ý nhiều nhất: **Cryptography 1.961 (25,32%)**,
 - Chọn cố định bằng seed `14020261217` từ **7.520 ID đủ điều kiện** sau khi loại **239 ID** đã xuất hiện trong các mẫu/phiếu/thảo luận trước (mẫu 60, 17 ca nhóm, phiếu 120 v2, phiếu 25, 41 ca kiểm toán, ghi chú riêng…).
 - Phân bổ theo tỷ lệ năm sự kiện của corpus: **2021: 45; 2022: 19; 2023: 18; 2024: 10; 2025: 5; 2026: 3**; tổng 100 ID, **tất cả Jeopardy**.
 - Người rà tự đọc văn bản, điền `text_quality`, KA, KU, `CTF_skill` (OSINT), không xem dự đoán v1/v2 trước khi khóa; script tạo mẫu và hướng dẫn ở `audit/kiem_dinh/blind_validation_100_guide.md`, `make_blind_validation_sample_100.py`.
-- Lịch sử mẫu 120 v2 và 25 case được lưu riêng, không dùng để kết luận hiện hành.
+- Lịch sử mẫu 120 v2 và 25 case đã được lưu trữ ngoài repo, không dùng để kết luận hiện hành; danh sách 239 ID loại trừ nằm ở `blind_validation_100_excluded_ids.csv`.
 
 #### b) Trạng thái điền và kết quả đối chiếu 50/100 case
 
@@ -170,7 +170,7 @@ Bốn KU có số bài gợi ý nhiều nhất: **Cryptography 1.961 (25,32%)**,
 |---|---|---|
 | **A. Bài báo vs tái hiện** | Cùng hướng RQ1–RQ3 nhưng từ điển/mẫu/cách tính có thể khác; bộ 1.623 từ và toàn văn gốc không có | Đánh giá mức tương đồng/khác biệt của tái hiện; ghi rõ phần chưa kiểm chứng |
 | **B. Dataset mới 2021–2026 vs bài báo/tái hiện** | 7.744 ứng viên, v1 thăm dò vs số công bố 2012–2020 | **Chỉ mô tả có giới hạn**; khác corpus, từ điển, đơn vị đo; **không** kết luận tăng/giảm sau 2020 |
-| **C. Nội bộ tập mới** | v0/v1/v2, 50 case đối chiếu, năm/thể thức, chất lượng văn bản | Đánh giá độ phủ, lỗi gán thêm/bỏ sót, giới hạn phương pháp; G3 chỉ mô tả (34 Attack-Defense); G4 làm phiếu kỹ năng nếu còn thời gian |
+| **C. Nội bộ tập mới** | v0/v1, 50 case đối chiếu, năm/thể thức, chất lượng văn bản | Đánh giá độ phủ, lỗi gán thêm/bỏ sót, giới hạn phương pháp; G3 chỉ mô tả (34 Attack-Defense); G4 làm phiếu kỹ năng nếu còn thời gian |
 
 ### 4.2. Những điều đã làm được
 
@@ -183,7 +183,7 @@ Bốn KU có số bài gợi ý nhiều nhất: **Cryptography 1.961 (25,32%)**,
 ### 4.3. Những điều chưa làm được/ chưa nên khẳng định
 
 - Chưa có **bộ nhãn tham chiếu độc lập đầy đủ 100 case**; chưa đo độ đồng thuận giữa hai người rà; chưa có precision/recall/F1 chính thức.
-- Chưa có **v3** được phát triển trên tập phát triển riêng và kiểm định trên tập giữ riêng mới; v2 chỉ là thử nghiệm.
+- Chưa có **v3** được phát triển trên tập phát triển riêng và kiểm định trên tập giữ riêng mới; bản thử v2 cũ đã bỏ khỏi repo, không dùng làm kết quả.
 - Chưa có **G4** (2–3 phiếu kỹ năng đầy đủ) và chưa có kiểm định G3 (34 Attack-Defense quá ít).
 - **Không kết luận** chủ đề KA/KU tăng/giảm so với 2012–2020; không khẳng định 54,93% là độ đúng; không suy rộng 50 case cho 7.744 bài; không gọi dữ liệu 2021–2026 là đại diện đầy đủ mọi CTF.
 

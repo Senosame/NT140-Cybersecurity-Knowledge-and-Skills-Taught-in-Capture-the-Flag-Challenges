@@ -29,7 +29,7 @@
 | Tái hiện bài báo | Bạn cùng nhóm đã thực hiện; repo có mã analyzer gốc, 15.963 URL và tài liệu phương pháp | **Bàn giao/chốt hồ sơ tái hiện**: mã, nhật ký, bảng kết quả, từ điển tái hiện, khác biệt và nguồn kiểm chứng |
 | Dataset mới | 14.713 URL → 11.836 tệp có văn bản → **7.744 tệp dẫn xuất chốt** (7.710 Jeopardy / 34 Attack-Defense; 624 sự kiện); manifest SHA-256 từng tệp | Kiểm tra chất lượng toàn văn còn thiếu; xử lý 141 tệp trùng nội dung; định rõ phạm vi nâng cấp nếu thêm nguồn mới |
 | Bộ quét | Script tải/extract hiện có (`download_full_text.py`, `prepare_priority_texts.py`, `audit_corpus.py`...), có kiểm thử đơn vị cho downloader | Bổ sung kiểm thử hồi quy, báo cáo lỗi link/stub, giới hạn host/rate-limit, ghi phiên bản; **không tải lại/ghi đè bừa bãi** |
-| Cách phân loại | Từ điển v0 254 từ/cụm từ cho 8 KA/55 KU; v1 quy tắc ngữ cảnh, đa KU, OSINT riêng; v2 chỉ là thử thêm quy tắc; định nghĩa KA/KU từ CSEC2017 | Nhãn người còn thiếu; **phiếu mù 100 case** đang chờ rà; sau kiểm định v1 mới thiết kế **v3** trên tập phát triển riêng |
+| Cách phân loại | Từ điển v0 254 từ/cụm từ cho 8 KA/55 KU; v1 quy tắc ngữ cảnh, đa KU, OSINT riêng; bản thử v2 cũ đã bỏ khỏi repo; định nghĩa KA/KU từ CSEC2017 | Nhãn người còn thiếu; **phiếu mù 100 case** đang chờ rà; sau kiểm định v1 mới thiết kế **v3** trên tập phát triển riêng |
 | Đánh giá | Đã loại 17 ca nhóm, 9 ID lộ nhãn cũ, 10 ca assisted; tạo phiếu mù 100 case từ 7.520 ID đủ điều kiện (seed `14020261217`) | **Khóa phiếu 100**, thống kê `text_quality`, đối chiếu v1, phân tích lỗi; nếu muốn metric theo KU cần lấy mẫu chuyên biệt lớn hơn |
 | Tài liệu | `NT140.md`, `README.md`, `PROJECT_FILES.md`, `KA_KU_DEFINITIONS.md`, `ROADMAP_SAU_KIEM_DINH.md`, slide notes | Cập nhật sau từng mốc; chốt số liệu trước khi thuyết trình |
 
@@ -75,7 +75,7 @@
 ### 2C. Cách quét & phân loại KA/KU (phương pháp)
 
 1. **Chốt phiên bản đánh giá v1:** hoàn tất phiếu mù **100 case hiện hành** (`blind_validation_100.csv`) — khóa phiếu, ghi hash/thời gian, thống kê `text_quality`, đối chiếu v1, đếm FP/FN và viết báo cáo lỗi. Không xem `phan_loai/`/dự đoán trước khi khóa.
-2. **Tách rõ các loại nhãn:** tự động v1/v2, 17 ca nhóm trao đổi (`group_reviewed_not_independent`), 10 ca `assisted_review`, nhãn kiểm định độc lập; OSINT luôn ở `CTF_skill` riêng, không phải KU thứ 56.
+2. **Tách rõ các loại nhãn:** tự động v1, 17 ca nhóm trao đổi (`group_reviewed_not_independent`), nhãn người rà 50 case đã điền, nhãn kiểm định độc lập dự kiến; OSINT luôn ở `CTF_skill` riêng, không phải KU thứ 56.
 3. **Phát triển `v3` có kiểm soát (nếu còn thời gian):** dựa trên lỗi thực tế → lập **tập phát triển riêng** (ID chưa từng dùng) → sửa quy tắc ngữ cảnh/định nghĩa biên/negation/OSINT/quality flags → khóa quy tắc → kiểm tra trên **tập giữ riêng mới**. Không tối ưu trên 100 ca kiểm định; giữ v0/v1/v2 nguyên vẹn.
 4. **Nếu muốn metric theo từng KU:** lập kế hoạch lấy mẫu chuyên biệt (đủ ca dương tính cho từng KU, thường hàng chục–hàng trăm ca/KU), ghi rõ nguồn lực; nếu không làm, chỉ báo cáo tổng thể thăm dò + đếm lỗi/ví dụ.
 5. **Phương pháp phù hợp để nâng cấp:** ưu tiên bộ quy tắc có bằng chứng/trích dẫn; AI chỉ hỗ trợ thảo luận ca mới (ghi `assisted_review`), không tự gán nhãn hàng loạt; nếu thử trained model phải có tập phát triển/kiểm định tách biệt và công khai giới hạn.

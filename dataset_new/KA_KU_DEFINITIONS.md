@@ -153,6 +153,6 @@ Tài liệu này chỉ để **tra định nghĩa**. Quy ước áp dụng khi �
 
 ## Ghi chú sử dụng
 
-- **Không dùng định nghĩa ở đây để tự động gán nhãn:** đây là tài liệu tham chiếu của con người; quy trình gán nhãn độc lập nằm ở [`audit/kiem_dinh/blind_validation_guide.md`](audit/kiem_dinh/blind_validation_guide.md).
+- **Không dùng định nghĩa ở đây để tự động gán nhãn:** đây là tài liệu tham chiếu của con người; quy trình gán nhãn độc lập nằm ở [`audit/kiem_dinh/blind_validation_100_guide.md`](audit/kiem_dinh/blind_validation_100_guide.md).
 - **Phân biệt với tài liệu của nhóm:** [`KA_KU_REVIEW_GUIDE.md`](KA_KU_REVIEW_GUIDE.md) chứa ví dụ và dấu hiệu thao tác theo quy ước CTF của nhóm, đã ghi rõ các trường hợp mở rộng (encoding → Cryptography, web content discovery → Implementation) không phải định nghĩa gốc CSEC2017.
 - **Tên và số lượng KU** khớp danh mục 8 KA/55 KU trong [`keywords_team_pilot_v0.json`](keywords_team_pilot_v0.json).

@@ -28,21 +28,9 @@ FIELDS = (
     "text_quality", "KA", "KU", "CTF_skill", "evidence", "notes",
 )
 ANNOTATION_FIELDS = ("text_quality", "KA", "KU", "CTF_skill", "evidence", "notes")
-# IDs from earlier private review/discussion notes (no label info here), kept
-# out of the new blind sample in addition to the repo-documented samples.
-EXTRA_EXPOSED_IDS = (
-    "26581", "27384", "29749", "31469", "32471", "32659", "33248",
-    "33368", "34650", "36247", "37233",
-)
-REPO_EXCLUSION_FILES = (
-    REVIEW / "review_sample.csv",
-    REVIEW / "group_reviewed_cases.csv",
-    REVIEW / "blind_validation_reviewer_1.csv",
-    REVIEW / "blind_validation_reviewer_2.csv",
-    REVIEW / "blind_validation_25.csv",
-    REVIEW / "blind_validation_sample_v2_changes.csv",
-    AUDIT / "du_lieu" / "manual_sample.csv",
-)
+# Compact list of the 239 IDs excluded from the 100-case sample (generated from
+# the historical review/sampling notes before those old forms were archived).
+EXCLUSIONS_FILE = REVIEW / "blind_validation_100_excluded_ids.csv"
 
 
 def read_rows(path):
@@ -50,20 +38,11 @@ def read_rows(path):
         return list(csv.DictReader(handle))
 
 
-def row_ids(row):
-    ids = set()
-    for column in ("id", "old_id", "new_id"):
-        value = (row.get(column) or "").strip()
-        if value.isdigit():
-            ids.add(value)
-    return ids
-
-
 def excluded_ids():
-    excluded = set(EXTRA_EXPOSED_IDS)
-    for path in REPO_EXCLUSION_FILES:
-        for row in read_rows(path):
-            excluded.update(row_ids(row))
+    rows = read_rows(EXCLUSIONS_FILE)
+    excluded = {row["id"].strip() for row in rows if row.get("id", "").strip().isdigit()}
+    if len(excluded) != 239:
+        raise ValueError(f"expected 239 excluded IDs, got {len(excluded)}")
     return excluded
 
 
@@ -113,18 +92,28 @@ def main():
         raise ValueError("sample is not unique/clean relative to excluded IDs")
 
     payload = render(rows)
+    structural = ("id", "year", "format", "clean_text_path", "ctftime_url")
     if OUT.exists():
         current = OUT.read_bytes()
         if current == payload:
             print("100-case form already exists and is identical")
             return
-        if any(any(row.get(k, "").strip() for k in ANNOTATION_FIELDS)
-               for row in read_rows(OUT)):
-            raise ValueError("refusing to overwrite an annotated 100-case form")
-        if current != payload and not all(
-                not any(row.get(k, "").strip() for k in ANNOTATION_FIELDS)
-                for row in read_rows(OUT)):
-            raise ValueError("refusing to overwrite existing 100-case form")
+        existing = read_rows(OUT)
+        same_sample = (
+            len(existing) == len(rows)
+            and all(all(a.get(k, "") == b.get(k, "") for k in structural)
+                    for a, b in zip(existing, rows))
+        )
+        if same_sample and any(
+            any(row.get(k, "").strip() for k in ANNOTATION_FIELDS) for row in existing
+        ):
+            print("100-case sample matches existing form; annotations preserved (not overwritten)")
+            return
+        if same_sample:
+            OUT.write_bytes(payload)
+            print("100-case sample regenerated identically")
+            return
+        raise ValueError("existing 100-case form differs from the deterministic sample; refusing to overwrite")
     OUT.write_bytes(payload)
 
     print("pool after exclusions:", len(pool), "excluded:", len(excluded))

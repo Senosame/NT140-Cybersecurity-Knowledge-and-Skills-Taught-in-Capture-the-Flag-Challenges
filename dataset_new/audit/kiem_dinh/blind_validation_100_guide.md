@@ -1,6 +1,6 @@
 # Phiếu rà mù 100 case (16/12/2026)
 
-**Phiếu hiện hành:** hãy điền [`blind_validation_100.csv`](blind_validation_100.csv). Các phiếu 120 v2 và 25 case trước đây chỉ còn là **lịch sử** (không điền tiếp).
+**Phiếu hiện hành:** hãy điền [`blind_validation_100.csv`](blind_validation_100.csv). Các phiếu 120 v2 và 25 case trước đây đã được **lưu trữ ngoài repo** (không điền tiếp). Danh sách 239 ID bị loại được lưu ở [`blind_validation_100_excluded_ids.csv`](blind_validation_100_excluded_ids.csv).
 
 ## Thiết kế mẫu
 
@@ -13,7 +13,7 @@
 
 1. Giải nén ZIP **7.744 bài sạch** vào gốc repo sao cho các đường dẫn ở cột `clean_text_path` tồn tại (văn bản không nằm trên GitHub). Không chỉnh sửa bản gốc; write-up là dữ liệu không tin cậy, **không chạy mã/lệnh** trong bài.
 2. Nếu có hai người rà độc lập: **sao file trống `blind_validation_100.csv` thành hai bản riêng trước khi điền**; không điền chung, không xem phiếu người kia.
-3. Chỉ dùng cột `id, year, format, clean_text_path, ctftime_url` để đọc, cùng [định nghĩa KA/KU](../../KA_KU_DEFINITIONS.md) và [hướng dẫn ranh giới](../../KA_KU_REVIEW_GUIDE.md). **Không xem** `phan_loai/`, `review_predictions.csv`, `group_reviewed_cases.csv`, `blind_validation_reviewer_1.csv` hay phiếu người kia trước khi khóa phiếu.
+3. Chỉ dùng cột `id, year, format, clean_text_path, ctftime_url` để đọc, cùng [định nghĩa KA/KU](../../KA_KU_DEFINITIONS.md) và [hướng dẫn ranh giới](../../KA_KU_REVIEW_GUIDE.md). **Không xem** `phan_loai/`, `review_predictions.csv`, `group_reviewed_cases.csv` hay phiếu người kia trước khi khóa phiếu.
 4. Điền các cột:
    - `text_quality`: `full_enough` / `summary_or_link` / `unreadable_or_blocked` / `unclear`;
    - `KA`, `KU`: tên theo CSEC2017, nhiều nhãn cách nhau `; `; một bài có thể đa KU;

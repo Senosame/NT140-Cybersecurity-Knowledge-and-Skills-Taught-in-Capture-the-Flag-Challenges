@@ -5,8 +5,8 @@
 ## 0. Nguyên tắc an toàn & liêm chính
 
 - **Không chiếu toàn văn write-up bên thứ ba** trong buổi demo công khai; chỉ chiếu metadata, thống kê, bảng tổng hợp, hoặc vài dòng trích ngắn nếu được phép. Tệp văn bản/`analysis_ready/` nằm ngoài Git.
-- **Không phân tích/gán nhãn thử 100 ca mù trên màn hình** (nếu không sẽ làm mất tính mù). Muốn minh họa cách điền phiếu, dùng một ca mẫu ngoài mẫu hoặc chỉ mô tả cột.
-- **Không trình bày số liệu như đã kiểm định:** nói “thăm dò”, “độ phủ gợi ý”, “giới hạn n=100”, “không kết luận 2012–2020 vs 2021–2026”.
+- **Không phân tích/gán nhãn thử các ca mù còn trống trên màn hình** (nếu không sẽ làm mất tính mù). Muốn minh họa cách điền phiếu, dùng một ca mẫu ngoài mẫu hoặc chỉ mô tả cột.
+- **Không trình bày số liệu như đã kiểm định:** nói “thăm dò”, “độ phủ gợi ý”, “giới hạn 50/100 case”, “không kết luận 2012–2020 vs 2021–2026”.
 - Chuẩn bị sẵn phương án offline: ảnh chụp biểu đồ/CSV phòng khi mạng lỗi hoặc thiếu dữ liệu cục bộ.
 
 ## 1. Chuẩn bị trước 10 phút
@@ -16,9 +16,10 @@ cd /home/seno/NT140/NT140-Cybersecurity-Knowledge-and-Skills-Taught-in-Capture-t
 python -B dataset_new/summarize_classifications.py v1
 python -B dataset_new/test_download_full_text.py
 python -B dataset_new/compare_reviewed_cases.py
+python -B dataset_new/make_blind_validation_sample_100.py
 ```
 
-- Mở sẵn các tab: `README.md`, `dataset_new/KE_HOACH_DU_AN.md`, `dataset_new/KA_KU_DEFINITIONS.md`, `dataset_new/audit/g1/g1_exploratory_v1.svg`, `dataset_new/audit/kiem_dinh/blind_validation_100_guide.md`.
+- Mở sẵn các tab: `BAO_CAO_DU_AN.md`, `dataset_new/KA_KU_DEFINITIONS.md`, `dataset_new/audit/g1/g1_exploratory_v1.svg`, `dataset_new/audit/kiem_dinh/validation_50_filled_summary.md`, `dataset_new/audit/kiem_dinh/blind_validation_100.csv`.
 - Nếu demo trên máy có corpus cục bộ: kiểm tra trước `ls dataset_new/analysis_ready/writeups/2021/Jeopardy | head` (không mở toàn văn lên màn hình).
 - Nếu demo chỉ bằng GitHub: chuẩn bị sẵn link tới repo; lưu ý repo không chứa văn bản tải về, nên các lệnh cần corpus chỉ mô tả/không chạy.
 
@@ -43,7 +44,7 @@ python -B dataset_new/compare_reviewed_cases.py
 
 - Mở `KA_KU_DEFINITIONS.md` (bảng 8 KA/55 KU) và `audit/phuong_phap/keywords_reference.md`:
   - Từ điển thử nghiệm **254 từ/cụm từ** + quy tắc ngữ cảnh trong mã; cho phép **đa KU**; OSINT riêng ở `CTF_skill`, **không phải KU thứ 56**.
-  - **AI không gán nhãn cả tập**; chỉ hỗ trợ thảo luận một số ca, được đánh dấu riêng (`group_reviewed_not_independent` / `assisted_review`), không dùng làm nhãn kiểm định độc lập.
+  - **AI không gán nhãn cả tập**; chỉ hỗ trợ thảo luận một số ca, được đánh dấu riêng (`group_reviewed_not_independent`), không dùng làm nhãn kiểm định độc lập.
   - Phân biệt rõ **độ phủ gợi ý ≠ độ đúng**.
 
 ### Phút 3:10–4:20 — Kết quả thăm dò & biểu đồ G1
@@ -58,12 +59,14 @@ python -B dataset_new/summarize_classifications.py v1
 - Mở `audit/g1/g1_exploratory_v1.svg`: giải thích mỗi điểm là tỷ lệ bài ưu tiên cùng năm mang nhãn v1; **chưa phải xu hướng đã kiểm định**; năm 2026 nét đứt; tỷ lệ này **không cùng phép đo** với tỷ trọng lượt từ khóa của bài báo.
 - Tuyệt đối không nói “Data Security tăng so với 2020”.
 
-### Phút 4:20–5:20 — Kiểm định mù 100 case
+### Phút 4:20–5:30 — Kiểm định mù & kết quả 50/100 case
 
-- Mở `audit/kiem_dinh/blind_validation_100_guide.md` và `blind_validation_100.csv` (chỉ tiêu đề + vài dòng đầu):
-  - Mẫu 100 ID chọn ngẫu nhiên, seed `14020261217`, phân bổ năm **45/19/18/10/5/3**, từ 7.520 ID đủ điều kiện; loại 239 ID đã dùng/thảo luận trước; toàn bộ Jeopardy; cột chú giải trống.
-  - Người rà không xem dự đoán v1/v2/phiếu người khác; nếu hỏi AI phải ghi `assisted_review` và ca đó không còn mù.
-- Nói rõ giới hạn: n=100 chỉ cho **ước lượng tổng thể thăm dò (~±10 điểm % worst-case nếu dùng được toàn bộ)**; **không đủ precision/recall/F1 theo từng KU**, không suy rộng cho 239 ID đã loại hay 7.744 bài.
+- Mở `audit/kiem_dinh/blind_validation_100_guide.md`, `blind_validation_100.csv` (50/100 dòng đã điền) và `validation_50_filled_summary.md`:
+  - Mẫu 100 ID chọn ngẫu nhiên, seed `14020261217`, phân bổ năm **45/19/18/10/5/3**, từ 7.520 ID đủ điều kiện; loại 239 ID đã dùng/thảo luận trước; toàn bộ Jeopardy.
+  - **50/100 case đã điền** (2021: 23, 2022: 9, 2023: 12, 2024: 2, 2025: 4, 2026: 0; tạm chia 37 `full_enough`, 10 `summary_or_link`, 3 `script/unclear`).
+  - Đối chiếu thăm dò v1: tất cả 50 case khớp đúng tập KU **16/50 (32,0%)**; trên 37 `full_enough`: **13/37 (35,1%)**, micro P/R/F1 **0,467 / 0,359 / 0,406**; OSINT đồng thuận 44/50.
+  - Lỗi nổi bật: v1 bỏ sót `Implementation` (11 case), `Cryptanalysis` (8), `Digital Forensics` (7); gán thừa `Cryptography` (8), `Component Reverse Engineering` (4).
+- Nói rõ giới hạn: mới 50/100 case, mẫu 50 không cân theo năm (2026: 0), chưa điền `evidence`/`notes`, `text_quality` còn văn bản tự do; **không** gọi đây là precision/recall chính thức, **không** suy rộng cho 7.744 bài hay kết luận xu hướng.
 
 ### Phút 5:20–6:00 — Tái lập & đóng gói
 
@@ -72,6 +75,7 @@ python -B dataset_new/summarize_classifications.py v1
 ```sh
 python -B dataset_new/test_download_full_text.py
 python -B dataset_new/compare_reviewed_cases.py
+python -B dataset_new/make_blind_validation_sample_100.py
 ```
 
 - Nói repo có mã, URL, metadata, bảng kết quả, từ điển/định nghĩa; **không chứa toàn văn**; bản tải về/tập sạch cục bộ ngoài Git.
@@ -84,7 +88,7 @@ python -B dataset_new/compare_reviewed_cases.py
 3. Mở `dataset_new/audit/du_lieu/quality_report.md`, `corpus_sha256_manifest_v1.csv`.
 4. Mở `dataset_new/audit/phan_loai/classified_all_v1_exploratory.md` và `v1_percentages.csv` (chỉ xem sau khi nói rõ đây là gợi ý chưa kiểm định).
 5. Mở `dataset_new/audit/g1/g1_exploratory_v1.svg` và `g1_doi_chieu_mo_ta_bai_bao.svg`.
-6. Mở `dataset_new/audit/kiem_dinh/blind_validation_100_guide.md` (không mở phiếu đã/đang rà nếu có).
+6. Mở `dataset_new/audit/kiem_dinh/blind_validation_100_guide.md`, `dataset_new/audit/kiem_dinh/validation_50_filled_summary.md`, `validation_50_filled_comparison.csv` (không phân tích các case còn trống).
 
 ## 4. Câu hỏi hội đồng dễ hỏi & trả lời ngắn
 
@@ -92,7 +96,8 @@ python -B dataset_new/compare_reviewed_cases.py
 |---|---|
 | Tại sao không AI gán nhãn cả 7.744 bài? | Chưa có nhãn chuẩn để đo, AI không tái lập/kiểm toán tốt, rủi ro nội dung không tin cậy/bản quyền; AI chỉ hỗ trợ ca khó và được ghi dấu. |
 | 54,93% nghĩa là gì? | Độ phủ gợi ý của quy tắc v1; không phải tỷ lệ đúng. |
-| Tại sao mẫu 100, không 25? | 100 cho sai số lấy mẫu worst-case ~±10 điểm % nếu dùng được toàn bộ; 25 chỉ ±~20 điểm %, dùng làm pilot. |
+| Tại sao mẫu 100, không 25? | 100 cho sai số lấy mẫu worst-case ~±10 điểm % nếu dùng được toàn bộ; 25 chỉ ±~20 điểm %, dùng làm pilot. Thực tế mới điền 50/100 case nên chỉ gọi là đối chiếu thăm dò. |
+| 50 case đã đủ kết luận chưa? | Chưa. Mới 50/100, không cân năm (2026: 0 case), chưa điền evidence/notes; chỉ diễn giải lỗi gợi ý, không suy rộng toàn corpus. |
 | Có kết luận chủ đề tăng/giảm từ 2020 không? | Không. Khác corpus, khác từ điển, khác phép đo (tỷ lệ bài mang nhãn vs tỷ trọng lượt từ khóa); chỉ đối chiếu mô tả có giới hạn. |
 | OSINT có phải KU thứ 56 không? | Không; OSINT là kỹ năng CTF ở cột `CTF_skill` riêng. |
 | Có thể tái tạo hay không? | Có manifest SHA-256, script chọn mẫu, hướng dẫn tái chạy bảng không cần corpus; lệnh cần văn bản chỉ chạy khi có dữ liệu cục bộ. |

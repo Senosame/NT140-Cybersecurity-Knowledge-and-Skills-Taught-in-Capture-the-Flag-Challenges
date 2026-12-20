@@ -9,7 +9,7 @@ flowchart TD
     A["Giai đoạn 1 — Tái hiện bài báo 2012–2020<br/>15.963 URL gốc · mã analyzer gốc · từ điển 1.623 từ không có trong repo"]
     B["Giai đoạn 2 — Dataset mới 2021–2026<br/>14.713 URL → 11.836 tệp có chữ (ok) → 7.744 tệp dẫn xuất<br/>7.710 Jeopardy · 34 Attack-Defense · 624 sự kiện"]
     C["Khóa phiên bản<br/>corpus_sha256_manifest_v1.csv<br/>SHA-256 từng tệp · 7.603 hash khác nhau · 141 tệp trùng"]
-    D["Phương pháp phân loại<br/>CSEC2017 8 KA/55 KU + định nghĩa<br/>Từ điển v0 (254 từ) → quy tắc v1 đa KU + OSINT riêng<br/>v2 chỉ là thử thêm quy tắc, chưa dùng kết luận"]
+    D["Phương pháp phân loại<br/>CSEC2017 8 KA/55 KU + định nghĩa<br/>Từ điển v0 (254 từ) → quy tắc v1 đa KU + OSINT riêng<br/>bản thử v2 cũ đã bỏ khỏi repo, không dùng kết luận"]
     E["Kiểm định mù<br/>Mẫu 100 case chọn từ 7.520 ID đủ điều kiện<br/>(loại 239 ID đã dùng/thảo luận)<br/>Người rà tự điền: 50/100 case (tính đến 19/12/2026)"]
     F["Đối chiếu v1 với 50 nhãn đã điền<br/>Tất cả 50: khớp đúng tập KU 16/50 (32,0%)<br/>37 case full_enough: 13/37 (35,1%), micro P/R/F1 = 0,467/0,359/0,406"]
     G["Phân tích & sản phẩm cuối<br/>Báo cáo · slide · biểu đồ G1 thăm dò · giới hạn<br/>Đề xuất v3/G4 (nếu còn thời gian)"]
@@ -53,13 +53,13 @@ flowchart TD
 |---|---|---|
 | **A. Bài báo vs tái hiện** | Hai khung 2012–2020, cùng hướng RQ1–RQ3 nhưng có thể khác từ điển/mẫu/cách đếm | Đánh giá mức tương đồng/khác biệt của tái hiện; ghi rõ phần chưa kiểm chứng |
 | **B. Dataset mới 2021–2026 vs bài báo/tái hiện** | 7.744 ứng viên & v1 thăm dò vs số công bố 2012–2020 | **Chỉ đối chiếu mô tả có giới hạn**; hai bên khác corpus, từ điển, đơn vị đo (tỷ lệ bài mang nhãn vs tỷ trọng lượt từ khóa chuẩn hóa). **Không** kết luận tăng/giảm sau 2020 nếu không có toàn văn kỳ cũ + cùng pipeline |
-| **C. Nội bộ tập mới** | v0/v1/v2, 50 case kiểm định, năm/thể thức, chất lượng văn bản | Đánh giá độ phủ, lỗi gán thêm/bỏ sót, giới hạn phương pháp; Attack-Defense chỉ mô tả (34 bài); G4 làm phiếu kỹ năng minh họa nếu còn thời gian |
+| **C. Nội bộ tập mới** | v0/v1, 50 case kiểm định, năm/thể thức, chất lượng văn bản | Đánh giá độ phủ, lỗi gán thêm/bỏ sót, giới hạn phương pháp; Attack-Defense chỉ mô tả (34 bài); G4 làm phiếu kỹ năng minh họa nếu còn thời gian |
 
 ## 5. Cửa kiểm soát (gate) trước khi chốt
 
 - [ ] **Gate 1 (tái hiện):** có artifact/log/ bảng bài báo vs tái hiện; phần không kiểm chứng lại được đánh dấu rõ.
 - [ ] **Gate 2 (dữ liệu):** giữ nguyên corpus v1 + manifest SHA-256; không push văn bản write-up; mọi thay đổi sau này tạo phiên bản corpus mới.
-- [ ] **Gate 3 (phương pháp):** tách nhãn tự động v1/v2, 17 ca nhóm, nhãn người rà 50 case; OSINT ở `CTF_skill`; không ép KU cho bài thiếu chứng cứ.
+- [ ] **Gate 3 (phương pháp):** tách nhãn tự động v1, 17 ca nhóm, nhãn người rà 50 case; OSINT ở `CTF_skill`; không ép KU cho bài thiếu chứng cứ.
 - [ ] **Gate 4 (kết luận):** mọi số liệu có mẫu số, ngày chốt, nguồn; không gọi 54,93% là độ đúng; không kết luận xu hướng hai giai đoạn; ghi rõ giới hạn 50/100 case.
 - [ ] **Gate 5 (đóng gói):** báo cáo, slide, demo, file dẫn chứng khớp nhau; liên kết không gãy.
 

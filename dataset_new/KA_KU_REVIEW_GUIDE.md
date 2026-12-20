@@ -144,5 +144,5 @@ Trong các bảng dưới, **“Cần thấy”** là dấu hiệu thao tác đ�
 
 - Danh mục tên chuẩn và **mô tả năng lực chính thức**: tra CSEC2017 ở nguồn trên hoặc bản dịch tham khảo có ghi nguồn tại [`KA_KU_DEFINITIONS.md`](KA_KU_DEFINITIONS.md); bảng này là **hướng dẫn thao tác của nhóm**, không thay thế văn bản gốc.
 - [`audit/phuong_phap/keywords_reference.md`](audit/phuong_phap/keywords_reference.md) liệt kê **từ khóa v0 của nhóm**; từ khóa chỉ để tìm ứng viên, **không phải nhãn chuẩn**.
-- [`audit/phuong_phap/pilot_method.md`](audit/phuong_phap/pilot_method.md) ghi rõ các quy ước CTF mở rộng và ca đã trao đổi. [`audit/kiem_dinh/blind_validation_guide.md`](audit/kiem_dinh/blind_validation_guide.md) là quy trình hai người gán nhãn; **đừng xem dự đoán v1/v2 hoặc nhãn người kia trước khi khóa phiếu**.
+- [`audit/phuong_phap/pilot_method.md`](audit/phuong_phap/pilot_method.md) ghi rõ các quy ước CTF mở rộng và ca đã trao đổi. [`audit/kiem_dinh/blind_validation_100_guide.md`](audit/kiem_dinh/blind_validation_100_guide.md) là quy trình rà độc lập; **đừng xem dự đoán hoặc nhãn người kia trước khi khóa phiếu**.
 - Nếu có bất đồng: mỗi người ghi KU và chứng cứ độc lập, sau đó thống nhất **lý do giữ/bỏ từng KU**, không ép mọi bài có một KA. Các ví dụ nhóm từng trao đổi **không phải** tập kiểm định độc lập; v1/v2 là sàng lọc tự động chưa kiểm định.

@@ -12,7 +12,7 @@
 | Từ điển/quy tắc | v0 254 từ/cụm từ, 8 KA/55 KU; v1 thêm quy tắc ngữ cảnh, đa KU, OSINT riêng | `dataset_new/audit/phan_loai/`, `keywords_team_pilot_v0.json` |
 | Định nghĩa KA/KU | Bản dịch tham khảo từ CSEC2017, 8 KA/55 KU | `dataset_new/KA_KU_DEFINITIONS.md`, `KA_KU_REVIEW_GUIDE.md` |
 | **Mẫu kiểm định mù hiện hành (16/12/2026)** | **Phiếu 100 case**: chọn ngẫu nhiên bằng seed `14020261217` từ 7.520 ID sau khi loại 239 ID đã dùng/thảo luận; phân bổ năm 2021–2026: 45/19/18/10/5/3; cả 100 là Jeopardy; các cột chú giải trống | `audit/kiem_dinh/blind_validation_100_guide.md`, `blind_validation_100.csv`, `dataset_new/make_blind_validation_sample_100.py` |
-| Lịch sử phiếu 25 và 120 v2 | 25 case (16/12, seed `14020261216`); 120 v2 (15/12, đã thay 9 ID lộ nhãn; 10 dòng đầu phiếu người 1 điền `assisted_review`, không phải nhãn mù độc lập) | `blind_validation_25.csv`, `blind_validation_reviewer_1.csv`, `_2.csv`, `blind_validation_sample_v2_changes.csv` |
+| Lịch sử mẫu cũ | Phiếu 25 và 120 v2 cũ đã được **lưu trữ ngoài repo**; danh sách 239 ID bị loại khỏi mẫu 100 ở file bên cạnh. | `audit/kiem_dinh/blind_validation_100_excluded_ids.csv` |
 
 **Điều chưa có:** phiếu 100 đã khóa, số đo tin cậy của v1 (với n=100 chỉ thăm dò), kết luận G1/G3 đã kiểm định, phiếu kỹ năng G4.
 
@@ -133,7 +133,7 @@
 
 - **Phiếu rà hiện hành:** [`audit/kiem_dinh/blind_validation_100_guide.md`](audit/kiem_dinh/blind_validation_100_guide.md), [`blind_validation_100.csv`](audit/kiem_dinh/blind_validation_100.csv)
 - Script tạo mẫu 100: [`make_blind_validation_sample_100.py`](make_blind_validation_sample_100.py)
-- Lịch sử phiếu 25, 120 v2: [`audit/kiem_dinh/blind_validation_25_guide.md`](audit/kiem_dinh/blind_validation_25_guide.md), [`audit/kiem_dinh/blind_validation_guide.md`](audit/kiem_dinh/blind_validation_guide.md)
+- Danh sách ID loại trừ của mẫu 100: [`audit/kiem_dinh/blind_validation_100_excluded_ids.csv`](audit/kiem_dinh/blind_validation_100_excluded_ids.csv). Các phiếu lịch sử 25/120 đã lưu trữ ngoài repo.
 - Định nghĩa KA/KU: [`KA_KU_DEFINITIONS.md`](KA_KU_DEFINITIONS.md), quy ước nhóm: [`KA_KU_REVIEW_GUIDE.md`](KA_KU_REVIEW_GUIDE.md)
 - Manifest đầu vào: [`audit/du_lieu/corpus_sha256_manifest_v1.csv`](audit/du_lieu/corpus_sha256_manifest_v1.csv)
 - Kết quả v1 thăm dò: [`audit/phan_loai/`](audit/phan_loai/), G1: [`audit/g1/`](audit/g1/)

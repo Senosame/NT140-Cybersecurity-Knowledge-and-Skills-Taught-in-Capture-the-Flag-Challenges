@@ -95,15 +95,12 @@ và giới hạn; tạo lại bằng `python -B dataset_new/classify_all_v1_expl
 Kết quả v0 không bị ghi đè. **Không xem bảng v1 là kết quả nghiên cứu
 KA/KU đã được kiểm định.**
 
-**Bảng v2 và phần trăm để xem thử:** chạy
-`python -B dataset_new/classify_all_v2_exploratory.py`, rồi
-`python -B dataset_new/summarize_classifications.py v1` hoặc `v2`.
-Tệp `dataset_new/audit/phan_loai/topic_percentages_v1_v2.md` giải thích hai mẫu số,
-bảng 8 KA và 12 KU phổ biến của v1, và các thay đổi thăm dò ở v2.
-Từng ID ở `classified_all_v2_exploratory.csv`; bốn tóm tắt/liên kết đã
-biết bị gắn `needs_full_text_review`. **Độ phủ tăng không phải bằng
-chứng độ chính xác tăng**, các % nhãn không so trực tiếp với % từ khóa
-của bài báo.
+**Bảng phần trăm v1:** chạy
+`python -B dataset_new/summarize_classifications.py v1`.
+Tệp `dataset_new/audit/phan_loai/v1_percentages.csv` lưu bảng % theo toàn tập và từng năm;
+bản thử v2 trước đây đã được lưu trữ ngoài repo, không dùng trong kết luận.
+**Độ phủ tăng không phải bằng chứng độ chính xác tăng**, các % nhãn
+không so trực tiếp với % từ khóa của bài báo.
 
 ```sh
 python dataset_new/prepare_analyzer.py --keywords /duong/dan/keywords-nhom.json --install
