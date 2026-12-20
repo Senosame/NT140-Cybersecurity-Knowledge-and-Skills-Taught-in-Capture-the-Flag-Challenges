@@ -16,12 +16,9 @@ cd /home/seno/NT140/NT140-Cybersecurity-Knowledge-and-Skills-Taught-in-Capture-t
 python -B dataset_new/summarize_classifications.py v3
 python -B dataset_new/test_download_full_text.py
 python -B dataset_new/compare_reviewed_cases.py
-python -B dataset_new/make_blind_validation_sample_100.py
-python -B dataset_new/make_blind_validation_v3_holdout_50.py
 ```
 
 - Mở sẵn các tab: `BAO_CAO_DU_AN.md`, `dataset_new/KA_KU_DEFINITIONS.md`, `dataset_new/audit/g1/g1_exploratory_v3.svg`, `dataset_new/audit/kiem_dinh/g2_assisted_100_summary.md`, `g2_assisted_100_locked.csv`, `g2_assisted_100_comparison.csv`.
-- Nếu muốn chiếu thêm bộ 50 case chẩn đoán cũ: mở `dataset_new/audit/kiem_dinh/validation_50_filled_summary.md`, nhưng nói rõ đó chỉ là **chẩn đoán nội bộ khi phát triển v3**.
 - Nếu demo trên máy có corpus cục bộ: kiểm tra trước `ls dataset_new/analysis_ready/writeups/2021/Jeopardy | head` (không mở toàn văn lên màn hình).
 - Nếu demo chỉ bằng GitHub: chuẩn bị sẵn link tới repo; lưu ý repo không chứa văn bản tải về, nên các lệnh cần corpus chỉ mô tả/không chạy.
 
@@ -71,7 +68,7 @@ python -B dataset_new/summarize_classifications.py v3
     - Chỉ 83 case `full_enough`: khớp đúng **21/83 (25,3%)**; TP/FP/FN **54/32/75**; micro P/R/F1 **0,628 / 0,419 / 0,502**; KA 31/83.
     - Chất lượng: 83 `full_enough`, 8 `summary_or_link`, 7 `unclear`, 2 `unreadable_or_blocked`; người rà chốt có ≥1 KU 88/100, v3 có ≥1 KU 60/100.
   - **Lỗi nổi bật:** v3 bỏ sót `Implementation` (FN 36), `System Access` (11), `Cryptanalysis` (9), `Social Engineering` (6), `Digital Forensics` (5); gán thừa `Cryptography` (FP 10), `Data Integrity and Authentication` (7), `Network Services` (5), `Component Reverse Engineering` (3), `Analysis and Testing` (3), `Network Defense` (3).
-  - Nói rõ giới hạn: đây là **đối chiếu thăm dò có hỗ trợ AI (assisted review)**, **không phải precision/recall/F1 chính thức**; `n=100` chỉ cho ước lượng thăm dò (sai số worst-case 95% khoảng ±10 điểm % cho một tỷ lệ chung); không suy rộng cho 7.744 bài; không so trực tiếp với 50 case chẩn đoán cũ.
+  - Nói rõ giới hạn: đây là **đối chiếu thăm dò có hỗ trợ AI (assisted review)**, **không phải precision/recall/F1 chính thức**; `n=100` chỉ cho ước lượng thăm dò (sai số worst-case 95% khoảng ±10 điểm % cho một tỷ lệ chung); không suy rộng cho 7.744 bài.
 - Nếu muốn minh họa nhanh 2 case: dùng `39957` (2025, v3 khớp `Cryptanalysis; Cryptography`) và `38449` (2024, v3 bỏ sót `Implementation`); chỉ chiếu metadata + trích ngắn, không chiếu toàn văn.
 
 ### Phút 5:20–6:00 — Tái lập & đóng gói
@@ -81,8 +78,6 @@ python -B dataset_new/summarize_classifications.py v3
 ```sh
 python -B dataset_new/test_download_full_text.py
 python -B dataset_new/compare_reviewed_cases.py
-python -B dataset_new/make_blind_validation_sample_100.py
-python -B dataset_new/make_blind_validation_v3_holdout_50.py
 ```
 
 - Nói repo có mã, URL, metadata, bảng kết quả, từ điển/định nghĩa; **không chứa toàn văn**; bản tải về/tập sạch cục bộ ngoài Git.
@@ -95,7 +90,7 @@ python -B dataset_new/make_blind_validation_v3_holdout_50.py
 3. Mở `dataset_new/audit/du_lieu/quality_report.md`, `corpus_sha256_manifest_v1.csv`.
 4. Mở `dataset_new/audit/phan_loai/classified_all_v3_exploratory.md` và `v3_percentages.csv` (chỉ xem sau khi nói rõ đây là gợi ý chưa kiểm định).
 5. Mở `dataset_new/audit/g1/g1_exploratory_v3.svg` và `g1_doi_chieu_mo_ta_bai_bao.svg`.
-6. Mở `dataset_new/audit/kiem_dinh/g2_assisted_100_summary.md`, `g2_assisted_100_locked.csv`, `g2_assisted_100_comparison.csv`; nếu cần lịch sử, mở thêm `validation_50_filled_summary.md` và nói rõ đó là chẩn đoán nội bộ 50 case cũ.
+6. Mở `dataset_new/audit/kiem_dinh/g2_assisted_100_summary.md`, `g2_assisted_100_locked.csv`, `g2_assisted_100_comparison.csv`.
 
 ## 4. Câu hỏi hội đồng dễ hỏi & trả lời ngắn
 
@@ -104,7 +99,7 @@ python -B dataset_new/make_blind_validation_v3_holdout_50.py
 | Tại sao không AI gán nhãn cả 7.744 bài? | Chưa có nhãn chuẩn để đo, AI không tái lập/kiểm toán tốt, rủi ro nội dung không tin cậy/bản quyền; AI chỉ hỗ trợ thảo luận ca khó hoặc gợi ý nhãn cho phần G2 assisted review và luôn được ghi dấu. |
 | 59,32% nghĩa là gì? | Độ phủ gợi ý của quy tắc v3 (4.594/7.744 bài có ≥1 KU); không phải tỷ lệ đúng. |
 | Vì sao gọi là assisted review? | LLM gợi ý nhãn theo rubric, người rà kiểm tra và chốt nhãn cuối; mọi case gắn `assisted_review_2026-12-20`. Kết quả chỉ là thăm dò, không phải precision/recall/F1 chính thức. |
-| Vì sao dùng 100 case mới? | 100 case mới (seed `14020261221`, 7.370 ID đủ điều kiện, phân bổ 45/19/18/10/5/3) cho kết quả thăm dò rộng hơn; 50 case cũ chỉ là chẩn đoán nội bộ khi phát triển v3. |
+| Vì sao dùng 100 case mới? | 100 case mới (seed `14020261221`, 7.370 ID đủ điều kiện, phân bổ 45/19/18/10/5/3) được LLM gợi ý theo rubric và người rà chốt; đây là bộ kết quả G2 hiện hành dưới dạng assisted review. |
 | 100 case đã đủ kết luận chưa? | Chưa. n=100 chỉ là thăm dò (sai số worst-case ~±10 điểm %), không đủ metric theo từng KU, không kết luận theo năm (2025–2026 chỉ 5/3 case); nhãn cuối có thể chịu ảnh hưởng của gợi ý LLM. |
 | Có kết luận chủ đề tăng/giảm từ 2020 không? | Không. Khác corpus, khác từ điển, khác phép đo (tỷ lệ bài mang nhãn vs tỷ trọng lượt từ khóa); chỉ đối chiếu mô tả có giới hạn. |
 | OSINT có phải KU thứ 56 không? | Không; từ v3 OSINT được gộp vào Human Security / Social Engineering, vẫn lưu `osint_signal`. |

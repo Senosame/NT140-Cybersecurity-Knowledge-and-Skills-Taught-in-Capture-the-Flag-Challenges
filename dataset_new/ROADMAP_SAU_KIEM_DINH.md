@@ -2,9 +2,7 @@
 
 **Cập nhật:** 16/12/2026; **chú thích 20/12/2026:** v3 đã thay thế v1 (OSINT→Human Security/Social Engineering, tự động hoàn toàn); các mục “v1” dưới đây là lịch sử, hiện hành dùng v3 và cần kiểm định chính thức v3. **Phạm vi:** đồ án NT140 — phân tích write-up CTF 2021–2026 theo CSEC2017. Tài liệu này trả lời câu hỏi *“đánh giá xong thì làm gì tiếp?”* và định nghĩa thứ tự công việc, sản phẩm kiểm tra được, vai trò và giới hạn cần giữ.
 
-**Điều chỉnh 16/12/2026:** mẫu rà chẩn đoán là **100 case** (`audit/kiem_dinh/blind_validation_100_guide.md`, `blind_validation_100.csv`), chọn ngẫu nhiên phân bổ theo năm từ 7.520 ID đủ điều kiện. Phiếu 120 v2 và phiếu gọn 25 chỉ còn là lịch sử. Với n=100, nếu dùng được toàn bộ, sai số lấy mẫu worst-case 95% cho một tỷ lệ chung khoảng **±10 điểm %** — chỉ là ước lượng tổng thể **thăm dò**; không đủ mẫu cho precision/recall/F1 tin cậy theo từng KU.
-
-**Cập nhật 20/12/2026:** đã tạo thêm **phiếu mù mới 50 case** cho kiểm định chính thức v3 (`audit/kiem_dinh/blind_validation_v3_holdout_50_guide.md`, `blind_validation_v3_holdout_50.csv`): seed `14020261220`, 50 ID từ 7.420 ID đủ điều kiện (loại 324 ID đã dùng), phân bổ 22/9/9/5/3/2, cả 50 Jeopardy, hiện trống chú giải. Nếu dùng LLM gợi ý nhãn, ghi `assisted_review_<ngày>` và gọi là **assisted review**, không phải tập kiểm định chính thức; xem mục 2b trong hướng dẫn.
+**Cập nhật 20/12/2026:** G2 hiện hành dùng **mẫu 100 case mới** (seed `14020261221`, 7.370 ID đủ điều kiện, phân bổ 45/19/18/10/5/3, cả 100 Jeopardy) theo hướng **assisted review**: LLM gợi ý nhãn theo rubric, người rà kiểm tra/chốt, gắn `assisted_review_2026-12-20`; phiếu đã khóa `g2_assisted_100_locked.csv` (SHA-256 `bca873e8...14f0d`). Kết quả: 27/100 khớp tập KU; 83 `full_enough`: 21/83; TP/FP/FN 55/39/82. Đây là kết quả thăm dò có hỗ trợ AI, không phải precision/recall/F1 chính thức. Các mẫu 120/25 cũ chỉ còn là lịch sử lưu ngoài repo.
 
 ## 0. Mốc đã chốt trước khi đánh giá
 
@@ -13,11 +11,10 @@
 | Corpus đầu vào v1 | **Đã khóa**: 7.744 tệp dẫn xuất ứng viên (7.710 Jeopardy / 34 Attack-Defense; 624 sự kiện) | `dataset_new/audit/du_lieu/corpus_sha256_manifest_v1.csv`, `priority_ids.csv` |
 | Từ điển/quy tắc | v0 254 từ/cụm từ, 8 KA/55 KU; v3 thêm quy tắc ngữ cảnh, đa KU, OSINT→Human Security/Social Engineering (thay v1) | `dataset_new/audit/phan_loai/`, `keywords_team_pilot_v0.json` |
 | Định nghĩa KA/KU | Bản dịch tham khảo từ CSEC2017, 8 KA/55 KU | `dataset_new/KA_KU_DEFINITIONS.md`, `KA_KU_REVIEW_GUIDE.md` |
-| **Mẫu kiểm định mù chẩn đoán (16/12/2026)** | **Phiếu 100 case**: chọn ngẫu nhiên bằng seed `14020261217` từ 7.520 ID sau khi loại 239 ID đã dùng/thảo luận; phân bổ năm 2021–2026: 45/19/18/10/5/3; cả 100 là Jeopardy; đã điền 50 case | `audit/kiem_dinh/blind_validation_100_guide.md`, `blind_validation_100.csv`, `dataset_new/make_blind_validation_sample_100.py` |
-| **Mẫu mù mới cho v3 (20/12/2026)** | **Phiếu 50 case**: seed `14020261220`, 7.420 ID đủ điều kiện (loại 324 ID), phân bổ năm 22/9/9/5/3/2, cả 50 Jeopardy; **chưa điền chú giải** | `audit/kiem_dinh/blind_validation_v3_holdout_50_guide.md`, `blind_validation_v3_holdout_50.csv`, `dataset_new/make_blind_validation_v3_holdout_50.py` |
-| Lịch sử mẫu cũ | Phiếu 25 và 120 v2 cũ đã được **lưu trữ ngoài repo**; danh sách 239 ID bị loại khỏi mẫu 100 ở file bên cạnh. | `audit/kiem_dinh/blind_validation_100_excluded_ids.csv` |
+| **Mẫu G2 100 case mới (20/12/2026)** | **Phiếu 100 case**: seed `14020261221`, 7.370 ID đủ điều kiện (loại 374 ID trong corpus), phân bổ năm 2021–2026: 45/19/18/10/5/3; cả 100 Jeopardy; LLM gợi ý nhãn, người rà chốt, đã khóa SHA-256 | `audit/kiem_dinh/g2_assisted_100_locked.csv`, `g2_assisted_100_summary.md`, `g2_assisted_100_comparison.csv` |
+| Lịch sử mẫu cũ | Các phiếu 25/120 v2 và mẫu chẩn đoán cũ chỉ còn là lịch sử, không dùng trong kết luận hiện hành. | Lưu trữ ngoài repo |
 
-**Điều chưa có:** phiếu 50 case mù mới đã điền/khóa, số đo tin cậy độc lập của v3 (nếu có cũng chỉ thăm dò), kết luận G1/G3 đã kiểm định, phiếu kỹ năng G4. Nếu dùng LLM gợi ý nhãn cho mẫu mới thì chỉ gọi là **assisted review**; phiếu chẩn đoán 100 case cũng chưa khóa đủ 100.
+**Điều chưa có:** kết quả kiểm định chính thức cho v3 (G2 100 case mới hiện là assisted review/thăm dò), kết luận G1/G3 đã kiểm định, phiếu kỹ năng G4.
 
 ## 1. Nguyên tắc xuyên suốt (không thay đổi)
 
@@ -105,7 +102,7 @@
 
 | Thời gian gợi ý | Việc | Kết quả |
 |---|---|---|
-| Ngày 1–3 | Người rà đọc 100 ca trong `blind_validation_100.csv` và điền phiếu; **không xem** `phan_loai/`, `review_predictions.csv`, `group_reviewed_cases.csv` | Phiếu 100 hoàn chỉnh |
+| Ngày 1–3 | Rà và chốt nhãn G2 100 case mới theo hướng assisted review (LLM gợi ý, người rà chốt); kết quả lưu tại `g2_assisted_100_locked.csv` | Phiếu G2 100 case đã khóa |
 | Ngày 4 | Khóa phiếu, kiểm tra chất lượng văn bản, bắt đầu đối chiếu (nếu có hai phiếu) | Biên bản khóa + bảng chất lượng |
 | Ngày 5–6 | Chốt bất đồng, đánh giá thăm dò v3, viết danh sách lỗi | Nhãn tham chiếu + báo cáo G2 nháp |
 | Tuần 2 | Nếu kịp: tập phát triển riêng → v3; chuẩn bị 2–3 ca G4 | v3 (đang thử) + phiếu G4 nháp |
@@ -121,7 +118,7 @@
 | Không đủ ca cho từng KU | Mỗi KU chỉ 0–vài ca | Chỉ báo cáo chung/định tính và ví dụ; không tuyên bố precision/recall/F1 cho KU |
 | Hai người bất đồng nhiều | Đồng thuận thấp, chênh ranh giới KU | Chốt bằng quy tắc/bằng chứng văn bản, ghi biên bản; không sửa phiếu gốc |
 | Ca mới bị đưa lên chat | Nội dung/ID mới xuất hiện trong hội thoại | Ghi `assisted_review` và loại khỏi mẫu số chính; không dùng làm ca kiểm định mù |
-| Làm v3 trên chính 50/100 ca đã dùng | Quy tắc “vừa khớp” mẫu kiểm định | Giữ 50 case đã dùng làm chẩn đoán; cần tập giữ riêng mới cho v3 |
+| Làm v3 trên chính 100 ca đã khóa | Quy tắc “vừa khớp” mẫu kiểm định | Không tối ưu trực tiếp trên 100 case đã khóa; cần tập phát triển riêng cho v3 |
 | Vượt phạm vi so sánh hai giai đoạn | Xuất hiện bảng “tăng/giảm so với 2020” không có cùng pipeline | Chặn ở mức trình bày; chỉ đối chiếu mô tả có giới hạn |
 | Dữ liệu cá nhân/bản quyền | Chuẩn bị push văn bản hoặc ZIP | Dừng; chỉ công bố mã, URL, metadata, bảng tổng hợp |
 
@@ -134,10 +131,7 @@
 
 ## 8. Đường dẫn tài liệu liên quan
 
-- **Phiếu chẩn đoán 100 case:** [`audit/kiem_dinh/blind_validation_100_guide.md`](audit/kiem_dinh/blind_validation_100_guide.md), [`blind_validation_100.csv`](audit/kiem_dinh/blind_validation_100.csv)
-- **Phiếu mù mới 50 case cho v3:** [`audit/kiem_dinh/blind_validation_v3_holdout_50_guide.md`](audit/kiem_dinh/blind_validation_v3_holdout_50_guide.md), [`blind_validation_v3_holdout_50.csv`](audit/kiem_dinh/blind_validation_v3_holdout_50.csv), script [`make_blind_validation_v3_holdout_50.py`](make_blind_validation_v3_holdout_50.py)
-- Script tạo mẫu 100: [`make_blind_validation_sample_100.py`](make_blind_validation_sample_100.py)
-- Danh sách ID loại trừ của mẫu 100: [`audit/kiem_dinh/blind_validation_100_excluded_ids.csv`](audit/kiem_dinh/blind_validation_100_excluded_ids.csv). Các phiếu lịch sử 25/120 đã lưu trữ ngoài repo.
+- **G2 100 case mới (assisted review):** [`audit/kiem_dinh/g2_assisted_100_summary.md`](audit/kiem_dinh/g2_assisted_100_summary.md), [`g2_assisted_100_locked.csv`](audit/kiem_dinh/g2_assisted_100_locked.csv), [`g2_assisted_100_comparison.csv`](audit/kiem_dinh/g2_assisted_100_comparison.csv), [`g2_assisted_100_lock.txt`](audit/kiem_dinh/g2_assisted_100_lock.txt)
 - Định nghĩa KA/KU: [`KA_KU_DEFINITIONS.md`](KA_KU_DEFINITIONS.md), quy ước nhóm: [`KA_KU_REVIEW_GUIDE.md`](KA_KU_REVIEW_GUIDE.md)
 - Manifest đầu vào: [`audit/du_lieu/corpus_sha256_manifest_v1.csv`](audit/du_lieu/corpus_sha256_manifest_v1.csv)
 - Kết quả v3 thăm dò: [`audit/phan_loai/`](audit/phan_loai/), G1: [`audit/g1/`](audit/g1/)

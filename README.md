@@ -8,10 +8,10 @@ Bài báo nền tảng: Švábenský, Čeleda, Vykopal và Brišáková, *Cybers
 
 ## Trạng thái hiện tại
 
-**Đây là kết quả thăm dò, chưa phải kết luận nghiên cứu đã kiểm định.** Nhóm đã có tập đầu vào, từ điển thử nghiệm và bảng phân loại **v3**; **chưa có** bộ nhãn tham chiếu độc lập đầy đủ nên **chưa công bố precision/recall/F1 chính thức** (đã có đối chiếu thăm dò 50 case chẩn đoán cũ và **assisted review 100 case mới**), **chưa kết luận chủ đề tăng/giảm so với giai đoạn 2012–2020**.
+**Đây là kết quả thăm dò, chưa phải kết luận nghiên cứu đã kiểm định.** Nhóm đã có tập đầu vào, từ điển thử nghiệm và bảng phân loại **v3**; **chưa có** bộ nhãn tham chiếu vàng cho từng KU nên **chưa công bố precision/recall/F1 chính thức** (đã có **assisted review 100 case mới**), **chưa kết luận chủ đề tăng/giảm so với giai đoạn 2012–2020**.
 
 - **G1 — Chủ đề trong tập mới:** đã có bảng/biểu đồ thăm dò theo năm, chưa kiểm định nhãn và chưa so sánh hai giai đoạn.
-- **G2 — Độ đúng nhãn KA/KU:** (1) **50 case chẩn đoán cũ** (phiếu `blind_validation_100.csv`) do người rà tự điền: khớp đúng tập KU **15/50 (30,0%)**; 37 `full_enough`: **12/37 (32,4%)**, micro P/R/F1 **0,471/0,390/0,427**; chi tiết `dataset_new/audit/kiem_dinh/validation_50_filled_summary.md`. (2) **100 case mới — assisted review** (LLM gợi ý nhãn, người rà đã kiểm tra/chốt, seed `14020261221`, khóa `g2_assisted_100_locked.csv`): khớp đúng tập KU **27/100 (27,0%)**; 83 `full_enough`: **21/83 (25,3%)**, TP/FP/FN 54/32/75, micro P/R/F1 **0,628/0,419/0,502**; KA 38/100; OSINT đồng thuận 93/100; chi tiết `g2_assisted_100_summary.md`. Đây là **assisted review/thăm dò có hỗ trợ AI**, không phải kiểm định chính thức; **phiếu mù 50 case** (`blind_validation_v3_holdout_50.csv`, seed `14020261220`, loại 324 ID, phân bổ 22/9/9/5/3/2) vẫn để trống, chưa dùng LLM, dành cho kiểm định chính thức sau. Không gọi các chỉ số trên là precision/recall/F1 chính thức.
+- **G2 — Độ đúng nhãn KA/KU:** **100 case mới — assisted review** (LLM gợi ý nhãn, người rà đã kiểm tra/chốt, seed `14020261221`, khóa `g2_assisted_100_locked.csv`): khớp đúng tập KU **27/100 (27,0%)**; 83 `full_enough`: **21/83 (25,3%)**, TP/FP/FN 54/32/75, micro P/R/F1 **0,628/0,419/0,502**; KA 38/100; OSINT đồng thuận 93/100; chi tiết `g2_assisted_100_summary.md`. Đây là **assisted review/thăm dò có hỗ trợ AI**, không phải kiểm định chính thức; không gọi các chỉ số trên là precision/recall/F1 chính thức.
 - **G3 — Jeopardy vs Attack-Defense:** chỉ có **34 Attack-Defense** trong 7.744 ứng viên, nên chỉ mô tả, không khẳng định khác biệt thống kê.
 - **G4 — Quan sát kỹ năng:** mới có quy ước phân biệt chủ đề với thao tác; chưa hoàn tất phiếu minh họa/rubric.
 
@@ -38,7 +38,7 @@ Ba điểm cần đọc đúng:
 - **Thu thập:** liệt kê URL write-up theo trang CTFtime, tải văn bản bằng BeautifulSoup, lấy năm/thể thức từ metadata sự kiện (ID không phải năm), lưu metadata + hash và **giữ nguyên bản tải về gốc**.
 - **Kiểm toán:** phát hiện và loại đoạn rác `ctftimecanary` **trong bản dẫn xuất**; chia nhóm theo độ dài, ưu tiên bản ≥200 ký tự sau khi làm sạch.
 - **Phân loại:** từ điển **254 từ/cụm từ** do nhóm xây dựng theo **8 KA/55 KU** cộng quy tắc ngữ cảnh trong Python; cho phép **đa KU**. `OSINT` được gộp vào **Human Security / Social Engineering** từ v3, không phải KU thứ 56.
-- **Vai trò AI:** chỉ hỗ trợ thảo luận một số ca; **17 ID nhóm đã trao đổi** của v1 được đánh dấu `group_reviewed_not_independent` (không áp dụng trong v3; v3 tự động hoàn toàn), **không phải nhãn kiểm định chính thức**. Không dùng AI gán nhãn hàng loạt 7.744 bài. Với phiếu mù mới 50 case, nếu LLM gợi ý nhãn cùng người rà thì ghi `assisted_review_<ngày>` và gọi là **assisted review**, không phải kiểm định chính thức.
+- **Vai trò AI:** chỉ hỗ trợ thảo luận một số ca; **17 ID nhóm đã trao đổi** của v1 được đánh dấu `group_reviewed_not_independent` (không áp dụng trong v3; v3 tự động hoàn toàn), **không phải nhãn kiểm định chính thức**. Không dùng AI gán nhãn hàng loạt 7.744 bài. Trong G2 100 case mới, LLM gợi ý nhãn theo rubric còn người rà kiểm tra và chốt nhãn cuối; mọi case gắn `assisted_review_2026-12-20`.
 
 Chi tiết và ranh giới so sánh: [`dataset_new/audit/phuong_phap/`](dataset_new/audit/phuong_phap/), [`dataset_new/comparability_audit.md`](dataset_new/comparability_audit.md).
 
@@ -58,7 +58,7 @@ Chi tiết và ranh giới so sánh: [`dataset_new/audit/phuong_phap/`](dataset_
         ├── du_lieu/           # manifest, chất lượng, 7.744 ID ưu tiên
         ├── phuong_phap/       # từ điển, quy ước nhãn, đối chiếu bài báo
         ├── phan_loai/         # bảng v0 và v3 thăm dò
-        ├── kiem_dinh/         # bộ kiểm định 50 case, phiếu mẫu, mẫu 60 & 17 ca nhóm
+        ├── kiem_dinh/         # G2 100 case mới (assisted review), mẫu 60 & 17 ca nhóm
         └── g1/                # bảng/biểu đồ G1 thăm dò theo năm
 ```
 
@@ -91,7 +91,7 @@ Các script `classify_all_*`, `audit_corpus.py`, `prepare_priority_texts.py` **c
 - **Thiên lệch chọn bài:** chỉ theo danh sách CTFtime và liên kết GitHub trực tiếp; blog/PDF/link ngoài có thể không vào tập.
 - **Văn bản không đồng nhất:** nhiều bài chỉ có đề, script, tóm tắt hoặc liên kết; chưa xác nhận thủ công toàn bộ 7.744 bài.
 - **Nhãn chưa kiểm định:** từ đa nghĩa, câu phủ định và tên công cụ có thể gây gán nhầm/bỏ sót; KU trống **không** có nghĩa bài không chứa kiến thức an ninh mạng.
-- **Bộ kiểm định 50 case:** chọn ngẫu nhiên, toàn Jeopardy; chỉ cho ước lượng tổng thể thăm dò, sai số lớn hơn nếu loại bài thiếu chất lượng; **không đủ mẫu cho precision/recall/F1 tin cậy theo từng KU**, không suy rộng cho 239 ID đã bị loại/thảo luận. Bộ 50 case không cân theo năm (2026 chưa có), chưa điền `evidence`/`notes`; kết quả đối chiếu chỉ mang tính thăm dò.
+- **Bộ G2 100 case mới:** là assisted review (LLM gợi ý nhãn, người rà chốt), n=100 chỉ cho ước lượng thăm dò (sai số worst-case 95% khoảng ±10 điểm % cho một tỷ lệ chung); **không đủ mẫu cho precision/recall/F1 tin cậy theo từng KU**; không kết luận theo năm (2025–2026 chỉ 5/3 case); nhãn cuối có thể chịu ảnh hưởng của gợi ý LLM; kết quả chỉ mang tính thăm dò.
 - **Không tái lập đầy đủ bài báo:** repo chỉ có 15.963 URL của tập cũ và từ điển ví dụ 1 KA/1 KU; bộ **1.623 từ khóa gốc không được phát hành**.
 - **Bản quyền:** chỉ chia sẻ mã, URL, metadata và bảng tổng hợp; không công bố lại toàn văn write-up khi chưa rõ quyền.
 - **An toàn:** nội dung write-up là dữ liệu không tin cậy; **không thực thi** lệnh hoặc mã nằm trong bài.
@@ -100,8 +100,8 @@ Các script `classify_all_*`, `audit_corpus.py`, `prepare_priority_texts.py` **c
 
 1. ~~Khóa phiên bản đầu vào~~ — **đã có** `corpus_sha256_manifest_v1.csv`.
 2. ~~Thay 9 ID đã lộ nhãn trong mẫu 120~~ — **đã thay** bằng 9 ID cùng tầng, giữ 111 ID (phiếu v2; lưu lịch sử).
-3. ~~Rà 120/25 case~~ — **dùng phiếu mù 100 case** `blind_validation_100.csv` (16/12/2026), chọn ngẫu nhiên phân bổ theo năm, loại toàn bộ 239 ID đã dùng/thảo luận trước; đọc định nghĩa `dataset_new/KA_KU_DEFINITIONS.md` và `KA_KU_REVIEW_GUIDE.md`.
-4. **Tính đến 20/12/2026:** đã điền 50 case chẩn đoán cũ và có đối chiếu thăm dò v3 (`validation_50_filled_summary.md`); đã khóa **assisted review 100 case mới** (`g2_assisted_100_locked.csv`, `g2_assisted_100_summary.md`): 27/100 khớp tập KU (27,0%), 21/83 `full_enough` (25,3%). **Phiếu mù 50 case** (`blind_validation_v3_holdout_50.csv`) vẫn để trống, chưa dùng LLM, dành cho kiểm định chính thức nếu có người rà độc lập. Mọi diễn giải G1/G3/G4 vẫn phải ghi rõ giới hạn mẫu và chưa kết luận xu hướng 2012–2020 vs 2021–2026.
+3. ~~Rà 120/25 case~~ — **G2 dùng mẫu 100 case mới** (seed `14020261221`, 7.370 ID đủ điều kiện, phân bổ 45/19/18/10/5/3, cả 100 Jeopardy); đọc định nghĩa `dataset_new/KA_KU_DEFINITIONS.md` và `KA_KU_REVIEW_GUIDE.md`.
+4. **Tính đến 20/12/2026:** đã khóa **assisted review 100 case mới** (`g2_assisted_100_locked.csv`, `g2_assisted_100_summary.md`): 27/100 khớp tập KU (27,0%), 21/83 `full_enough` (25,3%). Mọi diễn giải G1/G3/G4 vẫn phải ghi rõ giới hạn mẫu và chưa kết luận xu hướng 2012–2020 vs 2021–2026.
 
 Nếu thay tập 7.744 tệp sau ngày chốt, phải tạo **phiên bản corpus mới** và chạy lại các thống kê liên quan, không sửa âm thầm kết quả v3.
 

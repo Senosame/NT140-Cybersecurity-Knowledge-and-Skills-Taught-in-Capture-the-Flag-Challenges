@@ -7,7 +7,7 @@
 | Tệp/thư mục | Công dụng |
 |---|---|
 | `README.md` | Trang giới thiệu dự án: mục tiêu, trạng thái, số liệu chính, cấu trúc repo và cách chạy nhanh. |
-| [`BAO_CAO_DU_AN.md`](BAO_CAO_DU_AN.md) | Báo cáo dự án tổng hợp để chuẩn bị slide: bối cảnh, 3 giai đoạn, kết quả 50 case, giới hạn, kết luận và gợi ý bố cục 14–15 slide. |
+| [`BAO_CAO_DU_AN.md`](BAO_CAO_DU_AN.md) | Báo cáo dự án tổng hợp để chuẩn bị slide: bối cảnh, 3 giai đoạn, kết quả G2 100 case mới (assisted review), giới hạn, kết luận và gợi ý bố cục 14–15 slide. |
 | [`dataset_new/FLOW_DO_AN.md`](dataset_new/FLOW_DO_AN.md) | Sơ đồ và luồng công việc thực tế của đồ án từ tái hiện đến phân tích kết quả. |
 | [`NT140.md`](NT140.md) | Bản báo cáo tiến độ tổng hợp để trình bày: phương pháp của nhóm, G1 thăm dò, G2 chưa kiểm định và kế hoạch tiếp theo. Các số liệu không phải kết luận xu hướng đã kiểm định. |
 | `.gitignore` | Ngăn đưa `dataset_new/downloaded/` và `dataset_new/analysis_ready/` (có nội dung write-up bên thứ ba) vào Git. **Không dùng `git add -f` cho hai thư mục này.** |
@@ -69,7 +69,6 @@ Các tệp `ProjectNT140_draft.md`, `slide_progress_notes.md`, `project_file_aud
 | `analyze_pilot_topics.py` | Phép dò v0 trên corpus sạch; ghi tổng hợp KA/KU theo năm/thể thức vào `pilot_ka.csv` và `pilot_ku.csv`. |
 | `make_review_sample.py` | Chọn cố định 60 bài theo năm và trạng thái có/không khớp v0; tạo phiếu và bảng dự đoán riêng. |
 | `build_corpus_manifest.py` | Tính SHA-256 từng tệp trong 7.744 bản dẫn xuất cục bộ và ghi `audit/du_lieu/corpus_sha256_manifest_v1.csv`. |
-| `make_blind_validation_sample_100.py` | Tạo **phiếu mù hiện hành 100 case** (16/12/2026): chọn ngẫu nhiên phân bổ theo năm 45/19/18/10/5/3 từ 7.520 ID đủ điều kiện, seed `14020261217`, loại 239 ID đã dùng/thảo luận; từ chối ghi đè phiếu đã có chú giải. |
 | `compare_reviewed_cases.py` | So 17 nhãn nhóm trao đổi với v0; **không** báo độ chính xác trên tập ngẫu nhiên/độc lập. |
 | `classify_all_v3_exploratory.py` | Phân loại thử **từng ID trong 7.744 bài** (và hỗ trợ `--mode old` cho tập 14.383), bổ sung quy tắc ngữ cảnh, matching biến thể, OSINT→Human Security/Social Engineering; giữ nguyên kết quả v0. |
 | `summarize_classifications.py` | Tính % theo KA/KU cho v3, ghi rõ mẫu số và phép chia đều nhãn (khác cách đếm từ khóa của bài báo). |
@@ -93,10 +92,10 @@ Các tệp `ProjectNT140_draft.md`, `slide_progress_notes.md`, `project_file_aud
 | `kiem_dinh/preliminary_manual_review.md` | Rà sơ bộ 60 bài của trợ lý và những nhãn nhóm đã chọn trong hội thoại; không phải tập nhãn chuẩn 60 bài. |
 | `kiem_dinh/group_reviewed_cases.csv` | **17 ca** nhóm trao đổi của lịch sử v1 (nhãn đa KU, OSINT riêng, có căn cứ ngắn; `group_reviewed_not_independent`); **không áp dụng trong v3**. |
 | `kiem_dinh/group_reviewed_vs_pilot_v0.csv` | So nhãn 17 ca đã trao đổi với dự đoán v0; **không suy ra precision/recall toàn corpus**. |
-| `kiem_dinh/blind_validation_100_guide.md`, `blind_validation_100.csv` | **Phiếu rà mù hiện hành 100 case (16/12/2026)**: chọn ngẫu nhiên phân bổ theo tỷ lệ năm 45/19/18/10/5/3 từ 7.520 ID đủ điều kiện (seed `14020261217`), loại 239 ID đã dùng/thảo luận trước; cả 100 là Jeopardy; đến 19/12/2026 đã điền 50 case. n=100 chỉ cho ước lượng tổng thể thăm dò (~±10 điểm % lý thuyết tối đa nếu dùng được hết), không đủ metric theo KU, không suy rộng cho 239 ID đã loại. |
-| `kiem_dinh/blind_validation_100_excluded_ids.csv` | Danh sách **239 ID** bị loại khỏi mẫu 100; dùng bởi `make_blind_validation_sample_100.py` (gồm ID của mẫu 60, 17 ca nhóm, phiếu cũ, 41 ca kiểm toán, ghi chú riêng). |
-| `kiem_dinh/validation_50_filled_summary.md` | Báo cáo đối chiếu thăm dò 50 case đã điền (20/12/2026): nhãn người rà tự điền vs v3, TP/FP/FN, giới hạn (50 chưa đủ năm, thiếu evidence/notes). |
-| `kiem_dinh/validation_50_filled_comparison.csv` | Bảng từng case của 50 case đã điền: nhãn gốc/chuẩn hóa, v3, exact/FP/FN, `v3_OSINT_signal`. |
+| `kiem_dinh/g2_assisted_100_summary.md` | Tóm tắt G2 100 case mới (assisted review): thiết kế mẫu, kết quả đối chiếu v3, bảng lỗi và giới hạn; không phải kiểm định chính thức. |
+| `kiem_dinh/g2_assisted_100_locked.csv` | Phiếu nhãn đã khóa của 100 case mới: gợi ý LLM, nhãn người rà chốt, dấu `assisted_review_2026-12-20`, SHA-256. |
+| `kiem_dinh/g2_assisted_100_comparison.csv` | Bảng từng case của 100 case mới: nhãn người rà chốt, nhãn v3, exact/FP/FN, TP/FP, OSINT signal. |
+| `kiem_dinh/g2_assisted_100_lock.txt` | Thông tin khóa tập G2 100 case mới: thời điểm, chế độ assisted review, số dòng, SHA-256. |
 | `phan_loai/classified_all_v3_exploratory.csv`, `phan_loai/classified_all_v3_exploratory.md` | **7.744 dòng** phân loại thăm dò v3 kèm trạng thái/chú giải và tóm tắt. Một dòng có thể để trống KU. |
 | `phan_loai/v3_percentages.csv` | Tỷ lệ cho **8 KA/55 KU** theo toàn tập và từng năm; có cả % bài có nhãn và tỷ trọng chia đều nhãn trong bài có KU. **Không phải cùng phép đo % của bài báo.** |
 
@@ -119,4 +118,4 @@ Kiểm thử downloader yêu cầu `beautifulsoup4`. Các script có `classify_a
 - OSINT được gộp vào **Human Security / Social Engineering** từ v3, **không phải** KU thứ 56; vẫn lưu `osint_signal` để truy vết. Một số mapping (ví dụ Base64→Cryptography, web content discovery→Implementation) là **quy ước mở rộng của nhóm**, phải ghi rõ khi báo cáo.
 - 17 trường hợp nhóm trao đổi thuộc lịch sử v1; v3 là **tự động hoàn toàn** và chưa có hai người gán nhãn độc lập. **Không công bố precision/recall hoặc xu hướng so với bài báo như đã được kiểm chứng.**
 
-**Nguồn chi tiết:** `dataset_new/audit/du_lieu/quality_report.md`, `dataset_new/audit/phuong_phap/pilot_method.md`, `dataset_new/audit/phan_loai/v3_percentages.csv`, `dataset_new/audit/kiem_dinh/validation_50_filled_summary.md` và `dataset_new/comparability_audit.md`.
+**Nguồn chi tiết:** `dataset_new/audit/du_lieu/quality_report.md`, `dataset_new/audit/phuong_phap/pilot_method.md`, `dataset_new/audit/phan_loai/v3_percentages.csv`, `dataset_new/audit/kiem_dinh/g2_assisted_100_summary.md` và `dataset_new/comparability_audit.md`.

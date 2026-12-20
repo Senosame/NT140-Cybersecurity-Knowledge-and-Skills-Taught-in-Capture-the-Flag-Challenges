@@ -10,7 +10,7 @@
 
 1. Báo cáo tái hiện bài báo 2012–2020, kèm mã/nhật ký/khác biệt so với bài gốc.
 2. Tập dữ liệu 2021–2026 được nâng cấp (metadata, nguồn, chất lượng, phiên bản, băm SHA-256) và bộ quét/phương pháp phân loại có thể chạy lại.
-3. Kết quả kiểm định mẫu mù (đang ở phiếu 100 case), phân tích lỗi và bảng so sánh có giới hạn phương pháp.
+3. Kết quả G2 100 case mới (assisted review), phân tích lỗi và bảng so sánh có giới hạn phương pháp.
 4. Báo cáo, slide, repo và hướng dẫn tái chạy.
 
 **Sáu nguyên tắc không thương lượng:**
@@ -74,18 +74,18 @@
 
 ### 2C. Cách quét & phân loại KA/KU (phương pháp)
 
-1. **Chốt kiểm định v3:** hoàn tất phiếu mù **100 case hiện hành** (`blind_validation_100.csv`) — khóa phiếu, ghi hash/thời gian, thống kê `text_quality`, đối chiếu v3, đếm FP/FN và viết báo cáo lỗi. Không xem `phan_loai/`/dự đoán trước khi khóa.
-2. **Tách rõ các loại nhãn:** tự động v3, 17 ca nhóm trao đổi là lịch sử v1 (`group_reviewed_not_independent`), nhãn người rà 50 case đã điền, nhãn kiểm định chính thức dự kiến; OSINT được gộp vào Human Security / Social Engineering từ v3, không phải KU thứ 56.
-3. **Kiểm định chính thức v3 / phát triển phiên bản kế tiếp:** lập **tập giữ riêng mới** (ID chưa từng dùng) → khóa quy tắc v3 → đo lỗi theo KA/KU; không tối ưu trực tiếp trên 50 case đã dùng. Chỉ sửa quy tắc thành phiên bản mới sau khi có bằng chứng trên tập phát triển riêng.
+1. **Chốt G2 100 case mới (assisted review):** phiếu đã khóa (`g2_assisted_100_locked.csv`) — thống kê `text_quality`, đối chiếu v3, đếm FP/FN và viết báo cáo tóm tắt; LLM gợi ý nhãn, người rà chốt nhãn cuối, gắn `assisted_review_2026-12-20`.
+2. **Tách rõ các loại nhãn:** tự động v3, 17 ca nhóm trao đổi là lịch sử v1 (`group_reviewed_not_independent`), nhãn G2 100 case mới (assisted review); OSINT được gộp vào Human Security / Social Engineering từ v3, không phải KU thứ 56.
+3. **Kiểm định chính thức v3 / phát triển phiên bản kế tiếp:** lập **tập phát triển riêng** (ID chưa dùng) → khóa quy tắc v3 → đo lỗi theo KA/KU; không tối ưu trực tiếp trên 100 case đã khóa. Chỉ sửa quy tắc thành phiên bản mới sau khi có bằng chứng trên tập phát triển riêng.
 4. **Nếu muốn metric theo từng KU:** lập kế hoạch lấy mẫu chuyên biệt (đủ ca dương tính cho từng KU, thường hàng chục–hàng trăm ca/KU), ghi rõ nguồn lực; nếu không làm, chỉ báo cáo tổng thể thăm dò + đếm lỗi/ví dụ.
 5. **Phương pháp phù hợp để nâng cấp:** ưu tiên bộ quy tắc có bằng chứng/trích dẫn; AI chỉ hỗ trợ thảo luận ca mới (ghi `assisted_review`), không tự gán nhãn hàng loạt; nếu thử trained model phải có tập phát triển/kiểm định tách biệt và công khai giới hạn.
 
 ### Sản phẩm & nghiệm thu (Gate G2 — cuối tuần 2)
 
-- [ ] Báo cáo kiểm định v3 trên 100 ca (hoặc mẫu mù mới): chất lượng văn bản, kết quả khóa phiếu, FP/FN, ví dụ lỗi, giới hạn.
+- [ ] Báo cáo G2 100 case mới (assisted review): chất lượng văn bản, kết quả khóa phiếu, FP/FN, ví dụ lỗi, giới hạn.
 - [ ] Dataset/phiên bản ghi rõ (v1 giữ nguyên; nếu có v2: manifest/khác biệt/lý do).
 - [ ] Bộ test quét/parse chạy được; log nâng cấp bộ quét; không push văn bản nguồn.
-- [ ] Quy tắc dictionary v3 hiện hành + kết quả đối chiếu thăm dò 50 case; kế hoạch kiểm định chính thức trên tập giữ riêng mới.
+- [ ] Quy tắc dictionary v3 hiện hành + kết quả G2 100 case mới (assisted review); kế hoạch cải tiến trên tập phát triển riêng.
 
 ## Giai đoạn 3 — So sánh và phân tích kết quả
 
@@ -122,7 +122,7 @@
 | Thời gian | Mốc chính | Đầu ra kiểm tra được | Vai trò gợi ý |
 |---|---|---|---|
 | **Tuần 1** (17–23/12) | Chốt tái hiện; kiểm kê dataset/bộ quét; tiếp tục rà phiếu 100 | Hồ sơ tái hiện + bảng khác biệt; báo cáo kiểm kê; nhãn 100 phong bì khóa (nếu xong) | Người phụ trách tái hiện bàn giao; người phụ trách dữ liệu kiểm kê; người rà phiếu |
-| **Tuần 2** (24–30/12) | Hoàn tất kiểm định v3 trên mẫu mù mới; hoàn thiện test/phiên bản bộ quét | Báo cáo G2: quality + FP/FN + ví dụ; bộ test/cập nhật script | Người rà + người điều phối; người phụ trách mã; người phụ trách quy tắc |
+| **Tuần 2** (24–30/12) | Hoàn thiện G2 100 case mới (assisted review); hoàn thiện test/phiên bản bộ quét | Báo cáo G2: quality + FP/FN + ví dụ; bộ test/cập nhật script | Người rà + người điều phối; người phụ trách mã; người phụ trách quy tắc |
 | **Tuần 3** (31/12–06/01) | So sánh, phân tích; hoàn thiện báo cáo/slide/repo | Bảng/biểu đồ 3 phép so sánh; báo cáo + slide; checklist tái chạy | Trưởng nhóm tổng hợp; cả nhóm rà số liệu |
 | **Dự phòng** (nếu còn thời gian) | Mở rộng mẫu kiểm định (>100 hoặc mẫu chuyên biệt theo KU); v3 + tập giữ riêng; G4 | Báo cáo bổ sung; không thay thế kết quả đã chốt | Phân công theo tiến độ |
 
@@ -148,7 +148,7 @@
 
 - **Tái hiện:** `NT140.md` §4.1/§9, tài liệu bàn giao tái hiện (bên bạn cùng nhóm), `dataset/README.md`.
 - **Dataset/bộ quét:** `dataset_new/README.md`, `dataset_new/audit/du_lieu/` (manifest, quality), `PROJECT_FILES.md`, log kỹ thuật.
-- **Nhãn/phân tích:** `dataset_new/audit/kiem_dinh/blind_validation_100_guide.md` + `blind_validation_100.csv`, `dataset_new/audit/phan_loai/`, `dataset_new/KA_KU_DEFINITIONS.md`, `KA_KU_REVIEW_GUIDE.md`, `ROADMAP_SAU_KIEM_DINH.md`.
+- **Nhãn/phân tích:** `dataset_new/audit/kiem_dinh/g2_assisted_100_summary.md`, `g2_assisted_100_locked.csv`, `g2_assisted_100_comparison.csv`, `dataset_new/audit/phan_loai/`, `dataset_new/KA_KU_DEFINITIONS.md`, `KA_KU_REVIEW_GUIDE.md`, `ROADMAP_SAU_KIEM_DINH.md`.
 - **Trình bày:** `NT140.md`, `README.md`, slide ngoài repo (`/home/seno/Downloads/bo_sung_cho_slidev5.md`, `slide_progress_notes.md`), báo cáo cuối.
 
 ## 6. Checklist “hoàn thành” tối thiểu

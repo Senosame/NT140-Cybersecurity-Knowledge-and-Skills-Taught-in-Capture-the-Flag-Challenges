@@ -415,7 +415,7 @@ Báo cáo này **chỉ** thuộc mạch **A — bài báo gốc vs bản tái hi
 2. **Kiểm tra các khác biệt bất thường:** đối chiếu 1.580 bài thiếu so với Bảng 2 của bài báo theo năm; kiểm tra các bài dài bất thường (max 703.338 ký tự) và quy tắc làm sạch để giải thích độ dài trung bình/trung vị cao hơn bài báo.
 3. **Đối chiếu bộ từ khóa và mẫu số chuẩn hóa:** nếu có thể, so sánh 1.162 từ với 1.623 từ gốc (hoặc mô tả vì sao thiếu 461 từ); ghi rõ đây là bộ từ khóa tái hiện, không gọi là “bộ từ khóa của bài báo”. Đồng thời xác nhận với bạn cùng nhóm cách tính mẫu số NTF (mã công bố dùng số bài có từ khóa; bài báo mô tả M là tổng số write-up) để trình bày nhất quán.
 4. **Bổ sung kiểm tra thủ công:** chọn ngẫu nhiên một mẫu write-up có từ khóa để ước lượng false positive/độ tin cậy của khớp từ khóa trong tập tái hiện; không tuyên bố “không có false positive” nếu chưa làm bước này.
-5. **Trình bày tách bạch:** trong báo cáo/slide, đặt kết quả tái hiện 2012–2020 thành **một mạch riêng** (“bài báo vs tái hiện”), kèm bảng ghi rõ 14.383 bài / 1.162 từ / 9.590 bài có từ khóa; không ghép với dataset 2021–2026 hoặc kết luận v1 50 case.
+5. **Trình bày tách bạch:** trong báo cáo/slide, đặt kết quả tái hiện 2012–2020 thành **một mạch riêng** (“bài báo vs tái hiện”), kèm bảng ghi rõ 14.383 bài / 1.162 từ / 9.590 bài có từ khóa; không ghép với dataset 2021–2026 hoặc kết luận G2 100 case mới (assisted review).
 6. **Không lặp lại các câu quá mức:** không nói “tái hiện khớp bài báo”, “đã kiểm chứng lại toàn bộ số liệu bài báo”, “chủ đề giảm/tăng so với trước 2020”, hay “tỷ lệ 34% là tỷ lệ bài có nhãn Data Security”. Luôn nói rõ đây là **tỷ trọng NTF**.
 
 ---
