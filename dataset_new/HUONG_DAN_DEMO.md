@@ -69,7 +69,7 @@ python -B dataset_new/summarize_classifications.py v3
     - Chất lượng: 83 `full_enough`, 8 `summary_or_link`, 7 `unclear`, 2 `unreadable_or_blocked`; người rà chốt có ≥1 KU 88/100, v3 có ≥1 KU 60/100.
   - **Lỗi nổi bật:** v3 bỏ sót `Implementation` (FN 36), `System Access` (11), `Cryptanalysis` (9), `Social Engineering` (6), `Digital Forensics` (5); gán thừa `Cryptography` (FP 10), `Data Integrity and Authentication` (7), `Network Services` (5), `Component Reverse Engineering` (3), `Analysis and Testing` (3), `Network Defense` (3).
   - Nói rõ giới hạn: đây là **đối chiếu thăm dò có hỗ trợ AI (assisted review)**, **không phải precision/recall/F1 chính thức**; `n=100` chỉ cho ước lượng thăm dò (sai số worst-case 95% khoảng ±10 điểm % cho một tỷ lệ chung); không suy rộng cho 7.744 bài.
-- Nếu muốn minh họa nhanh 2 case: dùng `39957` (2025, v3 khớp `Cryptanalysis; Cryptography`) và `38449` (2024, v3 bỏ sót `Implementation`); chỉ chiếu metadata + trích ngắn, không chiếu toàn văn.
+- **3 case minh họa G2 100 case mới (đã khóa):** xem [`audit/kiem_dinh/g2_demo_3_cases.md`](audit/kiem_dinh/g2_demo_3_cases.md) — case 53 (`25692`: FN `Implementation` + FP `Cryptography`), case 71 (`27433`: FN `Cryptanalysis` + FP `Cryptography`), case 26 (`30925`: TP `Digital Forensics` + FP `Network Defense`/`Network Services`). Chỉ chiếu metadata + trích ngắn, không chiếu toàn văn.
 
 ### Phút 5:20–6:00 — Tái lập & đóng gói
 
