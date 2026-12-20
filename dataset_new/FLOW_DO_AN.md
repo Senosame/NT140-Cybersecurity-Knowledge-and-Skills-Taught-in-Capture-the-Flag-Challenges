@@ -11,7 +11,7 @@ flowchart TD
     C["Khóa phiên bản<br/>corpus_sha256_manifest_v1.csv<br/>SHA-256 từng tệp · 7.603 hash khác nhau · 141 tệp trùng"]
     D["Phương pháp phân loại<br/>CSEC2017 8 KA/55 KU + định nghĩa<br/>Từ điển v0 (254 từ) → quy tắc v1 đa KU + OSINT riêng<br/>bản thử v2 cũ đã bỏ khỏi repo, không dùng kết luận"]
     E["Kiểm định mù<br/>Mẫu 100 case chọn từ 7.520 ID đủ điều kiện<br/>(loại 239 ID đã dùng/thảo luận)<br/>Người rà tự điền: 50/100 case (tính đến 19/12/2026)"]
-    F["Đối chiếu v1 với 50 nhãn đã điền<br/>Tất cả 50: khớp đúng tập KU 16/50 (32,0%)<br/>37 case full_enough: 13/37 (35,1%), micro P/R/F1 = 0,467/0,359/0,406"]
+    F["Đối chiếu v1 với 50 nhãn đã điền<br/>Tất cả 50: khớp đúng tập KU 16/50 (32,0%)<br/>37 case full_enough: 13/37 (35,1%), micro P/R/F1 = 0,533/0,390/0,451"]
     G["Phân tích & sản phẩm cuối<br/>Báo cáo · slide · biểu đồ G1 thăm dò · giới hạn<br/>Đề xuất v3/G4 (nếu còn thời gian)"]
     A -->|"Bàn giao artifact + bảng đối chiếu RQ1–RQ3"| G
     B --> C --> D --> E --> F --> G
@@ -38,12 +38,12 @@ flowchart TD
 
 | Tập so sánh | n | Khớp đúng tập KU | TP / FP / FN | Micro P / R / F1 |
 |---|---:|---:|---:|---:|
-| Tất cả 50 case đã điền | 50 | **16 (32,0%)** | 16 / 21 / 34 | 0,432 / 0,320 / 0,368 |
-| Chỉ 37 case `full_enough` | 37 | **13 (35,1%)** | 14 / 16 / 25 | 0,467 / 0,359 / 0,406 |
+| Tất cả 50 case đã điền | 50 | **16 (32,0%)** | 18 / 19 / 34 | 0,486 / 0,346 / 0,404 |
+| Chỉ 37 case `full_enough` | 37 | **13 (35,1%)** | 16 / 14 / 25 | 0,533 / 0,390 / 0,451 |
 
 - Người rà gán ≥1 KU cho 41/50 case; v1 gợi ý ≥1 KU cho 28/50 case.
 - OSINT đồng thuận 44/50 (người rà: 7; v1: 1).
-- **Lỗi nổi bật:** v1 bỏ sót `Implementation` (11 case người có–v1 không), `Cryptanalysis` (8), `Digital Forensics` (7); gán thừa `Cryptography` (8 case v1-only), `Component Reverse Engineering` (4).
+- **Lỗi nổi bật:** v1 bỏ sót `Implementation` (11 case người có–v1 không), `Cryptanalysis` (8), `Digital Forensics` (7); gán thừa `Cryptography` (8 case v1-only), `Component Reverse Engineering` (2 case v1-only).
 
 **Giới hạn phải ghi kèm:** mới 50/100 case; mẫu 50 không cân theo năm (2026: 0, 2024: 2); chưa điền `evidence`/`notes`; `text_quality` còn văn bản tự do (đã tạm chia nhóm khi tổng hợp); nhãn được chuẩn hóa cách viết nhưng không sửa nhãn gốc. Vì vậy chỉ gọi là **đối chiếu thăm dò nội bộ**, không suy rộng 7.744 bài và không gọi là precision/recall chính thức.
 

@@ -15,8 +15,8 @@
 
 | Tập so sánh | n | Khớp đúng tập KU | TP | FP (v1 thêm) | FN (v1 bỏ sót) | Micro Precision | Micro Recall | Micro F1 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Tất cả 50 case đã điền** | 50 | **16 (32,0%)** | 16 | 21 | 34 | 0,432 | 0,320 | 0,368 |
-| **Chỉ `full_enough`** | 37 | **13 (35,1%)** | 14 | 16 | 25 | 0,467 | 0,359 | 0,406 |
+| **Tất cả 50 case đã điền** | 50 | **16 (32,0%)** | 18 | 19 | 34 | 0,486 | 0,346 | 0,404 |
+| **Chỉ `full_enough`** | 37 | **13 (35,1%)** | 16 | 14 | 25 | 0,533 | 0,390 | 0,451 |
 
 - Trên 50 case: người rà gán ít nhất 1 KU cho **41 case**; v1 gợi ý ít nhất 1 KU cho **28 case**.
 - Trên 37 case `full_enough`: người rà **31 case có KU**, v1 **22 case có KU**, nhưng chỉ **13 case khớp đúng tập KU**.
@@ -31,7 +31,7 @@
 | Cryptography | 10 | 15 | 7 | 3 | **8** |
 | Cryptanalysis | 9 | 3 | 1 | **8** | 2 |
 | Digital Forensics | 7 | 1 | 0 | **7** | 1 |
-| Component Reverse Engineering | 2 | 6 | 2 | 0 | 4 |
+| Component Reverse Engineering | 4 | 6 | 4 | 0 | 2 |
 | Deployment and Maintenance | 2 | 0 | 0 | 2 | 0 |
 | System Access | 2 | 0 | 0 | 2 | 0 |
 | Design | 1 | 0 | 0 | 1 | 0 |
@@ -39,7 +39,7 @@
 | Network Defense | 0 | 1 | 0 | 0 | 1 |
 | System Control | 0 | 1 | 0 | 0 | 1 |
 
-**Đọc nhanh:** v1 hiện **thiên về bỏ sót KU cấp Implementation, Cryptanalysis và Digital Forensics** (các case web/pwn/forensic thường bị trống hoặc gán sang KU khác), đồng thời **gán thừa Cryptography và Component Reverse Engineering** ở một số case. Tuy nhiên con số này còn phụ thuộc việc nhãn người rà chưa được chuẩn hóa/đối chiếu lại (ví dụ một số case dùng `Design`, dùng `Cryptography` cho chosen-plaintext, hoặc ghi CTF tag vào `CTF_skill`), nên cần thận trọng khi diễn giải.
+**Đọc nhanh:** v1 hiện **thiên về bỏ sót KU cấp Implementation, Cryptanalysis và Digital Forensics** (các case web/pwn/forensic thường bị trống hoặc gán sang KU khác), đồng thời **gán thừa Cryptography** (8 case v1-only) và một ít `Component Reverse Engineering` (2 case v1-only). Lưu ý case 17 (27643) và case 49 (29291) đã được bổ sung `Component Reverse Engineering` sau khi đối chiếu nội dung; số liệu trong bảng phản ánh trạng thái cập nhật này. Tuy nhiên nhãn người rà vẫn còn khác cách viết/khái niệm (ví dụ một số case dùng `Design`, dùng `Cryptography` cho chosen-plaintext, hoặc ghi CTF tag vào `CTF_skill`), nên cần thận trọng khi diễn giải.
 
 ## 4. File kèm và việc nên làm
 

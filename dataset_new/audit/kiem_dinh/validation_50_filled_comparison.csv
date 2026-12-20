@@ -15,7 +15,7 @@ case,id,year,format,text_quality_raw,text_quality_norm,user_KA,user_KU,user_OSIN
 14,31552,2021,Jeopardy,fully enough,full_enough,Data Security,Cryptanalysis,0,Data Security,Cryptography,0,0,Cryptography,Cryptanalysis
 15,27981,2021,Jeopardy,enough,full_enough,,,1,,,0,1,,
 16,29708,2021,Jeopardy,fully enough,full_enough,Data Security,Cryptanalysis,0,Data Security,Cryptography,0,0,Cryptography,Cryptanalysis
-17,27643,2021,Jeopardy,fully enough,full_enough,Software Security,Implementation,0,Component Security; Data Security,Component Reverse Engineering; Cryptography,0,0,Component Reverse Engineering; Cryptography,Implementation
+17,27643,2021,Jeopardy,fully enough,full_enough,Component Security; Software Security,Component Reverse Engineering; Implementation,0,Component Security; Data Security,Component Reverse Engineering; Cryptography,0,0,Cryptography,Implementation
 18,39437,2024,Jeopardy,script,unclear_or_script,Data Security,Cryptanalysis,0,,,0,0,,Cryptanalysis
 19,38072,2023,Jeopardy,fully enough,full_enough,,,1,,,0,1,,
 20,33456,2022,Jeopardy,Enough,full_enough,Software Security,Implementation,0,,,0,0,,Implementation
@@ -47,5 +47,5 @@ case,id,year,format,text_quality_raw,text_quality_norm,user_KA,user_KU,user_OSIN
 46,40383,2025,Jeopardy,summary and link,summary_or_link,Data Security,Cryptography,0,Data Security,Cryptography,0,1,,
 47,36340,2023,Jeopardy,Fully enough,full_enough,Software Security,Deployment and Maintenance,0,Human Security,Identity Management,0,0,Identity Management,Deployment and Maintenance
 48,37899,2023,Jeopardy,fully enough,full_enough,Software Security,Implementation,1,Software Security,Implementation,0,1,,
-49,29291,2021,Jeopardy,Fully enough,full_enough,Software Security,Implementation,0,Component Security; Data Security; Software Security; System Security,Component Reverse Engineering; Cryptography; Implementation; System Control,0,0,Component Reverse Engineering; Cryptography; System Control,
+49,29291,2021,Jeopardy,Fully enough,full_enough,Component Security; Software Security,Component Reverse Engineering; Implementation,0,Component Security; Data Security; Software Security; System Security,Component Reverse Engineering; Cryptography; Implementation; System Control,0,0,Cryptography; System Control,
 50,36423,2023,Jeopardy,Fully enough,full_enough,Component Security,Component Reverse Engineering,0,Component Security,Component Reverse Engineering,0,1,,

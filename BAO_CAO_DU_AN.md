@@ -130,8 +130,8 @@ Bốn KU có số bài gợi ý nhiều nhất: **Cryptography 1.961 (25,32%)**,
 
 | Tập so sánh | n | Khớp đúng tập KU | TP / FP / FN | Micro Precision | Micro Recall | Micro F1 |
 |---|---:|---:|---:|---:|---:|---:|
-| **Tất cả 50 case đã điền** | 50 | **16 (32,0%)** | 16 / 21 / 34 | 0,432 | 0,320 | 0,368 |
-| **Chỉ 37 case `full_enough`** | 37 | **13 (35,1%)** | 14 / 16 / 25 | 0,467 | 0,359 | 0,406 |
+| **Tất cả 50 case đã điền** | 50 | **16 (32,0%)** | 18 / 19 / 34 | 0,486 | 0,346 | 0,404 |
+| **Chỉ 37 case `full_enough`** | 37 | **13 (35,1%)** | 16 / 14 / 25 | 0,533 | 0,390 | 0,451 |
 
 - Người rà gán ≥1 KU cho **41/50 case**; v1 gợi ý ≥1 KU cho **28/50 case**.
 - **OSINT:** đồng thuận 44/50; người rà gán OSINT 7 case, v1 chỉ 1 case.
@@ -145,7 +145,7 @@ Bốn KU có số bài gợi ý nhiều nhất: **Cryptography 1.961 (25,32%)**,
 | Cryptography | 10 | 15 | 7 | 3 | **8** |
 | Cryptanalysis | 9 | 3 | 1 | **8** | 2 |
 | Digital Forensics | 7 | 1 | 0 | **7** | 1 |
-| Component Reverse Engineering | 2 | 6 | 2 | 0 | 4 |
+| Component Reverse Engineering | 4 | 6 | 4 | 0 | 2 |
 | Deployment and Maintenance | 2 | 0 | 0 | 2 | 0 |
 | System Access | 2 | 0 | 0 | 2 | 0 |
 | Design | 1 | 0 | 0 | 1 | 0 |
@@ -153,7 +153,7 @@ Bốn KU có số bài gợi ý nhiều nhất: **Cryptography 1.961 (25,32%)**,
 | Network Defense | 0 | 1 | 0 | 0 | 1 |
 | System Control | 0 | 1 | 0 | 0 | 1 |
 
-**Diễn giải:** v1 hiện **bỏ sót nhiều KU cấp Implementation, Cryptanalysis, Digital Forensics** (các bài web/pwn/forensic thường bị trống hoặc gán sang KU khác) và **gán thừa Cryptography, Component Reverse Engineering** ở một số bài. Tuy nhiên, nhãn người rà chưa được chuẩn hóa hoàn toàn (còn khác cách viết, một số bài dùng `Design` hoặc gán `Cryptography` cho chosen-plaintext), nên đây chỉ là tín hiệu định hướng sửa quy tắc, không phải kết luận cuối cùng.
+**Diễn giải:** v1 hiện **bỏ sót nhiều KU cấp Implementation, Cryptanalysis, Digital Forensics** (các bài web/pwn/forensic thường bị trống hoặc gán sang KU khác) và **gán thừa Cryptography** (8 case v1-only), còn `Component Reverse Engineering` còn thừa 2 case (sau khi bổ sung cho case 17 và 49 theo bằng chứng decompile). Tuy nhiên, nhãn người rà chưa được chuẩn hóa hoàn toàn (còn khác cách viết, một số bài dùng `Design` hoặc gán `Cryptography` cho chosen-plaintext), nên đây chỉ là tín hiệu định hướng sửa quy tắc, không phải kết luận cuối cùng.
 
 #### c) Giới hạn bắt buộc khi trình bày kết quả 50 case
 

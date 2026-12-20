@@ -64,8 +64,8 @@ python -B dataset_new/summarize_classifications.py v1
 - Mở `audit/kiem_dinh/blind_validation_100_guide.md`, `blind_validation_100.csv` (50/100 dòng đã điền) và `validation_50_filled_summary.md`:
   - Mẫu 100 ID chọn ngẫu nhiên, seed `14020261217`, phân bổ năm **45/19/18/10/5/3**, từ 7.520 ID đủ điều kiện; loại 239 ID đã dùng/thảo luận trước; toàn bộ Jeopardy.
   - **50/100 case đã điền** (2021: 23, 2022: 9, 2023: 12, 2024: 2, 2025: 4, 2026: 0; tạm chia 37 `full_enough`, 10 `summary_or_link`, 3 `script/unclear`).
-  - Đối chiếu thăm dò v1: tất cả 50 case khớp đúng tập KU **16/50 (32,0%)**; trên 37 `full_enough`: **13/37 (35,1%)**, micro P/R/F1 **0,467 / 0,359 / 0,406**; OSINT đồng thuận 44/50.
-  - Lỗi nổi bật: v1 bỏ sót `Implementation` (11 case), `Cryptanalysis` (8), `Digital Forensics` (7); gán thừa `Cryptography` (8), `Component Reverse Engineering` (4).
+  - Đối chiếu thăm dò v1: tất cả 50 case khớp đúng tập KU **16/50 (32,0%)**; trên 37 `full_enough`: **13/37 (35,1%)**, micro P/R/F1 **0,533 / 0,390 / 0,451**; OSINT đồng thuận 44/50.
+  - Lỗi nổi bật: v1 bỏ sót `Implementation` (11 case), `Cryptanalysis` (8), `Digital Forensics` (7); gán thừa `Cryptography` (8), `Component Reverse Engineering` (2).
 - Nói rõ giới hạn: mới 50/100 case, mẫu 50 không cân theo năm (2026: 0), chưa điền `evidence`/`notes`, `text_quality` còn văn bản tự do; **không** gọi đây là precision/recall chính thức, **không** suy rộng cho 7.744 bài hay kết luận xu hướng.
 
 ### Phút 5:20–6:00 — Tái lập & đóng gói
