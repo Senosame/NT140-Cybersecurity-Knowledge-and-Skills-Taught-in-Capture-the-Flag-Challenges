@@ -4,14 +4,14 @@
 
 Bài báo nền tảng: Švábenský, Čeleda, Vykopal và Brišáková, *Cybersecurity Knowledge and Skills Taught in Capture the Flag Challenges* (2020), DOI [10.1016/j.cose.2020.102154](https://doi.org/10.1016/j.cose.2020.102154).
 
-> **Đọc nhanh:** báo cáo đầy đủ ở [`NT140.md`](NT140.md); bản đồ từng tệp ở [`PROJECT_FILES.md`](PROJECT_FILES.md); hướng dẫn công cụ ở [`dataset_new/README.md`](dataset_new/README.md); sơ đồ kết quả kiểm toán ở [`dataset_new/audit/README.md`](dataset_new/audit/README.md).
+> **Đọc nhanh:** kế hoạch dự án 3 giai đoạn ở [`dataset_new/KE_HOACH_DU_AN.md`](dataset_new/KE_HOACH_DU_AN.md); hướng dẫn demo 6 phút ở [`dataset_new/HUONG_DAN_DEMO.md`](dataset_new/HUONG_DAN_DEMO.md); báo cáo đầy đủ ở [`NT140.md`](NT140.md); bản đồ từng tệp ở [`PROJECT_FILES.md`](PROJECT_FILES.md); hướng dẫn công cụ ở [`dataset_new/README.md`](dataset_new/README.md); sơ đồ kết quả kiểm toán ở [`dataset_new/audit/README.md`](dataset_new/audit/README.md).
 
 ## Trạng thái hiện tại
 
-**Đây là kết quả thăm dò, chưa phải kết luận nghiên cứu đã kiểm định.** Nhóm đã có tập đầu vào, từ điển thử nghiệm và bảng phân loại **v1**; **chưa có** nhãn tham chiếu độc lập nên **chưa công bố precision/recall/F1**, **chưa kết luận chủ đề tăng/giảm so với giai đoạn 2012–2020**.
+**Đây là kết quả thăm dò, chưa phải kết luận nghiên cứu đã kiểm định.** Nhóm đã có tập đầu vào, từ điển thử nghiệm và bảng phân loại **v1**; **chưa có** bộ nhãn tham chiếu độc lập đầy đủ nên **chưa công bố precision/recall/F1 chính thức** (chỉ có đối chiếu thăm dò 50/100 case tại mục G2), **chưa kết luận chủ đề tăng/giảm so với giai đoạn 2012–2020**.
 
 - **G1 — Chủ đề trong tập mới:** đã có bảng/biểu đồ thăm dò theo năm, chưa kiểm định nhãn và chưa so sánh hai giai đoạn.
-- **G2 — Độ đúng nhãn KA/KU:** từ 16/12/2026 dùng **phiếu rà mù 100 case** (`dataset_new/audit/kiem_dinh/blind_validation_100.csv`, hướng dẫn `blind_validation_100_guide.md`), chọn ngẫu nhiên phân bổ theo năm (45/19/18/10/5/3) từ 7.520 ID còn đủ điều kiện. Lịch sử: phiếu gọn 25 và phiếu 120 v2 không điền tiếp; 10 dòng đầu phiếu người 1 đã điền qua thảo luận (`assisted_review`), không phải nhãn mù độc lập và bị loại khỏi mẫu 100.
+- **G2 — Độ đúng nhãn KA/KU:** phiếu rà mù 100 case (`dataset_new/audit/kiem_dinh/blind_validation_100.csv`, hướng dẫn `blind_validation_100_guide.md`) đã được người rà điền **50/100 case** (2021–2025). Đối chiếu thăm dò v1 trên 50 case: khớp đúng tập KU **16/50 (32,0%)**; trên 37 case tạm xếp `full_enough`: **13/37 (35,1%)**, micro P/R/F1 **0,467/0,359/0,406**. Đây chỉ là kết quả thăm dò nội bộ, chưa phải precision/recall chính thức; chi tiết `dataset_new/audit/kiem_dinh/validation_50_filled_summary.md`.
 - **G3 — Jeopardy vs Attack-Defense:** chỉ có **34 Attack-Defense** trong 7.744 ứng viên, nên chỉ mô tả, không khẳng định khác biệt thống kê.
 - **G4 — Quan sát kỹ năng:** mới có quy ước phân biệt chủ đề với thao tác; chưa hoàn tất phiếu minh họa/rubric.
 
@@ -91,7 +91,7 @@ Các script `classify_all_*`, `audit_corpus.py`, `prepare_priority_texts.py` **c
 - **Thiên lệch chọn bài:** chỉ theo danh sách CTFtime và liên kết GitHub trực tiếp; blog/PDF/link ngoài có thể không vào tập.
 - **Văn bản không đồng nhất:** nhiều bài chỉ có đề, script, tóm tắt hoặc liên kết; chưa xác nhận thủ công toàn bộ 7.744 bài.
 - **Nhãn chưa kiểm định:** từ đa nghĩa, câu phủ định và tên công cụ có thể gây gán nhầm/bỏ sót; KU trống **không** có nghĩa bài không chứa kiến thức an ninh mạng.
-- **Mẫu rà 100 case:** chọn ngẫu nhiên phân bổ theo tỷ lệ năm, toàn Jeopardy; nếu dùng được toàn bộ chỉ cho ước lượng tổng thể thăm dò với sai số lấy mẫu worst-case khoảng ±10 điểm % (95%), và sai số lớn hơn nếu loại bài thiếu chất lượng; **không đủ mẫu cho precision/recall/F1 tin cậy theo từng KU**, không suy rộng cho 239 ID đã bị loại/thảo luận.
+- **Mẫu rà 100 case (thực tế mới điền 50):** chọn ngẫu nhiên phân bổ theo tỷ lệ năm, toàn Jeopardy; nếu dùng được toàn bộ chỉ cho ước lượng tổng thể thăm dò với sai số lấy mẫu worst-case khoảng ±10 điểm % (95%), và sai số lớn hơn nếu loại bài thiếu chất lượng; **không đủ mẫu cho precision/recall/F1 tin cậy theo từng KU**, không suy rộng cho 239 ID đã bị loại/thảo luận. 50 case đã điền không cân theo năm (2026 chưa có), chưa điền `evidence`/`notes`; kết quả đối chiếu chỉ mang tính thăm dò.
 - **Không tái lập đầy đủ bài báo:** repo chỉ có 15.963 URL của tập cũ và từ điển ví dụ 1 KA/1 KU; bộ **1.623 từ khóa gốc không được phát hành**.
 - **Bản quyền:** chỉ chia sẻ mã, URL, metadata và bảng tổng hợp; không công bố lại toàn văn write-up khi chưa rõ quyền.
 - **An toàn:** nội dung write-up là dữ liệu không tin cậy; **không thực thi** lệnh hoặc mã nằm trong bài.
@@ -101,7 +101,7 @@ Các script `classify_all_*`, `audit_corpus.py`, `prepare_priority_texts.py` **c
 1. ~~Khóa phiên bản đầu vào~~ — **đã có** `corpus_sha256_manifest_v1.csv`.
 2. ~~Thay 9 ID đã lộ nhãn trong mẫu 120~~ — **đã thay** bằng 9 ID cùng tầng, giữ 111 ID (phiếu v2; lưu lịch sử).
 3. ~~Rà 120/25 case~~ — **dùng phiếu mù 100 case** `blind_validation_100.csv` (16/12/2026), chọn ngẫu nhiên phân bổ theo năm, loại toàn bộ 239 ID đã dùng/thảo luận trước; đọc định nghĩa `dataset_new/KA_KU_DEFINITIONS.md` và `KA_KU_REVIEW_GUIDE.md`.
-4. Khóa phiếu 100, đối chiếu với v1 (ước lượng tổng thể thăm dò; không metric theo từng KU) rồi mới diễn giải G1/G3 và hoàn thiện phiếu kỹ năng G4.
+4. **Tính đến 19/12/2026:** đã điền 50/100 case và có đối chiếu thăm dò v1 (`validation_50_filled_summary.md`). Nếu còn thời gian mới chuẩn hóa/bổ sung 50 case còn lại và `evidence`/`notes`; mọi diễn giải G1/G3/G4 vẫn phải ghi rõ giới hạn mẫu và chưa kết luận xu hướng 2012–2020 vs 2021–2026.
 
 Nếu thay tập 7.744 tệp sau ngày chốt, phải tạo **phiên bản corpus mới** và chạy lại các thống kê liên quan, không sửa âm thầm kết quả v1.
 

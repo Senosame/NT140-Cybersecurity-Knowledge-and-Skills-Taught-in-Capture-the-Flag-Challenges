@@ -37,6 +37,8 @@ Các tệp `ProjectNT140_draft.md`, `slide_progress_notes.md`, `project_file_aud
 |---|---|
 | `README.md` | Hướng dẫn công cụ tải, cấu trúc dữ liệu, các phép thử v0/v1/v2 và giới hạn. |
 | `comparability_audit.md` | Vì sao không được coi kết quả giai đoạn mới và số bài báo là cùng một pipeline. |
+| `KE_HOACH_DU_AN.md` | Kế hoạch dự án 3 giai đoạn: tái hiện bài báo → nâng cấp dataset/bộ quét/phương pháp → so sánh, phân tích; mốc, vai trò, rủi ro và checklist hoàn thành. |
+| `HUONG_DAN_DEMO.md` | Kịch bản demo 6 phút: mở đầu, phễu dữ liệu, phương pháp, G1, kiểm định mù 100 case, lệnh tái chạy, câu hỏi phản biện và giới hạn an toàn. |
 | `KA_KU_DEFINITIONS.md` | Định nghĩa tham khảo tiếng Việt cho 8 KA/55 KU theo CSEC2017, có ghi nguồn và phân biệt phần dịch mô tả KU với phần tổng hợp từ topic. |
 | `ROADMAP_SAU_KIEM_DINH.md` | Định hướng sau kiểm định v1: quy trình khóa phiếu, đồng thuận, metric, phát triển v3, G1–G4, phân công và rủi ro. |
 | `KA_KU_REVIEW_GUIDE.md` | Hướng dẫn nhận diện và ranh giới gán nhãn KU theo quy ước CTF của nhóm. |
@@ -97,6 +99,8 @@ Các tệp `ProjectNT140_draft.md`, `slide_progress_notes.md`, `project_file_aud
 | `kiem_dinh/blind_validation_25_guide.md`, `blind_validation_25.csv` | **Lịch sử phiếu gọn 25 case (16/12/2026, seed `14020261216`)**, đã được thay bằng phiếu 100; không điền tiếp. |
 | `kiem_dinh/blind_validation_guide.md`, `blind_validation_reviewer_1.csv`, `blind_validation_reviewer_2.csv` | **Lịch sử phiếu 120 v2**: đã thay 9 ID lộ nhãn bằng ID cùng tầng, giữ 111 ID. Từ 16/12, 10 dòng đầu phiếu người 1 đã điền qua thảo luận (`assisted_review`), không phải nhãn mù độc lập; không nằm trong mẫu 25. |
 | `kiem_dinh/blind_validation_sample_v2_changes.csv` | Nhật ký công khai 9 vị trí đổi ID trong phiếu 120 (vị trí, ID cũ/mới, năm, thể thức; không ghi trạng thái KU v1 của ID mới). |
+| `kiem_dinh/validation_50_filled_summary.md` | Báo cáo đối chiếu thăm dò 50/100 case đã điền (19/12/2026): nhãn người rà tự điền vs v1, TP/FP/FN, giới hạn (50 chưa đủ năm, thiếu evidence). |
+| `kiem_dinh/validation_50_filled_comparison.csv` | Bảng từng case của 50 case đã điền: nhãn gốc/chuẩn hóa, v1, exact/FP/FN, OSINT. |
 | `phan_loai/classified_all_v1_exploratory.csv`, `phan_loai/classified_all_v1_exploratory.md` | **7.744 dòng** phân loại thăm dò v1 kèm trạng thái/chú giải và tóm tắt. Một dòng có thể để trống KU. |
 | `phan_loai/classified_all_v2_exploratory.csv`, `phan_loai/classified_all_v2_exploratory.md` | **7.744 dòng** phân loại thăm dò v2; các ID chờ toàn văn mang `needs_full_text_review`. |
 | `phan_loai/v1_percentages.csv`, `phan_loai/v2_percentages.csv` | Tỷ lệ cho **8 KA/55 KU** theo toàn tập và từng năm; có cả % bài có nhãn và tỷ trọng chia đều nhãn trong bài có KU. **Không phải cùng phép đo % của bài báo.** |

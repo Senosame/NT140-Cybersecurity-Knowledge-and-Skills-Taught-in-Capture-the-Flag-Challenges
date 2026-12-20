@@ -10,6 +10,8 @@
 
 Khi rà phiếu 100, không xem dự đoán ở `phan_loai/` hay phiếu người khác trước khi khóa nhãn.
 
+**Kết quả đã điền (19/12/2026):** 50/100 case đầu đã có nhãn người rà tự điền. Đối chiếu thăm dò với v1: [`validation_50_filled_summary.md`](validation_50_filled_summary.md) và bảng từng case [`validation_50_filled_comparison.csv`](validation_50_filled_comparison.csv).
+
 - Mẫu sơ bộ 60: [`review_sample.md`](review_sample.md), [`review_sample.csv`](review_sample.csv); gợi ý v0 **chỉ xem sau khi gán nhãn** tại [`review_predictions.csv`](review_predictions.csv).
 - Các ca đã trao đổi: [`group_reviewed_cases.csv`](group_reviewed_cases.csv) (17 ID) và [`group_reviewed_vs_pilot_v0.csv`](group_reviewed_vs_pilot_v0.csv); [`preliminary_manual_review.md`](preliminary_manual_review.md) chỉ là ghi chú sơ bộ, **không phải bộ nhãn tham chiếu độc lập**.
 
