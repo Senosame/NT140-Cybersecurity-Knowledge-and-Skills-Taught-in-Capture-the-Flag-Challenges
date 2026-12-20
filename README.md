@@ -11,7 +11,7 @@ Bài báo nền tảng: Švábenský, Čeleda, Vykopal và Brišáková, *Cybers
 **Đây là kết quả thăm dò, chưa phải kết luận nghiên cứu đã kiểm định.** Nhóm đã có tập đầu vào, từ điển thử nghiệm và bảng phân loại **v3**; **chưa có** bộ nhãn tham chiếu độc lập đầy đủ nên **chưa công bố precision/recall/F1 chính thức** (chỉ có đối chiếu thăm dò 50 case tại mục G2), **chưa kết luận chủ đề tăng/giảm so với giai đoạn 2012–2020**.
 
 - **G1 — Chủ đề trong tập mới:** đã có bảng/biểu đồ thăm dò theo năm, chưa kiểm định nhãn và chưa so sánh hai giai đoạn.
-- **G2 — Độ đúng nhãn KA/KU:** phiếu rà mù 100 case (`dataset_new/audit/kiem_dinh/blind_validation_100.csv`, hướng dẫn `blind_validation_100_guide.md`) đã được người rà điền **50 case** (2021–2025). Đối chiếu thăm dò v3 trên 50 case: khớp đúng tập KU **15/50 (30,0%)**; trên 37 case tạm xếp `full_enough`: **12/37 (32,4%)**, micro P/R/F1 **0,471/0,390/0,427**. Đây chỉ là kết quả thăm dò nội bộ, chưa phải precision/recall chính thức; chi tiết `dataset_new/audit/kiem_dinh/validation_50_filled_summary.md`.
+- **G2 — Độ đúng nhãn KA/KU:** phiếu chẩn đoán 100 case (`dataset_new/audit/kiem_dinh/blind_validation_100.csv`, hướng dẫn `blind_validation_100_guide.md`) đã được người rà điền **50 case** (2021–2025). Đối chiếu thăm dò v3 trên 50 case: khớp đúng tập KU **15/50 (30,0%)**; trên 37 case tạm xếp `full_enough`: **12/37 (32,4%)**, micro P/R/F1 **0,471/0,390/0,427**. Đã tạo thêm **phiếu mù mới 50 case** (`blind_validation_v3_holdout_50.csv`, seed `14020261220`, loại 324 ID, phân bổ 22/9/9/5/3/2) nhưng **chưa điền**. Nếu dùng LLM hỗ trợ gán nhãn thì ghi `assisted_review_<ngày>`, gọi là **assisted review/thăm dò có hỗ trợ AI**, không phải hold-out độc lập. Đây chỉ là kết quả thăm dò nội bộ, chưa phải precision/recall chính thức; chi tiết `dataset_new/audit/kiem_dinh/validation_50_filled_summary.md`.
 - **G3 — Jeopardy vs Attack-Defense:** chỉ có **34 Attack-Defense** trong 7.744 ứng viên, nên chỉ mô tả, không khẳng định khác biệt thống kê.
 - **G4 — Quan sát kỹ năng:** mới có quy ước phân biệt chủ đề với thao tác; chưa hoàn tất phiếu minh họa/rubric.
 
@@ -38,7 +38,7 @@ Ba điểm cần đọc đúng:
 - **Thu thập:** liệt kê URL write-up theo trang CTFtime, tải văn bản bằng BeautifulSoup, lấy năm/thể thức từ metadata sự kiện (ID không phải năm), lưu metadata + hash và **giữ nguyên bản tải về gốc**.
 - **Kiểm toán:** phát hiện và loại đoạn rác `ctftimecanary` **trong bản dẫn xuất**; chia nhóm theo độ dài, ưu tiên bản ≥200 ký tự sau khi làm sạch.
 - **Phân loại:** từ điển **254 từ/cụm từ** do nhóm xây dựng theo **8 KA/55 KU** cộng quy tắc ngữ cảnh trong Python; cho phép **đa KU**. `OSINT` được gộp vào **Human Security / Social Engineering** từ v3, không phải KU thứ 56.
-- **Vai trò AI:** chỉ hỗ trợ thảo luận một số ca; **17 ID nhóm đã trao đổi** của v1 được đánh dấu `group_reviewed_not_independent` (không áp dụng trong v3; v3 tự động hoàn toàn), **không phải nhãn kiểm định độc lập**. Không dùng AI gán nhãn hàng loạt 7.744 bài.
+- **Vai trò AI:** chỉ hỗ trợ thảo luận một số ca; **17 ID nhóm đã trao đổi** của v1 được đánh dấu `group_reviewed_not_independent` (không áp dụng trong v3; v3 tự động hoàn toàn), **không phải nhãn kiểm định độc lập**. Không dùng AI gán nhãn hàng loạt 7.744 bài. Với phiếu mù mới 50 case, nếu LLM gợi ý nhãn cùng người rà thì ghi `assisted_review_<ngày>` và gọi là **assisted review**, không phải kiểm định độc lập.
 
 Chi tiết và ranh giới so sánh: [`dataset_new/audit/phuong_phap/`](dataset_new/audit/phuong_phap/), [`dataset_new/comparability_audit.md`](dataset_new/comparability_audit.md).
 
@@ -101,7 +101,7 @@ Các script `classify_all_*`, `audit_corpus.py`, `prepare_priority_texts.py` **c
 1. ~~Khóa phiên bản đầu vào~~ — **đã có** `corpus_sha256_manifest_v1.csv`.
 2. ~~Thay 9 ID đã lộ nhãn trong mẫu 120~~ — **đã thay** bằng 9 ID cùng tầng, giữ 111 ID (phiếu v2; lưu lịch sử).
 3. ~~Rà 120/25 case~~ — **dùng phiếu mù 100 case** `blind_validation_100.csv` (16/12/2026), chọn ngẫu nhiên phân bổ theo năm, loại toàn bộ 239 ID đã dùng/thảo luận trước; đọc định nghĩa `dataset_new/KA_KU_DEFINITIONS.md` và `KA_KU_REVIEW_GUIDE.md`.
-4. **Tính đến 20/12/2026:** đã điền 50 case và có đối chiếu thăm dò v3 (`validation_50_filled_summary.md`); cần kiểm định độc lập v3 trên mẫu mù mới. Mọi diễn giải G1/G3/G4 vẫn phải ghi rõ giới hạn mẫu và chưa kết luận xu hướng 2012–2020 vs 2021–2026.
+4. **Tính đến 20/12/2026:** đã điền 50 case chẩn đoán và có đối chiếu thăm dò v3 (`validation_50_filled_summary.md`); đã tạo phiếu mù mới 50 case (`blind_validation_v3_holdout_50.csv`) nhưng chưa điền. Nếu dùng LLM gợi ý nhãn cho phiếu mới, ghi `assisted_review_<ngày>` và gọi là assisted review, không phải hold-out độc lập. Mọi diễn giải G1/G3/G4 vẫn phải ghi rõ giới hạn mẫu và chưa kết luận xu hướng 2012–2020 vs 2021–2026.
 
 Nếu thay tập 7.744 tệp sau ngày chốt, phải tạo **phiên bản corpus mới** và chạy lại các thống kê liên quan, không sửa âm thầm kết quả v3.
 

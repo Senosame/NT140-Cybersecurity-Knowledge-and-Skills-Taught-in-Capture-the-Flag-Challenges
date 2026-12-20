@@ -47,7 +47,7 @@ Bài báo nền tảng khảo sát **15.963 write-up** trên CTFtime giai đoạ
 | Mã | Câu hỏi | Trạng thái hiện tại |
 |---|---|---|
 | **G1** | Phân bố KA/KU trong write-up 2021–2026 và thay đổi so với 2012–2020? | Có bảng/biểu đồ v3 **thăm dò**; chưa kiểm định nhãn; **chưa kết luận tăng/giảm hai giai đoạn** |
-| **G2** | Nhãn KA/KU của bộ phân loại có đúng không; sai kiểu gì? | Đã có **đối chiếu thăm dò 50 case** với nhãn người rà; chưa đủ kiểm định chính thức |
+| **G2** | Nhãn KA/KU của bộ phân loại có đúng không; sai kiểu gì? | Đã có **đối chiếu thăm dò 50 case chẩn đoán cũ**; đã tạo **phiếu mù mới 50 case** (chưa điền). Nếu dùng LLM hỗ trợ gán nhãn thì chỉ gọi là **assisted review/thăm dò có hỗ trợ AI**, không phải hold-out độc lập; chưa đủ kiểm định chính thức |
 | **G3** | Jeopardy và Attack–Defense khác nhau thế nào? | Tập 7.744 chỉ có **34 Attack–Defense**; chỉ mô tả, không khẳng định thống kê |
 | **G4** | Có thể quan sát kỹ năng/thao tác nào từ write-up? | Có quy ước phân biệt kiến thức/kỹ năng; **chưa hoàn tất 2–3 phiếu minh họa** |
 
@@ -59,6 +59,17 @@ Bài báo nền tảng khảo sát **15.963 write-up** trên CTFtime giai đoạ
 - **OSINT:** được gộp vào **Human Security / Social Engineering** từ v3 (không phải KU thứ 56); vẫn lưu `osint_signal` để truy vết.
 - **Không** dùng từ khóa đơn lẻ hay tên loại đề để thay thế việc gán nhãn theo ngữ cảnh.
 - **Không** suy rộng kết quả v3 hay bộ 50 case cho toàn bộ write-up CTF trên CTFtime.
+
+### 1.5. Bốn gap còn hợp lý không nếu dùng assisted review?
+
+**Có** — câu hỏi nghiên cứu không đổi, nhưng mức tuyên bố đóng góp phải hạ cho đúng bằng chứng:
+
+- **G1** vẫn hợp lý như câu hỏi mô tả/phân bố thăm dò; chỉ trình bày **độ phủ gợi ý của v3**, không gọi là phân bố thực và không kết luận tăng/giảm giai đoạn 2012–2020 so với 2021–2026.
+- **G2** vẫn là gap trung tâm và mạnh nhất; **assisted review chỉ tạo thí nghiệm thăm dò/chẩn đoán lỗi có hỗ trợ AI, không đóng gap bằng kiểm định độc lập**. Đóng góp hiện tại là quy trình mù, rubric 8 KA/55 KU, phân tích FN/FP và ghi dấu `assisted_review`; kiểm định độc lập v3 trên mẫu mù mới vẫn là việc tiếp theo.
+- **G3** vẫn hợp lý nhưng chưa trả lời được do corpus 7.744 chỉ có **34 Attack–Defense**; đây là giới hạn dữ liệu, chỉ mô tả và nêu hướng phát triển.
+- **G4** vẫn hợp lý và chưa triển khai; cần **2–3 phiếu kỹ năng** có đề + lời giải + thao tác + tiêu chí, không suy thành hiệu quả học tập.
+
+Nếu dùng LLM gợi ý nhãn cho 50 case mới, gọi kết quả là **“đối chiếu thăm dò có hỗ trợ AI (assisted review)”**, không gọi “kiểm định độc lập trên mẫu mù”; mọi case có gợi ý phải ghi `assisted_review_<ngày>` vào `notes`.
 
 ---
 
@@ -300,6 +311,13 @@ Bài báo nền tảng khảo sát **15.963 write-up** trên CTFtime giai đoạ
 - Các chỉ số P/R/F1 chỉ là **chỉ số đồng thuận thăm dò** với nhãn người rà, không phải độ chính xác của bộ phân loại.
 - Nhóm đã chốt dùng kết quả hiện có của **50 case** thay vì chờ đủ 100; phần 50 case còn lại không bắt buộc phải điền thêm.
 
+### 5.6. Mẫu mù 50 case mới cho kiểm định độc lập v3 và quy ước assisted review (20/12/2026)
+
+- **Thiết kế:** phiếu [`dataset_new/audit/kiem_dinh/blind_validation_v3_holdout_50.csv`](dataset_new/audit/kiem_dinh/blind_validation_v3_holdout_50.csv) lấy 50 ID rút ngẫu nhiên (seed `14020261220`) từ **7.420 ID đủ điều kiện** trong corpus 7.744, sau khi loại **324 ID** đã dùng trước đó (thuộc 339 ID lịch sử); phân bổ năm **22/9/9/5/3/2** (2021–2026); cả 50 là Jeopardy; phiếu hiện để trống chú giải. Hướng dẫn: [`blind_validation_v3_holdout_50_guide.md`](dataset_new/audit/kiem_dinh/blind_validation_v3_holdout_50_guide.md); script: `make_blind_validation_v3_holdout_50.py`; sổ phân loại một file (local, có toàn văn nên không push): `phan_loai_mu_50_v3_workbook.md` tại thư mục cha của repo.
+- **Mục đích:** tạo nhãn tham chiếu độc lập cho v3 trên mẫu chưa từng dùng; không dùng mẫu này để tinh chỉnh v3. Với `n=50`, đây vẫn chỉ là ước lượng thăm dò (sai số worst-case 95% khoảng ±14 điểm %) và không đủ precision/recall/F1 theo từng KU.
+- **Nếu dùng LLM gợi ý nhãn (assisted review):** người rà vẫn quyết định cuối; LLM chỉ gợi ý `KA/KU/osint_signal` từ văn bản + rubric, không xem trước kết quả v3; mọi case có gợi ý phải ghi `assisted_review_<ngày>` vào `notes`; nên tách bản `_assisted` riêng. Nếu cả 50 case đều được gợi ý trước khi khóa thì **không còn hold-out độc lập** và kết quả chỉ được gọi là **“đối chiếu thăm dò có hỗ trợ AI”**. Nếu chỉ một phần được hỗ trợ, báo cáo tách riêng phần không hỗ trợ và phần có hỗ trợ.
+- **Hệ quả cho báo cáo:** dù có assisted review, v3 vẫn chưa được kiểm định độc lập chính thức; không gọi 59,32% là độ đúng, không gọi các chỉ số trên 50 case là precision/recall/F1 chính thức, không suy rộng cho 7.744 bài và không kết luận xu hướng 2012–2020 vs 2021–2026.
+
 ---
 
 ## 6. Những gì đã làm được và các phần còn thiếu
@@ -309,7 +327,7 @@ Bài báo nền tảng khảo sát **15.963 write-up** trên CTFtime giai đoạ
 - Chuyển từ danh sách URL sang **corpus phân tích có kiểm toán**: 7.744 tệp dẫn xuất, giữ nguyên bản gốc, manifest SHA-256 từng tệp, ghi nhận 141 tệp trùng nội dung; không đưa toàn văn lên GitHub.
 - Có **kết quả tái hiện 2012–2020** từ log `analysis_output_64bit.txt` và báo cáo chi tiết `BAO_CAO_TAI_HIEN_2012_2020.md`: 14.383 bài, 1.162 từ khóa, đầy đủ RQ1–RQ3 và so sánh với bài báo.
 - Có định nghĩa và hướng dẫn **8 KA/55 KU**, bộ phân loại **v0/v3** giải thích được, đa KU, OSINT→Human Security/Social Engineering, có bảng từng ID và dấu vết quy tắc.
-- Có **thiết kế kiểm định mù 100 case** (seed, 7.520 ID đủ điều kiện, phân bổ năm) và **đối chiếu thăm dò 50 case** với bảng TP/FP/FN, chỉ ra lỗi hệ thống của v3.
+- Có **thiết kế kiểm định mù 100 case** (seed, 7.520 ID đủ điều kiện, phân bổ năm), **đối chiếu thăm dò 50 case chẩn đoán cũ** với bảng TP/FP/FN, và **phiếu mù mới 50 case** (seed `14020261220`, 7.420 ID đủ điều kiện, phân bổ 22/9/9/5/3/2) kèm hướng dẫn/quy ước `assisted_review`.
 - Có báo cáo, bảng/biểu đồ G1 thăm dò, tài liệu demo, README, sơ đồ luồng và tài liệu giới hạn; đã tách lịch sử các mẫu thử cũ khỏi repo.
 
 ### 6.2. Còn thiếu — phân loại theo mức ưu tiên
@@ -330,7 +348,7 @@ Bài báo nền tảng khảo sát **15.963 write-up** trên CTFtime giai đoạ
 |---|---|---|
 | **G4 — quan sát kỹ năng/thao tác** | **Chưa có** 2–3 phiếu kỹ năng minh họa (đề + lời giải + thao tác + tiêu chí) | Nêu rõ G4 là hướng phát triển; không tuyên bố đã đo được kỹ năng từ write-up |
 | **G3 — so sánh Jeopardy/Attack–Defense** | Tập 7.744 chỉ có **34 Attack–Defense**; chưa có phân tích riêng/kiểm định | Chỉ trình bày mô tả và giới hạn; không khẳng định khác biệt thống kê giữa hai thể thức ở tập mới |
-| **Kiểm định độc lập cho v3** | v3 đã thay thế v1 nhưng chưa có tập giữ riêng/kiểm định độc lập; v2 và v1 cũ đã lưu trữ ngoài repo | Ghi là việc tiếp theo; không đưa ra kết luận phân bố chính thức trước khi có kiểm định |
+| **Kiểm định độc lập cho v3** | v3 đã thay thế v1; đã tạo **phiếu mù mới 50 case** nhưng **chưa điền**; v2 và v1 cũ đã lưu trữ ngoài repo | Nếu người rà độc lập điền đủ 50 case và khóa phiếu: báo cáo “kiểm định độc lập bước đầu, thăm dò n=50”. Nếu có LLM gợi ý nhãn: ghi `assisted_review_<ngày>`, gọi là “đối chiếu thăm dò có hỗ trợ AI”, không phải hold-out độc lập; không đưa ra kết luận phân bố chính thức |
 | **Giới hạn của bộ 50 case** | 50 case, không cân năm (2026: 0), một người rà, nhãn chưa chuẩn hóa hoàn toàn, `text_quality` tự do, chưa có `evidence`/`notes`, chưa đo đồng thuận giữa 2 người | Luôn gọi là **đối chiếu thăm dò**; nêu rõ khi Q&A; không suy rộng cho 7.744 bài; theo quyết định nhóm không đặt nhiệm vụ bổ sung `evidence`/`notes` |
 | **Kết luận xu hướng trước–sau 2020** | Không thể thực hiện đầy đủ vì thiếu toàn văn tập cũ và bộ 1.623 từ khóa gốc; tái hiện dùng 14.383 bài/1.162 từ | Không kết luận tăng/giảm; chỉ đặt hai bảng mô tả cạnh nhau kèm giới hạn khác phép đo |
 | **Dữ liệu 2026 và 141 tệp trùng** | 2026 chưa trọn kỳ (218 bài ưu tiên); 141 tệp trùng nội dung vẫn được tính trong thống kê v3 | Ghi nhận là hạn chế của corpus; không suy rộng; nếu có dịp làm corpus phiên bản mới phải tách phiên bản và không trộn với corpus v1 |
@@ -339,6 +357,7 @@ Bài báo nền tảng khảo sát **15.963 write-up** trên CTFtime giai đoạ
 #### C. Việc chỉ làm nếu còn thời gian (tùy chọn, không chặn nộp)
 
 - Hoàn thiện thêm **2–3 phiếu G4** (nếu muốn trả lời trọn vẹn G4).
+- Điền phiếu mù mới 50 case (người rà độc lập) hoặc ghi rõ nếu dùng LLM assist; đây là mẫu mới nên không dùng để sửa quy tắc v3 trên chính nó.
 - Bổ sung người rà thứ hai hoặc mẫu cân theo năm cho một kiểm định mới (không sửa/nhãn lại 50 case đã dùng).
 - Tinh chỉnh v3 sau khi có mẫu kiểm định mới (không tối ưu trực tiếp trên 50 case đã dùng).
 - Hoàn thiện 50 case còn lại nếu muốn có mẫu 100 case; không dùng để tối ưu quy tắc trực tiếp trên chính mẫu kiểm định.

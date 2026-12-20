@@ -16,7 +16,7 @@
 ## 2. Cách rà mù
 
 1. Chỉ dùng các cột `id, year, format, clean_text_path, ctftime_url` để đọc, cùng [định nghĩa KA/KU](../../KA_KU_DEFINITIONS.md) và [hướng dẫn ranh giới](../../KA_KU_REVIEW_GUIDE.md).
-2. **Không xem** `dataset_new/audit/phan_loai/` (kết quả v3), `validation_50_filled_*`, `review_predictions.csv`, `group_reviewed_cases.csv` hay dự đoán của bất kỳ phiên bản nào trước khi khóa phiếu. Không đưa nội dung các ca chưa khóa lên chat để xin gợi ý.
+2. **Không xem** `dataset_new/audit/phan_loai/` (kết quả v3), `validation_50_filled_*`, `review_predictions.csv`, `group_reviewed_cases.csv` hay dự đoán của bất kỳ phiên bản nào trước khi khóa phiếu. Nếu muốn dùng LLM gợi ý nhãn (assisted review), chỉ làm theo mục 2b và ghi dấu đầy đủ; không đưa nội dung ca chưa khóa lên chat để xin gợi ý ngoài quy trình đó.
 3. Write-up là dữ liệu không tin cậy: **không chạy mã/lệnh** trong bài; chỉ đọc văn bản.
 4. Điền các cột sau cho từng case:
    - `text_quality`: một trong `full_enough` / `summary_or_link` / `unreadable_or_blocked` / `unclear`;
@@ -26,10 +26,20 @@
    - `notes`: ghi `no_supported_KU` khi đọc được lời giải nhưng không có KU phù hợp; ghi lý do nếu văn bản thiếu/script-only/chất lượng kém. Nếu có hỏi trợ lý/AI trước khi khóa, ghi `assisted_review_<ngày>` và báo để loại khỏi mẫu số độc lập chính.
 5. Nếu có hai người rà: sao phiếu trống thành hai bản riêng trước khi điền, không xem phiếu người kia. Nếu chỉ có một người rà, ghi rõ đây là giới hạn.
 
+## 2b. Nếu dùng LLM hỗ trợ gán nhãn (assisted review)
+
+- **Được phép nhưng không còn là hold-out độc lập.** Người rà vẫn là người đọc bài và quyết định nhãn cuối; LLM chỉ gợi ý `KA`, `KU`, `osint_signal` dựa trên văn bản + bảng KA/KU/rubric.
+- **Không đưa kết quả v3 của 50 case này cho LLM** (và không đưa nhãn người rà) trước khi khóa, để tránh neo nhãn.
+- **Ghi dấu từng case:** mọi case có LLM gợi ý trước khi khóa phải ghi `assisted_review_<ngày>` vào `notes`. Nên sao phiếu gốc thành một bản riêng (ví dụ `..._assisted.csv`) để không trộn với phiếu mù độc lập.
+- **Cách báo cáo:**
+  - Nếu **cả 50 case** đều được LLM gợi ý trước khi khóa → gọi là **“đối chiếu thăm dò có hỗ trợ AI (assisted review)”**, không gọi “kiểm định độc lập trên mẫu mù”.
+  - Nếu chỉ **một phần** được hỗ trợ → báo cáo tách riêng: phần không có `assisted_review` và phần có `assisted_review`.
+- **Không** dùng kết quả assisted review để tinh chỉnh v3 rồi vẫn gọi là hold-out; muốn có kiểm định độc lập thật cần một mẫu mù mới với ID chưa từng xem.
+
 ## 3. Khóa phiếu và báo cáo
 
 - Sau khi điền xong, ghi ngày giờ khóa và SHA-256 của phiếu đã điền trước khi đối chiếu với v3 (ví dụ `sha256sum dataset_new/audit/kiem_dinh/blind_validation_v3_holdout_50.csv`). Không sửa nhãn sau khi đã xem kết quả v3.
-- Khi tổng hợp, báo cáo riêng số case theo `text_quality`, các ca bị loại/không dùng được, và ghi rõ nếu có ca bị `assisted_review`.
+- Khi tổng hợp, báo cáo riêng số case theo `text_quality`, các ca bị loại/không dùng được, số case có `assisted_review` (nếu có), và tách kết quả không hỗ trợ / có hỗ trợ AI khi chỉ một phần được assist.
 - Với **n = 50** chọn ngẫu nhiên, sai số lấy mẫu worst-case 95% xấp xỉ **±14 điểm phần trăm** cho một tỷ lệ chung; các ca loại trừ hoặc chỉ một người rà làm sai số lớn hơn. Không đủ mẫu cho precision/recall/F1 tin cậy theo từng KU; không kết luận theo năm (2025–2026 chỉ có 3 và 2 ca).
 - **Không** suy rộng kết quả cho 7.744 bài, cho 339 ID đã loại, hoặc cho toàn bộ write-up CTF. **Không** dùng 50 case này để tinh chỉnh v3 rồi vẫn gọi là hold-out; nếu sửa quy tắc, cần mẫu mù mới khác.
 - Sau khi khóa phiếu, chạy đối chiếu với v3 (theo cùng đơn vị tập KU cấp bài, TP/FP/FN, micro P/R/F1, khớp KA, đồng thuận `osint_signal`, tách nhóm `full_enough`) và ghi rõ đây là **đối chiếu thăm dò trên mẫu mù mới n=50**, không phải kết quả chính thức.

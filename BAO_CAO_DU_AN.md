@@ -40,7 +40,7 @@ Bài báo nền tảng khảo sát **15.963 write-up** trên CTFtime giai đoạ
 | Mã | Câu hỏi | Trạng thái hiện tại |
 |---|---|---|
 | **G1** | Phân bố KA/KU trong write-up 2021–2026 và thay đổi so với 2012–2020? | Có bảng/biểu đồ v3 **thăm dò**; chưa kiểm định nhãn; **chưa kết luận tăng/giảm hai giai đoạn** |
-| **G2** | Nhãn KA/KU của bộ phân loại có đúng không; sai kiểu gì? | Đã có **đối chiếu thăm dò 50 case** với nhãn người rà; chưa đủ kiểm định chính thức |
+| **G2** | Nhãn KA/KU của bộ phân loại có đúng không; sai kiểu gì? | Đã có **đối chiếu thăm dò 50 case chẩn đoán cũ**; đã tạo **phiếu mù mới 50 case** (chưa điền). Nếu dùng LLM hỗ trợ gán nhãn chỉ gọi là **assisted review/thăm dò có hỗ trợ AI**, không phải hold-out độc lập; chưa đủ kiểm định chính thức |
 | **G3** | Jeopardy và Attack-Defense khác nhau thế nào? | Tập 7.744 chỉ có **34 Attack-Defense**; chỉ mô tả, không khẳng định thống kê |
 | **G4** | Có thể quan sát kỹ năng/thao tác nào từ write-up? | Có quy ước phân biệt kiến thức/kỹ năng; chưa hoàn tất 2–3 phiếu minh họa |
 
@@ -165,6 +165,13 @@ Bốn KU có số bài gợi ý nhiều nhất: **Cryptography 2.052 (26,50%)**,
 - So sánh chỉ chuẩn hóa cách viết (hoa/thường, dấu `/`→`;`, vài lỗi gõ) trong file đối chiếu, **không sửa nhãn gốc trong CSV**.
 - **Không** gọi các số P/R/F1 trên là precision/recall chính thức; **không** kết luận “v3 chính xác 30%”; chỉ nói “đối chiếu thăm dò trên 50 case cho thấy độ khớp tập KU là 15/50”.
 
+#### d) Mẫu mù 50 case mới và quy ước assisted review (20/12/2026)
+
+- **Thiết kế:** phiếu `dataset_new/audit/kiem_dinh/blind_validation_v3_holdout_50.csv` gồm 50 ID rút ngẫu nhiên (seed `14020261220`) từ **7.420 ID đủ điều kiện** trong corpus 7.744 (đã loại 324 ID dùng trước đó), phân bổ năm **22/9/9/5/3/2**, cả 50 Jeopardy; hiện để trống chú giải. Hướng dẫn: `blind_validation_v3_holdout_50_guide.md`; sổ phân loại một file có toàn văn (local, không push): `phan_loai_mu_50_v3_workbook.md`.
+- **Mục đích:** tạo nhãn tham chiếu độc lập cho v3 trên mẫu chưa từng dùng; **không** dùng để tinh chỉnh v3. `n=50` chỉ cho ước lượng thăm dò (sai số worst-case 95% khoảng ±14 điểm %), không đủ precision/recall/F1 theo từng KU.
+- **Quy ước assisted review:** nếu LLM đọc bài và gợi ý `KA/KU/osint_signal`, người rà vẫn quyết định cuối; ghi `assisted_review_<ngày>` vào `notes` cho từng case có gợi ý; nên tách bản `_assisted`. Nếu cả 50 case đều được LLM gợi ý trước khi khóa thì không còn hold-out độc lập — chỉ gọi là **“đối chiếu thăm dò có hỗ trợ AI”**; nếu một phần được hỗ trợ thì báo cáo tách riêng phần không hỗ trợ và phần có hỗ trợ.
+- **Bốn research gap vẫn hợp lý** khi dùng assisted review, nhưng phải hạ mức tuyên bố: **G1** chỉ là mô tả độ phủ v3 thăm dò, không kết luận xu hướng; **G2** vẫn là gap trung tâm, assisted review chỉ là chẩn đoán lỗi/thăm dò có hỗ trợ AI chứ chưa đóng gap bằng kiểm định độc lập; **G3** vướng giới hạn 34 Attack–Defense nên chỉ mô tả; **G4** chưa triển khai, cần 2–3 phiếu kỹ năng.
+
 ## 4. So sánh và phân tích kết quả
 
 ### 4.1. Ba mạch so sánh tách biệt
@@ -186,7 +193,7 @@ Bốn KU có số bài gợi ý nhiều nhất: **Cryptography 2.052 (26,50%)**,
 ### 4.3. Những điều chưa làm được/ chưa nên khẳng định
 
 - Chưa có **bộ nhãn tham chiếu độc lập đầy đủ 100 case**; chưa đo độ đồng thuận giữa hai người rà; chưa có precision/recall/F1 chính thức.
-- Chưa có **tập giữ riêng/kiểm định độc lập cho v3**; v3 đã thay v1 làm phiên bản hiện hành, còn v1/v2 cũ được lưu trữ ngoài repo, không dùng làm kết quả hiện hành.
+- Chưa có **kết quả kiểm định độc lập trên mẫu mù mới cho v3**: phiếu mù mới 50 case đã tạo nhưng chưa điền; nếu dùng LLM hỗ trợ nhãn thì chỉ gọi là `assisted review`, không phải hold-out độc lập. v3 đã thay v1 làm phiên bản hiện hành, còn v1/v2 cũ được lưu trữ ngoài repo, không dùng làm kết quả hiện hành.
 - Chưa có **G4** (2–3 phiếu kỹ năng đầy đủ) và chưa có kiểm định G3 (34 Attack-Defense quá ít).
 - **Không kết luận** chủ đề KA/KU tăng/giảm so với 2012–2020; không khẳng định 59,32% là độ đúng; không suy rộng 50 case cho 7.744 bài; không gọi dữ liệu 2021–2026 là đại diện đầy đủ mọi CTF.
 
@@ -201,7 +208,7 @@ Nhóm đã xây dựng được **hạ tầng dữ liệu, phương pháp sàng 
 1. **P0:** Chốt kết quả v3 và 50 case vào báo cáo/slide/demo; giữ đúng câu chữ “thăm dò, 50 case, chưa kết luận xu hướng”.
 2. **P0:** Rà lại tài liệu, số liệu, liên kết; kiểm tra không còn câu khẳng định quá mức.
 3. **P1:** Viết 5–8 ví dụ lỗi tiêu biểu từ `validation_50_filled_comparison.csv` phục vụ thuyết trình.
-4. **P1:** Kiểm định độc lập v3 trên mẫu mù mới (không tối ưu trực tiếp trên chính 50 case đã dùng).
+4. **P1:** Điền phiếu mù mới 50 case bằng người rà độc lập (không tối ưu trực tiếp trên chính 50 case đã dùng); nếu dùng LLM gợi ý nhãn, ghi `assisted_review_<ngày>` và gọi là “đối chiếu thăm dò có hỗ trợ AI”.
 5. **P1:** Hoàn thiện 2–3 phiếu kỹ năng G4; ghi rõ G3 chỉ mô tả.
 6. **P2:** Nếu còn thời gian: điền nốt 50 case, chuẩn hóa `text_quality`, hoặc lấy mẫu mới cân theo năm; chốt bàn giao artifact tái hiện từ bạn cùng nhóm.
 
