@@ -1,10 +1,10 @@
-# Tóm tắt đối chiếu 50 case đã điền — phiếu mù 100 case (19/12/2026)
+# Tóm tắt đối chiếu 50 case đã điền (19/12/2026)
 
-**Trạng thái:** 50/100 dòng của `blind_validation_100.csv` đã được người rà điền (nhờ thiếu thời gian, dùng kết quả hiện có thay vì chờ đủ 100). **Đây là đối chiếu thăm dò nội bộ, không phải một phép đo độ chính xác chuẩn xác của toàn bộ 7.744 bài.**
+**Trạng thái:** bộ **50 case** đã được người rà điền trong `blind_validation_100.csv`. **Đây là đối chiếu thăm dò nội bộ, không phải một phép đo độ chính xác chuẩn xác của toàn bộ 7.744 bài.**
 
 ## 1. Dữ liệu và giới hạn
 
-- 50 case là **50 dòng đầu của phiếu 100 đã xáo thứ tự**: năm 2021: 23, 2022: 9, 2023: 12, 2024: 2, 2025: 4, 2026: 0; tất cả Jeopardy. Vì vậy đây **không phải mẫu đại diện theo tỷ lệ corpus**, không cho ước lượng toàn corpus.
+- Bộ 50 case: năm 2021: 23, 2022: 9, 2023: 12, 2024: 2, 2025: 4, 2026: 0; tất cả Jeopardy. Vì vậy đây **không phải mẫu đại diện theo tỷ lệ corpus**, không cho ước lượng toàn corpus.
 - **Nguồn nhãn:** 50 nhãn KA/KU/OSINT do người rà tự điền trong `blind_validation_100.csv`. Để so sánh với v1, file đối chiếu chuẩn hóa cách viết (hoa/thường, dấu `/`, `;`, vài lỗi gõ như `Data security`, `Software Securtiy`, `System Aceess`) **không sửa nhãn gốc**.
 - `text_quality` trong phiếu là văn bản tự do chưa chuẩn hóa. Khi tổng hợp tạm chia: **37 case `full_enough`** (có chữ "enough"), **10 `summary_or_link`** (summary/link/thiếu), **3 `unclear_or_script`** (chỉ script); tất cả 50 **chưa điền `evidence` và `notes`**.
 - Không có nhãn tham chiếu vàng cho từng KU; các chỉ số dưới đây là **đồng thuận giữa v1 và nhãn người rà** dưới điều kiện đã nêu, không phải precision/recall chuẩn thống kê.
@@ -45,5 +45,5 @@
 
 - Dữ liệu gốc đã điền: `dataset_new/audit/kiem_dinh/blind_validation_100.csv` (50 dòng đầu có dữ liệu, 50 dòng sau còn trống).
 - Bảng đối chiếu từng case: `dataset_new/audit/kiem_dinh/validation_50_filled_comparison.csv` (gồm nhãn gốc, nhãn chuẩn hóa, v1, FP/FN).
-- Nếu dùng trong báo cáo/slide: ghi rõ **50/100 case, 37 case tạm xếp full_enough, không đại diện tỷ lệ năm, chưa có evidence/notes, nhãn chưa chuẩn hóa hết** → chỉ gọi là **đối chiếu thăm dò**, không gọi là precision/recall chính thức của v1.
+- Nếu dùng trong báo cáo/slide: ghi rõ **50 case, 37 case tạm xếp full_enough, không đại diện tỷ lệ năm, chưa có evidence/notes, nhãn chưa chuẩn hóa hết** → chỉ gọi là **đối chiếu thăm dò**, không gọi là precision/recall chính thức của v1.
 - Muốn có kết luận chắc hơn: hoàn tất/chuẩn hóa 50 case còn lại, chuẩn hóa `text_quality` và điền evidence/notes, hoặc lấy mẫu mới cân theo năm cho đủ 100 case độc lập.

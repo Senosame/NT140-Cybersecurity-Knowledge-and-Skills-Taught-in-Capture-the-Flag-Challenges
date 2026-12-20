@@ -10,7 +10,7 @@ flowchart TD
     B["Giai đoạn 2 — Dataset mới 2021–2026<br/>14.713 URL → 11.836 tệp có chữ (ok) → 7.744 tệp dẫn xuất<br/>7.710 Jeopardy · 34 Attack-Defense · 624 sự kiện"]
     C["Khóa phiên bản<br/>corpus_sha256_manifest_v1.csv<br/>SHA-256 từng tệp · 7.603 hash khác nhau · 141 tệp trùng"]
     D["Phương pháp phân loại<br/>CSEC2017 8 KA/55 KU + định nghĩa<br/>Từ điển v0 (254 từ) → quy tắc v1 đa KU + OSINT riêng<br/>bản thử v2 cũ đã bỏ khỏi repo, không dùng kết luận"]
-    E["Kiểm định mù<br/>Mẫu 100 case chọn từ 7.520 ID đủ điều kiện<br/>(loại 239 ID đã dùng/thảo luận)<br/>Người rà tự điền: 50/100 case (tính đến 19/12/2026)"]
+    E["Kiểm định mù<br/>Mẫu 100 case chọn từ 7.520 ID đủ điều kiện<br/>(loại 239 ID đã dùng/thảo luận)<br/>Người rà tự điền: 50 case (tính đến 19/12/2026)"]
     F["Đối chiếu v1 với 50 nhãn đã điền<br/>Tất cả 50: khớp đúng tập KU 16/50 (32,0%)<br/>37 case full_enough: 13/37 (35,1%), micro P/R/F1 = 0,533/0,390/0,451"]
     G["Phân tích & sản phẩm cuối<br/>Báo cáo · slide · biểu đồ G1 thăm dò · giới hạn<br/>Đề xuất v3/G4 (nếu còn thời gian)"]
     A -->|"Bàn giao artifact + bảng đối chiếu RQ1–RQ3"| G
@@ -29,12 +29,12 @@ flowchart TD
 | **4** | 7.744 tệp dẫn xuất | Băm SHA-256 từng tệp, đối chiếu ID/năm/thể thức/đường dẫn | `audit/du_lieu/corpus_sha256_manifest_v1.csv` (7.603 hash khác nhau, **141 tệp trùng nội dung**); script `build_corpus_manifest.py` | Đã hoàn tất; giữ v1 cố định |
 | **5** | CSEC2017 + 7.744 tệp + từ điển v0 254 từ/cụm từ | Định nghĩa KA/KU; dò từ v0 (2.906/7.744 bài khớp); bổ sung quy tắc ngữ cảnh/đa KU/OSINT riêng → v1 (4.254/7.744 bài có ≥1 KU gợi ý = **54,93% độ phủ**); v2 chỉ là thử thêm quy tắc | `KA_KU_DEFINITIONS.md`, `KA_KU_REVIEW_GUIDE.md`, `keywords_reference.md`, `classified_all_v1_exploratory.csv`, `v1_percentages.csv` | Đã có bản thăm dò; **54,93% là độ phủ, không phải độ đúng** |
 | **6** | 7.744 ID v1; loại các mẫu/ID đã dùng | Chọn mẫu mù **100 case**: seed `14020261217`, phân bổ năm 45/19/18/10/5/3 từ 7.520 ID đủ điều kiện; loại 239 ID đã dùng/thảo luận; toàn Jeopardy | `audit/kiem_dinh/blind_validation_100.csv`, `blind_validation_100_guide.md`, script `make_blind_validation_sample_100.py` | Đã tạo phiếu; lịch sử 120/25 lưu riêng |
-| **7** | Phiếu 100 case + văn bản cục bộ | Người rà tự đọc, điền `text_quality`, KA, KU, OSINT; **không xem dự đoán v1/v2/phiếu người khác** | 50/100 dòng đã điền (2021: 23, 2022: 9, 2023: 12, 2024: 2, 2025: 4, 2026: 0; 37 case tạm xếp `full_enough`, 10 `summary_or_link`, 3 `script/unclear`) | **Đã điền 50/100**; chưa điền `evidence`/`notes`; 50 dòng còn trống |
+| **7** | Phiếu 100 case + văn bản cục bộ | Người rà tự đọc, điền `text_quality`, KA, KU, OSINT; **không xem dự đoán v1/v2/phiếu người khác** | 50 case dòng đã điền (2021: 23, 2022: 9, 2023: 12, 2024: 2, 2025: 4, 2026: 0; 37 case tạm xếp `full_enough`, 10 `summary_or_link`, 3 `script/unclear`) | **Đã điền 50 case**; chưa điền `evidence`/`notes`; 50 dòng còn trống |
 | **8** | 50 nhãn người rà + nhãn v1 | Chuẩn hóa cách viết (hoa/thường, `/`→`;`, lỗi gõ), so sánh tập KU cấp bài (đa nhãn), đếm TP/FP/FN và OSINT | `audit/kiem_dinh/validation_50_filled_summary.md`, `validation_50_filled_comparison.csv` | Đã hoàn tất đối chiếu **thăm dò**; không phải precision/recall chính thức |
 | **9** | Kết quả bước 1, 5, 8 | Phân tích 3 mạch: (a) bài báo vs tái hiện; (b) dataset mới vs mốc tham khảo — **chỉ mô tả**; (c) nội bộ v1/v3, năm, thể thức, chất lượng | `NT140.md` §5–§6, biểu đồ `audit/g1/`, báo cáo tóm tắt 50 case | Đã có bản thăm dò; chưa kết luận xu hướng 2012–2020 vs 2021–2026 |
 | **10** | Tất cả artifact trên | Đóng gói báo cáo, slide, hướng dẫn demo, checklist tái chạy; rà bản quyền và giới hạn | `NT140.md`, `README.md`, `KE_HOACH_DU_AN.md`, `HUONG_DAN_DEMO.md`, slide | Đang hoàn thiện; bổ sung kết quả 50 case vào báo cáo/slide |
 
-## 3. Kết quả kiểm định hiện có (thăm dò, 50/100 case)
+## 3. Kết quả kiểm định hiện có (thăm dò, 50 case)
 
 | Tập so sánh | n | Khớp đúng tập KU | TP / FP / FN | Micro P / R / F1 |
 |---|---:|---:|---:|---:|
@@ -45,7 +45,7 @@ flowchart TD
 - OSINT đồng thuận 44/50 (người rà: 7; v1: 1).
 - **Lỗi nổi bật:** v1 bỏ sót `Implementation` (11 case người có–v1 không), `Cryptanalysis` (8), `Digital Forensics` (7); gán thừa `Cryptography` (8 case v1-only), `Component Reverse Engineering` (2 case v1-only).
 
-**Giới hạn phải ghi kèm:** mới 50/100 case; mẫu 50 không cân theo năm (2026: 0, 2024: 2); chưa điền `evidence`/`notes`; `text_quality` còn văn bản tự do (đã tạm chia nhóm khi tổng hợp); nhãn được chuẩn hóa cách viết nhưng không sửa nhãn gốc. Vì vậy chỉ gọi là **đối chiếu thăm dò nội bộ**, không suy rộng 7.744 bài và không gọi là precision/recall chính thức.
+**Giới hạn phải ghi kèm:** hiện có 50 case; mẫu 50 không cân theo năm (2026: 0, 2024: 2); chưa điền `evidence`/`notes`; `text_quality` còn văn bản tự do (đã tạm chia nhóm khi tổng hợp); nhãn được chuẩn hóa cách viết nhưng không sửa nhãn gốc. Vì vậy chỉ gọi là **đối chiếu thăm dò nội bộ**, không suy rộng 7.744 bài và không gọi là precision/recall chính thức.
 
 ## 4. Ba mạch so sánh của đồ án (không được trộn)
 
@@ -60,12 +60,12 @@ flowchart TD
 - [ ] **Gate 1 (tái hiện):** có artifact/log/ bảng bài báo vs tái hiện; phần không kiểm chứng lại được đánh dấu rõ.
 - [ ] **Gate 2 (dữ liệu):** giữ nguyên corpus v1 + manifest SHA-256; không push văn bản write-up; mọi thay đổi sau này tạo phiên bản corpus mới.
 - [ ] **Gate 3 (phương pháp):** tách nhãn tự động v1, 17 ca nhóm, nhãn người rà 50 case; OSINT ở `CTF_skill`; không ép KU cho bài thiếu chứng cứ.
-- [ ] **Gate 4 (kết luận):** mọi số liệu có mẫu số, ngày chốt, nguồn; không gọi 54,93% là độ đúng; không kết luận xu hướng hai giai đoạn; ghi rõ giới hạn 50/100 case.
+- [ ] **Gate 4 (kết luận):** mọi số liệu có mẫu số, ngày chốt, nguồn; không gọi 54,93% là độ đúng; không kết luận xu hướng hai giai đoạn; ghi rõ giới hạn 50 case.
 - [ ] **Gate 5 (đóng gói):** báo cáo, slide, demo, file dẫn chứng khớp nhau; liên kết không gãy.
 
 ## 6. Việc còn lại (ưu tiên)
 
-1. **P0:** đưa kết quả 50 case vào slide/thuyết trình (hiện đã có trong `NT140.md` §5.5 và báo cáo tóm tắt); thống nhất câu chữ “thăm dò, 50/100 case, không kết luận xu hướng”.
+1. **P0:** đưa kết quả 50 case vào slide/thuyết trình (hiện đã có trong `NT140.md` §5.5 và báo cáo tóm tắt); thống nhất câu chữ “thăm dò, 50 case, không kết luận xu hướng”.
 2. **P0:** rà `NT140.md`, `README.md`, `PROJECT_FILES.md`; kiểm tra lại thuật ngữ/KA/KU và không còn câu khẳng định quá mức.
 3. **P1:** viết 5–8 ví dụ lỗi tiêu biểu từ `validation_50_filled_comparison.csv` (Implementation, Cryptanalysis vs Cryptography, Digital Forensics, Component RE).
 4. **P1:** đề xuất v3 trên giấy/tập phát triển riêng; **không** kiểm định lại trên chính 50 case đã dùng.

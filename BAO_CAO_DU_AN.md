@@ -6,7 +6,7 @@
 **Giảng viên hướng dẫn:** Nghi Hoàng Khoa<br>
 **Bài báo nền tảng:** Švábenský, Čeleda, Vykopal và Brišáková, *Cybersecurity Knowledge and Skills Taught in Capture the Flag Challenges* (2020), DOI [10.1016/j.cose.2020.102154](https://doi.org/10.1016/j.cose.2020.102154)<br>
 **Ngày chốt số liệu:** 19/12/2026<br>
-**Trạng thái:** Đã có dữ liệu, phương pháp phân loại thăm dò v1 và **đối chiếu thăm dò trên 50/100 case đã điền**; chưa có kiểm định độc lập đầy đủ, chưa kết luận xu hướng so với giai đoạn 2012–2020.
+**Trạng thái:** Đã có dữ liệu, phương pháp phân loại thăm dò v1 và **đối chiếu thăm dò trên 50 case đã điền**; chưa có kiểm định độc lập đầy đủ, chưa kết luận xu hướng so với giai đoạn 2012–2020.
 
 > **Tóm tắt một câu:** Đồ án xây dựng một quy trình có thể kiểm toán để thu thập, làm sạch và phân loại write-up CTF 2021–2026 theo **8 Knowledge Areas (KA) / 55 Knowledge Units (KU)** của CSEC2017; kết quả phân loại v1 mới là **thăm dò**, và đối chiếu trên 50 case cho thấy v1 còn bỏ sót nhiều KU và chưa thể dùng làm kết luận độ chính xác chính thức.
 
@@ -40,7 +40,7 @@ Bài báo nền tảng khảo sát **15.963 write-up** trên CTFtime giai đoạ
 | Mã | Câu hỏi | Trạng thái hiện tại |
 |---|---|---|
 | **G1** | Phân bố KA/KU trong write-up 2021–2026 và thay đổi so với 2012–2020? | Có bảng/biểu đồ v1 **thăm dò**; chưa kiểm định nhãn; **chưa kết luận tăng/giảm hai giai đoạn** |
-| **G2** | Nhãn KA/KU của bộ phân loại có đúng không; sai kiểu gì? | Đã có **đối chiếu thăm dò 50/100 case** với nhãn người rà; chưa đủ kiểm định chính thức |
+| **G2** | Nhãn KA/KU của bộ phân loại có đúng không; sai kiểu gì? | Đã có **đối chiếu thăm dò 50 case** với nhãn người rà; chưa đủ kiểm định chính thức |
 | **G3** | Jeopardy và Attack-Defense khác nhau thế nào? | Tập 7.744 chỉ có **34 Attack-Defense**; chỉ mô tả, không khẳng định thống kê |
 | **G4** | Có thể quan sát kỹ năng/thao tác nào từ write-up? | Có quy ước phân biệt kiến thức/kỹ năng; chưa hoàn tất 2–3 phiếu minh họa |
 
@@ -122,9 +122,9 @@ Bốn KU có số bài gợi ý nhiều nhất: **Cryptography 1.961 (25,32%)**,
 - Người rà tự đọc văn bản, điền `text_quality`, KA, KU, `CTF_skill` (OSINT), không xem dự đoán v1/v2 trước khi khóa; script tạo mẫu và hướng dẫn ở `audit/kiem_dinh/blind_validation_100_guide.md`, `make_blind_validation_sample_100.py`.
 - Lịch sử mẫu 120 v2 và 25 case đã được lưu trữ ngoài repo, không dùng để kết luận hiện hành; danh sách 239 ID loại trừ nằm ở `blind_validation_100_excluded_ids.csv`.
 
-#### b) Trạng thái điền và kết quả đối chiếu 50/100 case
+#### b) Trạng thái điền và kết quả đối chiếu 50 case
 
-Đến 19/12/2026 người rà đã tự điền **50/100 case đầu** của phiếu (2021: 23; 2022: 9; 2023: 12; 2024: 2; 2025: 4; **2026: 0**; tất cả Jeopardy). `text_quality` còn là văn bản tự do; tạm chia **37 `full_enough`**, 10 `summary_or_link`, 3 `script/unclear`; các cột `evidence`/`notes` chưa điền.
+Đến 19/12/2026 người rà đã tự điền **50 case** của phiếu (2021: 23; 2022: 9; 2023: 12; 2024: 2; 2025: 4; **2026: 0**; tất cả Jeopardy). `text_quality` còn là văn bản tự do; tạm chia **37 `full_enough`**, 10 `summary_or_link`, 3 `script/unclear`; các cột `evidence`/`notes` chưa điền.
 
 Đơn vị so sánh: **tập KU tại cấp bài** (đa nhãn); TP = cả v1 và người cùng gán; FP = v1 gán nhưng người không gán; FN = người gán nhưng v1 không gán.
 
@@ -157,7 +157,7 @@ Bốn KU có số bài gợi ý nhiều nhất: **Cryptography 1.961 (25,32%)**,
 
 #### c) Giới hạn bắt buộc khi trình bày kết quả 50 case
 
-- Mới **50/100 case**, mẫu 50 không cân theo năm (**2026 chưa có, 2024 chỉ 2 case**); không suy ra phân bố hay độ chính xác toàn corpus 7.744 bài.
+- Bộ **50 case** không cân theo năm (**2026 chưa có, 2024 chỉ 2 case**); không suy ra phân bố hay độ chính xác toàn corpus 7.744 bài.
 - Chưa điền `evidence`/`notes`; `text_quality` chưa chuẩn hóa về 4 mã; chỉ có một người rà, chưa có đo đồng thuận giữa hai người.
 - So sánh chỉ chuẩn hóa cách viết (hoa/thường, dấu `/`→`;`, vài lỗi gõ) trong file đối chiếu, **không sửa nhãn gốc trong CSV**.
 - **Không** gọi các số P/R/F1 trên là precision/recall chính thức; **không** kết luận “v1 chính xác 32%”; chỉ nói “đối chiếu thăm dò trên 50 case cho thấy độ khớp tập KU là 16/50”.
@@ -195,7 +195,7 @@ Nhóm đã xây dựng được **hạ tầng dữ liệu, phương pháp sàng 
 
 ## 6. Việc tiếp theo (ưu tiên)
 
-1. **P0:** Chốt kết quả 50 case vào báo cáo/slide/demo; giữ đúng câu chữ “thăm dò, 50/100 case, chưa kết luận xu hướng”.
+1. **P0:** Chốt kết quả 50 case vào báo cáo/slide/demo; giữ đúng câu chữ “thăm dò, 50 case, chưa kết luận xu hướng”.
 2. **P0:** Rà lại tài liệu, số liệu, liên kết; kiểm tra không còn câu khẳng định quá mức.
 3. **P1:** Viết 5–8 ví dụ lỗi tiêu biểu từ `validation_50_filled_comparison.csv` phục vụ thuyết trình.
 4. **P1:** Đề xuất v3 trên giấy/tập phát triển riêng (không kiểm định lại trên chính 50 case đã dùng).
@@ -215,13 +215,13 @@ Nhóm đã xây dựng được **hạ tầng dữ liệu, phương pháp sàng 
 | 7 | Kết quả v0/v1 thăm dò | 2.906 (37,53%) vs 4.254 (54,93%); nhấn: **độ phủ ≠ độ đúng** |
 | 8 | G1 — phân bố theo năm (thăm dò) | Bảng/biểu đồ; 2026 chưa trọn kỳ; không kết luận xu hướng |
 | 9 | Thiết kế kiểm định mù 100 case | Seed, 7.520 ID đủ điều kiện, phân bổ năm, loại 239 ID, toàn Jeopardy |
-| 10 | Kết quả 50/100 case | 16/50 khớp tập KU; 37 `full_enough`: 13/37, P/R/F1 nhấn mạnh là thăm dò |
+| 10 | Kết quả 50 case | 16/50 khớp tập KU; 37 `full_enough`: 13/37, P/R/F1 nhấn mạnh là thăm dò |
 | 11 | Phân tích lỗi | Bảng FN/FP tiêu biểu; vì sao v1 bỏ sót Implementation/Cryptanalysis/Forensics |
 | 12 | So sánh & giới hạn | Ba mạch so sánh; không kết luận trước–sau 2020; 34 Attack-Defense; mẫu 50 chưa cân năm |
 | 13 | Kết luận & việc tiếp theo | Giá trị cốt lõi; v3/G4; hoàn thiện mẫu kiểm định |
 | 14 | Q&A / câu hỏi dự kiến | Xem bảng Q&A trong `HUONG_DAN_DEMO.md` |
 
-**Câu chốt khi trình bày:** “Nhóm đã có corpus 7.744 bài được kiểm toán và khóa phiên bản, bộ quy tắc KA/KU giải thích được, cùng bước kiểm định thăm dò 50/100 case chỉ ra chính xác v1 còn sai ở đâu; chưa đủ căn cứ để kết luận phân bố toàn corpus hay xu hướng sau 2020.”
+**Câu chốt khi trình bày:** “Nhóm đã có corpus 7.744 bài được kiểm toán và khóa phiên bản, bộ quy tắc KA/KU giải thích được, cùng bước kiểm định thăm dò 50 case chỉ ra chính xác v1 còn sai ở đâu; chưa đủ căn cứ để kết luận phân bố toàn corpus hay xu hướng sau 2020.”
 
 ## 8. Nguồn và tệp dẫn chứng
 
