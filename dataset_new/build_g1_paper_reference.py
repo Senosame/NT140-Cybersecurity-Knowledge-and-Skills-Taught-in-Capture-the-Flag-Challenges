@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Two separate descriptive cards: published paper figures vs exploratory v3.
+"""Two separate descriptive cards: published paper figures vs exploratory v4.
 
 Paper numbers are TRANSCRIBED references, not recomputed on the old corpus.
 No subtraction, statistical comparison or inference of a temporal change.
@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 AUDIT = ROOT / "audit"
-SOURCE = AUDIT / "phan_loai" / "v3_percentages.csv"
+SOURCE = AUDIT / "phan_loai" / "v4_percentages.csv"
 G1 = AUDIT / "g1"
 MARKDOWN = G1 / "g1_doi_chieu_mo_ta_bai_bao.md"
 SVG = G1 / "g1_doi_chieu_mo_ta_bai_bao.svg"
@@ -65,7 +65,7 @@ def main():
     with SOURCE.open(encoding="utf-8", newline="") as handle:
         rows = list(csv.DictReader(handle))
     if len(rows) != 7 * (8 + 55):
-        raise ValueError("unexpected v3 table; review paper comparison inputs")
+        raise ValueError("unexpected v4 table; review paper comparison inputs")
     overall = {(r["level"], r["name"]): r for r in rows if r["group"] == "overall"}
     team_ka = []
     for name in TEAM_KA_ORDER:
@@ -76,9 +76,9 @@ def main():
         team_ka.append((name, 100 * count / 7744, f" ({count} bài)"))
     crypto = overall["KU", "Cryptography"]
     if (int(crypto["all_articles"]) != 7744
-            or int(crypto["articles_with_label"]) != 2052):
+            or int(crypto["articles_with_label"]) != 1648):
         raise ValueError("unexpected team Cryptography source")
-    team_ku = ("Cryptography", 100 * 2052 / 7744, " (2.052 bài)")
+    team_ku = ("Cryptography", 100 * 1648 / 7744, " (1.648 bài)")
 
     md = [
         "# G1 — Đối chiếu MÔ TẢ hai giai đoạn (KHÔNG phải cùng phép đo)",
@@ -88,21 +88,21 @@ def main():
         "một trang. **Không nối hai giai đoạn thành một đường**, không tính "
         "chênh lệch hai %, không nói “đã tăng/giảm”.",
         "",
-        "| Nội dung | Bài báo gốc | Nhóm 9 (v3 thăm dò) |",
+        "| Nội dung | Bài báo gốc | Nhóm 9 (v4 thăm dò) |",
         "|---|---|---|",
         "| Thời gian | Sự kiện **2012–09/10/2020** | Sự kiện **2021–2026*** |",
         "| Đầu vào | **15.963 write-up** tác giả phân tích | "
         "**7.744 tệp ứng viên ưu tiên**; chưa xác nhận thủ công toàn văn |",
         "| Phép đo | **Tỷ trọng lượt khớp từ khóa chuẩn hóa trong từng bài**, "
         "bằng **1.623 từ khóa** của tác giả | **Tỷ lệ bài ưu tiên mang "
-        "nhãn v3**, từ điển **254 từ/cụm từ** của nhóm + quy tắc; đa nhãn; OSINT→Human Security/Social Engineering |",
+        "nhãn v4**, từ điển **254 từ/cụm từ** của nhóm + quy tắc; đa nhãn; OSINT→Human Security/Social Engineering |",
         "| Bài có tín hiệu chủ đề | **8.688** bài có ≥1 từ khóa | "
-        "**4.594** bài có ≥1 KU v3 (gợi ý tự động hoàn toàn) |",
+        "**5.248** bài có ≥1 KU v4 (gợi ý tự động hoàn toàn) |",
         "",
         "### KA nổi bật theo *phép đo riêng* của mỗi bên",
         "",
         "| Bài báo: tỷ trọng từ khóa chuẩn hóa (Hình 7) | "
-        "Nhóm: % bài mang KA / 7.744 (v3) |",
+        "Nhóm: % bài mang KA / 7.744 (v4) |",
         "|---|---|",
     ]
     for (paper_name, paper_pct), (team_name, team_pct, suffix) in zip(
@@ -115,14 +115,14 @@ def main():
         "",
         f"**KU Cryptography:** bài báo **{PAPER_KU[1]:.1f}%** (tỷ trọng "
         "lượt khớp từ khóa, Bảng 3); nhóm **"
-        f"{team_ku[1]:.2f}%** (**2.052/7.744 bài có nhãn v3**). "
+        f"{team_ku[1]:.2f}%** (**1.648/7.744 bài có nhãn v4**). "
         "**Không lấy hiệu hai tỷ lệ này làm mức tăng** vì mẫu số/đơn vị "
         "đo và bộ từ khóa khác nhau.",
         "",
         "### Câu có thể nói khi báo cáo",
         "",
         "> “Nhóm phân tích trên **7.744 ứng viên** thu thập được giai đoạn "
-        "**2021–2026** và đặt kết quả gợi ý v3 bên cạnh số liệu bài báo "
+        "**2021–2026** và đặt kết quả gợi ý v4 bên cạnh số liệu bài báo "
         "2012–2020 **để tham khảo về cách biểu hiện chủ đề**. Mỗi bên "
         "dùng dữ liệu và phép đo riêng; hiện chưa có nhãn tập mới được "
         "kiểm định chính thức, cũng không có toàn văn/từ điển cũ để chạy "
@@ -130,18 +130,18 @@ def main():
         "hay giảm giữa hai giai đoạn.”",
         "",
         "**Ghi chú bắt buộc:** `*` năm 2026 chưa trọn kỳ; nhóm chỉ có "
-        "**34 Attack-Defense** trong tập ưu tiên. Nhãn v3 cho phép nhiều "
+        "**34 Attack-Defense** trong tập ưu tiên. Nhãn v4 cho phép nhiều "
         "KU/KA, có các quy ước CTF mở rộng (ví dụ encoding→Cryptography), "
         "chưa biết precision/recall. Thứ hạng trong từng bảng chỉ mô tả "
         "**đầu ra của phép đo đó**; không suy diễn chênh lệch thứ hạng "
         "là bằng chứng xu hướng thực. Các tỷ lệ năm 2021–2026 và "
-        "độ phủ đầu vào ở [`g1_exploratory_v3.md`](g1_exploratory_v3.md).",
+        "độ phủ đầu vào ở [`g1_exploratory_v4.md`](g1_exploratory_v4.md).",
         "",
         "**Nguồn:** Švábenský và cộng sự (2020), `2101.01421.pdf`, "
         "§4.1–4.3, §5.1, Hình 7, Bảng 3 và §5.4; "
-        "[`v3_percentages.csv`](../phan_loai/v3_percentages.csv), "
+        "[`v4_percentages.csv`](../phan_loai/v4_percentages.csv), "
         "[`priority_ids.csv`](../du_lieu/priority_ids.csv), "
-        "[`classified_all_v3_exploratory.md`](../phan_loai/classified_all_v3_exploratory.md), "
+        "[`classified_all_v4.md`](../phan_loai/classified_all_v4.md), "
         "[`comparability_audit.md`](../../comparability_audit.md). "
         "**Số của bài báo được chép từ bản công bố; mã này không tính "
         "lại được kết quả giai đoạn cũ.**",
@@ -153,7 +153,7 @@ def main():
         'role="img" aria-labelledby="title desc">',
         '<title id="title">G1: hai phép đo khác nhau, chỉ đối chiếu mô tả</title>',
         '<desc id="desc">Bài báo 2012-2020: tỷ trọng lượt từ khóa chuẩn hóa; '
-        'nhóm 2021-2026: tỷ lệ bài ưu tiên được v3 gán nhãn. '
+        'nhóm 2021-2026: tỷ lệ bài ưu tiên được v4 gán nhãn. '
         'Không được tính chênh lệch phần trăm để suy xu hướng.</desc>',
         '<style>text{font-family:Arial,Helvetica,sans-serif;fill:#202124}'
         '.title{font-size:19px;font-weight:bold}.card-title{font-size:17px;'
@@ -177,8 +177,8 @@ def main():
         "Nguồn: bài báo §5.1, Hình 7, Bảng 3.",
     ))
     svg.extend(build_card(
-        496, "NHÓM (v3 thăm dò)", "2021–2026*; 2026 chưa trọn kỳ",
-        "7.744 ứng viên; 4.594 bài có KU",
+        496, "NHÓM (v4 thăm dò)", "2021–2026*; 2026 chưa trọn kỳ",
+        "7.744 ứng viên; 5.248 bài có KU",
         "Đơn vị: % bài mang nhãn / 7.744",
         team_ka, team_ku,
         "Phần lớn nhãn tự động; chưa kiểm định độ đúng.",
@@ -190,7 +190,7 @@ def main():
         'write-up thu thập/chọn được; không tuyên bố toàn bộ CTF 2021–2026.'
         '</text>',
         '<text x="24" y="512" class="caption">2012–2020: số bài báo công bố; '
-        '2021–2026: bảng v3_percentages.csv của nhóm (chưa có nhãn chuẩn).'
+        '2021–2026: bảng v4_percentages.csv của nhóm (chưa có nhãn chuẩn).'
         '</text>',
         "</svg>\n",
     ))

@@ -1,21 +1,21 @@
 # Bản đồ tệp và thư mục dự án NT140
 
-**Cập nhật: 09/12/2026.** Tài liệu này dành cho người kiểm tra repository sau khi clone. Phân biệt rõ **dữ liệu tham khảo của bài báo**, **dữ liệu nhóm thu thập**, **mã xử lý** và **kết quả thăm dò chưa kiểm định**. Các số liệu 2021–2026 hiện chỉ nói về **7.744 bài ứng viên sơ bộ**, không phải 7.744 lời giải đã được xác nhận thủ công.
+**Cập nhật: 21/12/2026.** Tài liệu này dành cho người kiểm tra repository sau khi clone. Phân biệt rõ **dữ liệu tham khảo của bài báo**, **dữ liệu nhóm thu thập**, **mã xử lý** và **kết quả thăm dò chưa kiểm định**. Các số liệu 2021–2026 hiện chỉ nói về **7.744 bài ứng viên sơ bộ**, không phải 7.744 lời giải đã được xác nhận thủ công.
 
 ## 1. Tại gốc repository
 
 | Tệp/thư mục | Công dụng |
 |---|---|
 | `README.md` | Trang giới thiệu dự án: mục tiêu, trạng thái, số liệu chính, cấu trúc repo và cách chạy nhanh. |
-| [`BAO_CAO_DU_AN.md`](BAO_CAO_DU_AN.md) | Báo cáo dự án tổng hợp để chuẩn bị slide: bối cảnh, 3 giai đoạn, kết quả G2 100 case mới (assisted review), giới hạn, kết luận và gợi ý bố cục 14–15 slide. |
+| [`BAO_CAO_DU_AN.md`](BAO_CAO_DU_AN.md) | Báo cáo dự án tổng hợp để chuẩn bị slide: bối cảnh, 3 giai đoạn, kết quả v4, G2 tập phát triển 100 case (in-sample), tập mù mới 100 case với nhãn AI tham chiếu, G3/G4, giới hạn và kết luận. |
 | [`dataset_new/FLOW_DO_AN.md`](dataset_new/FLOW_DO_AN.md) | Sơ đồ và luồng công việc thực tế của đồ án từ tái hiện đến phân tích kết quả. |
-| [`NT140.md`](NT140.md) | Bản báo cáo tiến độ tổng hợp để trình bày: phương pháp của nhóm, G1 thăm dò, G2 chưa kiểm định và kế hoạch tiếp theo. Các số liệu không phải kết luận xu hướng đã kiểm định. |
+| [`NT140.md`](NT140.md) | Báo cáo chi tiết phương pháp và kết quả: v4, G1 thăm dò, G2 tập phát triển (in-sample), tập mù mới với nhãn AI tham chiếu, G3/G4, hạn chế và kế hoạch tiếp theo. Các số liệu không phải kết luận xu hướng đã kiểm định. |
 | `.gitignore` | Ngăn đưa `dataset_new/downloaded/` và `dataset_new/analysis_ready/` (có nội dung write-up bên thứ ba) vào Git. **Không dùng `git add -f` cho hai thư mục này.** |
 | `dataset/` | Mã, ví dụ từ điển và chỉ mục URL do tác giả bài báo phát hành. |
 | `dataset_new/` | Bộ công cụ và kết quả tập write-up 2021–2026 do nhóm xây dựng. |
 | `PROJECT_FILES.md` | Tài liệu bạn đang đọc: chỉ đường tới từng tệp quan trọng và giới hạn kiểm chứng. |
 
-Các tệp `ProjectNT140_draft.md`, `slide_progress_notes.md`, `project_file_audit.md`, `slidev3.md` và bài báo `2101.01421.pdf` hiện nằm ở **thư mục cha bên ngoài repo**; chúng **không được đưa lên GitHub qua commit của repo này**.
+Các tệp `ProjectNT140_draft.md`, `slide_progress_notes.md`, `project_file_audit.md`, bài báo `2101.01421.pdf` hiện nằm ở **thư mục cha bên ngoài repo**; chúng **không được đưa lên GitHub qua commit của repo này**.
 
 ## 2. Tài liệu/bản phát hành của bài báo: `dataset/`
 
@@ -37,12 +37,12 @@ Các tệp `ProjectNT140_draft.md`, `slide_progress_notes.md`, `project_file_aud
 
 | Đường dẫn | Công dụng và trạng thái Git |
 |---|---|
-| `README.md` | Hướng dẫn công cụ tải, cấu trúc dữ liệu, các phép thử v0/v3 và giới hạn. |
+| `README.md` | Hướng dẫn công cụ tải, cấu trúc dữ liệu, các phép thử v0/v4 và giới hạn. |
 | `comparability_audit.md` | Vì sao không được coi kết quả giai đoạn mới và số bài báo là cùng một pipeline. |
 | `KE_HOACH_DU_AN.md` | Kế hoạch dự án 3 giai đoạn: tái hiện bài báo → nâng cấp dataset/bộ quét/phương pháp → so sánh, phân tích; mốc, vai trò, rủi ro và checklist hoàn thành. |
-| `HUONG_DAN_DEMO.md` | Kịch bản demo 6 phút: mở đầu, phễu dữ liệu, phương pháp, G1, kiểm định mù 100 case, lệnh tái chạy, câu hỏi phản biện và giới hạn an toàn. |
+| `HUONG_DAN_DEMO.md` | Kịch bản demo 6 phút: mở đầu, phễu dữ liệu, phương pháp v4, G1, G2 tập phát triển & tập mù mới, G3/G4, lệnh tái chạy, câu hỏi phản biện và giới hạn an toàn. |
 | `KA_KU_DEFINITIONS.md` | Định nghĩa tham khảo tiếng Việt cho 8 KA/55 KU theo CSEC2017, có ghi nguồn và phân biệt phần dịch mô tả KU với phần tổng hợp từ topic. |
-| `ROADMAP_SAU_KIEM_DINH.md` | Định hướng lịch sử sau kiểm định v1 (cập nhật chú thích v3 thay v1): quy trình khóa phiếu, đồng thuận, metric, kiểm định chính thức v3, G1–G4, phân công và rủi ro. |
+| `ROADMAP_SAU_KIEM_DINH.md` | Định hướng lịch sử sau kiểm định v1 (cập nhật chú thích v4 là phiên bản hiện hành): quy trình khóa phiếu, đồng thuận, metric, kiểm định chính thức v4, G1–G4, phân công và rủi ro. |
 | `KA_KU_REVIEW_GUIDE.md` | Hướng dẫn nhận diện và ranh giới gán nhãn KU theo quy ước CTF của nhóm. |
 | `writeups/<ID>/<ID>.txt` | **14.713 tệp URL-only**, đã được Git theo dõi; ID write-up không phải năm diễn ra CTF. Không nhầm với toàn văn. |
 | `downloaded/metadata/<ID>.json` | Metadata/trạng thái tải từng ID (năm sự kiện, thể thức, nguồn, hash); **chỉ nằm cục bộ, không được Git theo dõi**. |
@@ -70,9 +70,9 @@ Các tệp `ProjectNT140_draft.md`, `slide_progress_notes.md`, `project_file_aud
 | `make_review_sample.py` | Chọn cố định 60 bài theo năm và trạng thái có/không khớp v0; tạo phiếu và bảng dự đoán riêng. |
 | `build_corpus_manifest.py` | Tính SHA-256 từng tệp trong 7.744 bản dẫn xuất cục bộ và ghi `audit/du_lieu/corpus_sha256_manifest_v1.csv`. |
 | `compare_reviewed_cases.py` | So 17 nhãn nhóm trao đổi với v0; **không** báo độ chính xác trên tập ngẫu nhiên/độc lập. |
-| `classify_all_v3_exploratory.py` | Phân loại thử **từng ID trong 7.744 bài** (và hỗ trợ `--mode old` cho tập 14.383), bổ sung quy tắc ngữ cảnh, matching biến thể, OSINT→Human Security/Social Engineering; giữ nguyên kết quả v0. |
-| `summarize_classifications.py` | Tính % theo KA/KU cho v3, ghi rõ mẫu số và phép chia đều nhãn (khác cách đếm từ khóa của bài báo). |
-| `keywords_team_pilot_v0.json` | Từ điển 8 KA/55 KU, **254 từ/cụm từ bản v0**, chưa kiểm định; v3 dựa vào JSON này **cộng quy tắc trong mã**, không có tệp JSON gốc của bài báo. |
+| `classify_all_v4.py` | Phân loại thử **từng ID trong 7.744 bài** (và hỗ trợ `--mode old` cho tập 14.383), bổ sung quy tắc ngữ cảnh, matching biến thể, OSINT→Human Security/Social Engineering; giữ nguyên kết quả v0. |
+| `summarize_classifications.py` | Tính % theo KA/KU cho v4, ghi rõ mẫu số và phép chia đều nhãn (khác cách đếm từ khóa của bài báo). |
+| `keywords_team_pilot_v0.json` | Từ điển 8 KA/55 KU, **254 từ/cụm từ bản v0**, chưa kiểm định; v4 dựa vào JSON này **cộng quy tắc trong mã**, không có tệp JSON gốc của bài báo. |
 
 ## 5. Kết quả/phiếu trong `dataset_new/audit/` (theo [bản đồ thư mục](dataset_new/audit/README.md))
 
@@ -90,14 +90,17 @@ Các tệp `ProjectNT140_draft.md`, `slide_progress_notes.md`, `project_file_aud
 | `kiem_dinh/review_sample.csv` | Phiếu 60 bài dành cho hai người gán nhãn độc lập; **các cột reviewer hiện còn trống**, đừng coi là nhãn đã kiểm định. |
 | `kiem_dinh/review_predictions.csv` | Nhãn máy v0 cho mẫu 60; chỉ xem **sau khi** người duyệt độc lập để tránh ảnh hưởng đánh giá. |
 | `kiem_dinh/preliminary_manual_review.md` | Rà sơ bộ 60 bài của trợ lý và những nhãn nhóm đã chọn trong hội thoại; không phải tập nhãn chuẩn 60 bài. |
-| `kiem_dinh/group_reviewed_cases.csv` | **17 ca** nhóm trao đổi của lịch sử v1 (nhãn đa KU, OSINT riêng, có căn cứ ngắn; `group_reviewed_not_independent`); **không áp dụng trong v3**. |
+| `kiem_dinh/group_reviewed_cases.csv` | **17 ca** nhóm trao đổi của lịch sử v1 (nhãn đa KU, OSINT riêng, có căn cứ ngắn; `group_reviewed_not_independent`); **không áp dụng trong v4**. |
 | `kiem_dinh/group_reviewed_vs_pilot_v0.csv` | So nhãn 17 ca đã trao đổi với dự đoán v0; **không suy ra precision/recall toàn corpus**. |
-| `kiem_dinh/g2_assisted_100_summary.md` | Tóm tắt G2 100 case mới (assisted review): thiết kế mẫu, kết quả đối chiếu v3, bảng lỗi và giới hạn; không phải kiểm định chính thức. |
+| `kiem_dinh/g2_assisted_100_summary.md` | Tóm tắt G2 100 case tập phát triển (assisted review): thiết kế mẫu, kết quả đối chiếu v4 in-sample 96/100, bảng lỗi và giới hạn; không phải kiểm định chính thức. |
+| `kiem_dinh/v4_blind_100/` | Tập mù mới 100 case (seed `14120261221`): form, dự đoán v4 đã khóa, nhãn AI tham chiếu 10 batch, khóa SHA-256, tóm tắt đối chiếu v4 ↔ AI (36/100 khớp KU; 75/100 nếu lệch 1 KU) — nhãn AI chưa qua người rà chốt. |
+| `g3/g3_overview.md`, `g3/g3_qualitative_notes.csv`, `g3/g3_attack_defense_table.csv` | Thống kê tự động 34 bài Attack–Defense bằng v4 (25/34 có ≥1 KU) và 7 ghi chú định tính minh họa; không đại diện, không suy rộng. |
+| `g4/g4_skill_sheets.md` | 3 phiếu kỹ năng thực hành minh họa (`37971`, `38238`, `40450`): kiến thức nền, thao tác quan sát được, bằng chứng, tiêu chí và giới hạn. |
 | `kiem_dinh/g2_assisted_100_locked.csv` | Phiếu nhãn đã khóa của 100 case mới: gợi ý LLM, nhãn người rà chốt, dấu `assisted_review_2026-12-20`, SHA-256. |
-| `kiem_dinh/g2_assisted_100_comparison.csv` | Bảng từng case của 100 case mới: nhãn người rà chốt, nhãn v3, exact/FP/FN, TP/FP, OSINT signal. |
+| `kiem_dinh/g2_assisted_100_comparison.csv` | Bảng từng case của 100 case mới: nhãn người rà chốt, nhãn v4, exact/FP/FN, TP/FP, OSINT signal. |
 | `kiem_dinh/g2_assisted_100_lock.txt` | Thông tin khóa tập G2 100 case mới: thời điểm, chế độ assisted review, số dòng, SHA-256. |
-| `phan_loai/classified_all_v3_exploratory.csv`, `phan_loai/classified_all_v3_exploratory.md` | **7.744 dòng** phân loại thăm dò v3 kèm trạng thái/chú giải và tóm tắt. Một dòng có thể để trống KU. |
-| `phan_loai/v3_percentages.csv` | Tỷ lệ cho **8 KA/55 KU** theo toàn tập và từng năm; có cả % bài có nhãn và tỷ trọng chia đều nhãn trong bài có KU. **Không phải cùng phép đo % của bài báo.** |
+| `phan_loai/classified_all_v4.csv`, `phan_loai/classified_all_v4.md` | **7.744 dòng** phân loại thăm dò v4 kèm trạng thái/chú giải và tóm tắt. Một dòng có thể để trống KU. |
+| `phan_loai/v4_percentages.csv` | Tỷ lệ cho **8 KA/55 KU** theo toàn tập và từng năm; có cả % bài có nhãn và tỷ trọng chia đều nhãn trong bài có KU. **Không phải cùng phép đo % của bài báo.** |
 
 ## 6. Chạy được gì sau khi clone?
 
@@ -105,7 +108,7 @@ Từ **gốc repo**, có thể kiểm tra *bảng kết quả đã công bố tr
 
 ```sh
 python -B dataset_new/compare_reviewed_cases.py
-python -B dataset_new/summarize_classifications.py v3
+python -B dataset_new/summarize_classifications.py v4
 python -B dataset_new/test_download_full_text.py
 ```
 
@@ -113,9 +116,9 @@ Kiểm thử downloader yêu cầu `beautifulsoup4`. Các script có `classify_a
 
 ## 7. Diễn giải số liệu đúng cách
 
-- V0: **2.906/7.744** bài khớp ít nhất một từ; v3: **4.594/7.744** bài có ít nhất một KU gợi ý. **Độ phủ tăng không chứng minh độ chính xác tăng.** Bản thử v2 cũ đã được lưu trữ ngoài repo, không dùng trong kết luận.
+- V0: **2.906/7.744** bài khớp ít nhất một từ; v4: **5.248/7.744** bài có ít nhất một KU gợi ý. **Độ phủ tăng không chứng minh độ chính xác tăng.** Các phiên bản cũ đã được lưu trữ ngoài repo, không dùng trong kết luận.
 - KA/KU có thể **đa nhãn**. `prevalence_all_pct` dùng mẫu số **7.744 bài**, nên cộng các KA có thể vượt 100%. `mean_equal_label_share_among_KU_articles_pct` chia đều điểm giữa KU của từng bài **chỉ trong bài đã gán KU**; **không phải** tỷ trọng tần suất từ khóa trong bài như tác giả.
-- OSINT được gộp vào **Human Security / Social Engineering** từ v3, **không phải** KU thứ 56; vẫn lưu `osint_signal` để truy vết. Một số mapping (ví dụ Base64→Cryptography, web content discovery→Implementation) là **quy ước mở rộng của nhóm**, phải ghi rõ khi báo cáo.
-- 17 trường hợp nhóm trao đổi thuộc lịch sử v1; v3 là **tự động hoàn toàn** và chưa có hai người gán nhãn độc lập. **Không công bố precision/recall hoặc xu hướng so với bài báo như đã được kiểm chứng.**
+- OSINT được gộp vào **Human Security / Social Engineering** từ v4, **không phải** KU thứ 56; vẫn lưu `osint_signal` để truy vết. Một số mapping (ví dụ Base64→Cryptography, web content discovery→Implementation) là **quy ước mở rộng của nhóm**, phải ghi rõ khi báo cáo.
+- 17 trường hợp nhóm trao đổi thuộc lịch sử v1, không áp dụng vào v4; v4 là **tự động hoàn toàn**. G2 100 case là tập phát triển (in-sample); tập mù mới chỉ có nhãn AI tham chiếu chưa qua người rà chốt. **Không công bố precision/recall hoặc xu hướng so với bài báo như đã được kiểm chứng.**
 
-**Nguồn chi tiết:** `dataset_new/audit/du_lieu/quality_report.md`, `dataset_new/audit/phuong_phap/pilot_method.md`, `dataset_new/audit/phan_loai/v3_percentages.csv`, `dataset_new/audit/kiem_dinh/g2_assisted_100_summary.md` và `dataset_new/comparability_audit.md`.
+**Nguồn chi tiết:** `dataset_new/audit/du_lieu/quality_report.md`, `dataset_new/audit/phuong_phap/pilot_method.md`, `dataset_new/audit/phan_loai/v4_percentages.csv`, `dataset_new/audit/kiem_dinh/g2_assisted_100_summary.md` và `dataset_new/comparability_audit.md`.

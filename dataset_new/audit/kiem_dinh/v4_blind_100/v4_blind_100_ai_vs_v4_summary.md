@@ -1,6 +1,6 @@
 # V4 đã khóa vs nhãn AI trên tập mù mới 100 case — đối chiếu thăm dò
 
-**Trạng thái:** quy tắc v4 được khóa trước khi rút mẫu (`v4_blind_100_lock.txt`); dự đoán v4 nằm trong `v4_blind_100_predictions.csv`. Sau đó 100 case được AI rà nhãn theo rubric trong 10 batch riêng, **không xem trước dự đoán v4**, lưu tại `v4_blind_100_ai_labels.csv`. Đây là **nhãn AI, chưa được người rà kiểm tra/chốt**, không phải nhãn chuẩn và không phải kết quả chính thức; v3 vẫn là bản hiện hành. Không dùng kết quả này để tinh chỉnh v4 rồi tiếp tục gọi cùng tập là tập mù.
+**Trạng thái:** quy tắc v4 được khóa trước khi rút mẫu (`v4_blind_100_lock.txt`); dự đoán v4 nằm trong `v4_blind_100_predictions.csv`. Sau đó 100 case được AI rà nhãn theo rubric trong 10 batch riêng, **không xem trước dự đoán v4**, lưu tại `v4_blind_100_ai_labels.csv`. Đây là **nhãn AI, chưa được người rà kiểm tra/chốt**, không phải nhãn chuẩn và không phải kết quả chính thức; v4 vẫn là bản hiện hành. Không dùng kết quả này để tinh chỉnh v4 rồi tiếp tục gọi cùng tập là tập mù.
 
 ## 1. Thiết kế và trạng thái nhãn
 

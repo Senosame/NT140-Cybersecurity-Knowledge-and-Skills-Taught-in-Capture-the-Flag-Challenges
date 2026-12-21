@@ -2,7 +2,7 @@
 
 **Mục đích:** tài liệu giải thích **đặc điểm và ranh giới gán nhãn**, để người đọc không phải suy KU chỉ từ tên thử thách hoặc một từ khóa. Danh mục tên KA/KU lấy theo [CSEC2017](https://www.acm.org/binaries/content/assets/education/curricula-recommendations/csec2017.pdf), đúng cấu trúc 8 KA/55 KU trong [`keywords_team_pilot_v0.json`](keywords_team_pilot_v0.json); **định nghĩa gốc tham khảo** ở [`KA_KU_DEFINITIONS.md`](KA_KU_DEFINITIONS.md). **Các mô tả và ví dụ CTF dưới đây do nhóm diễn giải để rà bài**, không phải trích nguyên văn định nghĩa CSEC2017, không phải bộ 1.623 từ khóa chưa công bố của bài báo và chưa được kiểm định làm rubric chuẩn.
 
-**KA** (Knowledge Area) là mảng kiến thức lớn; **KU** (Knowledge Unit) là đơn vị kiến thức nằm trong KA. Một bài có thể có **nhiều KU, kể cả từ các KA khác nhau**; KA được suy từ những KU có bằng chứng. Tên loại đề **Pwn/Web/Crypto/Rev/Forensics/Misc/OSINT không tự động là KU**. Từ v3 (20/12/2026), `OSINT` được gộp vào **Human Security / Social Engineering** (không tạo KU thứ 56); vẫn lưu `osint_signal` để truy vết.
+**KA** (Knowledge Area) là mảng kiến thức lớn; **KU** (Knowledge Unit) là đơn vị kiến thức nằm trong KA. Một bài có thể có **nhiều KU, kể cả từ các KA khác nhau**; KA được suy từ những KU có bằng chứng. Tên loại đề **Pwn/Web/Crypto/Rev/Forensics/Misc/OSINT không tự động là KU**. Từ v4 (21/12/2026), `OSINT` được gộp vào **Human Security / Social Engineering** (không tạo KU thứ 56); vẫn lưu `osint_signal` để truy vết.
 
 ## Cách gán nhãn cho một bài
 
@@ -127,7 +127,7 @@ Trong các bảng dưới, **“Cần thấy”** là dấu hiệu thao tác đ�
 
 ## OSINT và những ranh giới cần chú ý
 
-**OSINT (gộp vào Human Security / Social Engineering từ v3):** thực sự **tra cứu nguồn công khai** (ảnh, bản đồ, bài đăng, lưu trữ web, lịch sử DNS, tra cứu hash trên dịch vụ công cộng...) để xác minh/suy ra manh mối. V3 ánh xạ tín hiệu này vào `Human Security → Social Engineering` (không tạo KU thứ 56) và lưu `osint_signal`; nếu bài đồng thời điều tra hiện vật PCAP/ảnh hoặc phân tích cơ chế mạng, gán thêm KU tương ứng khi có bằng chứng riêng.
+**OSINT (gộp vào Human Security / Social Engineering từ v4):** thực sự **tra cứu nguồn công khai** (ảnh, bản đồ, bài đăng, lưu trữ web, lịch sử DNS, tra cứu hash trên dịch vụ công cộng...) để xác minh/suy ra manh mối. V4 ánh xạ tín hiệu này vào `Human Security → Social Engineering` (không tạo KU thứ 56) và lưu `osint_signal`; nếu bài đồng thời điều tra hiện vật PCAP/ảnh hoặc phân tích cơ chế mạng, gán thêm KU tương ứng khi có bằng chứng riêng.
 
 | Dễ nhầm | Cách phân biệt khi rà bài |
 |---|---|
@@ -144,5 +144,5 @@ Trong các bảng dưới, **“Cần thấy”** là dấu hiệu thao tác đ�
 
 - Danh mục tên chuẩn và **mô tả năng lực chính thức**: tra CSEC2017 ở nguồn trên hoặc bản dịch tham khảo có ghi nguồn tại [`KA_KU_DEFINITIONS.md`](KA_KU_DEFINITIONS.md); bảng này là **hướng dẫn thao tác của nhóm**, không thay thế văn bản gốc.
 - [`audit/phuong_phap/keywords_reference.md`](audit/phuong_phap/keywords_reference.md) liệt kê **từ khóa v0 của nhóm**; từ khóa chỉ để tìm ứng viên, **không phải nhãn chuẩn**.
-- [`audit/phuong_phap/pilot_method.md`](audit/phuong_phap/pilot_method.md) ghi rõ các quy ước CTF mở rộng và ca đã trao đổi. [`audit/kiem_dinh/g2_assisted_100_summary.md`](audit/kiem_dinh/g2_assisted_100_summary.md) là tóm tắt G2 100 case mới (assisted review); **không dùng kết quả này để tinh chỉnh v3 rồi tái sử dụng cùng tập**.
+- [`audit/phuong_phap/pilot_method.md`](audit/phuong_phap/pilot_method.md) ghi rõ các quy ước CTF mở rộng và ca đã trao đổi. [`audit/kiem_dinh/g2_assisted_100_summary.md`](audit/kiem_dinh/g2_assisted_100_summary.md) là tóm tắt G2 100 case tập phát triển (assisted review, kết quả in-sample); tập mù mới 100 case có nhãn AI tham chiếu chưa qua người rà chốt tại [`audit/kiem_dinh/v4_blind_100/`](audit/kiem_dinh/v4_blind_100/).
 - Nếu có bất đồng: mỗi người ghi KU và chứng cứ độc lập, sau đó thống nhất **lý do giữ/bỏ từng KU**, không ép mọi bài có một KA. Các ví dụ nhóm từng trao đổi **không phải** tập kiểm định chính thức; v1/v2 là sàng lọc tự động chưa kiểm định.

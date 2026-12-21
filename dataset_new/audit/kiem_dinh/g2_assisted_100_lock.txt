@@ -3,4 +3,4 @@ locked_at: 2026-12-20
 review_mode: assisted_review_2026-12-20
 rows: 100
 sha256: bca873e874063819c71dbfe175b2e656ef6be8ed26302f96fb0c551a7ae14f0d
-note: LLM suggestions reviewed/approved by human; assisted review, NOT independent holdout.
+note: LLM suggestions reviewed/approved by human; assisted review, not official validation.

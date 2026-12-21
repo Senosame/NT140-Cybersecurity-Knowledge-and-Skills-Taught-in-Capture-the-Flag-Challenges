@@ -83,20 +83,20 @@ Phép thử ban đầu chỉ khớp 2.906/7.744 bài và 28/55 KU chưa có lư�
 **chưa dùng nó để kết luận xu hướng**. Xem `dataset_new/audit/phuong_phap/pilot_method.md`
 để chạy lại và rà từ khóa trước khi dùng cho báo cáo chủ đề.
 
-**Bảng xem từng bài (thăm dò v3, chưa kiểm định):**
-`dataset_new/audit/phan_loai/classified_all_v3_exploratory.csv` có **đủ 7.744 ID**,
-gồm KA/KU, `osint_signal`, `label_status`, `quality_warning` (OSINT đã gộp vào Human Security / Social Engineering từ v3)
+**Bảng xem từng bài (thăm dò v4, chưa kiểm định):**
+`dataset_new/audit/phan_loai/classified_all_v4.csv` có **đủ 7.744 ID**,
+gồm KA/KU, `osint_signal`, `label_status`, `quality_warning` (OSINT đã gộp vào Human Security / Social Engineering từ v4)
 và dấu vết `automatic_signals`. Lọc theo `id`, `year` hay `label_status`
 để đọc; ô KU trống nghĩa là **chưa gán bằng quy tắc hiện tại**, không có
-nghĩa bài thiếu kiến thức. V3 là **tự động hoàn toàn**; 17 nhãn nhóm trao đổi là lịch sử v1 và không được áp dụng vào bảng v3.
-Xem `dataset_new/audit/phan_loai/classified_all_v3_exploratory.md` để hiểu mẫu số
-và giới hạn; tạo lại bằng `python -B dataset_new/classify_all_v3_exploratory.py`.
-Kết quả v0 không bị ghi đè; v1 cũ đã lưu trữ ngoài repo. **Không xem bảng v3 là kết quả nghiên cứu
+nghĩa bài thiếu kiến thức. V4 là **tự động hoàn toàn**; 17 nhãn nhóm trao đổi là lịch sử v1 và không được áp dụng vào bảng v4.
+Xem `dataset_new/audit/phan_loai/classified_all_v4.md` để hiểu mẫu số
+và giới hạn; tạo lại bằng `python -B dataset_new/classify_all_v4.py`.
+Kết quả v0 không bị ghi đè; v1 cũ đã lưu trữ ngoài repo. **Không xem bảng v4 là kết quả nghiên cứu
 KA/KU đã được kiểm định.**
 
-**Bảng phần trăm v3:** chạy
-`python -B dataset_new/summarize_classifications.py v3`.
-Tệp `dataset_new/audit/phan_loai/v3_percentages.csv` lưu bảng % theo toàn tập và từng năm;
+**Bảng phần trăm v4:** chạy
+`python -B dataset_new/summarize_classifications.py v4`.
+Tệp `dataset_new/audit/phan_loai/v4_percentages.csv` lưu bảng % theo toàn tập và từng năm;
 bản thử v2 trước đây đã được lưu trữ ngoài repo, không dùng trong kết luận.
 **Độ phủ tăng không phải bằng chứng độ chính xác tăng**, các % nhãn
 không so trực tiếp với % từ khóa của bài báo.

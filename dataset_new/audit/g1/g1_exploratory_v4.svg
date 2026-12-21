@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 680" role="img" aria-labelledby="title desc">
-<title id="title">G1 thăm dò: tỷ lệ bài được v3 gợi ý nhãn KA/KU theo năm</title>
+<title id="title">G1 thăm dò: tỷ lệ bài được v4 gợi ý nhãn KA/KU theo năm</title>
 <desc id="desc">Mỗi điểm là tỷ lệ bài ưu tiên của một năm mang nhãn; đường tới 2026 nét đứt vì chưa trọn kỳ. Các đường không phải xu hướng đã kiểm định.</desc>
 <style>text{font-family:Arial,Helvetica,sans-serif;fill:#202124}.title{font-size:17px;font-weight:bold}.heading{font-size:15px;font-weight:bold}.tick{font-size:11px}.legend{font-size:11px}.note{font-size:11px}</style>
 <rect width="700" height="680" fill="white"/>
-<text x="36" y="32" class="title">G1 · gợi ý v3 theo năm sự kiện, CHƯA KIỂM ĐỊNH</text>
+<text x="36" y="32" class="title">G1 · gợi ý v4 theo năm sự kiện, CHƯA KIỂM ĐỊNH</text>
 <text x="36" y="51" class="note">Mẫu số: số ID ưu tiên từng năm; một bài có thể mang nhiều nhãn.</text>
 <text x="74" y="83" class="heading">8 KA (chọn 3)</text>
 <rect x="572" y="111" width="92" height="138" fill="#f1f3f4"/>
@@ -25,32 +25,32 @@
 <text x="400.4" y="269" text-anchor="middle" class="tick">2024</text>
 <text x="509.2" y="269" text-anchor="middle" class="tick">2025</text>
 <text x="618.0" y="269" text-anchor="middle" class="tick">2026*</text>
-<polyline points="74.0,144.2 182.8,155.0 291.6,161.9 400.4,154.1 509.2,137.0" fill="none" stroke="#185abc" stroke-width="2.5"/>
-<line x1="509.2" y1="137.0" x2="618.0" y2="143.9" stroke="#185abc" stroke-width="2.5" stroke-dasharray="5 4"/>
-<circle cx="74.0" cy="144.2" r="3.5" fill="#185abc"/>
-<circle cx="182.8" cy="155.0" r="3.5" fill="#185abc"/>
-<circle cx="291.6" cy="161.9" r="3.5" fill="#185abc"/>
-<circle cx="400.4" cy="154.1" r="3.5" fill="#185abc"/>
-<circle cx="509.2" cy="137.0" r="3.5" fill="#185abc"/>
-<circle cx="618.0" cy="143.9" r="3.5" fill="#185abc"/>
+<polyline points="74.0,157.4 182.8,163.7 291.6,160.3 400.4,155.5 509.2,148.2" fill="none" stroke="#185abc" stroke-width="2.5"/>
+<line x1="509.2" y1="148.2" x2="618.0" y2="145.2" stroke="#185abc" stroke-width="2.5" stroke-dasharray="5 4"/>
+<circle cx="74.0" cy="157.4" r="3.5" fill="#185abc"/>
+<circle cx="182.8" cy="163.7" r="3.5" fill="#185abc"/>
+<circle cx="291.6" cy="160.3" r="3.5" fill="#185abc"/>
+<circle cx="400.4" cy="155.5" r="3.5" fill="#185abc"/>
+<circle cx="509.2" cy="148.2" r="3.5" fill="#185abc"/>
+<circle cx="618.0" cy="145.2" r="3.5" fill="#185abc"/>
 <rect x="74" y="283" width="11" height="11" fill="#185abc"/><text x="91" y="292" class="legend">Data Security</text>
-<polyline points="74.0,212.0 182.8,205.6 291.6,211.9 400.4,210.1 509.2,199.6" fill="none" stroke="#dc3912" stroke-width="2.5"/>
-<line x1="509.2" y1="199.6" x2="618.0" y2="199.6" stroke="#dc3912" stroke-width="2.5" stroke-dasharray="5 4"/>
-<circle cx="74.0" cy="212.0" r="3.5" fill="#dc3912"/>
-<circle cx="182.8" cy="205.6" r="3.5" fill="#dc3912"/>
-<circle cx="291.6" cy="211.9" r="3.5" fill="#dc3912"/>
-<circle cx="400.4" cy="210.1" r="3.5" fill="#dc3912"/>
-<circle cx="509.2" cy="199.6" r="3.5" fill="#dc3912"/>
-<circle cx="618.0" cy="199.6" r="3.5" fill="#dc3912"/>
+<polyline points="74.0,178.0 182.8,166.0 291.6,172.0 400.4,180.9 509.2,168.0" fill="none" stroke="#dc3912" stroke-width="2.5"/>
+<line x1="509.2" y1="168.0" x2="618.0" y2="164.2" stroke="#dc3912" stroke-width="2.5" stroke-dasharray="5 4"/>
+<circle cx="74.0" cy="178.0" r="3.5" fill="#dc3912"/>
+<circle cx="182.8" cy="166.0" r="3.5" fill="#dc3912"/>
+<circle cx="291.6" cy="172.0" r="3.5" fill="#dc3912"/>
+<circle cx="400.4" cy="180.9" r="3.5" fill="#dc3912"/>
+<circle cx="509.2" cy="168.0" r="3.5" fill="#dc3912"/>
+<circle cx="618.0" cy="164.2" r="3.5" fill="#dc3912"/>
 <rect x="360" y="283" width="11" height="11" fill="#dc3912"/><text x="377" y="292" class="legend">Software Security</text>
-<polyline points="74.0,210.7 182.8,206.7 291.6,210.5 400.4,219.1 509.2,222.0" fill="none" stroke="#0f8c71" stroke-width="2.5"/>
-<line x1="509.2" y1="222.0" x2="618.0" y2="226.2" stroke="#0f8c71" stroke-width="2.5" stroke-dasharray="5 4"/>
-<circle cx="74.0" cy="210.7" r="3.5" fill="#0f8c71"/>
-<circle cx="182.8" cy="206.7" r="3.5" fill="#0f8c71"/>
-<circle cx="291.6" cy="210.5" r="3.5" fill="#0f8c71"/>
-<circle cx="400.4" cy="219.1" r="3.5" fill="#0f8c71"/>
-<circle cx="509.2" cy="222.0" r="3.5" fill="#0f8c71"/>
-<circle cx="618.0" cy="226.2" r="3.5" fill="#0f8c71"/>
+<polyline points="74.0,203.7 182.8,199.7 291.6,204.5 400.4,215.6 509.2,218.7" fill="none" stroke="#0f8c71" stroke-width="2.5"/>
+<line x1="509.2" y1="218.7" x2="618.0" y2="219.9" stroke="#0f8c71" stroke-width="2.5" stroke-dasharray="5 4"/>
+<circle cx="74.0" cy="203.7" r="3.5" fill="#0f8c71"/>
+<circle cx="182.8" cy="199.7" r="3.5" fill="#0f8c71"/>
+<circle cx="291.6" cy="204.5" r="3.5" fill="#0f8c71"/>
+<circle cx="400.4" cy="215.6" r="3.5" fill="#0f8c71"/>
+<circle cx="509.2" cy="218.7" r="3.5" fill="#0f8c71"/>
+<circle cx="618.0" cy="219.9" r="3.5" fill="#0f8c71"/>
 <rect x="74" y="303" width="11" height="11" fill="#0f8c71"/><text x="91" y="312" class="legend">Component Security</text>
 <text x="74" y="383" class="heading">55 KU (chọn 4)</text>
 <rect x="572" y="411" width="92" height="138" fill="#f1f3f4"/>
@@ -72,42 +72,42 @@
 <text x="400.4" y="569" text-anchor="middle" class="tick">2024</text>
 <text x="509.2" y="569" text-anchor="middle" class="tick">2025</text>
 <text x="618.0" y="569" text-anchor="middle" class="tick">2026*</text>
-<polyline points="74.0,471.5 182.8,482.8 291.6,483.4 400.4,477.4 509.2,465.3" fill="none" stroke="#185abc" stroke-width="2.5"/>
-<line x1="509.2" y1="465.3" x2="618.0" y2="465.4" stroke="#185abc" stroke-width="2.5" stroke-dasharray="5 4"/>
-<circle cx="74.0" cy="471.5" r="3.5" fill="#185abc"/>
-<circle cx="182.8" cy="482.8" r="3.5" fill="#185abc"/>
-<circle cx="291.6" cy="483.4" r="3.5" fill="#185abc"/>
-<circle cx="400.4" cy="477.4" r="3.5" fill="#185abc"/>
-<circle cx="509.2" cy="465.3" r="3.5" fill="#185abc"/>
-<circle cx="618.0" cy="465.4" r="3.5" fill="#185abc"/>
+<polyline points="74.0,487.4 182.8,498.0 291.6,494.9 400.4,486.1 509.2,484.4" fill="none" stroke="#185abc" stroke-width="2.5"/>
+<line x1="509.2" y1="484.4" x2="618.0" y2="480.6" stroke="#185abc" stroke-width="2.5" stroke-dasharray="5 4"/>
+<circle cx="74.0" cy="487.4" r="3.5" fill="#185abc"/>
+<circle cx="182.8" cy="498.0" r="3.5" fill="#185abc"/>
+<circle cx="291.6" cy="494.9" r="3.5" fill="#185abc"/>
+<circle cx="400.4" cy="486.1" r="3.5" fill="#185abc"/>
+<circle cx="509.2" cy="484.4" r="3.5" fill="#185abc"/>
+<circle cx="618.0" cy="480.6" r="3.5" fill="#185abc"/>
 <rect x="74" y="583" width="11" height="11" fill="#185abc"/><text x="91" y="592" class="legend">Cryptography</text>
-<polyline points="74.0,510.9 182.8,506.7 291.6,510.7 400.4,519.1 509.2,522.0" fill="none" stroke="#dc3912" stroke-width="2.5"/>
-<line x1="509.2" y1="522.0" x2="618.0" y2="526.2" stroke="#dc3912" stroke-width="2.5" stroke-dasharray="5 4"/>
-<circle cx="74.0" cy="510.9" r="3.5" fill="#dc3912"/>
-<circle cx="182.8" cy="506.7" r="3.5" fill="#dc3912"/>
-<circle cx="291.6" cy="510.7" r="3.5" fill="#dc3912"/>
-<circle cx="400.4" cy="519.1" r="3.5" fill="#dc3912"/>
-<circle cx="509.2" cy="522.0" r="3.5" fill="#dc3912"/>
-<circle cx="618.0" cy="526.2" r="3.5" fill="#dc3912"/>
+<polyline points="74.0,504.0 182.8,499.7 291.6,504.5 400.4,515.6 509.2,518.7" fill="none" stroke="#dc3912" stroke-width="2.5"/>
+<line x1="509.2" y1="518.7" x2="618.0" y2="519.9" stroke="#dc3912" stroke-width="2.5" stroke-dasharray="5 4"/>
+<circle cx="74.0" cy="504.0" r="3.5" fill="#dc3912"/>
+<circle cx="182.8" cy="499.7" r="3.5" fill="#dc3912"/>
+<circle cx="291.6" cy="504.5" r="3.5" fill="#dc3912"/>
+<circle cx="400.4" cy="515.6" r="3.5" fill="#dc3912"/>
+<circle cx="509.2" cy="518.7" r="3.5" fill="#dc3912"/>
+<circle cx="618.0" cy="519.9" r="3.5" fill="#dc3912"/>
 <rect x="360" y="583" width="11" height="11" fill="#dc3912"/><text x="377" y="592" class="legend">Component Reverse Engineering</text>
-<polyline points="74.0,519.0 182.8,517.4 291.6,514.6 400.4,512.8 509.2,503.5" fill="none" stroke="#0f8c71" stroke-width="2.5"/>
-<line x1="509.2" y1="503.5" x2="618.0" y2="503.4" stroke="#0f8c71" stroke-width="2.5" stroke-dasharray="5 4"/>
-<circle cx="74.0" cy="519.0" r="3.5" fill="#0f8c71"/>
-<circle cx="182.8" cy="517.4" r="3.5" fill="#0f8c71"/>
-<circle cx="291.6" cy="514.6" r="3.5" fill="#0f8c71"/>
-<circle cx="400.4" cy="512.8" r="3.5" fill="#0f8c71"/>
-<circle cx="509.2" cy="503.5" r="3.5" fill="#0f8c71"/>
-<circle cx="618.0" cy="503.4" r="3.5" fill="#0f8c71"/>
+<polyline points="74.0,478.0 182.8,466.4 291.6,472.0 400.4,481.2 509.2,468.0" fill="none" stroke="#0f8c71" stroke-width="2.5"/>
+<line x1="509.2" y1="468.0" x2="618.0" y2="464.2" stroke="#0f8c71" stroke-width="2.5" stroke-dasharray="5 4"/>
+<circle cx="74.0" cy="478.0" r="3.5" fill="#0f8c71"/>
+<circle cx="182.8" cy="466.4" r="3.5" fill="#0f8c71"/>
+<circle cx="291.6" cy="472.0" r="3.5" fill="#0f8c71"/>
+<circle cx="400.4" cy="481.2" r="3.5" fill="#0f8c71"/>
+<circle cx="509.2" cy="468.0" r="3.5" fill="#0f8c71"/>
+<circle cx="618.0" cy="464.2" r="3.5" fill="#0f8c71"/>
 <rect x="74" y="603" width="11" height="11" fill="#0f8c71"/><text x="91" y="612" class="legend">Implementation</text>
-<polyline points="74.0,524.9 182.8,524.6 291.6,526.0 400.4,521.2 509.2,527.3" fill="none" stroke="#9334e6" stroke-width="2.5"/>
-<line x1="509.2" y1="527.3" x2="618.0" y2="526.2" stroke="#9334e6" stroke-width="2.5" stroke-dasharray="5 4"/>
-<circle cx="74.0" cy="524.9" r="3.5" fill="#9334e6"/>
-<circle cx="182.8" cy="524.6" r="3.5" fill="#9334e6"/>
-<circle cx="291.6" cy="526.0" r="3.5" fill="#9334e6"/>
-<circle cx="400.4" cy="521.2" r="3.5" fill="#9334e6"/>
-<circle cx="509.2" cy="527.3" r="3.5" fill="#9334e6"/>
-<circle cx="618.0" cy="526.2" r="3.5" fill="#9334e6"/>
+<polyline points="74.0,517.1 182.8,514.5 291.6,514.0 400.4,513.5 509.2,520.0" fill="none" stroke="#9334e6" stroke-width="2.5"/>
+<line x1="509.2" y1="520.0" x2="618.0" y2="511.0" stroke="#9334e6" stroke-width="2.5" stroke-dasharray="5 4"/>
+<circle cx="74.0" cy="517.1" r="3.5" fill="#9334e6"/>
+<circle cx="182.8" cy="514.5" r="3.5" fill="#9334e6"/>
+<circle cx="291.6" cy="514.0" r="3.5" fill="#9334e6"/>
+<circle cx="400.4" cy="513.5" r="3.5" fill="#9334e6"/>
+<circle cx="509.2" cy="520.0" r="3.5" fill="#9334e6"/>
+<circle cx="618.0" cy="511.0" r="3.5" fill="#9334e6"/>
 <rect x="360" y="603" width="11" height="11" fill="#9334e6"/><text x="377" y="612" class="legend">Digital Forensics</text>
 <text x="36" y="650" class="note">* 2026 chưa trọn kỳ; vùng xám / đường nét đứt chỉ nhắc giới hạn quan sát, không phải dự báo.</text>
-<text x="36" y="665" class="note">Nguồn: manifest.csv, priority_ids.csv, v3_percentages.csv (20/12/2026).</text>
+<text x="36" y="665" class="note">Nguồn: manifest.csv, priority_ids.csv, v4_percentages.csv (21/12/2026).</text>
 </svg>

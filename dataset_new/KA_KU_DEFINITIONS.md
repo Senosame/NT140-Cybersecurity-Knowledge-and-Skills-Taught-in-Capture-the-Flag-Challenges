@@ -6,7 +6,7 @@
 - `Mô tả KU`: dịch/tóm sát câu mô tả KU trong bảng CSEC2017;
 - `Topic`: CSEC2017 không có câu định nghĩa riêng ở cấp KU cho KU đó, nên định nghĩa được tổng hợp từ **các topic chính thức** của KU trong bảng CSEC2017. Đây không phải văn bản trích nguyên văn.
 
-Tài liệu này chỉ để **tra định nghĩa**. Quy ước áp dụng khi đọc write-up CTF (ví dụ encoding → Cryptography; từ v3, OSINT được gộp vào Human Security / Social Engineering) nằm ở [`KA_KU_REVIEW_GUIDE.md`](KA_KU_REVIEW_GUIDE.md); danh mục từ khóa thử nghiệm của nhóm ở [`audit/phuong_phap/keywords_reference.md`](audit/phuong_phap/keywords_reference.md). `OSINT` **không phải** KU thứ 56.
+Tài liệu này chỉ để **tra định nghĩa**. Quy ước áp dụng khi đọc write-up CTF (ví dụ encoding → Cryptography; từ v4, OSINT được gộp vào Human Security / Social Engineering) nằm ở [`KA_KU_REVIEW_GUIDE.md`](KA_KU_REVIEW_GUIDE.md); danh mục từ khóa thử nghiệm của nhóm ở [`audit/phuong_phap/keywords_reference.md`](audit/phuong_phap/keywords_reference.md). `OSINT` **không phải** KU thứ 56.
 
 ## Tổng quan
 

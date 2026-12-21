@@ -1,0 +1,19 @@
+locked_at: 2026-12-21
+classifier_file: dataset_new/classify_all_v4.py
+classifier_version: team_rules_v4_2026-12-21
+classifier_sha256: 0b3fca433a2851c0733661ee3476fdd3e85b827808a4167eaf43ad4a745c6ecd
+dictionary_file: dataset_new/keywords_team_pilot_v0.json
+dictionary_sha256: 58ce26dd8854721db915aa6a172dea5ffa9938b4ab2a50a54b9962df8b8ebe43
+sample_seed: 14120261221
+sample_rows: 100
+year_allocation: 2021:45, 2022:19, 2023:18, 2024:10, 2025:5, 2026:3
+formats: Jeopardy=100
+corpus_total_ids: 7744
+excluded_prior_ids_in_corpus: 505
+eligible_pool: 7239
+sample_form_file: dataset_new/audit/kiem_dinh/v4_blind_100/v4_blind_100_form.csv
+sample_form_sha256: 6c6a3997ec36547a2c1c407df6a16d9fb7f057c8ba56d608f050c780ba04e7d7
+predictions_file: dataset_new/audit/kiem_dinh/v4_blind_100/v4_blind_100_predictions.csv
+predictions_sha256: 831aec3d335dd4fc9a67d77adc0a56597ff2321c01d995a734d9d28932363348
+status: v4 rules locked before sample draw; predictions saved; AI reference labels in v4_blind_100_ai_labels.csv (not human verified); human review labels pending; official accuracy not computed
+rename_provenance_note: classifier renamed to official v4 on 2026-12-21 (from draft filename/version); rule logic unchanged (only path/version/docstring/outdir/stem), predictions_sha256 above unchanged

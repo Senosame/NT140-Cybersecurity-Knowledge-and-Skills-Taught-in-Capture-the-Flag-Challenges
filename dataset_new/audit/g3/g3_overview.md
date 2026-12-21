@@ -1,39 +1,39 @@
-# G3 — thống kê tự động (34 Attack–Defense) — nhãn v3
+# G3 — thống kê tự động (34 Attack–Defense) — nhãn v4
 
 - Tổng: **34** bài, **14** sự kiện.
-- Theo năm: 2021: 10; 2022: 5; 2023: 8; 2024: 7; 2025: 3; 2026: 1
+- Theo năm: 2021: 10; 2022: 5; 2023: 8; 2024: 7; 2025: 3; 2026: 1.
 - Số ký tự sạch: min 216; trung vị 6,444; max 14,820.
-- Có ≥1 KU v3: **24/34 (70.59%)**; OSINT signal: **0**.
-- Trạng thái nhãn v3: automatic_exploratory: 24; unclassified: 10
+- Có ≥1 KU v4: **25/34 (73.53%)**; OSINT signal: **1**.
+- Trạng thái nhãn v4: automatic_exploratory: 25; unclassified: 9
 
 ## KA (đa nhãn)
 | KA | Số bài AD |
 |---|---:|
-| Data Security | 13 |
-| Component Security | 8 |
-| Connection Security | 6 |
-| Software Security | 5 |
-| Organizational Security | 5 |
-| System Security | 3 |
+| Data Security | 14 |
+| Component Security | 10 |
+| Software Security | 10 |
+| System Security | 4 |
+| Connection Security | 4 |
+| Organizational Security | 2 |
+| Human Security | 1 |
 
 ## KU (đa nhãn)
 | KU | Số bài AD |
 |---|---:|
-| Cryptography | 12 |
-| Component Reverse Engineering | 8 |
-| Systems Administration | 5 |
+| Cryptography | 10 |
+| Component Reverse Engineering | 10 |
+| Implementation | 10 |
+| Cryptanalysis | 4 |
 | Network Defense | 4 |
-| Analysis and Testing | 3 |
-| Implementation | 3 |
-| Cryptanalysis | 3 |
-| Network Services | 3 |
 | Common Systems Architecture | 2 |
-| Data Integrity and Authentication | 2 |
+| Systems Administration | 2 |
+| Access Control | 2 |
+| System Access | 2 |
 | System Control | 1 |
+| Data Integrity and Authentication | 1 |
 | Digital Forensics | 1 |
-| System Access | 1 |
 | Network Implementations | 1 |
-
+| Social Engineering | 1 |
 ---
 
 ## Ghi chú định tính G3 — 7 bài minh họa (không đại diện cho 34 bài Attack–Defense)

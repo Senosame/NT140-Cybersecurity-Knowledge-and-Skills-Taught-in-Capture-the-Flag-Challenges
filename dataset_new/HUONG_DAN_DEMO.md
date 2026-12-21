@@ -1,114 +1,93 @@
-# Hướng dẫn demo đồ án NT140
+# Hướng dẫn demo đồ án NT140 (v4 hiện hành, 21/12/2026)
 
-**Mục tiêu:** trong 5–7 phút cho giảng viên/hội đồng thấy rõ: bài toán → dữ liệu → phương pháp → kết quả thăm dò → G2 assisted review → giới hạn. **Không** biến phần demo thành “AI phân loại đúng 7.744 bài”.
+**Mục tiêu:** trong 5–7 phút cho giảng viên/hội đồng thấy rõ: bài toán → dữ liệu → phương pháp v4 → kết quả thăm dò → G2 tập phát triển & tập mù mới (nhãn AI tham chiếu) → G3/G4 → giới hạn. **Không** biến phần demo thành “phân loại đúng 7.744 bài”.
 
 ## 0. Nguyên tắc an toàn & liêm chính
 
-- **Không chiếu toàn văn write-up bên thứ ba** trong buổi demo công khai; chỉ chiếu metadata, thống kê, bảng tổng hợp, hoặc vài dòng trích ngắn nếu được phép. Tệp văn bản/`analysis_ready/` nằm ngoài Git.
-- **Không phân tích/gán nhãn thử các ca mới trên màn hình** (nếu không sẽ làm mất tính mù của quy trình). Muốn minh họa cách điền phiếu, dùng một ca mẫu ngoài mẫu hoặc chỉ mô tả cột.
-- **Không trình bày số liệu như đã kiểm định:** nói “thăm dò”, “độ phủ gợi ý”, “assisted review — LLM gợi ý, người rà chốt”, “không kết luận 2012–2020 vs 2021–2026”. Không gọi P/R/F1 là chính thức.
-- Chuẩn bị sẵn phương án offline: ảnh chụp biểu đồ/CSV phòng khi mạng lỗi hoặc thiếu dữ liệu cục bộ.
+- **Không chiếu toàn văn write-up bên thứ ba** trong buổi demo công khai; chỉ chiếu metadata, thống kê, bảng tổng hợp, hoặc vài dòng trích ngắn nếu được phép. `analysis_ready/` và `downloaded/` nằm ngoài Git.
+- **Không nói số liệu như đã kiểm định chính thức:** dùng “thăm dò”, “độ phủ gợi ý”, “assisted review — LLM gợi ý, người rà chốt”, “nhãn AI tham chiếu chưa qua người rà chốt”, “không kết luận 2012–2020 vs 2021–2026”. Không gọi P/R/F1 là chính thức.
+- Chuẩn bị phương án offline: ảnh chụp biểu đồ/CSV phòng khi mạng lỗi hoặc thiếu dữ liệu cục bộ.
 
 ## 1. Chuẩn bị trước 10 phút
 
 ```sh
 cd /home/seno/NT140/NT140-Cybersecurity-Knowledge-and-Skills-Taught-in-Capture-the-Flag-Challenges
-python -B dataset_new/summarize_classifications.py v3
-python -B dataset_new/test_download_full_text.py
-python -B dataset_new/compare_reviewed_cases.py
+python3 -B dataset_new/summarize_classifications.py v4
+python3 -B dataset_new/test_download_full_text.py
+python3 -B dataset_new/compare_reviewed_cases.py
 ```
 
-- Mở sẵn các tab: `BAO_CAO_DU_AN.md`, `dataset_new/KA_KU_DEFINITIONS.md`, `dataset_new/audit/g1/g1_exploratory_v3.svg`, `dataset_new/audit/kiem_dinh/g2_assisted_100_summary.md`, `g2_assisted_100_locked.csv`, `g2_assisted_100_comparison.csv`.
-- Nếu demo trên máy có corpus cục bộ: kiểm tra trước `ls dataset_new/analysis_ready/writeups/2021/Jeopardy | head` (không mở toàn văn lên màn hình).
-- Nếu demo chỉ bằng GitHub: chuẩn bị sẵn link tới repo; lưu ý repo không chứa văn bản tải về, nên các lệnh cần corpus chỉ mô tả/không chạy.
+- Mở sẵn các tab: `BAO_CAO_DU_AN.md`, `dataset_new/KA_KU_DEFINITIONS.md`, `dataset_new/audit/g1/g1_exploratory_v4.svg`, `dataset_new/audit/kiem_dinh/g2_assisted_100_summary.md`, `dataset_new/audit/kiem_dinh/v4_blind_100/v4_blind_100_ai_vs_v4_summary.md`, `dataset_new/audit/g3/g3_overview.md`, `dataset_new/audit/g4/g4_skill_sheets.md`.
+- Kiểm tra trước corpus local nếu demo trên máy: `ls dataset_new/analysis_ready/writeups/2021/Jeopardy | head` (không mở toàn văn lên màn hình).
 
 ## 2. Kịch bản demo (6 phút)
 
 ### Phút 0:00–0:40 — Mở đầu
 
 - “Đồ án hỏi: write-up CTF 2021–2026 thể hiện KA/KU nào theo CSEC2017, và nhãn từ văn bản có đáng tin không?”
-- Chỉ file `README.md` và mô hình 3 giai đoạn trong `KE_HOACH_DU_AN.md` (tái hiện → nâng cấp dữ liệu/quét/phương pháp → so sánh phân tích).
+- Chỉ `README.md` và mô hình 3 giai đoạn trong `KE_HOACH_DU_AN.md`.
 
 ### Phút 0:40–2:00 — Dữ liệu & phễu kiểm toán
 
 - Mở `dataset_new/audit/du_lieu/quality_report.md` hoặc slide số liệu:
   **14.713 URL → 11.836 tệp có văn bản (`ok`) → 7.744 tệp dẫn xuất ứng viên**.
-- Nhấn mạnh:
-  - `ok` không chứng minh bài có lời giải đầy đủ.
-  - Phát hiện `ctftimecanary` ở 11.782/11.836 tệp; chỉ xử lý **trong bản dẫn xuất**, giữ nguyên bản gốc; không thực thi nội dung.
-  - 7.744: 7.710 Jeopardy / 34 Attack-Defense, 624 sự kiện; 141 tệp trùng SHA-256; năm 2026 chưa trọn kỳ.
-- Chỉ file `dataset_new/audit/du_lieu/corpus_sha256_manifest_v1.csv` (dòng đầu) để thấy khóa phiên bản v1 bằng SHA-256.
+- Nhấn mạnh: `ok` không chứng minh lời giải đầy đủ; `ctftimecanary` ở 11.782/11.836 tệp được xử lý trong bản dẫn xuất; 7.744 = 7.710 Jeopardy / 34 Attack–Defense / 624 sự kiện; 141 tệp trùng SHA-256; năm 2026 chưa trọn kỳ.
+- Chỉ `dataset_new/audit/du_lieu/corpus_sha256_manifest_v1.csv` để thấy khóa phiên bản v1 bằng SHA-256.
 
-### Phút 2:00–3:10 — Phương pháp phân loại
+### Phút 2:00–3:00 — Phương pháp phân loại v4
 
-- Mở `KA_KU_DEFINITIONS.md` (bảng 8 KA/55 KU) và `audit/phuong_phap/keywords_reference.md`:
-  - Từ điển thử nghiệm **254 từ/cụm từ** + quy tắc ngữ cảnh trong mã; cho phép **đa KU**; OSINT được gộp vào **Human Security / Social Engineering** từ v3, **không phải KU thứ 56**; vẫn lưu `osint_signal`.
-  - **AI không gán nhãn cả tập 7.744 bài**; chỉ hỗ trợ thảo luận một số ca hoặc gợi ý nhãn theo rubric cho phần G2 assisted review, luôn được ghi dấu `assisted_review`.
+- Mở `KA_KU_DEFINITIONS.md` và `audit/phuong_phap/keywords_reference.md`:
+  - Từ điển nền **254 từ/cụm từ** + **62 luật ngữ cảnh** trong `classify_all_v4.py`; cho phép **đa KU**; OSINT → **Human Security / Social Engineering** + `osint_signal` (không phải KU thứ 56).
+  - **AI không gán nhãn cả tập 7.744 bài**; trong G2 100 case, LLM gợi ý theo rubric và người rà chốt; tập mù mới dùng **nhãn AI tham chiếu** chưa qua người rà chốt.
   - Phân biệt rõ **độ phủ gợi ý ≠ độ đúng**.
 
-### Phút 3:10–4:20 — Kết quả thăm dò & biểu đồ G1
+### Phút 3:00–4:05 — Kết quả thăm dò v4 & G1
 
 - Chạy terminal:
 
 ```sh
-python -B dataset_new/summarize_classifications.py v3
+python3 -B dataset_new/summarize_classifications.py v4
 ```
 
-- Nói các số chính: **4.594/7.744 bài có ≥1 KU gợi ý (59,32%)**; v0 chỉ khớp từ 2.906/7.744 (37,53%); **3.150 bài chưa có KU; tín hiệu OSINT 166 bài đã gộp vào Human Security / Social Engineering**.
-- Mở `audit/g1/g1_exploratory_v3.svg`: giải thích mỗi điểm là tỷ lệ bài ưu tiên cùng năm mang nhãn v3; **chưa phải xu hướng đã kiểm định**; năm 2026 nét đứt; tỷ lệ này **không cùng phép đo** với tỷ trọng lượt từ khóa của bài báo.
+- Nói số chính: **5.248/7.744 bài có ≥1 KU gợi ý (67,77%)**; 2.496 bài chưa có KU; OSINT 417 bài; top KU: Implementation 2.101, Cryptography 1.648, Component Reverse Engineering 1.215, Digital Forensics 935.
+- Mở `audit/g1/g1_exploratory_v4.svg`: mỗi điểm là tỷ lệ bài ưu tiên cùng năm mang nhãn v4; **chưa phải xu hướng đã kiểm định**; 2026 nét đứt; tỷ lệ này **không cùng phép đo** với bài báo.
 - Tuyệt đối không nói “Data Security tăng so với 2020”.
 
-### Phút 4:20–5:30 — G2: 100 case mới (assisted review)
+### Phút 4:05–5:25 — G2 tập phát triển & tập mù mới
 
-- Mở `audit/kiem_dinh/g2_assisted_100_summary.md`, `g2_assisted_100_locked.csv` (dòng đầu) và `g2_assisted_100_comparison.csv`:
-  - **Mẫu:** 100 ID mới rút ngẫu nhiên bằng seed `14020261221` từ **7.370 ID đủ điều kiện** trong corpus 7.744 (loại 374 ID trong corpus đã dùng trước đó); phân bổ năm **45/19/18/10/5/3**; cả 100 là Jeopardy; phiếu đã khóa, SHA-256 `bca873e8...14f0d`.
-  - **Cách làm:** LLM đọc văn bản + rubric và gợi ý `text_quality`, `KA`, `KU`, `osint_signal`, `notes`, `evidence`; người rà kiểm tra và chốt nhãn cuối; mọi case gắn `assisted_review_2026-12-20`.
-  - **Kết quả chính (thăm dò):**
-    - Tất cả 100 case: khớp đúng tập KU **27/100 (27,0%)**; TP/FP/FN **55/39/82**; micro P/R/F1 **0,585 / 0,401 / 0,476**; KA khớp đúng 38/100; OSINT signal đồng thuận 93/100.
-    - Chỉ 83 case `full_enough`: khớp đúng **21/83 (25,3%)**; TP/FP/FN **54/32/75**; micro P/R/F1 **0,628 / 0,419 / 0,502**; KA 31/83.
-    - Chất lượng: 83 `full_enough`, 8 `summary_or_link`, 7 `unclear`, 2 `unreadable_or_blocked`; người rà chốt có ≥1 KU 88/100, v3 có ≥1 KU 60/100.
-  - **Lỗi nổi bật:** v3 bỏ sót `Implementation` (FN 36), `System Access` (11), `Cryptanalysis` (9), `Social Engineering` (6), `Digital Forensics` (5); gán thừa `Cryptography` (FP 10), `Data Integrity and Authentication` (7), `Network Services` (5), `Component Reverse Engineering` (3), `Analysis and Testing` (3), `Network Defense` (3).
-  - Nói rõ giới hạn: đây là **đối chiếu thăm dò có hỗ trợ AI (assisted review)**, **không phải precision/recall/F1 chính thức**; `n=100` chỉ cho ước lượng thăm dò (sai số worst-case 95% khoảng ±10 điểm % cho một tỷ lệ chung); không suy rộng cho 7.744 bài.
-- **3 case minh họa G2 100 case mới (đã khóa):** xem [`audit/kiem_dinh/g2_demo_3_cases.md`](audit/kiem_dinh/g2_demo_3_cases.md) — case 53 (`25692`: FN `Implementation` + FP `Cryptography`), case 71 (`27433`: FN `Cryptanalysis` + FP `Cryptography`), case 26 (`30925`: TP `Digital Forensics` + FP `Network Defense`/`Network Services`). Chỉ chiếu metadata + trích ngắn, không chiếu toàn văn.
+- Mở `audit/kiem_dinh/g2_assisted_100_summary.md`: mẫu 100 ID seed `14020261221` từ 7.370 ID đủ điều kiện (loại 374 ID), phân bổ 45/19/18/10/5/3, cả 100 Jeopardy; LLM gợi ý + người rà chốt; khóa SHA-256 `bca873e8...14f0d`. V4 **in-sample** 96/100 khớp đúng tập KU; 83 `full_enough`: 80/83 (96,4%); TP/FP/FN 136/3/1; P/R/F1 0,978/0,993/0,986. Nói rõ đây là **tập phát triển**, không phải kết quả chính thức.
+- Mở `audit/kiem_dinh/v4_blind_100/v4_blind_100_ai_vs_v4_summary.md`: tập mù mới 100 case (seed `14120261221`, 7.239 ID đủ điều kiện, loại 505 ID đã dùng, 100 Jeopardy; v4 khóa trước khi rút mẫu); nhãn AI 10 batch không xem dự đoán v4, **chưa qua người rà chốt**. V4 đạt **36/100 (36,0%)** khớp đúng tập KU, 44/100 (44,0%) khớp KA, TP/FP/FN 55/29/71, P/R/F1 0,655/0,437/0,524; **75/100 (75,0%)** nếu lệch 1 KU; 83 case AI `full_enough`: 26/83 (31,3%). Lỗi nổi bật: FN Cryptanalysis 15, Implementation 15, Digital Forensics 7, Cryptography 6, System Control 6, Social Engineering 6.
+- Nhấn mạnh: nhãn AI chỉ là tham chiếu thăm dò, không phải kết quả chính thức; 96% G2 in-sample không tổng quát hóa.
 
-### Phút 5:20–6:00 — Tái lập & đóng gói
+### Phút 5:25–6:00 — G3, G4 & đóng gói
 
-- Chạy terminal kiểm thử:
+- G3: 34 Attack–Defense/14 sự kiện; v4 tự động 25/34 (73,53%) có ≥1 KU; 7 ghi chú định tính (`29098`, `34556`, `37971`, `38238`, `39483`, `40450`, `41122`), chỉ mô tả, không đại diện.
+- G4: 3 phiếu kỹ năng (`37971`, `38238`, `40450`) phân biệt kiến thức nền với thao tác quan sát được; không đo hiệu quả học tập.
+- Chạy/trình bày kiểm thử:
 
 ```sh
-python -B dataset_new/test_download_full_text.py
-python -B dataset_new/compare_reviewed_cases.py
+python3 -B dataset_new/test_download_full_text.py
+python3 -B dataset_new/compare_reviewed_cases.py
 ```
 
-- Nói repo có mã, URL, metadata, bảng kết quả, từ điển/định nghĩa; **không chứa toàn văn**; bản tải về/tập sạch cục bộ ngoài Git.
-- Nếu còn giây: nhắc việc tiếp theo trong `ROADMAP_SAU_KIEM_DINH.md` và báo cáo: hoàn thiện **G4** (2–3 phiếu kỹ năng), chốt hồ sơ tái hiện, nghiên cứu cải tiến quy tắc v3 trên **tập phát triển riêng** (không tối ưu trên 100 case đã khóa), viết báo cáo G1/G3/G4 có giới hạn.
+- Nói repo có mã, URL, metadata, bảng kết quả, từ điển/định nghĩa; **không chứa toàn văn**; bản tải về/tập sạch chỉ lưu cục bộ ngoài Git.
+- Việc tiếp theo: nếu còn thời gian, cải thiện v4 trên tập phát triển riêng, bổ sung luật cho KU bị bỏ sót/giảm FP Cryptography; nhờ người rà chốt nhãn tập mù mới; hoàn thiện hồ sơ tái hiện 2012–2020.
 
-## 3. Demo trên GitHub (không có mã nguồn cục bộ)
-
-1. Mở repo → `README.md` (trạng thái, số liệu, cấu trúc).
-2. Mở `dataset_new/KA_KU_DEFINITIONS.md` và `KA_KU_REVIEW_GUIDE.md`.
-3. Mở `dataset_new/audit/du_lieu/quality_report.md`, `corpus_sha256_manifest_v1.csv`.
-4. Mở `dataset_new/audit/phan_loai/classified_all_v3_exploratory.md` và `v3_percentages.csv` (chỉ xem sau khi nói rõ đây là gợi ý chưa kiểm định).
-5. Mở `dataset_new/audit/g1/g1_exploratory_v3.svg` và `g1_doi_chieu_mo_ta_bai_bao.svg`.
-6. Mở `dataset_new/audit/kiem_dinh/g2_assisted_100_summary.md`, `g2_assisted_100_locked.csv`, `g2_assisted_100_comparison.csv`.
-
-## 4. Câu hỏi hội đồng dễ hỏi & trả lời ngắn
+## 3. Câu hỏi hội đồng dễ hỏi & trả lời ngắn
 
 | Câu hỏi | Trả lời gợi ý |
 |---|---|
-| Tại sao không AI gán nhãn cả 7.744 bài? | Chưa có nhãn chuẩn để đo, AI không tái lập/kiểm toán tốt, rủi ro nội dung không tin cậy/bản quyền; AI chỉ hỗ trợ thảo luận ca khó hoặc gợi ý nhãn cho phần G2 assisted review và luôn được ghi dấu. |
-| 59,32% nghĩa là gì? | Độ phủ gợi ý của quy tắc v3 (4.594/7.744 bài có ≥1 KU); không phải tỷ lệ đúng. |
-| Vì sao gọi là assisted review? | LLM gợi ý nhãn theo rubric, người rà kiểm tra và chốt nhãn cuối; mọi case gắn `assisted_review_2026-12-20`. Kết quả chỉ là thăm dò, không phải precision/recall/F1 chính thức. |
-| Vì sao dùng 100 case mới? | 100 case mới (seed `14020261221`, 7.370 ID đủ điều kiện, phân bổ 45/19/18/10/5/3) được LLM gợi ý theo rubric và người rà chốt; đây là bộ kết quả G2 hiện hành dưới dạng assisted review. |
-| 100 case đã đủ kết luận chưa? | Chưa. n=100 chỉ là thăm dò (sai số worst-case ~±10 điểm %), không đủ metric theo từng KU, không kết luận theo năm (2025–2026 chỉ 5/3 case); nhãn cuối có thể chịu ảnh hưởng của gợi ý LLM. |
-| Có kết luận chủ đề tăng/giảm từ 2020 không? | Không. Khác corpus, khác từ điển, khác phép đo (tỷ lệ bài mang nhãn vs tỷ trọng lượt từ khóa); chỉ đối chiếu mô tả có giới hạn. |
-| OSINT có phải KU thứ 56 không? | Không; từ v3 OSINT được gộp vào Human Security / Social Engineering, vẫn lưu `osint_signal`. |
-| Có thể tái tạo hay không? | Có manifest SHA-256, script chọn mẫu, hướng dẫn tái chạy bảng không cần corpus; lệnh cần văn bản chỉ chạy khi có dữ liệu cục bộ. |
+| Tại sao không AI gán nhãn cả 7.744 bài? | Chưa có nhãn chuẩn để đo, khó kiểm toán/tái lập, rủi ro nội dung không tin cậy; AI chỉ hỗ trợ thảo luận, gợi ý nhãn theo rubric cho G2 và làm nhãn tham chiếu cho tập mù mới (chưa qua người rà chốt). |
+| 67,77% nghĩa là gì? | Độ phủ gợi ý của v4 (5.248/7.744 bài có ≥1 KU); không phải tỷ lệ đúng. |
+| Vì sao 96% G2 khác 36% tập mù? | 96% là in-sample trên tập đã dùng để điều chỉnh v4; 36% là kết quả trên tập mù mới so với nhãn AI tham chiếu — cho thấy v4 chưa tổng quát tốt và cần cải thiện thêm. |
+| 100 case đã đủ kết luận chưa? | Chưa; n=100 chỉ là thăm dò, không đủ metric theo từng KU/năm; nhãn AI chưa qua người rà chốt; không suy rộng cho 7.744 bài. |
+| Có kết luận chủ đề tăng/giảm từ 2020 không? | Không; khác corpus, từ điển, phép đo; thiếu toàn văn/từ điển cũ cùng pipeline. |
+| OSINT có phải KU thứ 56 không? | Không; OSINT được gộp vào Human Security / Social Engineering, vẫn lưu `osint_signal`. |
+| Có thể tái tạo hay không? | Có manifest SHA-256, mã v4, script tổng hợp/G1; lệnh cần văn bản chỉ chạy khi có dữ liệu cục bộ hợp lệ. |
 
-## 5. Không làm trong demo
+## 4. Không làm trong demo
 
 - Không chiếu toàn bộ văn bản write-up tải về hoặc thư mục `analysis_ready/`.
-- Không đọc/gán nhãn thử các ca mới trên màn hình.
-- Không nói “đã phân loại đúng 7.744 bài”, “AI chính xác hơn v3”, “KA/KU tăng/giảm so với bài báo”, “v3 chính xác 27%”.
+- Không nói “đã phân loại đúng 7.744 bài”, “v4 chính xác 96%”, “KA/KU tăng/giảm so với bài báo”.
 - Không gọi các chỉ số P/R/F1 trên 100 case là precision/recall/F1 chính thức.
 - Không chạy crawler toàn tập chỉ để chứng minh.
