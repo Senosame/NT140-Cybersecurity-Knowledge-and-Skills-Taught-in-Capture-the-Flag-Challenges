@@ -26,8 +26,8 @@ Chỉ liệt kê các KU thay đổi nhiều nhất; số liệu đầy đủ c�
 | Data Integrity and Authentication | 348 | 103 | −245 |
 | Social Engineering | 188 | 430 | +242 |
 | System Access | 56 | 264 | +208 |
-| System Control | 247 | 422 | +175 |
-| Component Reverse Engineering | 1.039 | 1.212 | +173 |
+| System Control | 247 | 434 | +187 |
+| Component Reverse Engineering | 1.039 | 1.215 | +176 |
 | Cryptanalysis | 382 | 553 | +171 |
 | Network Defense | 171 | 38 | −133 |
 | Systems Administration | 170 | 39 | −131 |
@@ -45,9 +45,9 @@ Chỉ liệt kê các KU thay đổi nhiều nhất; số liệu đầy đủ c�
 | KA | v3 | v4 | Chênh lệch |
 |---|---:|---:|---:|
 | Software Security | 1.106 | 2.104 | +998 |
-| System Security | 349 | 716 | +367 |
+| System Security | 349 | 726 | +377 |
 | Human Security | 243 | 463 | +220 |
-| Component Security | 1.043 | 1.215 | +172 |
+| Component Security | 1.043 | 1.218 | +175 |
 | Data Security | 2.776 | 2.551 | −225 |
 | Organizational Security | 180 | 49 | −131 |
 | Connection Security | 479 | 142 | −337 |
@@ -56,7 +56,7 @@ Chỉ liệt kê các KU thay đổi nhiều nhất; số liệu đầy đủ c�
 ## 4. Tập tái hiện 2012–2020 (14.383 bài) — tóm tắt thay đổi lớn
 
 - Độ phủ tự động: 7.492 → 8.455 bài có ≥1 KU; OSINT 159 → 570.
-- Các KU tăng mạnh: Implementation 1.812 → 3.804; System Control 568 → 1.007; Digital Forensics 1.577 → 2.009; Component Reverse Engineering 2.130 → 2.535; Social Engineering 172 → 576; System Access 84 → 480; Cryptanalysis 904 → 1.242; Access Control 3 → 112.
+- Các KU tăng mạnh: Implementation 1.812 → 3.804; System Control 568 → 1.030; Digital Forensics 1.577 → 2.009; Component Reverse Engineering 2.130 → 2.540; Social Engineering 172 → 576; System Access 84 → 480; Cryptanalysis 904 → 1.242; Access Control 3 → 112.
 - Các KU giảm mạnh: Cryptography 3.855 → 3.212; Network Services 645 → 35; Data Integrity and Authentication 574 → 153; Systems Administration 386 → 98; Network Defense 339 → 85; Analysis and Testing 230 → 5; Deployment and Maintenance 229 → 13; Personal Data Privacy and Security 12 → 0.
 
 Hướng thay đổi tương tự ở hai corpus là hệ quả cơ học của cùng bộ quy tắc v4, **không phải bằng chứng về xu hướng hay độ chính xác**. Muốn đánh giá v4 cần một mẫu người rà riêng chưa dùng để phát triển quy tắc.

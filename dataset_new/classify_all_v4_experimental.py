@@ -25,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 BASE_DICTIONARY = ROOT / "keywords_team_pilot_v0.json"
 DEFAULT_NEW_INPUT = ROOT / "analysis_ready" / "writeups"
-VERSION = "team_rules_v4_experimental_2026-12-20"
+VERSION = "team_rules_v4_experimental_2026-12-20b"
 
 # Remove the reproduction-corpus canary line, including the stripped-URL form.
 OLD_CANARY = re.compile(
@@ -727,6 +727,13 @@ V3_CONTEXT_RULES = [
      r"(?:objdump|readelf|radare2|ghidra|ida(?:\s*pro)?|cutter|angr|"
      r"binary\s+ninja|elf\b|\bpe\b|mach-o|\.pyc\b|\.rodata|bytecode|"
      r"assembly|\basm\b|opcode|netlist|disassembl\w*|decompil\w*)\b"),
+    # Structural binary analysis without relying only on tool names:
+    # symbol/gadget/struct tables with addresses/offsets/instructions, or
+    # explicit gadget extraction from a binary.
+    ("Component Reverse Engineering", "v4_binary_structure_table",
+     r"\|\s*(?:symbol|gadget|struct|field|function)s?\s*\|\s*"
+     r"(?:địa\s+chỉ|address|offset|value|giá\s+trị|kích\s+thước|size|instruction)\s*\|"
+     r"|\b(?:gadgets?\s+(?:có\s+sẵn\s+)?(?:trong|in)\s+(?:the\s+)?(?:binary|elf|executable))\b"),
     ("Analysis and Testing", "v4_testing_evidence",
      r"\b(?:fuzz\w*|static\s+analysis|dynamic\s+analysis|symbolic\s+execution|"
      r"unit\s+test|integration\s+test|sast|dast|sanitizer|libfuzzer|\bafl\b)\b"
@@ -784,6 +791,9 @@ V3_CONTEXT_RULES = [
     ("System Control", "v4_system_exploit_chain",
      r"\b(?:got\s+(?:overwrite|address)|overwrite\w*\s+(?:the\s+)?got|"
      r"malloc_hook|free_hook|__malloc_hook|one[_ ]?gadget)\b"),
+    ("System Control", "v4_stack_pivot_context",
+     r"\b(?:stack\s+pivot|pivot\s+(?:the\s+)?stack)\b|"
+     r"\bmov\s+rsp,\s*(?:rax|rbx|rcx|rdx|rsi|rdi|rbp|r8|r9|r1[0-5])\s*;\s*ret\b"),
     ("System Control", "v4_system_sandbox",
      r"\b(?:qiling|seccomp|syscall\s+filter\w*|allowed_syscalls?|syscall\s+hook\w*|"
      r"sandbox(?:ed)?\s+(?:process|program|binary|environment|execution))\b"

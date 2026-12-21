@@ -5,7 +5,7 @@
 ## 1. Thiết lập
 
 - Nhãn đối chiếu: `final_KA`, `final_KU`, `final_text_quality`, `final_osint_signal` trong phiếu G2 đã khóa (assisted review, 20/12/2026; SHA-256 `bca873e874063819c71dbfe175b2e656ef6be8ed26302f96fb0c551a7ae14f0d`).
-- Phiên bản đối chiếu: `team_rules_v4_experimental_2026-12-20` (mã `dataset_new/classify_all_v4_experimental.py`).
+- Phiên bản đối chiếu: `team_rules_v4_experimental_2026-12-20b` (mã `dataset_new/classify_all_v4_experimental.py`).
 - Cùng đơn vị so sánh với báo cáo G2 của v3: tập KU/KA cấp bài (đa nhãn), chuẩn hóa chữ hoa/thường và khoảng trắng; TP = cùng gán, FP = v4 gán thêm, FN = nhãn người rà chốt có nhưng v4 bỏ sót.
 - Tệp từng case: [`g2_v4_insample_comparison.csv`](g2_v4_insample_comparison.csv) (chỉ metadata + nhãn, không có toàn văn).
 
@@ -31,11 +31,12 @@ Chất lượng văn bản (nhãn đã khóa): 83 `full_enough`, 8 `summary_or_l
 
 ## 4. Các nhóm thay đổi chính của v4 so với v3
 
-- **Giữ nguyên schema:** 8 KA/55 KU; OSINT vẫn gộp vào Human Security / Social Engineering + `osint_signal` (không tạo KU thứ 56); không gán nhãn từ dữ liệu người rà hay thông tin 50 case cũ.
+- **Giữ nguyên schema:** 8 KA/55 KU; OSINT vẫn gộp vào Human Security / Social Engineering + `osint_signal` (không tạo KU thứ 56); không gán nhãn từ dữ liệu người rà hay nhãn lịch sử ngoài quy tắc.
 - **OSINT:** yêu cầu từ khóa nguồn công khai + hành động tra cứu trong cửa sổ ngắn; bỏ các cụm tìm kiếm kỹ thuật chung (`google search`, `search engine`); với Twitter/GitHub yêu cầu ngữ cảnh tài khoản/hồ sơ/repo/bài đăng; loại tra cứu thất bại và lời tự quảng bá cuối bài.
 - **Implementation:** bổ sung luật cho web/pwn/content discovery (ví dụ SQLi/SSTI/deserialization/command injection đã có, thêm bắt gói tin, header spoof, hidden/secret option, bypass restriction, HTTP desync, eval/blacklist, ROP/GOT/pop_rdi/cyclic/leak_libc, shellcode/shellcraft, out-of-bounds read/write, lỗi `fgets`/newline, logic "always return true", CSP/iframe/baseURI, tệp nguồn web rõ ràng); siết `v4_web_content_discovery` để không bắt mọi câu "source code ... found", sửa biên từ `sqli` để không khớp `SQLite`, và giữ bộ lọc trang HTML rỗng.
 - **System Access / Access Control:** thêm ngữ cảnh token/credential/root/SGID/SUID/quyền bị blacklist, `getfacl`/ACL/file permission; bỏ `sudo` đơn lẻ vì xuất hiện rất nhiều như lệnh chạy công cụ; restricted shell/hydra/brute form vẫn có ngữ cảnh.
-- **System Control / System Thinking / Information Storage Security:** thêm ngữ cảnh exploit chain (GOT/malloc_hook/one_gadget), sandbox/syscall filter (Qiling/seccomp/allowed_syscalls), chuỗi dịch vụ cross-mounted/cross-service, và mã hóa lưu trữ (ZFS/dataset/disk/filesystem gắn encryption/key object/passphrase); bỏ nhánh "encrypted block" chung chung.
+- **Component Reverse Engineering:** thêm luật `v4_binary_structure_table` nhận diện phân tích cấu trúc binary (bảng symbol/gadget/struct/field/function kèm địa chỉ/offset/instruction, hoặc cụm gadget trong binary) để không phụ thuộc hoàn toàn vào tên tool như Ghidra/IDA/objdump.
+- **System Control / System Thinking / Information Storage Security:** thêm ngữ cảnh exploit chain (GOT/malloc_hook/one_gadget), stack pivot (`v4_stack_pivot_context`: cụm `stack pivot`/`pivot stack` hoặc gadget `mov rsp, <reg>; ret`), sandbox/syscall filter (Qiling/seccomp/allowed_syscalls), chuỗi dịch vụ cross-mounted/cross-service, và mã hóa lưu trữ (ZFS/dataset/disk/filesystem gắn encryption/key object/passphrase); bỏ nhánh "encrypted block" chung chung.
 - **Cryptography / Cryptanalysis:** loại từ khóa thô quá nhiễu (`cipher`, `cryptography`, `disassembler`) và thay bằng luật ngữ cảnh (base64/hex/ROT13/Caesar, cipher + decode/encrypt, `cryptography` + hành động, Sage `EllipticCurve`/`lift_x`/generator point); thêm luật cryptanalysis cho seed/passphrase space nhỏ, oracle, brute-force khóa/mật khẩu có ngữ cảnh mã hóa; giữ tín hiệu `AES/RSA/decrypt` mạnh khi có hành động mã hóa.
 - **Data Integrity and Authentication:** chỉ giữ chữ ký/JWT/cookie/hash collision, MD5/SHA/NTLM/bcrypt cracking rõ ràng, `crackstation`; bỏ nhắc John/Hashcat đơn lẻ và cụm "MD5 hash" chung chung.
 - **Digital Forensics:** thêm lịch sử lệnh được đọc trực tiếp (`.mysql_history`/history file), giữ PCAP/artifact_forensics, QR/GIF/EXIF/metadata và ảnh chụp bị lộ/rò rỉ; bỏ `frames?`/`screenshot` chung chung và `filesystem` khỏi luật disk để tránh dương tính giả; giữ quy ước CTF: giải nén tệp lưu trữ/đọc PCAP để lấy flag là Digital Forensics.
@@ -46,3 +47,14 @@ Chất lượng văn bản (nhãn đã khóa): 83 `full_enough`, 8 `summary_or_l
 - Đây là **in-sample trên tập phát triển**; không phải kiểm định chính thức, không thay thế v3 và không dùng để suy rộng cho 7.744 bài.
 - 100 case G2 là mẫu nhỏ, nhãn assisted review và có một số khác biệt quy ước giữa các bài tương tự (ví dụ case 70/78 có cùng văn bản; case 77 chỉ gán Cryptanalysis dù có RSA/decrypt); v4 vẫn là hệ quy tắc thăm dò, không phải ground truth.
 - Các điều chỉnh v4 cần một mẫu người rà riêng chưa dùng để phát triển quy tắc nếu muốn có đánh giá khách quan hơn.
+
+## 6. Kiểm tra bổ sung trên 2 writeup BackdoorCTF pwn (ví dụ phát triển mới)
+
+Hai writeup `Chron` và `muss` (BackdoorCTF pwn, lưu local ngoài repo, không chép toàn văn vào repo) được dùng làm **ví dụ phát triển mới** để kiểm tra các luật v4; đây không phải kết quả chính thức và không phải mẫu đánh giá chính thức.
+
+- Chấm thủ công theo rubric nhóm: cả hai nên có `Implementation; Component Reverse Engineering; System Control`.
+- Trước khi bổ sung luật mới: v3 bỏ trống `Chron` và thiếu `Implementation` ở `muss`; v4 ra `Implementation` cho `Chron` (thiếu `Component Reverse Engineering`, `System Control`) và đủ 3 KU cho `muss`.
+- Đã bổ sung 2 luật tổng quát:
+  - `v4_binary_structure_table` cho `Component Reverse Engineering`;
+  - `v4_stack_pivot_context` cho `System Control`.
+- Sau khi bổ sung: v4 ra đủ 3 KU cho cả `Chron` và `muss`; đối chiếu in-sample trên 100 case G2 vẫn giữ nguyên **96/100 (96,0%)** khớp đúng tập KU (các chỉ số TP/FP/FN và P/R/F1 không đổi).
