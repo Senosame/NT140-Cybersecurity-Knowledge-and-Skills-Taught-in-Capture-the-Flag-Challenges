@@ -7,9 +7,9 @@
 | Tệp/thư mục | Công dụng |
 |---|---|
 | `README.md` | Trang giới thiệu dự án: mục tiêu, trạng thái, số liệu chính, cấu trúc repo và cách chạy nhanh. |
-| [`BAO_CAO_DU_AN.md`](BAO_CAO_DU_AN.md) | Báo cáo dự án tổng hợp để chuẩn bị slide: bối cảnh, 3 giai đoạn, kết quả v4, G2 tập phát triển 100 case (in-sample), tập mù mới 100 case với nhãn AI tham chiếu, G3/G4, giới hạn và kết luận. |
+| [`BAO_CAO_DU_AN.md`](BAO_CAO_DU_AN.md) | Báo cáo dự án tổng hợp để chuẩn bị slide: bối cảnh, 3 giai đoạn, kết quả v4, G2 tập phát triển 100 case (in-sample), G3 rà toàn bộ 34 Attack–Defense, G4, giới hạn và kết luận. |
 | [`dataset_new/FLOW_DO_AN.md`](dataset_new/FLOW_DO_AN.md) | Sơ đồ và luồng công việc thực tế của đồ án từ tái hiện đến phân tích kết quả. |
-| [`NT140.md`](NT140.md) | Báo cáo chi tiết phương pháp và kết quả: v4, G1 thăm dò, G2 tập phát triển (in-sample), tập mù mới với nhãn AI tham chiếu, G3/G4, hạn chế và kế hoạch tiếp theo. Các số liệu không phải kết luận xu hướng đã kiểm định. |
+| [`NT140.md`](NT140.md) | Báo cáo chi tiết phương pháp và kết quả: v4, G1 thăm dò, G2 tập phát triển (in-sample), G3 rà toàn bộ 34 Attack–Defense, G4, hạn chế và kế hoạch tiếp theo. Các số liệu không phải kết luận xu hướng đã kiểm định. |
 | `.gitignore` | Ngăn đưa `dataset_new/downloaded/` và `dataset_new/analysis_ready/` (có nội dung write-up bên thứ ba) vào Git. **Không dùng `git add -f` cho hai thư mục này.** |
 | `dataset/` | Mã, ví dụ từ điển và chỉ mục URL do tác giả bài báo phát hành. |
 | `dataset_new/` | Bộ công cụ và kết quả tập write-up 2021–2026 do nhóm xây dựng. |
@@ -40,7 +40,7 @@ Các tệp `ProjectNT140_draft.md`, `slide_progress_notes.md`, `project_file_aud
 | `README.md` | Hướng dẫn công cụ tải, cấu trúc dữ liệu, các phép thử v0/v4 và giới hạn. |
 | `comparability_audit.md` | Vì sao không được coi kết quả giai đoạn mới và số bài báo là cùng một pipeline. |
 | `KE_HOACH_DU_AN.md` | Kế hoạch dự án 3 giai đoạn: tái hiện bài báo → nâng cấp dataset/bộ quét/phương pháp → so sánh, phân tích; mốc, vai trò, rủi ro và checklist hoàn thành. |
-| `HUONG_DAN_DEMO.md` | Kịch bản demo 6 phút: mở đầu, phễu dữ liệu, phương pháp v4, G1, G2 tập phát triển & tập mù mới, G3/G4, lệnh tái chạy, câu hỏi phản biện và giới hạn an toàn. |
+| `HUONG_DAN_DEMO.md` | Kịch bản demo 6 phút: mở đầu, phễu dữ liệu, phương pháp v4, G1, G2 tập phát triển, G3 rà toàn bộ 34 Attack–Defense, G4, lệnh tái chạy, câu hỏi phản biện và giới hạn an toàn. |
 | `KA_KU_DEFINITIONS.md` | Định nghĩa tham khảo tiếng Việt cho 8 KA/55 KU theo CSEC2017, có ghi nguồn và phân biệt phần dịch mô tả KU với phần tổng hợp từ topic. |
 | `ROADMAP_SAU_KIEM_DINH.md` | Định hướng lịch sử sau kiểm định v1 (cập nhật chú thích v4 là phiên bản hiện hành): quy trình khóa phiếu, đồng thuận, metric, kiểm định chính thức v4, G1–G4, phân công và rủi ro. |
 | `KA_KU_REVIEW_GUIDE.md` | Hướng dẫn nhận diện và ranh giới gán nhãn KU theo quy ước CTF của nhóm. |
@@ -93,8 +93,7 @@ Các tệp `ProjectNT140_draft.md`, `slide_progress_notes.md`, `project_file_aud
 | `kiem_dinh/group_reviewed_cases.csv` | **17 ca** nhóm trao đổi của lịch sử v1 (nhãn đa KU, OSINT riêng, có căn cứ ngắn; `group_reviewed_not_independent`); **không áp dụng trong v4**. |
 | `kiem_dinh/group_reviewed_vs_pilot_v0.csv` | So nhãn 17 ca đã trao đổi với dự đoán v0; **không suy ra precision/recall toàn corpus**. |
 | `kiem_dinh/g2_assisted_100_summary.md` | Tóm tắt G2 100 case tập phát triển (assisted review): thiết kế mẫu, kết quả đối chiếu v4 in-sample 96/100, bảng lỗi và giới hạn; không phải kiểm định chính thức. |
-| `kiem_dinh/v4_blind_100/` | Tập mù mới 100 case (seed `14120261221`): form, dự đoán v4 đã khóa, nhãn AI tham chiếu 10 batch, khóa SHA-256, tóm tắt đối chiếu v4 ↔ AI (36/100 khớp KU; 75/100 nếu lệch 1 KU) — nhãn AI chưa qua người rà chốt. |
-| `g3/g3_overview.md`, `g3/g3_qualitative_notes.csv`, `g3/g3_attack_defense_table.csv` | Thống kê tự động 34 bài Attack–Defense bằng v4 (25/34 có ≥1 KU) và 7 ghi chú định tính minh họa; không đại diện, không suy rộng. |
+| `g3/g3_full_review_34.csv`, `g3_full_review_summary.md`, `g3_overview.md`, `g3_qualitative_notes.csv` | Rà **toàn bộ 34/34 bài Attack–Defense** (AI full review theo rubric, chưa qua người rà chốt): 30/34 có ≥1 KU; 15/34 có bản vá/fix → `Deployment and Maintenance`; so sánh **mô tả** với Jeopardy G2 100 case (AD nhiều KU hơn, có dấu ấn tấn công–phòng thủ); không kiểm định thống kê, không suy rộng. `g3_attack_defense_table.csv` là bảng v4 tự động gốc để đối chiếu. |
 | `g4/g4_skill_sheets.md` | 3 phiếu kỹ năng thực hành minh họa (`37971`, `38238`, `40450`): kiến thức nền, thao tác quan sát được, bằng chứng, tiêu chí và giới hạn. |
 | `kiem_dinh/g2_assisted_100_locked.csv` | Phiếu nhãn đã khóa của 100 case mới: gợi ý LLM, nhãn người rà chốt, dấu `assisted_review_2026-12-20`, SHA-256. |
 | `kiem_dinh/g2_assisted_100_comparison.csv` | Bảng từng case của 100 case mới: nhãn người rà chốt, nhãn v4, exact/FP/FN, TP/FP, OSINT signal. |
@@ -119,6 +118,6 @@ Kiểm thử downloader yêu cầu `beautifulsoup4`. Các script có `classify_a
 - V0: **2.906/7.744** bài khớp ít nhất một từ; v4: **5.248/7.744** bài có ít nhất một KU gợi ý. **Độ phủ tăng không chứng minh độ chính xác tăng.** Các phiên bản cũ đã được lưu trữ ngoài repo, không dùng trong kết luận.
 - KA/KU có thể **đa nhãn**. `prevalence_all_pct` dùng mẫu số **7.744 bài**, nên cộng các KA có thể vượt 100%. `mean_equal_label_share_among_KU_articles_pct` chia đều điểm giữa KU của từng bài **chỉ trong bài đã gán KU**; **không phải** tỷ trọng tần suất từ khóa trong bài như tác giả.
 - OSINT được gộp vào **Human Security / Social Engineering** từ v4, **không phải** KU thứ 56; vẫn lưu `osint_signal` để truy vết. Một số mapping (ví dụ Base64→Cryptography, web content discovery→Implementation) là **quy ước mở rộng của nhóm**, phải ghi rõ khi báo cáo.
-- 17 trường hợp nhóm trao đổi thuộc lịch sử v1, không áp dụng vào v4; v4 là **tự động hoàn toàn**. G2 100 case là tập phát triển (in-sample); tập mù mới chỉ có nhãn AI tham chiếu chưa qua người rà chốt. **Không công bố precision/recall hoặc xu hướng so với bài báo như đã được kiểm chứng.**
+- 17 trường hợp nhóm trao đổi thuộc lịch sử v1, không áp dụng vào v4; v4 là **tự động hoàn toàn**. G2 100 case là tập phát triển (in-sample). **Không công bố precision/recall hoặc xu hướng so với bài báo như đã được kiểm chứng.**
 
 **Nguồn chi tiết:** `dataset_new/audit/du_lieu/quality_report.md`, `dataset_new/audit/phuong_phap/pilot_method.md`, `dataset_new/audit/phan_loai/v4_percentages.csv`, `dataset_new/audit/kiem_dinh/g2_assisted_100_summary.md` và `dataset_new/comparability_audit.md`.

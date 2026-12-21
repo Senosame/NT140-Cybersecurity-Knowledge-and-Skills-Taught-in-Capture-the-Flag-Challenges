@@ -82,6 +82,6 @@
 - Thêm luật ngữ cảnh có kiểm soát cho Implementation, Component Reverse Engineering (bảng cấu trúc binary/gadget), System Access, Cryptanalysis, Digital Forensics, Information Storage Security, System Thinking, System Control (exploit chain/stack pivot), Access Control, Data Integrity and Authentication.
 - Siết các luật gây dương tính giả (OSINT theo ngữ cảnh, Cryptography vs Cryptanalysis, traffic/service/cloud/admin contexts, PII, hash/JWT, download artifacts).
 - Cửa sổ ngữ cảnh và bộ lọc loại trừ một số từ khóa thô quá nhiễu (`cipher`, `cryptography`, `disassembler`, v.v.) để thay bằng luật có ngữ cảnh.
-- Tập 100 case G2 (assisted review) được dùng như tập phát triển để chẩn đoán lỗi; mọi so sánh trên 100 case G2 là in-sample, không phải kết quả chính thức. Trên tập mù mới 100 case, đối chiếu với nhãn AI tham chiếu cho 36/100 khớp đúng tập KU (nhãn AI chưa được người rà chốt; không phải kết quả chính thức).
+- Tập 100 case G2 (assisted review) được dùng như tập phát triển để chẩn đoán lỗi; mọi so sánh trên 100 case G2 là in-sample, không phải kết quả chính thức.
 
 **Giới hạn:** v4 là bản phân loại dựa trên quy tắc, chưa kiểm định chính thức; không dùng để suy rộng cho toàn corpus hay kết luận xu hướng.

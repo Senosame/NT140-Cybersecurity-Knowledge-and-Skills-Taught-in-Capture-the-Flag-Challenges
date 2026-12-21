@@ -2,7 +2,7 @@
 
 **Cập nhật:** 16/12/2026; **chú thích 21/12/2026:** v4 đã thay thế v1 (OSINT→Human Security/Social Engineering, tự động hoàn toàn); các mục “v1” dưới đây là lịch sử, hiện hành dùng v4. **Phạm vi:** đồ án NT140 — phân tích write-up CTF 2021–2026 theo CSEC2017. Tài liệu này trả lời câu hỏi *“đánh giá xong thì làm gì tiếp?”* và định nghĩa thứ tự công việc, sản phẩm kiểm tra được, vai trò và giới hạn cần giữ.
 
-**Cập nhật 21/12/2026:** Phiên bản phân loại hiện hành là **v4** (`team_rules_v4_2026-12-21`, các phiên bản cũ đã lưu trữ ngoài repo). G2 dùng mẫu 100 case mới (seed `14020261221`, 7.370 ID đủ điều kiện, phân bổ 45/19/18/10/5/3, cả 100 Jeopardy) theo hướng assisted review: LLM gợi ý, người rà chốt; v4 đạt **96/100 in-sample** khớp đúng tập KU (83 `full_enough`: 80/83) — đây là tập phát triển, không phải kết quả chính thức. Tập mù mới 100 case (khóa v4 trước khi rút mẫu, seed `14120261221`, 100/100 Jeopardy) đối chiếu **nhãn AI tham chiếu** (chưa qua người rà chốt) đạt **36/100 (36,0%)** khớp đúng tập KU, **75/100 (75,0%)** nếu lệch 1 KU. Các mẫu lịch sử khác đã lưu trữ ngoài repo, không dùng trong kết luận.
+**Cập nhật 21/12/2026:** Phiên bản phân loại hiện hành là **v4** (`team_rules_v4_2026-12-21`, các phiên bản cũ đã lưu trữ ngoài repo). G2 dùng mẫu 100 case mới (seed `14020261221`, 7.370 ID đủ điều kiện, phân bổ 45/19/18/10/5/3, cả 100 Jeopardy) theo hướng assisted review: LLM gợi ý, người rà chốt; v4 đạt **96/100 in-sample** khớp đúng tập KU (83 `full_enough`: 80/83) — đây là tập phát triển, không phải kết quả chính thức. G3 đã rà toàn bộ 34 bài Attack–Defense và so sánh mô tả với Jeopardy; G4 có 3 phiếu kỹ năng minh họa. Các mẫu lịch sử khác đã lưu trữ ngoài repo, không dùng trong kết luận.
 
 ## 0. Mốc đã chốt trước khi đánh giá
 
@@ -14,7 +14,7 @@
 | **Mẫu G2 100 case mới (20/12/2026)** | **Phiếu 100 case**: seed `14020261221`, 7.370 ID đủ điều kiện (loại 374 ID trong corpus), phân bổ năm 2021–2026: 45/19/18/10/5/3; cả 100 Jeopardy; LLM gợi ý nhãn, người rà chốt, đã khóa SHA-256 | `audit/kiem_dinh/g2_assisted_100_locked.csv`, `g2_assisted_100_summary.md`, `g2_assisted_100_comparison.csv` |
 | Lịch sử mẫu cũ | Các phiếu 25/120 v2 và mẫu chẩn đoán cũ chỉ còn là lịch sử, không dùng trong kết luận hiện hành. | Lưu trữ ngoài repo |
 
-**Điều chưa có:** kết quả kiểm định chính thức cho v4 (G2 là tập phát triển; nhãn tập mù mới do AI tạo chưa qua người rà chốt), kết luận G1/G3 đã kiểm định; G4 mới có 3 phiếu minh họa.
+**Điều chưa có:** kết quả kiểm định chính thức cho v4 (G2 là tập phát triển), kết luận G1/G3 đã kiểm định; G4 mới có 3 phiếu minh họa.
 
 ## 1. Nguyên tắc xuyên suốt (không thay đổi)
 

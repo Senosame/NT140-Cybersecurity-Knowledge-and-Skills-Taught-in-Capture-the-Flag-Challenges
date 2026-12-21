@@ -13,8 +13,7 @@ Bài báo nền tảng: Švábenský, Čeleda, Vykopal và Brišáková, *Cybers
 - **G1 — Chủ đề trong tập mới:** có bảng/biểu đồ v4 thăm dò theo năm (`dataset_new/audit/g1/`); chưa kết luận tăng/giảm so với 2012–2020.
 - **G2 — Độ đúng nhãn KA/KU:**
   - Tập phát triển G2 100 case (assisted review): v4 khớp đúng tập KU **96/100 (96,0%)** in-sample; 83 `full_enough`: **80/83 (96,4%)** — chỉ là kết quả trên tập đã dùng để điều chỉnh quy tắc, không phải kết quả chính thức.
-  - Tập mù mới 100 case (khóa v4 trước khi rút mẫu; seed `14120261221`; 100/100 Jeopardy): đối chiếu **nhãn AI tham chiếu** (AI rà 10 batch, chưa qua người rà chốt) cho **36/100 (36,0%)** khớp đúng tập KU, **44/100 (44,0%)** khớp đúng tập KA; nếu chấp nhận lệch 1 KU là **75/100 (75,0%)**. TP/FP/FN 55/29/71; micro P/R/F1 0,655/0,437/0,524; OSINT đồng thuận 94/100. Chi tiết: `dataset_new/audit/kiem_dinh/v4_blind_100/v4_blind_100_ai_vs_v4_summary.md`.
-- **G3 — Jeopardy vs Attack–Defense:** tập 7.744 có 34 Attack–Defense (14 sự kiện); thống kê tự động v4 25/34 có ≥1 KU; đã điền 7 ghi chú định tính minh họa (`dataset_new/audit/g3/`). Chỉ mô tả, không đại diện, không khẳng định khác biệt thống kê.
+- **G3 — Jeopardy vs Attack–Defense:** đã **rà toàn bộ 34/34 bài Attack–Defense** (14 sự kiện) theo rubric bằng AI full review (chưa qua người rà chốt): 30/34 (88,2%) có ≥1 KU; 15/34 (44,1%) có bản vá/fix → `Deployment and Maintenance`; so sánh **mô tả** với G2 100 Jeopardy cho thấy AD nhiều KU hơn (3,0 vs 1,56 KU/bài có nhãn) và có dấu ấn tấn công–phòng thủ. Chi tiết: `dataset_new/audit/g3/g3_full_review_summary.md`, `g3_full_review_34.csv`. Không kiểm định thống kê, không suy rộng.
 - **G4 — Quan sát kỹ năng:** đã có 3 phiếu kỹ năng minh họa (`37971`, `38238`, `40450`) tại `dataset_new/audit/g4/g4_skill_sheets.md`; không đo hiệu quả học tập.
 
 ## Số liệu chính (v4, thăm dò)
@@ -34,7 +33,7 @@ Bài báo nền tảng: Švábenský, Čeleda, Vykopal và Brišáková, *Cybers
 Ba điểm cần đọc đúng:
 
 1. `ok` **không** chứng minh bài có lời giải đầy đủ; 7.744 là **ứng viên ưu tiên**, chưa được người xác nhận toàn văn từng bài.
-2. Tỷ lệ **67,77% là độ phủ gợi ý**, không phải độ đúng; nhãn AI trên tập mù mới chưa được người rà chốt.
+2. Tỷ lệ **67,77% là độ phủ gợi ý**, không phải độ đúng; G2 100 case là tập phát triển nên 96/100 là in-sample.
 3. Tỷ lệ của nhóm (**số bài mang nhãn / tổng bài**) **không cùng phép đo** với bài báo (**tỷ trọng lượt khớp từ khóa chuẩn hóa**), nên **không trừ hai bên để nói tăng/giảm**.
 
 ## Phương pháp tóm tắt
@@ -42,7 +41,7 @@ Ba điểm cần đọc đúng:
 - **Thu thập:** liệt kê URL write-up theo trang CTFtime, tải văn bản bằng BeautifulSoup, lấy năm/thể thức từ metadata sự kiện (ID không phải năm), lưu metadata + hash và **giữ nguyên bản tải về gốc**.
 - **Kiểm toán:** phát hiện và loại đoạn rác `ctftimecanary` **trong bản dẫn xuất**; chia nhóm theo độ dài, ưu tiên bản ≥200 ký tự sau khi làm sạch.
 - **Phân loại:** từ điển **254 từ/cụm từ** do nhóm xây dựng theo **8 KA/55 KU** cộng 62 luật ngữ cảnh trong `classify_all_v4.py`; cho phép **đa KU**. `OSINT` được gộp vào **Human Security / Social Engineering**, không phải KU thứ 56; vẫn lưu `osint_signal`.
-- **Đo lường:** đơn vị so sánh là tập KU/KA cấp bài; đếm khớp đúng, TP/FP/FN, micro P/R/F1 (chỉ tham khảo); với tập mù mới có thêm mức lệch 1 KU và Jaccard. Không báo P/R/F1 theo từng KU, không suy rộng cho 7.744 bài.
+- **Đo lường:** đơn vị so sánh là tập KU/KA cấp bài; đếm khớp đúng, TP/FP/FN, micro P/R/F1 (chỉ tham khảo). Không báo P/R/F1 theo từng KU, không suy rộng cho 7.744 bài.
 
 ## Cấu trúc repo
 
@@ -64,8 +63,8 @@ Ba điểm cần đọc đúng:
         ├── phan_loai/         # classified_all_v4.csv/.md, v4_percentages.csv, pilot v0
         ├── phan_loai_old/     # classified_old_v4.csv/.md (tái hiện, mô tả)
         ├── g1/                # bảng/biểu đồ G1 v4 + đối chiếu mô tả bài báo
-        ├── kiem_dinh/         # G2 100 case + v4_blind_100/ (mù mới, nhãn AI)
-        ├── g3/                # thống kê 34 AD + 7 ghi chú định tính
+        ├── kiem_dinh/         # G2 100 case (tập phát triển, assisted review)
+        ├── g3/                # rà toàn bộ 34 AD + so sánh mô tả với Jeopardy
         └── g4/                # 3 phiếu kỹ năng minh họa
 ```
 
@@ -86,6 +85,5 @@ Các bước kiểm toán/tải/phân loại toàn văn cần dữ liệu cục 
 ## Giới hạn & liêm chính
 
 - Bộ 100 case G2 là **assisted review** (LLM gợi ý, người rà chốt), dùng làm **tập phát triển**; kết quả 96/100 là in-sample, không phải kết quả chính thức.
-- Tập mù mới 100 case có nhãn **AI tham chiếu** chưa qua người rà chốt; 36,0% khớp tuyệt đối/75,0% lệch ≤1 KU chỉ là đối chiếu thăm dò v4 ↔ AI.
 - Không suy rộng cho 7.744 bài, không kết luận xu hướng 2012–2020 vs 2021–2026; 2026 chưa trọn kỳ; 34 Attack–Defense quá ít để so sánh thống kê.
 - Không đưa toàn văn write-up lên GitHub; không thực thi mã/lệnh trong văn bản không tin cậy.

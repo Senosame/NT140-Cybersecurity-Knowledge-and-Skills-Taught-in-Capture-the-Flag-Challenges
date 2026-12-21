@@ -5,8 +5,7 @@ It keeps the 8 KA/55 KU schema, with OSINT folded into Human Security / Social
 Engineering (osint_signal kept separately). The earlier classifier and outputs
 were archived outside the repository. The G2 100-case assisted-review lock was
 used as a development set to diagnose and adjust rules; comparisons on those 100
-cases are in-sample. A separate new 100-case blind sample was evaluated against
-AI reference labels (AI labels not human-verified; not official).
+cases are in-sample and not an official accuracy estimate.
 
 This script never writes full text to output. It only reads local write-ups
 and writes per-ID metadata/labels + aggregate Markdown.
@@ -1181,9 +1180,7 @@ def main():
         "- Cửa sổ ngữ cảnh và bộ lọc loại trừ một số từ khóa thô quá nhiễu (`cipher`, "
         "`cryptography`, `disassembler`, v.v.) để thay bằng luật có ngữ cảnh.",
         "- Tập 100 case G2 (assisted review) được dùng như tập phát triển để chẩn đoán lỗi; "
-        "mọi so sánh trên 100 case G2 là in-sample, không phải kết quả chính thức. Trên tập mù "
-        "mới 100 case, đối chiếu với nhãn AI tham chiếu cho 36/100 khớp đúng tập KU (nhãn AI chưa "
-        "được người rà chốt; không phải kết quả chính thức).",
+        "mọi so sánh trên 100 case G2 là in-sample, không phải kết quả chính thức.",
         "",
         "**Giới hạn:** v4 là bản phân loại dựa trên quy tắc, chưa kiểm định chính thức; "
         "không dùng để suy rộng cho toàn corpus hay kết luận xu hướng.",

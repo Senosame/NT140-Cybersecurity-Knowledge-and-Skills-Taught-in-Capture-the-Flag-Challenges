@@ -1,55 +1,34 @@
-# G3 — thống kê tự động (34 Attack–Defense) — nhãn v4
+# G3 — Attack–Defense: rà toàn bộ 34 bài (AI full review, 21/12/2026)
 
-- Tổng: **34** bài, **14** sự kiện.
-- Theo năm: 2021: 10; 2022: 5; 2023: 8; 2024: 7; 2025: 3; 2026: 1.
-- Số ký tự sạch: min 216; trung vị 6,444; max 14,820.
-- Có ≥1 KU v4: **25/34 (73.53%)**; OSINT signal: **1**.
-- Trạng thái nhãn v4: automatic_exploratory: 25; unclassified: 9
+**Trạng thái:** đã rà **34/34** write-up Attack–Defense (14 sự kiện) theo rubric 8 KA/55 KU bằng **AI full review**; `review_status=ai_full_review_not_human_verified`, chưa qua người rà chốt. Không chép toàn văn vào repo. Chi tiết, bảng so sánh với Jeopardy và giới hạn: [`g3_full_review_summary.md`](g3_full_review_summary.md).
 
-## KA (đa nhãn)
-| KA | Số bài AD |
-|---|---:|
-| Data Security | 14 |
-| Component Security | 10 |
-| Software Security | 10 |
-| System Security | 4 |
-| Connection Security | 4 |
-| Organizational Security | 2 |
-| Human Security | 1 |
+- Tổng: **34 bài / 14 sự kiện**; năm 2021–2026: 10/5/8/7/3/1; độ dài sạch min 216, trung vị 6.444, max 14.820 ký tự.
+- Ngôn ngữ: 30 tiếng Anh, 3 tiếng Nga, 1 tiếng Trung.
+- Chất lượng: **26 `full_enough`**, **7 `summary_or_link`**, **1 `script_only`**.
+- Full review: **30/34 (88,2%)** có ≥1 KU; 4 bài không có KU vì chỉ có link/tóm tắt (`28950`, `29129`, `29130`, `38256`); trung bình **3,0 KU/bài có nhãn**.
+- Attack/defense: `has_attack` có 29 / một phần 4 / không 1; `has_defense_or_patch` có 12 / một phần 3 / không 19 → **15/34 (44,1%)** có nội dung vá/fix/mitigation → `Deployment and Maintenance`.
+- OSINT: 3/34 (`39633`, `40450`, `41122` — tra cứu `teams.json` công khai, gộp vào `Human Security / Social Engineering`).
+- V4 tự động trên cùng 34 bài: 25/34 (73,53%) có ≥1 KU; chỉ khớp đúng tập KU với full review ở 7/34 bài, khớp KA ở 11/34; TP/FP/FN 35/16/55. Đây là chẩn đoán lỗi quy tắc, không phải kiểm định chính thức.
 
-## KU (đa nhãn)
-| KU | Số bài AD |
-|---|---:|
-| Cryptography | 10 |
-| Component Reverse Engineering | 10 |
-| Implementation | 10 |
-| Cryptanalysis | 4 |
-| Network Defense | 4 |
-| Common Systems Architecture | 2 |
-| Systems Administration | 2 |
-| Access Control | 2 |
-| System Access | 2 |
-| System Control | 1 |
-| Data Integrity and Authentication | 1 |
-| Digital Forensics | 1 |
-| Network Implementations | 1 |
-| Social Engineering | 1 |
----
+## KA/KU theo full review
 
-## Ghi chú định tính G3 — 7 bài minh họa (không đại diện cho 34 bài Attack–Defense)
+**KA:** Software Security 23 (67,6%); Data Security 17 (50,0%); Component Security 10 (29,4%); System Security 9 (26,5%); Human Security 3 (8,8%); Connection/Organizational/Societal 0.
 
-**Trạng thái:** đã điền **7/34** dòng `g3_qualitative_notes.csv` cho 7 bài `solution_like` được chọn; 27 dòng còn lại để trống (không chọn). Đây là **minh họa định tính**, không dùng để suy rộng hay kết luận thống kê cho 34 bài Attack–Defense hoặc toàn corpus.
+**KU nổi bật:** Implementation 22 (64,7%); Deployment and Maintenance 15 (44,1%); Cryptanalysis 11 (32,4%); Component Reverse Engineering 10 (29,4%); Access Control 7 (20,6%); Cryptography 6 (17,6%); System Access 6 (17,6%); Data Integrity and Authentication 5 (14,7%); System Control 3 (8,8%); Social Engineering 3 (8,8%).
 
-- 7 ID: `29098`, `34556`, `37971`, `38238`, `39483`, `40450`, `41122` — trải 6 năm (2021–2026) và 7 sự kiện (1328, 1598, 2011, 2049, 2351, 2780, 3312).
-- `37971` và `38238` là 2 bài tiếng Anh bổ sung để review; `29098` tiếng Nga, `41122` tiếng Trung; 5 bài còn lại tiếng Anh.
-- Toàn văn chỉ lưu cục bộ ngoài repo (không đưa lên GitHub); bảng dưới đây chỉ chép phần ghi chú định tính đã thống nhất.
+## Khác biệt mô tả so với Jeopardy (tóm tắt)
 
-| ID | Năm | Event | Tóm tắt 1 câu | Nhóm chủ đề thao tác | Chất lượng văn bản | Ghi chú |
-|---|---:|---:|---|---|---|---|
-| 29098 | 2021 | 1328 | Write-up phân tích binary dịch vụ Secure Database (CTFZone 2021), nhận diện MurmurHash2 và tạo dữ liệu đầu vào để lợi dụng truy vấn SQL lấy flag. | Reverse engineering + SQL injection | `full_enough` | Bài dài, có code và các bước phân tích; 1/34 bài AD; chỉ minh họa định tính, không suy rộng RQ2. |
-| 34556 | 2022 | 1598 | Write-up phân tích web app viết bằng Emacs/org-mode, khai thác `#+MACRO` eval Lisp để chạy lệnh đọc `flag.org`, rồi vá `export.el` để chặn các từ khóa. | Web exploitation + vá phòng thủ (Attack–Defense) | `full_enough` | Có cả exploit và bản vá; 1/34 bài AD; chỉ minh họa định tính, không suy rộng RQ2. |
-| 37971 | 2023 | 2011 | Write-up FaustCTF 2023 tic-tac-toe: vá ELF header bị hỏng và anti-debug `ptrace`/SIGTRAP để dịch ngược bằng Ghidra/GDB; lợi dụng hàm so sánh mật khẩu chỉ kiểm tra phần đầu và lệnh ẩn `trollolo` để brute-force 2 ký tự đầu mật khẩu của flagbot, đăng nhập và lấy flag. | Reverse engineering + binary exploitation / auth bypass (pwn/rev) | `full_enough` | Bài tiếng Anh bổ sung để review; nhiều ảnh minh họa dùng link ngoài nên một số bước phụ thuộc ảnh, nhưng phần giải thích và script khai thác đủ theo dõi; 1/34 bài AD; chỉ minh họa định tính, không suy rộng RQ2. |
-| 38238 | 2023 | 2049 | Write-up Django Bells (web service): khai thác parser XML tự viết (ghi đè entity mặc định và smuggling request qua endpoint `/read`) để đọc `db.sqlite3`, và lỗi truyền sai thứ tự tham số khi sinh token để dự đoán token đọc bài riêng tư. | Web exploitation: XML parser / request smuggling + predictable token | `full_enough` | Bài tiếng Anh bổ sung để review; ngắn gọn, có code khai thác cho cả 2 lỗi; không thấy phần vá/defense chi tiết; 1/34 bài AD; chỉ minh họa định tính, không suy rộng RQ2. |
-| 39483 | 2024 | 2351 | Write-up mô tả binary chat `achat` của FaustCTF 2024, phân tích lỗi kiểm tra session lỏng và buffer overflow/format string để tìm flag. | Binary exploitation / reverse engineering | `full_enough` | Bài ngắn, đủ thao tác; 1/34 bài AD; chỉ minh họa định tính, không suy rộng RQ2. |
-| 40450 | 2025 | 2780 | Write-up phân tích web Flask Birthdaygram (FaustCTF 2025): JWT secret cố định, lỗi phân quyền bình luận ảnh riêng tư và cập nhật profile trái phép, kết hợp zsteg để lấy flag. | Web exploitation (JWT, access control) + steganography | `full_enough` | Có mô tả lỗ hổng và script khai thác; 1/34 bài AD; chỉ minh họa định tính, không suy rộng RQ2. |
-| 41122 | 2026 | 3312 | Write-up phân tích service NekoVM + SQLite `imc` (FAUST CTF 2026), khai thác chuỗi lỗi SQLite double-quote fallback, thiếu `return` trong `catch` và thiếu kiểm tra NULL để đọc flag giữa các tenant; kèm đề xuất bản vá. | Phân tích mã nguồn + SQL injection / logic flaws | `full_enough` | Bài chi tiết, có nhiều bước kỹ thuật và bản vá; 1/34 bài AD; chỉ minh họa định tính, không suy rộng RQ2. |
+So với **G2 100 case Jeopardy assisted review** (khác nguồn/nhãn, chỉ mô tả, không kiểm định thống kê):
+
+- AD có mật độ KU cao hơn trong đợt rà này: 30/34 bài có ≥1 KU, trung bình 3,0 KU/bài có nhãn; Jeopardy G2: 88/100 có KU, trung bình 1,56 KU/bài có nhãn.
+- **Deployment and Maintenance** xuất hiện ở 15/34 bài AD (44,1%) do có bản vá/fix/cấu hình/mitigation; G2 Jeopardy: 0/100 bài (v4 tự động trên 7.710 Jeopardy: 2 bài = 0,03%). Đây là khác biệt nổi bật: write-up AD thường mô tả cả tấn công và phòng thủ/vá.
+- AD full review cao hơn ở Software Security (67,6% vs 47,0%), System Security (26,5% vs 16,0%), Component Security (29,4% vs 10,0%), Data Security (50,0% vs 37,0%); thấp hơn rõ ở Digital Forensics (2,9% vs 15,0%).
+- Chất lượng: AD có 23,5% bài không `full_enough` (7 summary/link + 1 script_only) so với 17% ở G2 Jeopardy; AD có 3 bài tiếng Nga, 1 tiếng Trung.
+- **Không kiểm định thống kê**, không suy rộng cho toàn bộ CTF; n=34 nhỏ, 4 bài không có KU, nhãn do AI rà chưa qua người rà chốt.
+
+## Tệp
+
+- [`g3_full_review_34.csv`](g3_full_review_34.csv): dữ liệu đầy đủ 34 bài (nhãn full review, tóm tắt, bằng chứng ngắn, attack/defense, nhãn v4 cũ).
+- [`g3_qualitative_notes.csv`](g3_qualitative_notes.csv): 34/34 dòng tóm tắt/nhóm chủ đề/chất lượng/ghi chú.
+- [`g3_full_review_summary.md`](g3_full_review_summary.md): báo cáo chi tiết và bảng so sánh với Jeopardy.
+- [`g3_attack_defense_table.csv`](g3_attack_defense_table.csv): bảng v4 tự động gốc (giữ để đối chiếu).

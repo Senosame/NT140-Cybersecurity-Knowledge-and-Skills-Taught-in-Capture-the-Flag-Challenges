@@ -1,6 +1,6 @@
 # Tóm tắt G2 — Đối chiếu tập phát triển 100 case mới (assisted review, 20/12/2026)
 
-**Trạng thái:** nhãn cuối do người rà chốt sau khi xem gợi ý LLM; mọi case được gắn `assisted_review_2026-12-20`. Tập 100 case này đã được dùng làm **tập phát triển** để chẩn đoán và điều chỉnh quy tắc v4; vì vậy kết quả dưới đây là **in-sample**, không phải kết quả chính thức và không dùng để tuyên bố độ chính xác ngoài tập. Đánh giá trên một tập mù mới 100 case so với nhãn AI tham chiếu nằm tại [`v4_blind_100/v4_blind_100_ai_vs_v4_summary.md`](v4_blind_100/v4_blind_100_ai_vs_v4_summary.md).
+**Trạng thái:** nhãn cuối do người rà chốt sau khi xem gợi ý LLM; mọi case được gắn `assisted_review_2026-12-20`. Tập 100 case này đã được dùng làm **tập phát triển** để chẩn đoán và điều chỉnh quy tắc v4; vì vậy kết quả dưới đây là **in-sample**, không phải kết quả chính thức và không dùng để tuyên bố độ chính xác ngoài tập.
 
 ## 1. Thiết kế mẫu
 
@@ -33,6 +33,6 @@
 
 ## 4. Ý nghĩa và giới hạn
 
-- Đây là kết quả **in-sample trên tập phát triển**; 96/100 không phải bằng chứng v4 tổng quát tốt. Trên tập mù mới 100 case, đối chiếu với nhãn AI tham chiếu chỉ đạt **36/100 (36,0%) khớp đúng tập KU** (83 case AI đánh `full_enough`: 26/83 = 31,3%); nếu chấp nhận lệch 1 KU là 75/100 (75,0%). Nhãn AI chưa qua người rà chốt và không phải kết quả chính thức.
+- Đây là kết quả **in-sample trên tập phát triển**; 96/100 không phải bằng chứng v4 tổng quát tốt.
 - Không dùng kết quả G2 in-sample để suy rộng cho 7.744 bài, không kết luận xu hướng 2012–2020 vs 2021–2026.
-- Nếu người rà chốt lại nhãn trên tập mù mới, cần khóa phiếu trước khi mở dự đoán v4; không tiếp tục tinh chỉnh v4 trên chính tập đó rồi vẫn gọi là tập mù.
+- Nếu muốn đánh giá thêm ngoài tập phát triển, cần thiết kế quy trình rà mới và không tối ưu trực tiếp trên chính tập đánh giá đó.

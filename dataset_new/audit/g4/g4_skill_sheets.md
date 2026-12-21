@@ -48,7 +48,7 @@
 
 - **Văn bản local:** `dataset_new/analysis_ready/writeups/2025/Attack-Defense/40450.txt`
 - **Tóm tắt thử thách & lời giải:** web Flask có đăng ký/đăng nhập, upload ảnh, bình luận và kiểm soát riêng tư; tác giả lợi dụng JWT secret mặc định để tạo token, lỗi phân quyền bình luận/ảnh riêng tư và cập nhật profile trái phép, kết hợp tải ảnh và chạy `zsteg` để lấy flag.
-- **Kiến thức nền liên quan:** Software Security → Implementation; Data Security → Data Integrity and Authentication (JWT secret yếu); System Security → Access Control/System Access (vượt quyền xem ảnh/bình luận, đổi profile); Data Security → Digital Forensics theo quy ước stego/artifact của nhóm — gợi ý theo rubric.
+- **Kiến thức nền liên quan:** Software Security → Implementation; Data Security → Data Integrity and Authentication (JWT secret yếu); System Security → Access Control/System Access (vượt quyền xem ảnh/bình luận, đổi profile); Data Security → Digital Forensics theo quy ước stego/artifact của nhóm; Human Security → Social Engineering + `osint_signal=yes` do tra cứu `teams.json` công khai theo quy ước v4 — gợi ý theo rubric.
 - **Thao tác/kỹ năng quan sát được:**
 
 | Thao tác/kỹ năng | Bằng chứng ngắn trong write-up | Tiêu chí quan sát |
