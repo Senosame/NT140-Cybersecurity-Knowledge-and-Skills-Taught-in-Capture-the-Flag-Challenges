@@ -1,0 +1,9 @@
+ai_review_date: 2026-12-21
+mode: AI_review_not_human_verified
+batches: 10
+rows: 100
+labels_file: dataset_new/audit/v4_experimental/blind_100/v4_blind_100_ai_labels.csv
+labels_sha256: db92d69658ee9bcfcd3187a31b35443f7dec1d485baa1e42c085e86c98dca3f8
+comparison_summary: dataset_new/audit/v4_experimental/blind_100/v4_blind_100_ai_vs_v4_summary.md
+comparison_summary_sha256: d23c55e538d44eeab133eb329add4616f19083f671a9ace915e022597c66dfbd
+status: AI labels generated without viewing v4 predictions; not human verified; not official; v4 rules already locked before sample draw
