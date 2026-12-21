@@ -4,6 +4,7 @@
 
 - Mã v4: [`dataset_new/classify_all_v4_experimental.py`](../../classify_all_v4_experimental.py)
 - Đối chiếu in-sample trên 100 case G2 (tập phát triển): [`g2_v4_insample_summary.md`](g2_v4_insample_summary.md), [`g2_v4_insample_comparison.csv`](g2_v4_insample_comparison.csv)
+- Tập mù mới 100 case (đã khóa quy tắc v4 trước khi rút mẫu; chưa có nhãn người rà, chưa tính % khớp): [`blind_100/`](blind_100/) — [`v4_blind_100_summary.md`](blind_100/v4_blind_100_summary.md), [`v4_blind_100_lock.txt`](blind_100/v4_blind_100_lock.txt), [`v4_blind_100_form.csv`](blind_100/v4_blind_100_form.csv), [`v4_blind_100_predictions.csv`](blind_100/v4_blind_100_predictions.csv)
 - So sánh phân bố nhãn tự động v3 ↔ v4 trên toàn bộ hai corpus (chưa có nhãn người rà): [`full_corpus_v3_vs_v4_auto_comparison.md`](full_corpus_v3_vs_v4_auto_comparison.md)
 
 ## Nguyên tắc
