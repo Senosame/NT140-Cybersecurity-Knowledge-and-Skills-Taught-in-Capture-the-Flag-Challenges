@@ -13,7 +13,7 @@ Bài báo nền tảng: Švábenský, Čeleda, Vykopal và Brišáková, *Cybers
 - **G1 — Chủ đề trong tập mới:** có bảng/biểu đồ v4 thăm dò theo năm (`dataset_new/audit/g1/`); chưa kết luận tăng/giảm so với 2012–2020.
 - **G2 — Độ đúng nhãn KA/KU:**
   - Tập phát triển G2 100 case (assisted review): v4 khớp đúng tập KU **96/100 (96,0%)** in-sample; 83 `full_enough`: **80/83 (96,4%)** — chỉ là kết quả trên tập đã dùng để điều chỉnh quy tắc, không phải kết quả chính thức.
-- **G3 — Jeopardy vs Attack–Defense:** đã **rà toàn bộ 34/34 bài Attack–Defense** (14 sự kiện) theo rubric bằng AI full review (chưa qua người rà chốt): 30/34 (88,2%) có ≥1 KU; 15/34 (44,1%) có bản vá/fix → `Deployment and Maintenance`; so sánh **mô tả** với G2 100 Jeopardy cho thấy AD nhiều KU hơn (3,0 vs 1,56 KU/bài có nhãn) và có dấu ấn tấn công–phòng thủ. Chi tiết: `dataset_new/audit/g3/g3_full_review_summary.md`, `g3_full_review_34.csv`. Không kiểm định thống kê, không suy rộng.
+- **G3 — Audit v4 trên 34 bài Attack–Defense:** Trên cùng 34 bài, v4 và AI khớp toàn bộ tập KU ở **7/34** bài (4 bài cùng trống), tập KA ở **11/34** bài. Nhãn AI chưa qua người rà chốt; chỉ dùng để chẩn đoán sai khác, không đo độ chính xác chính thức. [Bảng sai khác KU](dataset_new/audit/g3/g3_full_review_summary.md).
 - **G4 — Quan sát kỹ năng:** đã có 3 phiếu kỹ năng minh họa (`37971`, `38238`, `40450`) tại `dataset_new/audit/g4/g4_skill_sheets.md`; không đo hiệu quả học tập.
 
 ## Số liệu chính (v4, thăm dò)
@@ -64,7 +64,7 @@ Ba điểm cần đọc đúng:
         ├── phan_loai_old/     # classified_old_v4.csv/.md (tái hiện, mô tả)
         ├── g1/                # bảng/biểu đồ G1 v4 + đối chiếu mô tả bài báo
         ├── kiem_dinh/         # G2 100 case (tập phát triển, assisted review)
-        ├── g3/                # rà toàn bộ 34 AD + so sánh mô tả với Jeopardy
+        ├── g3/                # audit v4 trên 34 bài Attack–Defense
         └── g4/                # 3 phiếu kỹ năng minh họa
 ```
 

@@ -7,9 +7,9 @@
 **Bài báo nền tảng:** Švábenský, Čeleda, Vykopal và Brišáková, *Cybersecurity Knowledge and Skills Taught in Capture the Flag Challenges* (2020), DOI [10.1016/j.cose.2020.102154](https://doi.org/10.1016/j.cose.2020.102154)<br>
 **Ngày chốt số liệu:** 21/12/2026<br>
 **Phiên bản phân loại hiện hành:** v4 (`team_rules_v4_2026-12-21`; các phiên bản cũ đã lưu trữ ngoài repo).<br>
-**Trạng thái:** Đã có dữ liệu 2021–2026, phương pháp phân loại v4, bảng G1 theo năm, đối chiếu v4 với nhãn G2 100 case tập phát triển (in-sample), **G3 rà toàn bộ 34 bài Attack–Defense (AI full review, chưa qua người rà chốt)** và G4 3 phiếu kỹ năng. Chưa có kiểm định chính thức đầy đủ; không kết luận xu hướng 2012–2020 so với 2021–2026.
+**Trạng thái:** Đã có dữ liệu 2021–2026, phương pháp phân loại v4, bảng G1 theo năm, đối chiếu v4 với nhãn G2 100 case tập phát triển (in-sample), **G3 audit v4 trên 34 bài Attack–Defense (AI full review, chưa qua người rà chốt)** và G4 3 phiếu kỹ năng. Chưa có kiểm định chính thức đầy đủ; không kết luận xu hướng 2012–2020 so với 2021–2026.
 
-> **Tóm tắt một câu:** Đồ án xây dựng quy trình có thể kiểm toán để thu thập, làm sạch, phân loại write-up CTF 2021–2026 theo **8 Knowledge Areas (KA) / 55 Knowledge Units (KU)** của CSEC2017 bằng bộ quy tắc v4, đồng thời chỉ rõ độ phủ gợi ý, lỗi trên tập phát triển G2, rà toàn bộ 34 bài Attack–Defense và so sánh mô tả với Jeopardy.
+> **Tóm tắt:** Nhóm thu thập, làm sạch và phân loại write-up CTF 2021–2026 theo 8 KA/55 KU của CSEC2017, mô tả độ phủ v4, rà tập phát triển G2 và audit v4 trên 34 bài Attack–Defense.
 
 ---
 
@@ -32,7 +32,7 @@ Bài báo nền tảng khảo sát **15.963 write-up** trên CTFtime giai đoạ
 |---|---|---|
 | **G1** | Phân bố KA/KU trong write-up 2021–2026 ra sao? Có thay đổi so với 2012–2020 không? | Đã có bảng/biểu đồ **v4 thăm dò** theo năm; chưa kết luận tăng/giảm hai giai đoạn vì thiếu toàn văn/từ điển cũ để chạy cùng pipeline và nhãn chưa kiểm định chính thức. |
 | **G2** | Nhãn KA/KU có đúng nghĩa không; sai kiểu gì? | Đã có v4, G2 100 case **tập phát triển** (assisted review; in-sample 96/100 khớp đúng tập KU; 83 `full_enough`: 80/83). Đây là kết quả in-sample, không phải kiểm định chính thức. |
-| **G3** | Jeopardy và Attack–Defense khác nhau thế nào? | Đã rà **toàn bộ 34/34 bài Attack–Defense** (14 sự kiện) theo rubric: 30/34 (88,2%) có ≥1 KU; 15/34 (44,1%) có bản vá/fix → `Deployment and Maintenance`; so sánh **mô tả** với G2 100 Jeopardy cho thấy AD nhiều KU hơn (3,0 vs 1,56 KU/bài có nhãn) và có dấu ấn tấn công–phòng thủ. Nhãn do AI rà chưa qua người rà chốt; không kiểm định thống kê, không suy rộng. |
+| **G3** | V4 và AI khác nhau ở những KU nào trên 34 bài Attack–Defense? | Trên cùng 34 bài, v4 và AI khớp toàn bộ tập KU ở **7/34** bài (4 bài cùng trống), tập KA ở **11/34** bài. Nhãn AI chưa qua người rà chốt; chỉ dùng để chẩn đoán sai khác, không đo độ chính xác chính thức. |
 | **G4** | Có thể quan sát thao tác/kỹ năng nào từ write-up? | Đã có **3 phiếu kỹ năng** minh họa (`37971`, `38238`, `40450`) phân biệt kiến thức nền với thao tác/kỹ năng quan sát được, kèm bằng chứng ngắn, tiêu chí và giới hạn. |
 
 ## 3. Phương pháp và kết quả theo ba giai đoạn
@@ -122,19 +122,23 @@ Chất lượng văn bản: 83 `full_enough`, 8 `summary_or_link`, 7 `unclear`, 
 
 **Lưu ý:** 96/100 là kết quả **in-sample** trên tập đã dùng để phát triển quy tắc; không phải kết quả chính thức và không chứng minh v4 tổng quát tốt.
 
-## 4. G3 — Rà toàn bộ 34 bài Attack–Defense và so sánh mô tả với Jeopardy
+## 4. G3 — Audit bộ phân loại v4 trên 34 write-up Attack–Defense
 
-- **Phạm vi & phương pháp:** **34/34** bài Attack–Defense trong corpus (14 sự kiện; năm 2021–2026: 10/5/8/7/3/1). AI đọc toàn bộ văn bản local và gán nhãn theo rubric 8 KA/55 KU (`review_status=ai_full_review_not_human_verified`); chưa qua người rà chốt. Không chép toàn văn vào repo.
-- **Chất lượng & ngôn ngữ:** 26 `full_enough`, 7 `summary_or_link`, 1 `script_only`; 30 tiếng Anh, 3 tiếng Nga, 1 tiếng Trung; 4/34 bài không gán KU vì chỉ có link/tóm tắt (`28950`, `29129`, `29130`, `38256`).
-- **Kết quả full review:** 30/34 (88,2%) có ≥1 KU; trung bình 3,0 KU/bài có nhãn. KA: Software Security 23 (67,6%), Data Security 17 (50,0%), Component Security 10 (29,4%), System Security 9 (26,5%), Human Security 3 (8,8%). KU nổi bật: Implementation 22 (64,7%), Deployment and Maintenance 15 (44,1%), Cryptanalysis 11 (32,4%), Component Reverse Engineering 10 (29,4%), Access Control 7 (20,6%), Cryptography 6 (17,6%), System Access 6 (17,6%), Data Integrity and Authentication 5 (14,7%), System Control 3 (8,8%), Social Engineering 3 (8,8%).
-- **Attack–Defense:** `has_attack` 29 có / 4 một phần / 1 không; `has_defense_or_patch` 12 có / 3 một phần / 19 không → **15/34 (44,1%)** mô tả bản vá/fix/cấu hình/mitigation. OSINT yes 3/34 (`39633`, `40450`, `41122` — tra cứu `teams.json` công khai, gộp `Social Engineering` theo quy ước v4).
-- **So với v4 tự động trên cùng 34 bài (chẩn đoán):** v4 25/34 (73,53%) có ≥1 KU; khớp đúng tập KU ở 7/34, tập KA ở 11/34; TP/FP/FN 35/16/55. V4 bỏ sót nhiều `Deployment and Maintenance` (15), `Implementation` (12), `Cryptanalysis` (7) và gán thừa `Cryptography` (5), `Network Defense` (4). Không dùng full review thay thế v4; đây là chẩn đoán vì nhãn AI chưa qua người rà chốt.
-- **Khác biệt mô tả so với Jeopardy (G2 100 case assisted review; khác nguồn/nhãn, chỉ mô tả, không kiểm định thống kê):**
-  1. AD có mật độ KU cao hơn trong đợt rà này: 30/34 có ≥1 KU, trung bình 3,0 KU/bài có nhãn; G2 Jeopardy 88/100 có ≥1 KU, trung bình 1,56 KU/bài có nhãn.
-  2. **Dấu ấn tấn công–phòng thủ:** 15/34 (44,1%) AD có `Deployment and Maintenance` nhờ bản vá/fix/cấu hình; G2 Jeopardy 0/100 (v4 tự động trên 7.710 Jeopardy: 2/7.710 = 0,03%). Write-up AD thường mô tả cả khai thác và cách vá/phòng thủ.
-  3. Trọng tâm KU khác: AD cao hơn ở Software Security (67,6% vs 47,0%), System Security (26,5% vs 16,0%), Component Security (29,4% vs 10,0%), Data Security (50,0% vs 37,0%); thấp hơn rõ ở Digital Forensics (2,9% vs 15,0%).
-  4. Chất lượng/ngôn ngữ: 26/34 `full_enough` (76,5%), 7 `summary_or_link`, 1 `script_only`; 3 bài tiếng Nga, 1 tiếng Trung; G2 Jeopardy 83/100 `full_enough`.
-- **Giới hạn:** n=34 nhỏ, 4 bài không có KU, nhãn do AI rà chưa qua người rà chốt; không kiểm định thống kê, không suy rộng cho toàn bộ CTF, không kết luận xu hướng 2012–2020 vs 2021–2026. Chi tiết: `dataset_new/audit/g3/g3_full_review_summary.md`, `g3_full_review_34.csv`, `g3_qualitative_notes.csv`.
+**Câu hỏi:** v4 và AI gán khác KU nào trên cùng một write-up? Nhóm ghép theo ID toàn bộ 34 bài thuộc 14 sự kiện, đối chiếu tập nhãn v4 với AI full review theo rubric 8 KA/55 KU. Nhãn AI chưa qua người rà chốt; chỉ dùng để chẩn đoán sai khác, không đo độ chính xác chính thức.
+
+| Chỉ số trên 34 bài | v4 tự động | AI full review |
+|---|---:|---:|
+| Bài có ≥1 KU | 25/34 (73,53%) | 30/34 (88,2%) |
+| Tổng lượt KU | 51 | 90 |
+| KU trung bình trên bài có nhãn | 2,04 | 3,00 |
+| Bài có `Deployment and Maintenance` | 0 | 15 |
+| Bài có `Implementation` | 10 | 22 |
+
+- Trên cùng 34 bài, v4 và AI khớp toàn bộ tập KU ở **7/34** bài (4 bài cùng trống), tập KA ở **11/34** bài. Trong 26 bài `full_enough`, chỉ 1 bài khớp toàn bộ tập KU.
+- Theo từng cặp (ID, KU), có **35** nhãn chung, **16** chỉ v4 và **55** chỉ AI. Chỉ AI: `Deployment and Maintenance` 15, `Implementation` 12, `Cryptanalysis` 7. Chỉ v4: `Cryptography` 5, `Network Defense` 4.
+- `Deployment and Maintenance` có ở 15 bài theo AI, gồm cả lỗi cấu hình. `has_defense_or_patch` ghi nhận 12 có, 3 một phần, 19 không. Hai nhóm 15 bài chỉ trùng 14: `39632` có KU nhưng không có hành động phòng thủ; `29106` có dấu hiệu phòng thủ một phần nhưng không mang KU này.
+
+**Đề xuất v5:** nhận diện ngữ cảnh bản vá, sửa lỗi và cấu hình triển khai; yêu cầu bằng chứng cụ thể cho `Network Defense` và `Systems Administration`; bổ sung ngữ cảnh tra cứu công khai `teams.json` cho OSINT. Cần người rà xác nhận các trường hợp bất đồng trước khi sửa luật. Xem [bảng sai khác từng KU](dataset_new/audit/g3/g3_full_review_summary.md).
 
 ## 5. G4 — Phiếu kỹ năng thực hành (3 ca minh họa)
 
@@ -151,15 +155,15 @@ Mỗi phiếu phân biệt **kiến thức nền (KA/KU gợi ý)** với **thao
 1. **Không có nhãn chuẩn vàng cho toàn tập:** v4 là bộ quy tắc thăm dò, chưa kiểm định chính thức; 67,77% là **độ phủ gợi ý**, không phải độ đúng.
 2. **G2 100 case là tập phát triển:** 96/100 là in-sample; không suy rộng và không phải kết quả chính thức.
 3. **Không kết luận xu hướng 2012–2020 vs 2021–2026:** khác corpus, từ điển, đơn vị đo và thiếu dữ liệu cũ cùng pipeline.
-4. **Mẫu nhỏ, lệch thể thức:** G2 100 case đều Jeopardy; G3 đã rà toàn bộ 34 bài Attack–Defense nhưng nhãn do AI rà chưa qua người rà chốt, 4 bài không có KU và không kiểm định thống kê.
+4. **Mẫu nhỏ, lệch thể thức:** G2 100 case đều Jeopardy; G3 audit v4 trên 34 bài Attack–Defense nhưng nhãn do AI rà chưa qua người rà chốt, 4 bài không có KU và không kiểm định thống kê.
 5. **Dữ liệu và bản quyền:** toàn văn write-up bên thứ ba chỉ lưu cục bộ, không đưa lên repo; không thực thi mã/lệnh trong văn bản không tin cậy.
 6. **Tái hiện còn thiếu artifact gốc:** chưa có danh sách ID 14.383, snapshot từ điển 1.162 từ, mã làm sạch/môi trường; các phiên bản phân loại cũ đã lưu trữ ngoài repo.
 
 ## 7. Kết luận và việc tiếp theo
 
-**Kết luận:** Nhóm đã có hạ tầng dữ liệu 2021–2026 được kiểm toán, bộ phân loại v4 giải thích được, kết quả G1 thăm dò, đối chiếu G2 in-sample, **G3 rà toàn bộ 34 Attack–Defense và so sánh mô tả với Jeopardy**, G4 3 phiếu kỹ năng. Kết quả phân loại v4 hiện là **thước đo độ phủ và đối chiếu thăm dò**, chưa phải kết luận khoa học cuối cùng. Trong corpus nhóm, write-up Attack–Defense có mật độ KU cao hơn (3,0 vs 1,56 KU/bài có nhãn) và thường mô tả cả tấn công lẫn bản vá/phòng thủ (`Deployment and Maintenance` 15/34 = 44,1%) so với G2 Jeopardy (0/100); tuy nhiên đây chỉ là mô tả thăm dò với n=34 và nhãn AI chưa qua người rà chốt.
+**Kết luận:** Nhóm đã xây dựng corpus có thể kiểm toán, bộ quy tắc v4 và bảng G1 theo năm. G2 ghi nhận 96/100 khớp tập KU trên tập phát triển. G3 chỉ ra nhóm nhãn cần rà trước tiên là `Deployment and Maintenance` và `Implementation`. G4 minh họa kỹ năng qua ba phiếu.
 
-**Việc tiếp theo:** (1) nhờ người rà chốt lại nhãn G3 (34 Attack–Defense) nếu muốn kết quả chắc hơn; (2) nếu có thời gian, cải thiện v4 trên **tập phát triển riêng**, bổ sung luật cho KU bị bỏ sót (đặc biệt `Deployment and Maintenance`, `Implementation`, `Cryptanalysis`, `Access Control`) và giảm FP `Cryptography`/`Network Defense`; (3) hoàn thiện hồ sơ tái hiện 2012–2020; (4) dựng slide/diễn tập demo và đồng bộ số liệu v4/G3.
+**Việc tiếp theo:** (1) nhờ người rà chốt lại nhãn G3 (34 Attack–Defense) nếu muốn kết quả chắc hơn; (2) nếu có thời gian, phát triển v5 trên **tập phát triển riêng**, bổ sung luật cho KU bị bỏ sót (đặc biệt `Deployment and Maintenance`, `Implementation`, `Cryptanalysis`, `Access Control`) và giảm FP `Cryptography`/`Network Defense`; (3) hoàn thiện hồ sơ tái hiện 2012–2020; (4) dựng slide/diễn tập demo và đồng bộ số liệu v4/G3.
 
 ## 8. Nguồn và tệp dẫn chứng
 

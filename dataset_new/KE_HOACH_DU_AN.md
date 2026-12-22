@@ -10,7 +10,7 @@
 
 1. Báo cáo tái hiện bài báo 2012–2020, kèm mã/nhật ký/khác biệt so với bài gốc.
 2. Tập dữ liệu 2021–2026 được nâng cấp (metadata, nguồn, chất lượng, phiên bản, băm SHA-256) và bộ quét/phương pháp phân loại có thể chạy lại.
-3. Kết quả v4, G2 100 case tập phát triển (assisted review, in-sample), G3 rà toàn bộ 34 Attack–Defense, G4 và bảng so sánh có giới hạn phương pháp.
+3. Kết quả v4, G2 100 case tập phát triển (assisted review, in-sample), G3 audit v4 trên 34 bài Attack–Defense, G4 và bảng so sánh có giới hạn phương pháp.
 4. Báo cáo, slide, repo và hướng dẫn tái chạy.
 
 **Sáu nguyên tắc không thương lượng:**
@@ -30,7 +30,7 @@
 | Dataset mới | 14.713 URL → 11.836 tệp có văn bản → **7.744 tệp dẫn xuất chốt** (7.710 Jeopardy / 34 Attack-Defense; 624 sự kiện); manifest SHA-256 từng tệp | Kiểm tra chất lượng toàn văn còn thiếu; xử lý 141 tệp trùng nội dung; định rõ phạm vi nâng cấp nếu thêm nguồn mới |
 | Bộ quét | Script tải/extract hiện có (`download_full_text.py`, `prepare_priority_texts.py`, `audit_corpus.py`...), có kiểm thử đơn vị cho downloader | Bổ sung kiểm thử hồi quy, báo cáo lỗi link/stub, giới hạn host/rate-limit, ghi phiên bản; **không tải lại/ghi đè bừa bãi** |
 | Cách phân loại | Từ điển v0 254 từ/cụm từ cho 8 KA/55 KU; **v4 hiện hành** (`team_rules_v4_2026-12-21`) thêm 62 luật ngữ cảnh, đa KU, OSINT→Human Security/Social Engineering; các phiên bản cũ đã lưu trữ ngoài repo; định nghĩa KA/KU từ CSEC2017 | Chưa có nhãn người chốt cho toàn bộ v4; nếu muốn kết luận chắc hơn cần quy trình rà mới trên tập tách riêng |
-| Đánh giá | G2 100 case tập phát triển (seed `14020261221`) đã khóa, v4 in-sample 96/100; G3 đã rà toàn bộ 34 bài Attack–Defense và so sánh mô tả với Jeopardy; G4 có 3 phiếu kỹ năng | Không gọi 96/100 là kết quả chính thức; G3/G4 chỉ là mô tả/định tính, không suy rộng |
+| Đánh giá | G2 100 case tập phát triển (seed `14020261221`) đã khóa, v4 in-sample 96/100; G3 audit v4 trên 34 bài Attack–Defense; G4 có 3 phiếu kỹ năng | Không gọi 96/100 là kết quả chính thức; G3/G4 chỉ là mô tả/định tính, không suy rộng |
 | Tài liệu | `NT140.md`, `BAO_CAO_DU_AN.md`, `README.md`, `PROJECT_FILES.md`, `KA_KU_DEFINITIONS.md`, `KA_KU_REVIEW_GUIDE.md`, `ROADMAP_SAU_KIEM_DINH.md`, slide notes | Đã đồng bộ số liệu v4/G2/G3/G4; tiếp tục rà trước khi nộp |
 
 ## Giai đoạn 1 — Tái hiện bài báo (2012–2020)
@@ -76,7 +76,7 @@
 
 1. **G2 100 case tập phát triển (assisted review):** đã hoàn tất — phiếu khóa `g2_assisted_100_locked.csv`, thống kê `text_quality`, đối chiếu v4 in-sample 96/100, đếm FP/FN và viết báo cáo tóm tắt; LLM gợi ý, người rà chốt, gắn `assisted_review_2026-12-20`.
 2. **Tách rõ các loại nhãn:** tự động v4, 17 ca nhóm trao đổi là lịch sử v1 (`group_reviewed_not_independent`), nhãn G2 100 case mới (assisted review); OSINT được gộp vào Human Security / Social Engineering từ v4, không phải KU thứ 56.
-3. **Review toàn bộ Attack–Defense & phát triển phiên bản kế tiếp:** G3 đã rà toàn bộ 34 bài và so sánh mô tả với Jeopardy; nếu sửa quy tắc v4 phải tạo phiên bản mới trên tập phát triển riêng.
+3. **Audit v4 trên 34 bài Attack–Defense:** nhờ người rà xác nhận sai khác theo KU. **Đề xuất v5:** nhận diện ngữ cảnh bản vá, sửa lỗi và cấu hình triển khai; yêu cầu bằng chứng cụ thể cho `Network Defense` và `Systems Administration`; bổ sung ngữ cảnh tra cứu công khai `teams.json` cho OSINT.
 4. **Nếu muốn metric theo từng KU:** lập kế hoạch lấy mẫu chuyên biệt (đủ ca dương tính cho từng KU, thường hàng chục–hàng trăm ca/KU), ghi rõ nguồn lực; nếu không làm, chỉ báo cáo tổng thể thăm dò + đếm lỗi/ví dụ.
 5. **Phương pháp phù hợp để nâng cấp:** ưu tiên bộ quy tắc có bằng chứng/trích dẫn; AI chỉ hỗ trợ thảo luận ca mới (ghi `assisted_review`), không tự gán nhãn hàng loạt; nếu thử trained model phải có tập phát triển/kiểm định tách biệt và công khai giới hạn.
 
@@ -85,7 +85,7 @@
 - [x] Báo cáo G2 100 case tập phát triển (assisted review): chất lượng văn bản, kết quả khóa phiếu, FP/FN, ví dụ lỗi, giới hạn.
 - [ ] Dataset/phiên bản ghi rõ (v1 giữ nguyên; nếu có v2: manifest/khác biệt/lý do).
 - [ ] Bộ test quét/parse chạy được; log nâng cấp bộ quét; không push văn bản nguồn.
-- [x] Quy tắc v4 hiện hành + kết quả G2 100 case tập phát triển (assisted review) + G3 rà toàn bộ 34 Attack–Defense; kế hoạch cải tiến trên tập phát triển riêng.
+- [x] Quy tắc v4 hiện hành + kết quả G2 100 case tập phát triển (assisted review) + G3 audit v4 trên 34 bài Attack–Defense; kế hoạch cải tiến trên tập phát triển riêng.
 
 ## Giai đoạn 3 — So sánh và phân tích kết quả
 

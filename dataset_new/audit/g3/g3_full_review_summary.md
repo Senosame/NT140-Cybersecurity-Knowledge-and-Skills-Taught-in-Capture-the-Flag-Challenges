@@ -1,4 +1,4 @@
-# G3 — Rà toàn bộ 34 write-up Attack–Defense và so sánh mô tả với Jeopardy
+# G3 — Audit bộ phân loại v4 trên 34 write-up Attack–Defense
 
 **Ngày rà:** 21/12/2026. **Phạm vi:** toàn bộ **34/34** write-up Attack–Defense trong corpus 7.744 bài (14 sự kiện; không lấy mẫu). **Trạng thái:** **AI full review theo rubric 8 KA/55 KU** (`review_status=ai_full_review_not_human_verified`), chưa qua người rà chốt; không phải nhãn chuẩn vàng, không phải kết quả kiểm định chính thức. Toàn văn chỉ đọc từ bản local `analysis_ready/writeups/`, không chép vào repo.
 
@@ -9,7 +9,7 @@
 - Ngôn ngữ: tiếng Anh 30, tiếng Nga 3 (`29098`, `29099`, `29105`), tiếng Trung 1 (`41122`).
 - Chất lượng văn bản: **26 `full_enough`**, **7 `summary_or_link`**, **1 `script_only`** (`29108`).
 - 4/34 bài không gán KU vì chỉ là dòng giới thiệu/link hoặc tóm tắt quá ngắn: `28950`, `29129`, `29130`, `38256`.
-- Lưu ý quy ước: bản vá/fix/cấu hình phòng thủ được mô tả trong write-up → `Software Security → Deployment and Maintenance`; tra cứu nguồn công khai `teams.json` → `Human Security → Social Engineering` + `osint_signal=yes` (theo quy ước v4 của nhóm).
+- Gán KU theo ngữ cảnh kiến thức, ghi dấu hiệu phòng thủ riêng. Tra cứu `teams.json` công khai được tính vào `Human Security → Social Engineering` và `osint_signal=yes` theo quy ước nhóm.
 
 ## 2. Kết quả rà toàn bộ 34 bài
 
@@ -19,7 +19,7 @@
 - Trung bình **3,0 KU/bài có nhãn** (2,65 KU/bài trên cả 34).
 - Phân bố số KU/bài: 0 KU: 4; 1 KU: 3; 2 KU: 8; 3 KU: 9; 4 KU: 7; 5 KU: 2; 6 KU: 1.
 - Độ tin cậy gán nhãn: cao 23, trung bình 5, thấp 6 (các bài low chủ yếu là summary/link hoặc thiếu chi tiết thao tác).
-- `has_attack`: có 29, một phần 4, không 1. `has_defense_or_patch`: có 12, một phần 3, không 19 → **15/34 (44,1%)** có nội dung bản vá/fix/cấu hình/mitigation và được gán `Deployment and Maintenance`.
+- `has_attack`: có 29, một phần 4, không 1. `Deployment and Maintenance` có ở 15 bài theo AI, gồm cả lỗi cấu hình. `has_defense_or_patch` ghi nhận 12 có, 3 một phần, 19 không. Hai nhóm 15 bài chỉ trùng 14: `39632` có KU nhưng không có hành động phòng thủ; `29106` có dấu hiệu phòng thủ một phần nhưng không mang KU này.
 - `osint_signal=yes`: **3/34** (`39633`, `40450`, `41122` — tra cứu `teams.json` công khai).
 
 ### 2.2. KA và KU theo nhãn rà toàn bộ
@@ -51,67 +51,54 @@
 | Common Systems Architecture | 1 | 2,9% |
 | Digital Forensics | 1 | 2,9% |
 
-### 2.3. Đối chiếu với nhãn v4 tự động trên cùng 34 bài (chẩn đoán)
+## 3. Đối chiếu v4 với AI theo ID
 
-- V4 tự động: 25/34 (73,53%) có ≥1 KU; khớp **đúng tập KU** với full review ở **7/34** bài; khớp đúng tập KA ở **11/34**.
-- Tính theo KU: TP 35 / FP 16 / FN 55 (v4 so với full review, đa nhãn).
-- V4 bỏ sót nhiều: `Deployment and Maintenance` 15, `Implementation` 12, `Cryptanalysis` 7, `Access Control` 6, `Data Integrity and Authentication` 4, `System Access` 4, `System Control` 2, `Component Reverse Engineering` 2.
-- V4 gán thừa: `Cryptography` 5, `Network Defense` 4, `Component Reverse Engineering` 2, `Systems Administration` 2, `Common Systems Architecture` 1, `Access Control` 1, `Network Implementations` 1.
-- Đây chỉ là chẩn đoán lỗi quy tắc trên 34 bài AD; **không** thay thế v4 và không phải kết quả kiểm định chính thức vì nhãn full review do AI tạo, chưa qua người rà chốt.
+Ghép 34 ID duy nhất với `g3_attack_defense_table.csv`. Tách nhãn theo dấu `;`, bỏ khoảng trắng và phần tử rỗng, so tập không xét thứ tự. Khớp toàn bộ đòi hỏi hai tập bằng nhau, kể cả khi cả hai rỗng.
 
-## 3. Khác biệt mô tả so với Jeopardy
-
-**Cảnh báo phương pháp:** cột AD là **AI full review 34/34**; cột Jeopardy chính là **G2 100 case Jeopardy assisted review** (nhãn người rà chốt sau gợi ý LLM, mẫu ngẫu nhiên 100 ID). Đây là hai nguồn/ quy trình rà khác nhau, n=34 và n=100, không kiểm định thống kê, không suy rộng cho toàn bộ Jeopardy hay mọi CTF. Cột v4 auto Jeopardy (7.710 bài) chỉ nêu như tham chiếu cùng bộ quy tắc, không dùng để so trực tiếp với nhãn full review.
-
-### 3.1. So sánh KA
-
-| KA | AD full review (n=34) | % AD | Jeopardy G2 assisted (n=100) | % Jeopardy G2 |
-|---|---:|---:|---:|---:|
-| Software Security | 23 | 67,6% | 47 | 47,0% |
-| Data Security | 17 | 50,0% | 37 | 37,0% |
-| Component Security | 10 | 29,4% | 10 | 10,0% |
-| System Security | 9 | 26,5% | 16 | 16,0% |
-| Human Security | 3 | 8,8% | 7 | 7,0% |
-| Connection Security | 0 | 0,0% | 1 | 1,0% |
-| Organizational Security | 0 | 0,0% | 0 | 0,0% |
-| Societal Security | 0 | 0,0% | 0 | 0,0% |
-
-### 3.2. So sánh KU nổi bật
-
-| KU | AD full review (n=34) | Jeopardy G2 assisted (n=100) |
+| Chỉ số trên 34 bài | v4 tự động | AI full review |
 |---|---:|---:|
-| Implementation | 22 (64,7%) | 47 (47,0%) |
-| Deployment and Maintenance | 15 (44,1%) | 0 (0,0%) |
-| Cryptanalysis | 11 (32,4%) | 13 (13,0%) |
-| Component Reverse Engineering | 10 (29,4%) | 10 (10,0%) |
-| Access Control | 7 (20,6%) | 2 (2,0%) |
-| Cryptography | 6 (17,6%) | 21 (21,0%) |
-| System Access | 6 (17,6%) | 11 (11,0%) |
-| Data Integrity and Authentication | 5 (14,7%) | 4 (4,0%) |
-| System Control | 3 (8,8%) | 4 (4,0%) |
-| Social Engineering | 3 (8,8%) | 7 (7,0%) |
-| Digital Forensics | 1 (2,9%) | 15 (15,0%) |
-| Network Implementations | 0 (0,0%) | 1 (1,0%) |
+| Bài có ≥1 KU | 25/34 (73,53%) | 30/34 (88,2%) |
+| Tổng lượt KU | 51 | 90 |
+| KU trung bình trên bài có nhãn | 2,04 | 3,00 |
+| Bài có `Deployment and Maintenance` | 0 | 15 |
+| Bài có `Implementation` | 10 | 22 |
 
-### 3.3. Các khác biệt quan sát được (chỉ mô tả, không kiểm định)
+Trên cùng 34 bài, v4 và AI khớp toàn bộ tập KU ở **7/34** bài (4 bài cùng trống), tập KA ở **11/34** bài. Trong 30 bài có ít nhất một bên gán KU, chỉ 3 bài khớp trọn tập. Khi giới hạn ở 26 bài `full_enough`, có 1/26 khớp tập KU và 4/26 khớp tập KA. Văn bản ngắn không giải thích hết các sai khác.
 
-1. **AD có mật độ KU cao hơn trong đợt rà này:** 30/34 bài có ≥1 KU, trung bình 3,0 KU/bài có nhãn; G2 Jeopardy có 88/100 bài có ≥1 KU, trung bình 1,56 KU/bài có nhãn. AD thường mô tả chuỗi nhiều bước (khai thác + kiểm tra + vá), nên chạm nhiều KU hơn; cần thận trọng vì hai quy trình rà khác nhau.
-2. **Dấu ấn “vừa tấn công vừa phòng thủ”:** 15/34 (44,1%) bài AD có bàn vá/fix/cấu hình/mitigation → `Deployment and Maintenance`; trong G2 100 Jeopardy không có bài nào mang KU này, và v4 tự động trên 7.710 Jeopardy chỉ có 2 bài (0,03%). Đây là khác biệt rõ nhất giữa hai thể thức trong dữ liệu nhóm: write-up AD thường mô tả **cả khai thác và cách vá/phòng thủ**, còn write-up Jeopardy chủ yếu mô tả các bước giải.
-3. **Trọng tâm KU khác:** AD full review nổi bật `Implementation` (64,7%), `Deployment and Maintenance` (44,1%), `Cryptanalysis` (32,4%), `Component Reverse Engineering` (29,4%), `Access Control` (20,6%), `System Access` (17,6%), `Data Integrity and Authentication` (14,7%); G2 Jeopardy dẫn đầu `Implementation` (47,0%), `Cryptography` (21,0%), `Digital Forensics` (15,0%), `Cryptanalysis` (13,0%), `System Access` (11,0%), `Component Reverse Engineering` (10,0%). `Digital Forensics` thấp hơn rõ ở AD (1/34 = 2,9% so với 15/100 = 15,0% ở G2 Jeopardy) — chỉ là quan sát trong hai tập, không đại diện cho mọi AD/Jeopardy.
-4. **Chất lượng và ngôn ngữ:** AD có 26/34 `full_enough` (76,5%), 7 `summary_or_link` (20,6%), 1 `script_only` (2,9%); G2 Jeopardy có 83/100 `full_enough`, 8 `summary_or_link`, 7 `unclear`, 2 `unreadable_or_blocked`. AD có 3 bài tiếng Nga và 1 bài tiếng Trung; các bài này không được dịch toàn văn trong repo.
-5. **Tham chiếu cùng bộ quy tắc v4 (toàn corpus):** AD 25/34 (73,53%) có ≥1 KU so với Jeopardy 5.223/7.710 (67,74%); nhưng v4 tự động chỉ khớp đúng tập KU với full review ở 7/34 bài AD và bỏ sót hầu hết nhãn `Deployment and Maintenance`, nên không dùng con số tự động để kết luận AD “giàu kiến thức hơn” Jeopardy.
+### Sai khác theo KU
 
-## 4. Giới hạn
+Theo từng cặp (ID, KU), có **35** nhãn chung, **16** chỉ v4 và **55** chỉ AI. Nếu tạm lấy AI làm mốc thì ba cột cuối tương ứng TP/FP/FN. Mỗi bài chỉ đóng góp một lần cho mỗi KU. Bảng liệt kê 15 KU xuất hiện ở ít nhất một bên; 40 KU còn lại đều bằng 0.
 
-- Nhãn full review do **AI rà toàn bộ 34 bài** theo rubric, **chưa qua người rà chốt**; có thể sai khác do chủ quan khi gán các KU như `Deployment and Maintenance`, `Access Control`/`System Access`, OSINT `teams.json`.
-- 4/34 bài không gán KU vì chỉ có link/tóm tắt; 7/34 bài chất lượng `summary_or_link`; 1/34 `script_only`; không nên đọc là 34 bài đều có lời giải đầy đủ.
-- n=34 quá nhỏ, phân bổ năm không đều, 2026 mới có 1 bài; **không kiểm định thống kê**, không kết luận khác biệt hai thể thức cho toàn bộ CTF, không kết luận xu hướng 2012–2020 vs 2021–2026.
-- So sánh với Jeopardy G2 100 case có khác nguồn/nhãn; chỉ là **mô tả thăm dò**. Không dùng 34 bài AD để suy rộng cho 7.744 bài hay cho mọi Attack–Defense.
-- Không chép toàn văn vào repo; bằng chứng trong CSV chỉ là trích ngắn ≤25 từ.
+| KU | v4 | AI | Chung | Chỉ v4 | Chỉ AI |
+|---|---:|---:|---:|---:|---:|
+| Deployment and Maintenance | 0 | 15 | 0 | 0 | 15 |
+| Implementation | 10 | 22 | 10 | 0 | 12 |
+| Cryptanalysis | 4 | 11 | 4 | 0 | 7 |
+| Access Control | 2 | 7 | 1 | 1 | 6 |
+| Data Integrity and Authentication | 1 | 5 | 1 | 0 | 4 |
+| System Access | 2 | 6 | 2 | 0 | 4 |
+| Component Reverse Engineering | 10 | 10 | 8 | 2 | 2 |
+| Social Engineering | 1 | 3 | 1 | 0 | 2 |
+| System Control | 1 | 3 | 1 | 0 | 2 |
+| Cryptography | 10 | 6 | 5 | 5 | 1 |
+| Network Defense | 4 | 0 | 0 | 4 | 0 |
+| Systems Administration | 2 | 0 | 0 | 2 | 0 |
+| Common Systems Architecture | 2 | 1 | 1 | 1 | 0 |
+| Network Implementations | 1 | 0 | 0 | 1 | 0 |
+| Digital Forensics | 1 | 1 | 1 | 0 | 0 |
+| **Tổng** | **51** | **90** | **35** | **16** | **55** |
+
+## 4. Trường hợp cần rà và đề xuất v5
+
+1. **Triển khai và sửa lỗi.** Ở `28789`, AI ghi nhận lỗi logic và cách sửa, còn v4 chỉ gán `Cryptography`. Kiểm tra các đoạn mô tả trước/sau khi sửa và lỗi cấu hình. Đối chiếu thêm `39632` và `29106` để tránh dùng cờ phòng thủ thay KU.
+2. **Nhãn mạng và quản trị.** Ở `40450`, chỉ v4 gán `Network Defense`. Với v5, yêu cầu bằng chứng về biện pháp bảo vệ mạng hoặc tác vụ quản trị tương ứng, thay vì suy từ việc bài nói về một dịch vụ.
+3. **OSINT.** V4 và AI cùng bật tín hiệu ở `41122`; chỉ AI bật ở `39633`, `40450`. Xét hành động tra cứu thông tin đội từ nguồn công khai, không gán chỉ vì có tên tệp `teams.json`.
+
+**Giới hạn:** Nhãn AI chưa qua người rà chốt; chỉ dùng để chẩn đoán sai khác, không đo độ chính xác chính thức. Người rà cần kiểm tra cả hai phía bất đồng. Nếu dùng các trường hợp này để phát triển v5, cần đánh giá lại trên dữ liệu khác có nhãn do người rà chốt. V4 vẫn là phiên bản hiện hành; không suy rộng từ 34 bài ra 7.744 bài.
 
 ## 5. Tệp dẫn chứng
 
-- [`g3_full_review_34.csv`](g3_full_review_34.csv): bảng đầy đủ 34 bài (chất lượng, ngôn ngữ, tóm tắt, theme, KA/KU, OSINT, attack/defense, bằng chứng ngắn, nhãn v4 cũ để đối chiếu).
+- [`g3_full_review_34.csv`](g3_full_review_34.csv): bảng đầy đủ 34 bài (chất lượng, ngôn ngữ, tóm tắt, theme, KA/KU, OSINT, attack/defense, bằng chứng ngắn, nhãn v4 tự động để đối chiếu).
 - [`g3_qualitative_notes.csv`](g3_qualitative_notes.csv): 34/34 dòng đã điền tóm tắt/nhóm chủ đề/chất lượng/ghi chú.
 - [`g3_attack_defense_table.csv`](g3_attack_defense_table.csv): bảng v4 tự động gốc (giữ để đối chiếu).
 - [`g3_overview.md`](g3_overview.md): bản tóm tắt ngắn.

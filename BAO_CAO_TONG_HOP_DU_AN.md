@@ -11,7 +11,7 @@
 
 - **G2 — tập phát triển 100 case (assisted review):** v4 khớp đúng tập KU **96/100 (96,0%)** in-sample; 83 `full_enough`: **80/83 (96,4%)**. Đây là kết quả trên chính tập đã dùng để điều chỉnh quy tắc, không phải kết quả chính thức.
 - **G1:** bảng/biểu đồ v4 thăm dò theo năm (5.248/7.744 bài có ≥1 KU); không kết luận tăng/giảm 2012–2020 vs 2021–2026.
-- **G3:** rà toàn bộ **34/34 bài Attack–Defense** (14 sự kiện) bằng AI full review theo rubric (chưa qua người rà chốt): 30/34 (88,2%) có ≥1 KU; 15/34 (44,1%) có bản vá/fix → `Deployment and Maintenance`. So với G2 100 Jeopardy (chỉ mô tả, khác nguồn/nhãn): AD nhiều KU hơn (3,0 vs 1,56 KU/bài có nhãn) và thường mô tả cả tấn công lẫn phòng thủ/bản vá; không kiểm định thống kê, không suy rộng.
+- **G3 — Audit v4 trên 34 bài Attack–Defense:** Trên cùng 34 bài, v4 và AI khớp toàn bộ tập KU ở **7/34** bài (4 bài cùng trống), tập KA ở **11/34** bài. Nhãn AI chưa qua người rà chốt; chỉ dùng để chẩn đoán sai khác, không đo độ chính xác chính thức. Chỉ AI: `Deployment and Maintenance` 15, `Implementation` 12, `Cryptanalysis` 7. Chỉ v4: `Cryptography` 5, `Network Defense` 4. **Đề xuất v5:** nhận diện ngữ cảnh bản vá, sửa lỗi và cấu hình triển khai; yêu cầu bằng chứng cụ thể cho `Network Defense` và `Systems Administration`; bổ sung ngữ cảnh tra cứu công khai `teams.json` cho OSINT.
 - **G4:** 3 phiếu kỹ năng minh họa (`37971`, `38238`, `40450`) phân biệt kiến thức nền với thao tác/kỹ năng quan sát được.
 - **Tái hiện 2012–2020:** log ghi 14.383 write-up/1.162 từ khóa; thiếu danh sách ID, snapshot từ điển, mã làm sạch/môi trường trong repo; không gọi là chạy lại đúng pipeline gốc.
 

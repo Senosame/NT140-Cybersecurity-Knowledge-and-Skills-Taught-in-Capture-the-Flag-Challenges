@@ -11,8 +11,8 @@ flowchart TD
     C["Khóa phiên bản<br/>corpus_sha256_manifest_v1.csv<br/>SHA-256 từng tệp · 7.603 hash khác nhau · 141 tệp trùng"]
     D["Phương pháp phân loại<br/>CSEC2017 8 KA/55 KU + định nghĩa<br/>Từ điển v0 (254 từ) → quy tắc v4 đa KU + OSINT→Human Security/Social Engineering<br/>phiên bản cũ đã lưu trữ ngoài repo, không dùng kết luận"]
     E["G2 — Mẫu 100 case mới<br/>seed 14020261221 · 7.370 ID đủ điều kiện<br/>LLM gợi ý nhãn theo rubric · người rà chốt<br/>assisted_review_2026-12-20"]
-    F["G2 tập phát triển 100 case: v4 in-sample 96/100 (96,0%)<br/>G3: rà toàn bộ 34 Attack–Defense, so sánh mô tả với Jeopardy<br/>Không kiểm định thống kê, không suy rộng"]
-    G["Phân tích & sản phẩm cuối<br/>Báo cáo · slide · G1 thăm dò · G3 rà toàn bộ 34 AD · G4 phiếu kỹ năng · giới hạn"]
+    F["G2 tập phát triển 100 case: v4 in-sample 96/100<br/>G3: audit v4 trên 34 bài Attack–Defense<br/>AI full review chưa qua người rà chốt"]
+    G["Phân tích & sản phẩm cuối<br/>Báo cáo · slide · G1 thăm dò · G3 audit v4 trên 34 bài AD · G4 phiếu kỹ năng · giới hạn"]
     A -->|"Bàn giao artifact + bảng đối chiếu RQ1–RQ3"| G
     B --> C --> D --> E --> F --> G
     A -. "Mốc tham khảo mô tả, không trộn hai phép đo" .-> G
@@ -47,13 +47,11 @@ V4 đã được điều chỉnh sau khi xem các case này nên kết quả là
 
 Chi tiết: `audit/kiem_dinh/g2_assisted_100_summary.md`.
 
-### G3 — rà toàn bộ 34 bài Attack–Defense (AI full review, chưa qua người rà chốt)
+### G3 — Audit bộ phân loại v4 trên 34 write-up Attack–Defense
 
-- 34/34 bài (14 sự kiện); 26 `full_enough`, 7 `summary_or_link`, 1 `script_only`; 30 tiếng Anh, 3 tiếng Nga, 1 tiếng Trung.
-- 30/34 (88,2%) có ≥1 KU; trung bình 3,0 KU/bài có nhãn; 4 bài không có KU vì chỉ có link/tóm tắt.
-- 15/34 (44,1%) mô tả bản vá/fix/cấu hình/mitigation → `Deployment and Maintenance`; `has_attack` 29 có / 4 một phần / 1 không.
-- So với v4 tự động: 25/34 (73,53%) có ≥1 KU; khớp đúng tập KU ở 7/34, tập KA ở 11/34 (chẩn đoán lỗi quy tắc, không phải kiểm định chính thức).
-- So sánh **mô tả** với G2 100 Jeopardy assisted review (khác nguồn/nhãn, n=34, không kiểm định thống kê): AD nhiều KU hơn (3,0 vs 1,56 KU/bài có nhãn); `Deployment and Maintenance` 44,1% vs 0/100; AD cao hơn ở Software (67,6% vs 47,0%), System (26,5% vs 16,0%), Component (29,4% vs 10,0%), Data (50,0% vs 37,0%); thấp hơn ở Digital Forensics (2,9% vs 15,0%). Chi tiết: `audit/g3/g3_full_review_summary.md`, `g3_full_review_34.csv`.
+- V4 gán ít nhất một KU cho **25/34** bài (51 lượt KU); AI gán cho **30/34** bài (90 lượt KU). Trên cùng 34 bài, v4 và AI khớp toàn bộ tập KU ở **7/34** bài (4 bài cùng trống), tập KA ở **11/34** bài.
+- Theo từng cặp (ID, KU), có **35** nhãn chung, **16** chỉ v4 và **55** chỉ AI. Nhãn AI chưa qua người rà chốt; chỉ dùng để chẩn đoán sai khác, không đo độ chính xác chính thức.
+- **Đề xuất v5:** nhận diện ngữ cảnh bản vá, sửa lỗi và cấu hình triển khai; yêu cầu bằng chứng cụ thể cho `Network Defense` và `Systems Administration`; bổ sung ngữ cảnh tra cứu công khai `teams.json` cho OSINT.
 
 ## 4. Ba mạch so sánh của đồ án (không được trộn)
 
@@ -61,22 +59,22 @@ Chi tiết: `audit/kiem_dinh/g2_assisted_100_summary.md`.
 |---|---|---|
 | **A. Bài báo vs tái hiện** | Hai khung 2012–2020, cùng hướng RQ1–RQ3 nhưng có thể khác từ điển/mẫu/cách đếm | Đánh giá mức tương đồng/khác biệt của tái hiện; ghi rõ phần chưa kiểm chứng |
 | **B. Dataset mới 2021–2026 vs bài báo/tái hiện** | 7.744 ứng viên & v4 thăm dò vs số công bố 2012–2020 | **Chỉ đối chiếu mô tả có giới hạn**; hai bên khác corpus, từ điển, đơn vị đo (tỷ lệ bài mang nhãn vs tỷ trọng lượt từ khóa chuẩn hóa). **Không** kết luận tăng/giảm sau 2020 nếu không có toàn văn kỳ cũ + cùng pipeline |
-| **C. Nội bộ tập mới** | v0/v4, G2 100 case tập phát triển, G3 rà toàn bộ 34 Attack–Defense, năm/thể thức, G4 | Đánh giá độ phủ, lỗi gán thêm/bỏ sót, giới hạn phương pháp; G3 chỉ mô tả, không kiểm định thống kê; G4 là 3 phiếu minh họa |
+| **C. Nội bộ tập mới** | v0/v4, G2 100 case tập phát triển, G3 audit v4 trên 34 bài Attack–Defense, năm/thể thức, G4 | Đánh giá độ phủ, lỗi gán thêm/bỏ sót, giới hạn phương pháp; G3 chỉ chẩn đoán sai khác, không kiểm định thống kê; G4 là 3 phiếu minh họa |
 
 ## 5. Cửa kiểm soát (gate) trước khi chốt
 
 - [ ] **Gate 1 (tái hiện):** có artifact/log/bảng bài báo vs tái hiện; phần không kiểm chứng lại được đánh dấu rõ.
 - [ ] **Gate 2 (dữ liệu):** giữ nguyên corpus v1 + manifest SHA-256; không push văn bản write-up; mọi thay đổi sau này tạo phiên bản corpus mới.
-- [ ] **Gate 3 (phương pháp):** tách nhãn tự động v4, nhãn G2 100 case tập phát triển (assisted review), nhãn rà toàn bộ 34 Attack–Defense (G3, AI-assisted review, chưa qua người rà chốt); OSINT→Human Security/Social Engineering; không ép KU cho bài thiếu chứng cứ.
-- [ ] **Gate 4 (kết luận):** mọi số liệu có mẫu số, ngày chốt, nguồn; không gọi 67,77% là độ đúng; không kết luận xu hướng hai giai đoạn; ghi rõ 96/100 là in-sample; G3 chỉ mô tả, không kiểm định thống kê.
+- [ ] **Gate 3 (phương pháp):** tách nhãn tự động v4, nhãn G2 100 case tập phát triển (assisted review), nhãn rà toàn bộ 34 Attack–Defense (G3, AI full review, chưa qua người rà chốt); OSINT→Human Security/Social Engineering; không ép KU cho bài thiếu chứng cứ.
+- [ ] **Gate 4 (kết luận):** mọi số liệu có mẫu số, ngày chốt, nguồn; không gọi 67,77% là độ đúng; không kết luận xu hướng hai giai đoạn; ghi rõ 96/100 là in-sample; G3 chỉ chẩn đoán sai khác, không kiểm định thống kê.
 - [ ] **Gate 5 (đóng gói):** báo cáo, slide, demo, file dẫn chứng khớp nhau; liên kết không gãy.
 
 ## 6. Việc còn lại (ưu tiên)
 
 1. **Đã xong (P0):** đồng bộ kết quả v4/G2/G3/G4 vào báo cáo, slide và hướng dẫn demo; thống nhất câu chữ “assisted review, thăm dò, không kết luận xu hướng”.
 2. **Đã xong (P0):** rà `NT140.md`, `README.md`, `PROJECT_FILES.md`; kiểm tra thuật ngữ/KA/KU và các câu khẳng định quá mức.
-3. **Đã xong (P1):** 3 phiếu kỹ năng G4 (`g4_skill_sheets.md`); G3 đã rà toàn bộ 34 Attack–Defense và so sánh mô tả với Jeopardy.
-4. **P1:** nếu còn thời gian, cải tiến v4 trên **tập phát triển riêng**; ưu tiên bổ sung các KU bị bỏ sót và giảm FP Cryptography.
+3. **Đã xong (P1):** 3 phiếu kỹ năng G4 (`g4_skill_sheets.md`); G3 audit v4 trên 34 bài Attack–Defense.
+4. **P1:** nếu còn thời gian, phát triển v5 trên **tập phát triển riêng**; ưu tiên bổ sung các KU bị bỏ sót và giảm FP Cryptography.
 5. **P1:** nhờ người rà chốt lại nhãn G3 (34 Attack–Defense) nếu muốn kết quả chắc hơn; không sửa v4 trên chính tập đã dùng để rút kinh nghiệm.
 6. **P2:** chốt bàn giao artifact tái hiện từ bạn cùng nhóm (danh sách ID 14.383, từ điển 1.162 từ, mã làm sạch/môi trường); mở rộng mẫu/kiểm chứng bổ sung trong giai đoạn sau.
 

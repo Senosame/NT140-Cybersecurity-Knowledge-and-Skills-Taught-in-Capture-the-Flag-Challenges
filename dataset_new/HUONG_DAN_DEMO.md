@@ -1,6 +1,6 @@
 # Hướng dẫn demo đồ án NT140 (v4 hiện hành, 21/12/2026)
 
-**Mục tiêu:** trong 5–7 phút cho giảng viên/hội đồng thấy rõ: bài toán → dữ liệu → phương pháp v4 → kết quả thăm dò → G2 tập phát triển → G3 rà toàn bộ 34 Attack–Defense → G4 → giới hạn. **Không** biến phần demo thành “phân loại đúng 7.744 bài”.
+**Mục tiêu:** trong 5–7 phút cho giảng viên/hội đồng thấy rõ: bài toán → dữ liệu → phương pháp v4 → kết quả thăm dò → G2 tập phát triển → G3 audit v4 trên 34 bài Attack–Defense → G4 → giới hạn. **Không** biến phần demo thành “phân loại đúng 7.744 bài”.
 
 ## 0. Nguyên tắc an toàn & liêm chính
 
@@ -38,7 +38,7 @@ python3 -B dataset_new/compare_reviewed_cases.py
 
 - Mở `KA_KU_DEFINITIONS.md` và `audit/phuong_phap/keywords_reference.md`:
   - Từ điển nền **254 từ/cụm từ** + **62 luật ngữ cảnh** trong `classify_all_v4.py`; cho phép **đa KU**; OSINT → **Human Security / Social Engineering** + `osint_signal` (không phải KU thứ 56).
-  - **AI không gán nhãn cả tập 7.744 bài**; trong G2 100 case, LLM gợi ý theo rubric và người rà chốt; G3 rà toàn bộ 34 Attack–Defense bằng AI-assisted review, chưa qua người rà chốt.
+  - **AI không gán nhãn cả tập 7.744 bài**; trong G2 100 case, LLM gợi ý theo rubric và người rà chốt; G3 audit v4 trên 34 bài Attack–Defense bằng AI-assisted review, chưa qua người rà chốt.
   - Phân biệt rõ **độ phủ gợi ý ≠ độ đúng**.
 
 ### Phút 3:00–4:05 — Kết quả thăm dò v4 & G1
@@ -53,14 +53,14 @@ python3 -B dataset_new/summarize_classifications.py v4
 - Mở `audit/g1/g1_exploratory_v4.svg`: mỗi điểm là tỷ lệ bài ưu tiên cùng năm mang nhãn v4; **chưa phải xu hướng đã kiểm định**; 2026 nét đứt; tỷ lệ này **không cùng phép đo** với bài báo.
 - Tuyệt đối không nói “Data Security tăng so với 2020”.
 
-### Phút 4:05–5:25 — G2 tập phát triển & G3 rà toàn bộ Attack–Defense
+### Phút 4:05–5:25 — G2 tập phát triển & G3 audit v4
 
 - Mở `audit/kiem_dinh/g2_assisted_100_summary.md`: mẫu 100 ID seed `14020261221` từ 7.370 ID đủ điều kiện (loại 374 ID), phân bổ 45/19/18/10/5/3, cả 100 Jeopardy; LLM gợi ý + người rà chốt; khóa SHA-256 `bca873e8...14f0d`. V4 **in-sample** 96/100 khớp đúng tập KU; 83 `full_enough`: 80/83 (96,4%); TP/FP/FN 136/3/1; P/R/F1 0,978/0,993/0,986. Nói rõ đây là **tập phát triển**, không phải kết quả chính thức.
-- Mở `audit/g3/g3_full_review_summary.md`: đã rà toàn bộ **34/34 bài Attack–Defense** (14 sự kiện) theo rubric; nêu **30/34 (88,2%)** có ≥1 KU, trung bình **3,0 KU/bài có nhãn**, **15/34 (44,1%)** có bản vá/fix → `Deployment and Maintenance`; chất lượng 26 `full_enough`, 7 `summary_or_link`, 1 `script_only`; so sánh **mô tả** với Jeopardy: AD nhiều KU hơn (3,0 vs 1,56 KU/bài có nhãn), D&M 44,1% vs 0/100, Software 67,6% vs 47,0%, Digital Forensics 2,9% vs 15,0% (không kiểm định thống kê, không suy rộng). Chỉ rõ nhãn G3 là AI full review, chưa qua người rà chốt.
+- Mở `audit/g3/g3_full_review_summary.md`, mục 3. V4 gán ít nhất một KU cho **25/34** bài (51 lượt KU); AI gán cho **30/34** bài (90 lượt KU). Trên cùng 34 bài, v4 và AI khớp toàn bộ tập KU ở **7/34** bài (4 bài cùng trống), tập KA ở **11/34** bài. Nhãn AI chưa qua người rà chốt; chỉ dùng để chẩn đoán sai khác, không đo độ chính xác chính thức.
+- Trỏ vào dòng `Deployment and Maintenance`: 0 bài ở v4, 15 ở AI. Mở ID `39632` trong `g3_full_review_34.csv`: AI ghi nhận lỗi cấu hình dù `has_defense_or_patch=no`. Đề xuất v5 xét ngữ cảnh triển khai và sửa lỗi.
 
 ### Phút 5:25–6:00 — G4 & đóng gói
 
-- G3 (nhắc lại ngắn): 34/34 bài AD đã rà; 30/34 (88,2%) có ≥1 KU; 15/34 (44,1%) có bản vá/fix → `Deployment and Maintenance`; so sánh mô tả với G2 Jeopardy cho thấy AD nhiều KU hơn (3,0 vs 1,56 KU/bài có nhãn) và thường mô tả cả tấn công lẫn phòng thủ; đây là nhãn AI chưa qua người rà chốt, không kiểm định thống kê.
 - G4: 3 phiếu kỹ năng (`37971`, `38238`, `40450`) phân biệt kiến thức nền với thao tác quan sát được; không đo hiệu quả học tập.
 - Chạy/trình bày kiểm thử:
 
@@ -70,7 +70,7 @@ python3 -B dataset_new/compare_reviewed_cases.py
 ```
 
 - Nói repo có mã, URL, metadata, bảng kết quả, từ điển/định nghĩa; **không chứa toàn văn**; bản tải về/tập sạch chỉ lưu cục bộ ngoài Git.
-- Việc tiếp theo: nếu còn thời gian, cải thiện v4 trên tập phát triển riêng; nhờ người rà chốt lại nhãn G3; hoàn thiện hồ sơ tái hiện 2012–2020.
+- Việc tiếp theo: nếu còn thời gian, phát triển v5 trên tập phát triển riêng; nhờ người rà chốt lại nhãn G3; hoàn thiện hồ sơ tái hiện 2012–2020.
 
 ## 3. Câu hỏi hội đồng dễ hỏi & trả lời ngắn
 
