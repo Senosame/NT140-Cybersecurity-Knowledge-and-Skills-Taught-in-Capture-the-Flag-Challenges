@@ -138,7 +138,9 @@ Chất lượng văn bản: 83 `full_enough`, 8 `summary_or_link`, 7 `unclear`, 
 - Theo từng cặp (ID, KU), có **35** nhãn chung, **16** chỉ v4 và **55** chỉ AI. Chỉ AI: `Deployment and Maintenance` 15, `Implementation` 12, `Cryptanalysis` 7. Chỉ v4: `Cryptography` 5, `Network Defense` 4.
 - `Deployment and Maintenance` có ở 15 bài theo AI, gồm cả lỗi cấu hình. `has_defense_or_patch` ghi nhận 12 có, 3 một phần, 19 không. Hai nhóm 15 bài chỉ trùng 14: `39632` có KU nhưng không có hành động phòng thủ; `29106` có dấu hiệu phòng thủ một phần nhưng không mang KU này.
 
-**Đề xuất v5:** nhận diện ngữ cảnh bản vá, sửa lỗi và cấu hình triển khai; yêu cầu bằng chứng cụ thể cho `Network Defense` và `Systems Administration`; bổ sung ngữ cảnh tra cứu công khai `teams.json` cho OSINT. Cần người rà xác nhận các trường hợp bất đồng trước khi sửa luật. Xem [bảng sai khác từng KU](dataset_new/audit/g3/g3_full_review_summary.md).
+**V5 sau audit:** nhận diện bản vá, sửa lỗi và cấu hình triển khai; siết `Network Defense` và `Systems Administration`; xét tra cứu công khai `teams.json` trước khi lọc URL. Trên 34 bài G3, số cặp (ID, KU) chung với AI từ 35 lên 52, chỉ luật từ 16 xuống 11, chỉ AI từ 55 xuống 38. Khớp tập KA từ 11/34 lên 17/34; khớp trọn tập KU vẫn 7/34 (4 cùng trống). V5 được xây dựng sau khi xem G3 nên đây là đối chiếu in-sample với nhãn AI chưa qua người rà chốt. [Đối chiếu v4/v5](dataset_new/audit/phan_loai/v5_comparison.md).
+
+**V5 sau audit (in-sample):** 15/15 bài AI gán `Deployment and Maintenance` cũng được v5 gán KU này; bỏ 4 nhãn mạng và 2 nhãn quản trị mà chỉ v4 gán. OSINT: 4 bài theo v5, 3 theo AI; cần rà `28789`. Hai KU mạng và quản trị không có mẫu dương trong phiếu G3. Cần rà lại những nhãn bị loại ở tập rộng hơn.
 
 ## 5. G4 — Phiếu kỹ năng thực hành (3 ca minh họa)
 
@@ -163,7 +165,7 @@ Mỗi phiếu phân biệt **kiến thức nền (KA/KU gợi ý)** với **thao
 
 **Kết luận:** Nhóm đã xây dựng corpus có thể kiểm toán, bộ quy tắc v4 và bảng G1 theo năm. G2 ghi nhận 96/100 khớp tập KU trên tập phát triển. G3 chỉ ra nhóm nhãn cần rà trước tiên là `Deployment and Maintenance` và `Implementation`. G4 minh họa kỹ năng qua ba phiếu.
 
-**Việc tiếp theo:** (1) nhờ người rà chốt lại nhãn G3 (34 Attack–Defense) nếu muốn kết quả chắc hơn; (2) nếu có thời gian, phát triển v5 trên **tập phát triển riêng**, bổ sung luật cho KU bị bỏ sót (đặc biệt `Deployment and Maintenance`, `Implementation`, `Cryptanalysis`, `Access Control`) và giảm FP `Cryptography`/`Network Defense`; (3) hoàn thiện hồ sơ tái hiện 2012–2020; (4) dựng slide/diễn tập demo và đồng bộ số liệu v4/G3.
+**Việc tiếp theo:** (1) nhờ người rà chốt lại nhãn G3 (34 Attack–Defense) nếu muốn kết quả chắc hơn; (2) kiểm tra v5 trên tập khác có nhãn do người rà chốt; (3) hoàn thiện hồ sơ tái hiện 2012–2020; (4) dựng slide/diễn tập demo và đồng bộ số liệu v4/G3.
 
 ## 8. Nguồn và tệp dẫn chứng
 

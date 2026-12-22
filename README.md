@@ -16,6 +16,12 @@ Bài báo nền tảng: Švábenský, Čeleda, Vykopal và Brišáková, *Cybers
 - **G3 — Audit v4 trên 34 bài Attack–Defense:** Trên cùng 34 bài, v4 và AI khớp toàn bộ tập KU ở **7/34** bài (4 bài cùng trống), tập KA ở **11/34** bài. Nhãn AI chưa qua người rà chốt; chỉ dùng để chẩn đoán sai khác, không đo độ chính xác chính thức. [Bảng sai khác KU](dataset_new/audit/g3/g3_full_review_summary.md).
 - **G4 — Quan sát kỹ năng:** đã có 3 phiếu kỹ năng minh họa (`37971`, `38238`, `40450`) tại `dataset_new/audit/g4/g4_skill_sheets.md`; không đo hiệu quả học tập.
 
+### V5 — Cải tiến sau audit G3
+
+[V5](dataset_new/classify_all_v5.py) nhận diện bản vá và lỗi cấu hình, siết hai KU mạng/quản trị và xét tra cứu `teams.json` trong URL. Chạy trên cùng 7.744 bài, v5 thay đổi nhãn hoặc cờ OSINT ở 89 bài; độ phủ là **5.239/7.744 (67,65%)**. Các bảng chính bên dưới dùng v4 làm mốc.
+
+Trên G3, số cặp (ID, KU) chung với AI tăng từ 35 lên 52, nhưng khớp toàn bộ tập KU vẫn là 7/34. V5 đã dùng G3 để phát triển luật. Cần rà các nhãn bị loại, đặc biệt `Systems Administration` từ 39 bài về 0. Xem [đối chiếu v4/v5](dataset_new/audit/phan_loai/v5_comparison.md) và [cách tái chạy](dataset_new/audit/phan_loai/README.md).
+
 ## Số liệu chính (v4, thăm dò)
 
 | Chỉ tiêu | Số lượng |
@@ -53,6 +59,8 @@ Ba điểm cần đọc đúng:
 ├── dataset/                  # Mã, URL-only và ví dụ từ điển của bài báo gốc
 └── dataset_new/
     ├── classify_all_v4.py     # Bộ phân loại hiện hành
+    ├── classify_all_v5.py     # Luật cải tiến sau audit G3
+    ├── compare_v5.py          # Đối chiếu v4/v5 theo ID
     ├── keywords_team_pilot_v0.json
     ├── KA_KU_DEFINITIONS.md, KA_KU_REVIEW_GUIDE.md
     ├── analysis_ready/        # 7.744 văn bản sạch (local, KHÔNG commit)

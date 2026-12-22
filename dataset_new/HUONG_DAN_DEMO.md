@@ -57,7 +57,8 @@ python3 -B dataset_new/summarize_classifications.py v4
 
 - Mở `audit/kiem_dinh/g2_assisted_100_summary.md`: mẫu 100 ID seed `14020261221` từ 7.370 ID đủ điều kiện (loại 374 ID), phân bổ 45/19/18/10/5/3, cả 100 Jeopardy; LLM gợi ý + người rà chốt; khóa SHA-256 `bca873e8...14f0d`. V4 **in-sample** 96/100 khớp đúng tập KU; 83 `full_enough`: 80/83 (96,4%); TP/FP/FN 136/3/1; P/R/F1 0,978/0,993/0,986. Nói rõ đây là **tập phát triển**, không phải kết quả chính thức.
 - Mở `audit/g3/g3_full_review_summary.md`, mục 3. V4 gán ít nhất một KU cho **25/34** bài (51 lượt KU); AI gán cho **30/34** bài (90 lượt KU). Trên cùng 34 bài, v4 và AI khớp toàn bộ tập KU ở **7/34** bài (4 bài cùng trống), tập KA ở **11/34** bài. Nhãn AI chưa qua người rà chốt; chỉ dùng để chẩn đoán sai khác, không đo độ chính xác chính thức.
-- Trỏ vào dòng `Deployment and Maintenance`: 0 bài ở v4, 15 ở AI. Mở ID `39632` trong `g3_full_review_34.csv`: AI ghi nhận lỗi cấu hình dù `has_defense_or_patch=no`. Đề xuất v5 xét ngữ cảnh triển khai và sửa lỗi.
+- Trỏ vào dòng `Deployment and Maintenance`: 0 bài ở v4, 15 ở AI. Mở ID `39632` trong `g3_full_review_34.csv`: AI ghi nhận lỗi cấu hình dù `has_defense_or_patch=no`. V5 nhận diện trường hợp này.
+- Mở `audit/phan_loai/v5_comparison.md`. Trên 34 bài G3, số cặp (ID, KU) chung với AI từ 35 lên 52, chỉ luật từ 16 xuống 11, chỉ AI từ 55 xuống 38. Khớp tập KA từ 11/34 lên 17/34; khớp trọn tập KU vẫn 7/34 (4 cùng trống). V5 được xây dựng sau khi xem G3 nên đây là đối chiếu in-sample với nhãn AI chưa qua người rà chốt.
 
 ### Phút 5:25–6:00 — G4 & đóng gói
 
@@ -70,7 +71,7 @@ python3 -B dataset_new/compare_reviewed_cases.py
 ```
 
 - Nói repo có mã, URL, metadata, bảng kết quả, từ điển/định nghĩa; **không chứa toàn văn**; bản tải về/tập sạch chỉ lưu cục bộ ngoài Git.
-- Việc tiếp theo: nếu còn thời gian, phát triển v5 trên tập phát triển riêng; nhờ người rà chốt lại nhãn G3; hoàn thiện hồ sơ tái hiện 2012–2020.
+- Việc tiếp theo: kiểm tra v5 trên dữ liệu khác có người rà chốt; nhờ người rà chốt lại nhãn G3; hoàn thiện hồ sơ tái hiện 2012–2020.
 
 ## 3. Câu hỏi hội đồng dễ hỏi & trả lời ngắn
 

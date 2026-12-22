@@ -891,19 +891,12 @@ def compile_term_matcher(dictionary, extra_terms):
     return trie, ku_to_ka, max_depth, len(unique_terms)
 
 
-def compile_rules():
-    compiled = []
-    valid_ku = {"Data Security", "Software Security", "Component Security",
-                "Connection Security", "System Security", "Human Security",
-                "Organizational Security", "Societal Security"}
-    # collect valid KUs from the dictionary later via caller? Rules only use
-    # KU names; validate against dictionary inside classify_run.
-    for ku, source, pattern in V4_CONTEXT_RULES:
-        compiled.append((ku, source, re.compile(pattern, re.IGNORECASE | re.DOTALL)))
-    return compiled
+def compile_rules(context_rules=V4_CONTEXT_RULES):
+    return [(ku, source, re.compile(pattern, re.IGNORECASE | re.DOTALL))
+            for ku, source, pattern in context_rules]
 
 
-def classify_text(text, trie, max_depth, rules):
+def classify_text(text, trie, max_depth, rules, *, team_lookup=None):
     # v4: scraped HTML/GitHub directory shells are not write-up text; return no labels.
     stripped = text.lstrip()
     if (re.match(r"(?is)^(?:<!doctype\s+html|<html\b)", stripped)
@@ -957,8 +950,13 @@ def classify_text(text, trie, max_depth, rules):
     # local window, ignore explicitly unsuccessful lookups, and require
     # social/media terms to be about an account/profile/repo/post rather than
     # a mere citation or a technical Google search.
-    osint_signal = False
+    # A version-specific lookup can inspect URL paths before URL stripping.
+    osint_signal = bool(team_lookup and team_lookup(text))
+    if osint_signal:
+        hits["Social Engineering"].add("rule:v5_public_team_lookup")
     for m in OSINT.finditer(clean):
+        if team_lookup and m.group(0).lower() == "teams.json":
+            continue
         window = clean[max(0, m.start() - 140):m.end() + 140]
         if not OSINT_ACTION.search(window) or OSINT_NEGATIVE.search(window):
             continue
@@ -993,8 +991,9 @@ def collect_files(input_root, mode, limit=None):
     return selected
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(*, version=VERSION, context_rules=V4_CONTEXT_RULES, classifier=classify_text,
+         description=__doc__, version_notes=None):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--mode", choices=["old", "new"], required=True,
                         help="old = reproduction 2012-2020 corpus; new = 2021-2026 analysis_ready corpus")
     parser.add_argument("--input", type=Path, default=None,
@@ -1019,11 +1018,11 @@ def main():
 
     dictionary = json.loads(BASE_DICTIONARY.read_text(encoding="utf-8"))
     trie, ku_to_ka, max_depth, unique_terms = compile_term_matcher(dictionary, V4_EXTRA_TERMS)
-    rules = compile_rules()
+    rules = compile_rules(context_rules)
     # validate rule KU names
     for ku, source, _ in rules:
         if ku not in ku_to_ka:
-            raise ValueError("unknown KU in V4_CONTEXT_RULES: " + ku)
+            raise ValueError("unknown KU in context rules: " + ku)
 
     files = collect_files(input_root, args.mode, args.limit)
     rows = []
@@ -1050,7 +1049,7 @@ def main():
             if "ctftimecanary" in cleaned.lower():
                 raise ValueError("unsanitized new-corpus text: " + ident)
         clean_lengths.append(len(cleaned))
-        hits, osint_signal = classify_text(cleaned, trie, max_depth, rules)
+        hits, osint_signal = classifier(cleaned, trie, max_depth, rules)
         selected_ku = set(hits)
         selected_ka = {ku_to_ka[ku] for ku in selected_ku}
         status = "automatic_exploratory" if selected_ku else "unclassified"
@@ -1080,8 +1079,8 @@ def main():
         ka_counts.update(selected_ka)
         ku_counts.update(selected_ku)
 
-    stem = ("classified_all_v4" if args.mode == "new"
-            else "classified_old_v4")
+    tag = version.removeprefix("team_rules_").split("_", 1)[0]
+    stem = ("classified_all_" if args.mode == "new" else "classified_old_") + tag
     csv_path = outdir / (stem + ".csv")
     with csv_path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
@@ -1091,13 +1090,17 @@ def main():
     def pct(a, b):
         return f"{a / b * 100:.2f}%" if b else "0.00%"
 
+    title = "v4 hiện hành" if version == VERSION else tag
+    notice = ("**Kết quả thăm dò CHƯA KIỂM ĐỊNH CHÍNH THỨC — v4 là phiên bản phân loại hiện hành "
+              "(thay bản cũ đã lưu trữ ngoài repo), không phải ground truth và không dùng để kết luận xu hướng.**"
+              if version == VERSION else
+              "**Kết quả thăm dò, chưa kiểm định chính thức; không dùng để kết luận xu hướng.**")
     lines = [
-        f"# Phân loại v4 hiện hành trên tập {args.mode} ({len(rows):,} bài)",
+        f"# Phân loại {title} trên tập {args.mode} ({len(rows):,} bài)",
         "",
-        "**Kết quả thăm dò CHƯA KIỂM ĐỊNH CHÍNH THỨC — v4 là phiên bản phân loại hiện hành "
-        "(thay bản cũ đã lưu trữ ngoài repo), không phải ground truth và không dùng để kết luận xu hướng.**",
+        notice,
         "",
-        f"- Phiên bản: `{VERSION}`",
+        f"- Phiên bản: `{version}`",
         f"- Từ điển nền: `keywords_team_pilot_v0.json` (SHA-256 "
         f"`{hashlib.sha256(BASE_DICTIONARY.read_bytes()).hexdigest()}`) + `V4_EXTRA_TERMS`",
         f"- Đầu vào: `{input_root}`; số bài đã xử lý: **{len(rows):,}**"
@@ -1115,7 +1118,7 @@ def main():
         "",
         "| Chỉ tiêu | Số bài | Tỷ lệ |",
         "|---|---:|---:|",
-        f"| Có ≥1 KU v4 | {overall['has_KU']:,} | {pct(overall['has_KU'], len(rows))} |",
+        f"| Có ≥1 KU {tag} | {overall['has_KU']:,} | {pct(overall['has_KU'], len(rows))} |",
         f"| Không KU | {overall['unclassified']:,} | {pct(overall['unclassified'], len(rows))} |",
         f"| Có tín hiệu OSINT | {osint_count:,} | {pct(osint_count, len(rows))} |",
         "",
@@ -1166,7 +1169,7 @@ def main():
     ])
     for ku, count in ku_counts.most_common(20):
         lines.append(f"| {ku} | {count:,} |")
-    lines.extend([
+    lines.extend(version_notes or [
         "",
         "## 3. Khác biệt chính của v4 so với bản v0 (từ điển 254 từ)",
         "",

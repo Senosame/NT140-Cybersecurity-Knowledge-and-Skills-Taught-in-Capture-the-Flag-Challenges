@@ -88,13 +88,15 @@ Theo từng cặp (ID, KU), có **35** nhãn chung, **16** chỉ v4 và **55** c
 | Digital Forensics | 1 | 1 | 1 | 0 | 0 |
 | **Tổng** | **51** | **90** | **35** | **16** | **55** |
 
-## 4. Trường hợp cần rà và đề xuất v5
+## 4. Trường hợp cần rà và kết quả v5 sau audit
 
 1. **Triển khai và sửa lỗi.** Ở `28789`, AI ghi nhận lỗi logic và cách sửa, còn v4 chỉ gán `Cryptography`. Kiểm tra các đoạn mô tả trước/sau khi sửa và lỗi cấu hình. Đối chiếu thêm `39632` và `29106` để tránh dùng cờ phòng thủ thay KU.
 2. **Nhãn mạng và quản trị.** Ở `40450`, chỉ v4 gán `Network Defense`. Với v5, yêu cầu bằng chứng về biện pháp bảo vệ mạng hoặc tác vụ quản trị tương ứng, thay vì suy từ việc bài nói về một dịch vụ.
 3. **OSINT.** V4 và AI cùng bật tín hiệu ở `41122`; chỉ AI bật ở `39633`, `40450`. Xét hành động tra cứu thông tin đội từ nguồn công khai, không gán chỉ vì có tên tệp `teams.json`.
 
-**Giới hạn:** Nhãn AI chưa qua người rà chốt; chỉ dùng để chẩn đoán sai khác, không đo độ chính xác chính thức. Người rà cần kiểm tra cả hai phía bất đồng. Nếu dùng các trường hợp này để phát triển v5, cần đánh giá lại trên dữ liệu khác có nhãn do người rà chốt. V4 vẫn là phiên bản hiện hành; không suy rộng từ 34 bài ra 7.744 bài.
+**V5 sau audit:** nhận diện bản vá, sửa lỗi và cấu hình triển khai; siết `Network Defense` và `Systems Administration`; xét tra cứu công khai `teams.json` trước khi lọc URL. Trên 34 bài G3, số cặp (ID, KU) chung với AI từ 35 lên 52, chỉ luật từ 16 xuống 11, chỉ AI từ 55 xuống 38. Khớp tập KA từ 11/34 lên 17/34; khớp trọn tập KU vẫn 7/34 (4 cùng trống). V5 được xây dựng sau khi xem G3 nên đây là đối chiếu in-sample với nhãn AI chưa qua người rà chốt. [Đối chiếu v4/v5](../phan_loai/v5_comparison.md).
+
+**Rà lại ID `28789`:** v5 nhận diện truy xuất URL công khai `teams.json` và đọc dữ liệu đội, nhưng phiếu AI không đánh dấu OSINT. Giữ nguyên phiếu để người rà kiểm tra. Cả 34 phiếu đều không gán `Network Defense` hay `Systems Administration`, nên cần thêm bài có hai KU này để kiểm tra các luật mới.
 
 ## 5. Tệp dẫn chứng
 

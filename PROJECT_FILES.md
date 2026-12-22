@@ -71,6 +71,7 @@ Các tệp `ProjectNT140_draft.md`, `slide_progress_notes.md`, `project_file_aud
 | `build_corpus_manifest.py` | Tính SHA-256 từng tệp trong 7.744 bản dẫn xuất cục bộ và ghi `audit/du_lieu/corpus_sha256_manifest_v1.csv`. |
 | `compare_reviewed_cases.py` | So 17 nhãn nhóm trao đổi với v0; **không** báo độ chính xác trên tập ngẫu nhiên/độc lập. |
 | `classify_all_v4.py` | Phân loại thử **từng ID trong 7.744 bài** (và hỗ trợ `--mode old` cho tập 14.383), bổ sung quy tắc ngữ cảnh, matching biến thể, OSINT→Human Security/Social Engineering; giữ nguyên kết quả v0. |
+| `classify_all_v5.py`, `test_classify_all_v5.py`, `compare_v5.py` | Luật sau audit, kiểm tra hồi quy và đối chiếu theo ID trong `audit/phan_loai/v5_comparison.md`. |
 | `summarize_classifications.py` | Tính % theo KA/KU cho v4, ghi rõ mẫu số và phép chia đều nhãn (khác cách đếm từ khóa của bài báo). |
 | `keywords_team_pilot_v0.json` | Từ điển 8 KA/55 KU, **254 từ/cụm từ bản v0**, chưa kiểm định; v4 dựa vào JSON này **cộng quy tắc trong mã**, không có tệp JSON gốc của bài báo. |
 
@@ -93,7 +94,7 @@ Các tệp `ProjectNT140_draft.md`, `slide_progress_notes.md`, `project_file_aud
 | `kiem_dinh/group_reviewed_cases.csv` | **17 ca** nhóm trao đổi của lịch sử v1 (nhãn đa KU, OSINT riêng, có căn cứ ngắn; `group_reviewed_not_independent`); **không áp dụng trong v4**. |
 | `kiem_dinh/group_reviewed_vs_pilot_v0.csv` | So nhãn 17 ca đã trao đổi với dự đoán v0; **không suy ra precision/recall toàn corpus**. |
 | `kiem_dinh/g2_assisted_100_summary.md` | Tóm tắt G2 100 case tập phát triển (assisted review): thiết kế mẫu, kết quả đối chiếu v4 in-sample 96/100, bảng lỗi và giới hạn; không phải kiểm định chính thức. |
-| `g3/g3_full_review_34.csv`, `g3_full_review_summary.md`, `g3_overview.md`, `g3_qualitative_notes.csv` | **G3 — Audit v4 trên 34 bài Attack–Defense:** Trên cùng 34 bài, v4 và AI khớp toàn bộ tập KU ở **7/34** bài (4 bài cùng trống), tập KA ở **11/34** bài. Nhãn AI chưa qua người rà chốt; chỉ dùng để chẩn đoán sai khác, không đo độ chính xác chính thức. Đối chiếu với `g3_attack_defense_table.csv`, phân tích từng KU và đề xuất v5. |
+| `g3/g3_full_review_34.csv`, `g3_full_review_summary.md`, `g3_overview.md`, `g3_qualitative_notes.csv` | **G3 — Audit v4 trên 34 bài Attack–Defense:** Trên cùng 34 bài, v4 và AI khớp toàn bộ tập KU ở **7/34** bài (4 bài cùng trống), tập KA ở **11/34** bài. Nhãn AI chưa qua người rà chốt; chỉ dùng để chẩn đoán sai khác, không đo độ chính xác chính thức. Đối chiếu với `g3_attack_defense_table.csv`, phân tích từng KU và đối chiếu v5 sau audit. |
 | `g4/g4_skill_sheets.md` | 3 phiếu kỹ năng thực hành minh họa (`37971`, `38238`, `40450`): kiến thức nền, thao tác quan sát được, bằng chứng, tiêu chí và giới hạn. |
 | `kiem_dinh/g2_assisted_100_locked.csv` | Phiếu nhãn đã khóa của 100 case mới: gợi ý LLM, nhãn người rà chốt, dấu `assisted_review_2026-12-20`, SHA-256. |
 | `kiem_dinh/g2_assisted_100_comparison.csv` | Bảng từng case của 100 case mới: nhãn người rà chốt, nhãn v4, exact/FP/FN, TP/FP, OSINT signal. |

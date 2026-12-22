@@ -51,7 +51,7 @@ Chi tiết: `audit/kiem_dinh/g2_assisted_100_summary.md`.
 
 - V4 gán ít nhất một KU cho **25/34** bài (51 lượt KU); AI gán cho **30/34** bài (90 lượt KU). Trên cùng 34 bài, v4 và AI khớp toàn bộ tập KU ở **7/34** bài (4 bài cùng trống), tập KA ở **11/34** bài.
 - Theo từng cặp (ID, KU), có **35** nhãn chung, **16** chỉ v4 và **55** chỉ AI. Nhãn AI chưa qua người rà chốt; chỉ dùng để chẩn đoán sai khác, không đo độ chính xác chính thức.
-- **Đề xuất v5:** nhận diện ngữ cảnh bản vá, sửa lỗi và cấu hình triển khai; yêu cầu bằng chứng cụ thể cho `Network Defense` và `Systems Administration`; bổ sung ngữ cảnh tra cứu công khai `teams.json` cho OSINT.
+- **V5 sau audit:** nhận diện bản vá, sửa lỗi và cấu hình triển khai; siết `Network Defense` và `Systems Administration`; xét tra cứu công khai `teams.json` trước khi lọc URL. V5 được xây dựng sau khi xem G3 nên đây là đối chiếu in-sample với nhãn AI chưa qua người rà chốt.
 
 ## 4. Ba mạch so sánh của đồ án (không được trộn)
 
@@ -74,7 +74,7 @@ Chi tiết: `audit/kiem_dinh/g2_assisted_100_summary.md`.
 1. **Đã xong (P0):** đồng bộ kết quả v4/G2/G3/G4 vào báo cáo, slide và hướng dẫn demo; thống nhất câu chữ “assisted review, thăm dò, không kết luận xu hướng”.
 2. **Đã xong (P0):** rà `NT140.md`, `README.md`, `PROJECT_FILES.md`; kiểm tra thuật ngữ/KA/KU và các câu khẳng định quá mức.
 3. **Đã xong (P1):** 3 phiếu kỹ năng G4 (`g4_skill_sheets.md`); G3 audit v4 trên 34 bài Attack–Defense.
-4. **P1:** nếu còn thời gian, phát triển v5 trên **tập phát triển riêng**; ưu tiên bổ sung các KU bị bỏ sót và giảm FP Cryptography.
+4. **P1:** rà các nhãn v5 thêm hoặc loại, đánh giá trên tập khác do người rà chốt; ưu tiên bổ sung các KU bị bỏ sót và giảm FP Cryptography.
 5. **P1:** nhờ người rà chốt lại nhãn G3 (34 Attack–Defense) nếu muốn kết quả chắc hơn; không sửa v4 trên chính tập đã dùng để rút kinh nghiệm.
 6. **P2:** chốt bàn giao artifact tái hiện từ bạn cùng nhóm (danh sách ID 14.383, từ điển 1.162 từ, mã làm sạch/môi trường); mở rộng mẫu/kiểm chứng bổ sung trong giai đoạn sau.
 

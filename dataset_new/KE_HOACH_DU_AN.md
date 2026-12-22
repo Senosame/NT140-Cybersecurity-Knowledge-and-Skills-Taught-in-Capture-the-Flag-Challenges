@@ -76,7 +76,7 @@
 
 1. **G2 100 case tập phát triển (assisted review):** đã hoàn tất — phiếu khóa `g2_assisted_100_locked.csv`, thống kê `text_quality`, đối chiếu v4 in-sample 96/100, đếm FP/FN và viết báo cáo tóm tắt; LLM gợi ý, người rà chốt, gắn `assisted_review_2026-12-20`.
 2. **Tách rõ các loại nhãn:** tự động v4, 17 ca nhóm trao đổi là lịch sử v1 (`group_reviewed_not_independent`), nhãn G2 100 case mới (assisted review); OSINT được gộp vào Human Security / Social Engineering từ v4, không phải KU thứ 56.
-3. **Audit v4 trên 34 bài Attack–Defense:** nhờ người rà xác nhận sai khác theo KU. **Đề xuất v5:** nhận diện ngữ cảnh bản vá, sửa lỗi và cấu hình triển khai; yêu cầu bằng chứng cụ thể cho `Network Defense` và `Systems Administration`; bổ sung ngữ cảnh tra cứu công khai `teams.json` cho OSINT.
+3. **Audit v4 trên 34 bài Attack–Defense:** nhờ người rà xác nhận sai khác theo KU. **V5 sau audit:** nhận diện bản vá, sửa lỗi và cấu hình triển khai; siết `Network Defense` và `Systems Administration`; xét tra cứu công khai `teams.json` trước khi lọc URL. V5 được xây dựng sau khi xem G3 nên đây là đối chiếu in-sample với nhãn AI chưa qua người rà chốt.
 4. **Nếu muốn metric theo từng KU:** lập kế hoạch lấy mẫu chuyên biệt (đủ ca dương tính cho từng KU, thường hàng chục–hàng trăm ca/KU), ghi rõ nguồn lực; nếu không làm, chỉ báo cáo tổng thể thăm dò + đếm lỗi/ví dụ.
 5. **Phương pháp phù hợp để nâng cấp:** ưu tiên bộ quy tắc có bằng chứng/trích dẫn; AI chỉ hỗ trợ thảo luận ca mới (ghi `assisted_review`), không tự gán nhãn hàng loạt; nếu thử trained model phải có tập phát triển/kiểm định tách biệt và công khai giới hạn.
 

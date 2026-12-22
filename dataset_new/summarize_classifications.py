@@ -28,9 +28,9 @@ def write_if_unchanged(path, contents):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("version", choices=("v4",))
+    parser.add_argument("version", choices=("v4", "v5"))
     args = parser.parse_args()
-    prefix = "classified_all_v4"
+    prefix = f"classified_all_{args.version}"
     source = AUDIT / "phan_loai" / (prefix + ".csv")
     output = AUDIT / "phan_loai" / (f"{args.version}_percentages.csv")
     dictionary = json.loads(DICTIONARY.read_text(encoding="utf-8"))
