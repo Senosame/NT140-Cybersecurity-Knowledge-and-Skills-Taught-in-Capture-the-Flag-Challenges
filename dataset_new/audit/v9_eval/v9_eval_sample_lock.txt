@@ -1,0 +1,17 @@
+sample_drawn_at: 2026-12-22
+seed: 22120261222
+target_rows: 100
+year_allocation: 2021:45, 2022:19, 2023:18, 2024:10, 2025:5, 2026:3
+formats: Jeopardy=100
+corpus_total_ids: 7744
+excluded_prior_ids_count: 605
+excluded_ids_sha256: 4a94623cd88158ebbbcb1845fc409d26ecdf3e183797f3a6197243351c65d487
+eligible_pool: 7139
+sample_file: dataset_new/audit/v9_eval/v9_eval_sample.csv
+sample_sha256: d2c1bc8aaaa22c755aceba09b118fac892b912cb90db5f98293971cef40508aa
+predictions_file: dataset_new/audit/v9_eval/v9_eval_predictions.csv
+predictions_sha256: f9448f3620d54db5e55e31dbe16ac346759f19f083552b22d16997b992aebb04
+classifier_version: team_rules_v9_2026-12-22
+classifier_locked_before_sample: yes
+classifier_hash_unchanged_after_run: yes
+reference_status: AI review pending; not human verified; not official accuracy

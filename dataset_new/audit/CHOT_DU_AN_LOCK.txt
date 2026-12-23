@@ -1,0 +1,43 @@
+closed_at: 2026-12-22
+updated_at: 2026-12-23
+final_version: team_rules_v11_2026-12-22
+final_classifier: dataset_new/classify_all_v11.py
+rules: 122 context rules
+development_sets_used: G2 (100 locked assisted review) + G3 (34 AI full review) + old diagnostic 100 (AI labels); no errors/labels from final 100-ID sample used for tuning
+final_evaluation_sample: dataset_new/audit/v9_eval/v9_eval_sample.csv (seed 22120261222; 100 IDs; 7,139 eligible; 605 excluded)
+final_evaluation_status: locked v11; one evaluation run; v9/v10/v11 identical labels on final 100 (0/100 changed)
+reference_status: ai_full_review_not_human_verified
+final_exact_KU: 34/100 (28/93 labeled-only; 25/82 full_enough)
+final_TP_FP_FN_KU: 71/28/69
+final_micro_P_R_F1: 0.7172 / 0.5071 / 0.5941
+note: 34/100 and 59.41% are exploratory comparisons against unverified AI labels, not official accuracy; do not extrapolate to 7,744 or infer trends
+md_cleanup: deleted guide/plan/README/outdated files and G4; only report, slide content and reference files retained
+files:
+dataset_new/classify_all_v11.py: sha256 4ddcf3ec7bd29efd8d6a0505225ef2cc5a8a778072eadf86bd705f513770d463 bytes 2929
+dataset_new/keywords_team_pilot_v0.json: sha256 58ce26dd8854721db915aa6a172dea5ffa9938b4ab2a50a54b9962df8b8ebe43 bytes 20858
+dataset_new/audit/v11_eval/v11_lock.txt: sha256 0ede1c07392afafa3e897185ca3ec4ae808022815a1c4b5369547acfd00ae6a7 bytes 1455
+dataset_new/audit/v11_eval/v11_eval_predictions.csv: sha256 a9aa95cf84e1ff9c7f9cc830b1fc89d69fd7a940a88a99c04c84c1a5e488da01 bytes 16858
+dataset_new/audit/v11_eval/v11_eval_comparison.csv: sha256 1391e5185bfc8c834c59e27475e06c74e31796fc6e4f6e716c2030fd55708650 bytes 16066
+dataset_new/audit/v11_eval/v11_eval_summary.md: sha256 115f16a3ef27be6f0ca7bc52c67019aaf482658d007bd3698a96758532f50d55 bytes 1906
+dataset_new/audit/v11_eval/v11_eval_result_lock.txt: sha256 31cc9223ad45ade8e282738b78613a5ce425f9e973b914749d1471cce8f49444 bytes 624
+dataset_new/audit/v9_eval/v9_eval_sample.csv: sha256 d2c1bc8aaaa22c755aceba09b118fac892b912cb90db5f98293971cef40508aa bytes 11740
+dataset_new/audit/v9_eval/v9_eval_ai_review.csv: sha256 ee9646b1683fad45304c252cf2c01c467539de5342ca3489d1e24831675a57e1 bytes 54905
+dataset_new/audit/v9_eval/v9_eval_human_check.csv: sha256 5b723c32968fac5182fe593e4b012115c7d9f9b03ab80107d040efc897bcc92a bytes 51294
+dataset_new/audit/CHOT_DU_AN.md: sha256 fb01c2f4c7243c41114427a6ff095917607af224c4b266d99758cb23cc9fb6a2 bytes 12032
+dataset_new/audit/KET_QUA_BENCHMARK_100_ID_CUOI.md: sha256 2c30421bfa3702b1cd2c24a6aa97aedebff299487b60d3145ef1647d50414295 bytes 4362
+BAO_CAO_DU_AN.md: sha256 ba9ae4dd87ea51403fa7c0e101da8fdbf4e3a51565cdac67efab43bd3fda6946 bytes 17327
+BAO_CAO_TONG_HOP_DU_AN.md: sha256 e62533413e8c19802c16f8df9c168f1cced74bfb359622dc3acdbb681dd9f7d3 bytes 3799
+BAO_CAO_TAI_HIEN_2012_2020.md: sha256 076ea135d68981cb78fdcf7a42c9f19bd2fbb8b23a0a9b561663a5409688b90c bytes 46766
+NT140.md: sha256 0bb93861fd70fd96236595b8a95362698ba83236d2fd69a70ef5dcb0c4b9e2b8 bytes 15214
+SLIDE_CHOT_NT140.md: sha256 e4bf48e79d84e7ca6a4c3c076201a7dfd06b5d83886173b60c2f5dfd7953dbb9 bytes 35123
+dataset_new/audit/du_lieu/quality_report.md: sha256 175fe7e3db32429557872b75c67d7e73b5faae3b5c94cfa91649f878dca13170 bytes 10056
+dataset_new/audit/g1/g1_doi_chieu_mo_ta_bai_bao.md: sha256 bb9942fa62c0c87966fce8b82fd33226649b0386963cd91e04beb2453ce99735 bytes 2783
+dataset_new/audit/g1/g1_exploratory_v11.md: sha256 23eee2575f5a5d4015938915ad15f35523dde36096e38f0103ee06796bc75956 bytes 3845
+dataset_new/audit/g1/g1_ka_theo_nam_v11.md: sha256 5d882e1174f295028f6fbc2f66457750cf2d6e81d0eb6dd97675189b635f6126 bytes 2128
+dataset_new/audit/g3/g3_full_review_summary.md: sha256 e1872107772d8f396bc013dd50d6165da44369ba55709fc179c5baf84460d214 bytes 3708
+dataset_new/audit/g3/g3_overview.md: sha256 73240e59bad753fb2cd6bba5031bee85fd597ee6e0286d6710a02d3d20335847 bytes 2065
+dataset_new/audit/kiem_dinh/g2_assisted_100_summary.md: sha256 2111464ac3e017cdd4b16efd98937cf213911789e3a3e58a629fda44975a2aef bytes 2387
+dataset_new/audit/phan_loai/classified_all_v11.md: sha256 cbff83c7e4c732cd77fdd1977b14140753bd7fd5dc6bf724f66ede9da483b61d bytes 3242
+dataset_new/audit/phuong_phap/so_sanh_loc_writeup_voi_bai_bao.md: sha256 9c155648a97f969bc28354e9dcfa2e845aefb4a959572b3edd042dfde1d7697e bytes 6319
+dataset_new/comparability_audit.md: sha256 72abf07479191a1efef5ba180f78e40e67f2947b412624e4e7adcf1339b57545 bytes 6031
+dataset_new/KA_KU_DEFINITIONS.md: sha256 a90642d70646ca3b97fc2f770047ced3b01e761ad63a246f087e016229ed9e37 bytes 23527

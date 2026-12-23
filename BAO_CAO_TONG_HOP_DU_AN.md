@@ -1,25 +1,37 @@
-# BÁO CÁO TỔNG HỢP DỰ ÁN NT140 (v4 — 21/12/2026)
+# BÁO CÁO TỔNG HỢP DỰ ÁN NT140
 
-> **Ghi chú hợp nhất:** bản báo cáo tổng hợp dài trước đây đã được lưu trữ ngoài repo khi chuyển sang phiên bản phân loại v4. Nội dung hiện hành được trình bày đầy đủ tại [`BAO_CAO_DU_AN.md`](BAO_CAO_DU_AN.md) (báo cáo dự án để làm slide) và [`NT140.md`](NT140.md) (báo cáo chi tiết phương pháp, bảng số liệu, giới hạn). Tệp này giữ phần tóm tắt điều hành ngắn để tránh trùng lặp số liệu.
-
-**Nhóm 9 — NT140.R12.ANTT** · GVHD: Nghi Hoàng Khoa
-**Bài báo nền tảng:** Švábenský, Čeleda, Vykopal, Brišáková (2020), *Cybersecurity Knowledge and Skills Taught in Capture the Flag Challenges*, DOI 10.1016/j.cose.2020.102154.
+**Nhóm 9 — NT140.R12.ANTT** · GVHD: Nghi Hoàng Khoa  
+**Bài báo nền tảng:** Švábenský, Čeleda, Vykopal, Brišáková (2020), *Cybersecurity Knowledge and Skills Taught in Capture the Flag Challenges*, DOI 10.1016/j.cose.2020.102154  
+**Ngày cập nhật:** 23/12/2026  
+**Phiên bản phân loại chốt:** v11 (`team_rules_v11_2026-12-22`, 122 luật ngữ cảnh)
 
 ## Tóm tắt điều hành
 
-Đồ án xây dựng quy trình có thể kiểm toán để thu thập, làm sạch và phân loại write-up CTF 2021–2026 theo **8 KA/55 KU CSEC2017**, đồng thời tái hiện bài báo 2012–2020 để có mốc đối chiếu. Trên **7.744 tệp dẫn xuất** (từ 14.713 URL), bộ phân loại hiện hành **v4** (`team_rules_v4_2026-12-21`) gợi ý ít nhất một KU cho **5.248 bài (67,77%)** — đây là **độ phủ gợi ý, không phải độ đúng**.
+Đồ án xây dựng quy trình có thể kiểm toán để thu thập, làm sạch và phân loại write-up CTF 2021–2026 theo **8 Knowledge Area (KA) / 55 Knowledge Unit (KU)** của CSEC2017, đồng thời tái hiện có giới hạn giai đoạn 2012–2020 từ log của bài báo.
 
-- **G2 — tập phát triển 100 case (assisted review):** v4 khớp đúng tập KU **96/100 (96,0%)** in-sample; 83 `full_enough`: **80/83 (96,4%)**. Đây là kết quả trên chính tập đã dùng để điều chỉnh quy tắc, không phải kết quả chính thức.
-- **G1:** bảng/biểu đồ v4 thăm dò theo năm (5.248/7.744 bài có ≥1 KU); không kết luận tăng/giảm 2012–2020 vs 2021–2026.
-- **G3 — Audit v4 trên 34 bài Attack–Defense:** Trên cùng 34 bài, v4 và AI khớp toàn bộ tập KU ở **7/34** bài (4 bài cùng trống), tập KA ở **11/34** bài. Nhãn AI chưa qua người rà chốt; chỉ dùng để chẩn đoán sai khác, không đo độ chính xác chính thức. Chỉ AI: `Deployment and Maintenance` 15, `Implementation` 12, `Cryptanalysis` 7. Chỉ v4: `Cryptography` 5, `Network Defense` 4.
-- **V5 sau audit:** nhận diện bản vá, sửa lỗi và cấu hình triển khai; siết `Network Defense` và `Systems Administration`; xét tra cứu công khai `teams.json` trước khi lọc URL. Trên 34 bài G3, số cặp (ID, KU) chung với AI từ 35 lên 52, chỉ luật từ 16 xuống 11, chỉ AI từ 55 xuống 38. Khớp tập KA từ 11/34 lên 17/34; khớp trọn tập KU vẫn 7/34 (4 cùng trống). V5 được xây dựng sau khi xem G3 nên đây là đối chiếu in-sample với nhãn AI chưa qua người rà chốt. [Đối chiếu v4/v5](dataset_new/audit/phan_loai/v5_comparison.md).
-- **G4:** 3 phiếu kỹ năng minh họa (`37971`, `38238`, `40450`) phân biệt kiến thức nền với thao tác/kỹ năng quan sát được.
-- **Tái hiện 2012–2020:** log ghi 14.383 write-up/1.162 từ khóa; thiếu danh sách ID, snapshot từ điển, mã làm sạch/môi trường trong repo; không gọi là chạy lại đúng pipeline gốc.
+- **Dữ liệu:** 14.713 URL đã xử lý → 11.836 tệp có văn bản (`ok`) → **7.744 tệp dẫn xuất ưu tiên** (7.710 Jeopardy / 34 Attack–Defense; 624 sự kiện). Có manifest SHA-256; 141 tệp trùng nội dung; toàn văn chỉ lưu local, không đưa lên Git.
+- **Phương pháp:** từ điển nền 254 từ/cụm từ + **122 luật ngữ cảnh v11**; hỗ trợ đa nhãn KU; KA suy từ KU; OSINT gộp vào Human Security / Social Engineering kèm cờ `osint_signal`; 32 test hồi quy đạt.
+- **Kết quả chốt trên 100 ID cuối đã khóa:** khớp trọn tập KU **34/100** (trên 93 bài có ≥1 nhãn KU: **28/93 = 30,1%**; riêng 82 bài `full_enough`: **25/82**); khớp trọn tập KA 46/100; TP/FP/FN **71/28/69**; micro P/R/F1 **0,7172 / 0,5071 / 0,5941**; OSINT đồng thuận 92/100. **0/100 ID đổi nhãn** giữa v9, v10 và v11.
+- **Ba tập phát triển (in-sample):** G2 97/100 khớp trọn KU (85/88 bài có nhãn), G3 30/34 (26/30 bài có nhãn), tập chẩn đoán cũ 74/100 (62/88 bài có nhãn).
+- **Quét mô tả v11 toàn corpus:** 5.464/7.744 bài (70,56%) có ≥1 KU; 444 bài có tín hiệu OSINT.
 
-## Ba câu chốt bắt buộc khi trình bày
+## Trạng thái nhãn tham chiếu
 
-1. **67,77% là độ phủ gợi ý của v4, không phải độ đúng.**
-2. **Kết quả G2 96/100 là in-sample trên tập phát triển; không phải kết quả chính thức.**
-3. **Không kết luận chủ đề KA/KU tăng/giảm so với giai đoạn 2012–2020; không suy rộng 100 case cho 7.744 bài.**
+- G2 là **assisted review**: LLM gợi ý, người rà chốt (`assisted_review_2026-12-20`).
+- G3, tập chẩn đoán cũ, 100 ID cuối và toàn bộ kết quả quét v11 là **nhãn/đầu ra thăm dò**, tham chiếu hiện là **nhãn AI rà soát toàn bộ, chưa qua người rà chốt** (`ai_full_review_not_human_verified`).
+- Các số 34/100, 59,41% hay 70,56% **không phải độ chính xác chính thức**; chưa suy rộng cho 7.744 bài và chưa kết luận xu hướng 2012–2020 so với 2021–2026.
 
-Chi tiết đầy đủ, bảng số liệu, giới hạn và đường dẫn tệp: [`BAO_CAO_DU_AN.md`](BAO_CAO_DU_AN.md), [`NT140.md`](NT140.md).
+## Ba câu chốt bắt buộc
+
+1. **70,56% là độ phủ gợi ý của v11**, không phải độ đúng; các tỷ lệ nhãn là kết quả sàng lọc tự động thăm dò.
+2. **97/100 của G2 là in-sample** vì G2 đã được dùng điều chỉnh luật v4–v11; G3 và tập chẩn đoán cũ cũng là dữ liệu phát triển.
+3. **100 ID cuối là tập đánh giá đã khóa**, nhưng nhãn tham chiếu mới là nhãn AI chưa qua người rà chốt; kết quả chỉ là đối chiếu thăm dò, không phải kiểm định chính thức.
+
+## Tệp báo cáo chính
+
+- [`BAO_CAO_DU_AN.md`](BAO_CAO_DU_AN.md) — báo cáo dự án tổng hợp cho slide/thuyết trình.
+- [`NT140.md`](NT140.md) — báo cáo chi tiết phương pháp, kết quả, giới hạn.
+- [`BAO_CAO_TAI_HIEN_2012_2020.md`](BAO_CAO_TAI_HIEN_2012_2020.md) — báo cáo tái hiện giai đoạn cũ.
+- [`dataset_new/audit/CHOT_DU_AN.md`](dataset_new/audit/CHOT_DU_AN.md) — hồ sơ chốt dự án và bài học từ các tập phát triển.
+- [`dataset_new/audit/KET_QUA_BENCHMARK_100_ID_CUOI.md`](dataset_new/audit/KET_QUA_BENCHMARK_100_ID_CUOI.md) — kết quả v11 trên 100 ID cuối.
+- [`SLIDE_CHOT_NT140.md`](SLIDE_CHOT_NT140.md) — nội dung Markdown cho slide trình bày.

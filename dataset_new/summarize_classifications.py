@@ -28,7 +28,7 @@ def write_if_unchanged(path, contents):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("version", choices=("v4", "v5"))
+    parser.add_argument("version", choices=("v4", "v5", "v6", "v7", "v9", "v11"))
     args = parser.parse_args()
     prefix = f"classified_all_{args.version}"
     source = AUDIT / "phan_loai" / (prefix + ".csv")

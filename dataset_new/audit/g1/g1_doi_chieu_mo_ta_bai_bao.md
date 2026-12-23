@@ -1,28 +1,34 @@
-# G1 — Đối chiếu MÔ TẢ hai giai đoạn (KHÔNG phải cùng phép đo)
+# G1 — Đối chiếu MÔ TẢ hai giai đoạn: bài báo 2012–2020 và nhóm 2021–2026 (v11)
 
-**Sử dụng trên slide:** đặt hai bảng **cạnh nhau, tách biệt**; dùng [hình SVG](g1_doi_chieu_mo_ta_bai_bao.svg) nếu cần bố cục một trang. **Không nối hai giai đoạn thành một đường**, không tính chênh lệch hai %, không nói “đã tăng/giảm”.
+**Sử dụng trên slide:** đặt hai bảng cạnh nhau, tách biệt; không nối hai giai đoạn thành một đường, không tính chênh lệch hai tỷ lệ để nói “tăng/giảm”.
 
-| Nội dung | Bài báo gốc | Nhóm 9 (v4 thăm dò) |
+| Nội dung | Bài báo gốc | Nhóm 9 — v11 (thăm dò) |
 |---|---|---|
-| Thời gian | Sự kiện **2012–09/10/2020** | Sự kiện **2021–2026*** |
-| Đầu vào | **15.963 write-up** tác giả phân tích | **7.744 tệp ứng viên ưu tiên**; chưa xác nhận thủ công toàn văn |
-| Phép đo | **Tỷ trọng lượt khớp từ khóa chuẩn hóa trong từng bài**, bằng **1.623 từ khóa** của tác giả | **Tỷ lệ bài ưu tiên mang nhãn v4**, từ điển **254 từ/cụm từ** của nhóm + quy tắc; đa nhãn; OSINT→Human Security/Social Engineering |
-| Bài có tín hiệu chủ đề | **8.688** bài có ≥1 từ khóa | **5.248** bài có ≥1 KU v4 (gợi ý tự động hoàn toàn) |
+| Thời gian | Sự kiện 2012–09/10/2020 | Sự kiện 2021–2026* |
+| Đầu vào | **15.963 write-up** tác giả phân tích | **7.744 tệp dẫn xuất ưu tiên** |
+| Phép đo | Tỷ trọng lượt khớp từ khóa chuẩn hóa (NTF) trong từng bài, bằng **1.623 từ khóa** của tác giả | Tỷ lệ bài ưu tiên mang nhãn v11 (đa nhãn), từ điển nền 254 từ + **122 luật ngữ cảnh** |
+| Bài có tín hiệu chủ đề | **8.688/15.963 (54,43%)** bài có ≥1 từ khóa | **5.464/7.744 (70,56%)** bài có ≥1 KU v11 |
+| Nguồn nhãn | Phân tích từ khóa của bài báo | Nhãn tự động thăm dò, chưa qua người rà chốt |
 
-### KA nổi bật theo *phép đo riêng* của mỗi bên
+\* 2026 chưa trọn kỳ; nhóm chỉ có 34 bài Attack–Defense trong 7.744 tệp ưu tiên.
 
-| Bài báo: tỷ trọng từ khóa chuẩn hóa (Hình 7) | Nhóm: % bài mang KA / 7.744 (v4) |
-|---|---|
-| Data Security — **27.56%** | Data Security — **32.94%** (2551 bài) |
-| Connection Security — **19.72%** | Software Security — **27.17%** (2104 bài) |
-| System Security — **12.71%** | Component Security — **15.73%** (1218 bài) |
+## KA nổi bật theo từng phép đo riêng
 
-**KU Cryptography:** bài báo **14.9%** (tỷ trọng lượt khớp từ khóa, Bảng 3); nhóm **21.28%** (**1.648/7.744 bài có nhãn v4**). **Không lấy hiệu hai tỷ lệ này làm mức tăng** vì mẫu số/đơn vị đo và bộ từ khóa khác nhau.
+| Knowledge Area | Bài báo — tỷ trọng NTF (%) | Nhóm v11 — % bài mang KA / 7.744 |
+|---|---:|---:|
+| Data Security | 27,56% | **35,49%** (2.748 bài) |
+| Connection Security | 19,72% | 1,60% (124 bài) |
+| System Security | 12,71% | 10,32% (799 bài) |
+| Software Security | 10,04% | 29,79% (2.307 bài) |
+| Component Security | 8,91% | 14,76% (1.143 bài) |
+| Human Security | 8,23% | 6,33% (490 bài) |
+| Organizational Security | 9,87% | 0,61% (47 bài) |
+| Societal Security | 2,96% | 0,01% (1 bài) |
 
-### Câu có thể nói khi báo cáo
+**Cryptography:** bài báo 14,9% (tỷ trọng lượt khớp từ khóa); nhóm v11 20,61% (1.596/7.744 bài có nhãn). **Implementation:** nhóm v11 29,73% (2.302 bài). Không lấy hiệu hai tỷ lệ làm “mức tăng” vì mẫu số, đơn vị đo và bộ từ khóa/quy tắc khác nhau.
 
-> “Nhóm phân tích trên **7.744 ứng viên** thu thập được giai đoạn **2021–2026** và đặt kết quả gợi ý v4 bên cạnh số liệu bài báo 2012–2020 **để tham khảo về cách biểu hiện chủ đề**. Mỗi bên dùng dữ liệu và phép đo riêng; hiện chưa có nhãn tập mới được kiểm định chính thức, cũng không có toàn văn/từ điển cũ để chạy cùng pipeline. Vì thế nhóm **chưa kết luận** chủ đề nào tăng hay giảm giữa hai giai đoạn.”
+## Câu có thể nói khi báo cáo
 
-**Ghi chú bắt buộc:** `*` năm 2026 chưa trọn kỳ; nhóm chỉ có **34 Attack-Defense** trong tập ưu tiên. Nhãn v4 cho phép nhiều KU/KA, có các quy ước CTF mở rộng (ví dụ encoding→Cryptography), chưa biết precision/recall. Thứ hạng trong từng bảng chỉ mô tả **đầu ra của phép đo đó**; không suy diễn chênh lệch thứ hạng là bằng chứng xu hướng thực. Các tỷ lệ năm 2021–2026 và độ phủ đầu vào ở [`g1_exploratory_v4.md`](g1_exploratory_v4.md).
+> “Nhóm phân tích trên 7.744 tệp dẫn xuất ưu tiên giai đoạn 2021–2026 bằng bản chốt v11 và đặt kết quả gợi ý nhãn cạnh số liệu bài báo 2012–2020 để tham khảo cách biểu hiện chủ đề. Mỗi bên dùng dữ liệu, bộ từ khóa/quy tắc và phép đo riêng; nhãn v11 là nhãn tự động thăm dò chưa qua người rà chốt. Vì vậy nhóm chưa kết luận chủ đề nào tăng hay giảm giữa hai giai đoạn.”
 
-**Nguồn:** Švábenský và cộng sự (2020), `2101.01421.pdf`, §4.1–4.3, §5.1, Hình 7, Bảng 3 và §5.4; [`v4_percentages.csv`](../phan_loai/v4_percentages.csv), [`priority_ids.csv`](../du_lieu/priority_ids.csv), [`classified_all_v4.md`](../phan_loai/classified_all_v4.md), [`comparability_audit.md`](../../comparability_audit.md). **Số của bài báo được chép từ bản công bố; mã này không tính lại được kết quả giai đoạn cũ.**
+**Nguồn:** Švábenský và cộng sự (2020), §4.1–4.3, §5.1, Hình 7, Bảng 3; `dataset_new/audit/g1/g1_exploratory_v11.md`, `g1_ka_theo_nam_v11.md`, `dataset_new/audit/phan_loai/classified_all_v11.csv`.

@@ -1,0 +1,8 @@
+sample_evaluated_at: 2026-12-22
+review_status: ai_full_review_not_human_verified
+review_file: dataset_new/audit/v9_eval/v9_eval_ai_review.csv
+review_sha256: ee9646b1683fad45304c252cf2c01c467539de5342ca3489d1e24831675a57e1
+predictions_sha256: f9448f3620d54db5e55e31dbe16ac346759f19f083552b22d16997b992aebb04
+sample_sha256: d2c1bc8aaaa22c755aceba09b118fac892b912cb90db5f98293971cef40508aa
+classifier_locked_in_v9_lock: yes
+note: AI review; human verification pending; v9 not changed during or after sample draw

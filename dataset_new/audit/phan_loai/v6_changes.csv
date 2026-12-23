@@ -1,0 +1,154 @@
+id,format,added_KU,removed_KU,added_signals,removed_signals
+28789,Attack-Defense,Implementation,,rule:v6_state_management,
+25812,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+25817,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+25879,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+26050,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+26173,Jeopardy,,System Access,rule:v6_token_verification,rule:auth_bypass
+26262,Jeopardy,System Access,,rule:v6_privileged_entry,
+26403,Jeopardy,System Access,,rule:v6_privileged_entry,
+26408,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+26445,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+26726,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+26773,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+26847,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+27103,Jeopardy,System Access,,rule:v6_privileged_entry,
+27104,Jeopardy,System Access,,rule:v6_privileged_entry,
+27159,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+27160,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+27162,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+27373,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+27477,Jeopardy,System Access,,rule:v6_privileged_entry,
+27988,Jeopardy,System Access,,rule:v6_privileged_entry,
+28331,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+28717,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+28768,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity,
+28817,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+28955,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity,
+29310,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity; rule:v6_token_verification,
+29375,Jeopardy,,Implementation; System Access,,rule:v4_auth_or_session_bypass; rule:v4_web_exploit
+29451,Jeopardy,System Access,,rule:v6_privileged_entry,
+29562,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+29587,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+29638,Jeopardy,Access Control,,rule:v6_object_ownership,
+29705,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity,
+29928,Jeopardy,System Access,,rule:v6_account_impersonation,
+30106,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+30766,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity; rule:v6_token_verification,
+30770,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+31430,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity,
+31588,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity,
+31636,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+31699,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+31792,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity; rule:v6_privileged_entry,
+31860,Jeopardy,,System Access,rule:v6_token_verification,rule:auth_bypass
+31886,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity,
+31919,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity,
+31924,Jeopardy,Implementation,,rule:v6_state_management,
+31945,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity,
+32341,Attack-Defense,Data Integrity and Authentication,,rule:v6_data_authenticity,
+34561,Attack-Defense,Implementation,,rule:v6_input_validation,
+32707,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+33118,Jeopardy,Access Control,,rule:v6_object_ownership,
+33590,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+33607,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+33609,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+33613,Jeopardy,,Implementation,,rule:v4_web_exploit
+33673,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+33876,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+34007,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+34008,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+34009,Jeopardy,Implementation,,rule:v6_state_management,
+34356,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+34776,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity,
+35154,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+35418,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity,
+35427,Jeopardy,,System Access,rule:v6_token_verification,rule:auth_bypass; rule:v4_auth_or_session_bypass
+35429,Jeopardy,Access Control,,rule:v6_application_logic; rule:v6_object_ownership; rule:v6_privileged_entry,
+35784,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+35801,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+35809,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+35890,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity,
+36035,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity,
+37943,Attack-Defense,Access Control,,rule:v6_object_ownership; rule:v6_resource_policy,
+37971,Attack-Defense,Implementation; System Access,,rule:v6_account_impersonation; rule:v6_application_logic,
+38238,Attack-Defense,Data Integrity and Authentication; Implementation,,rule:v6_application_logic; rule:v6_data_authenticity,
+40108,Attack-Defense,Implementation,,rule:v6_state_management,
+36068,Jeopardy,System Access,,rule:v6_account_impersonation,
+36146,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+36173,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+36517,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+36713,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+36729,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity,
+36739,Jeopardy,,Implementation; System Access,,rule:v4_auth_or_session_bypass; rule:v4_web_exploit
+36740,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity,
+36809,Jeopardy,System Access,,rule:v6_account_impersonation,
+36937,Jeopardy,Data Integrity and Authentication,System Access,rule:v6_token_verification,rule:v4_auth_or_session_bypass
+36990,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity,
+37110,Jeopardy,System Access,,rule:v6_privileged_entry,
+37111,Jeopardy,System Access,,rule:v6_privileged_entry,
+37112,Jeopardy,System Access,,rule:v6_privileged_entry,
+37162,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+37164,Jeopardy,,Implementation; System Access,,rule:v4_auth_or_session_bypass; rule:v4_web_exploit
+37296,Jeopardy,Data Integrity and Authentication; System Access,,rule:v6_privileged_entry; rule:v6_token_verification,
+37303,Jeopardy,Data Integrity and Authentication; System Access,,rule:v6_privileged_entry; rule:v6_token_verification,
+37317,Jeopardy,System Access,,rule:v6_privileged_entry,
+37454,Jeopardy,,Implementation; System Access,,rule:v4_auth_or_session_bypass; rule:v4_web_exploit
+37749,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity,
+37764,Jeopardy,,Implementation; System Access,,rule:v4_auth_or_session_bypass; rule:v4_web_exploit
+37784,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass; rule:v4_web_exploit
+37800,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+37807,Jeopardy,,Implementation; System Access,,rule:v4_auth_or_session_bypass; rule:v4_web_exploit
+37864,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+37931,Jeopardy,,Implementation,rule:v6_privileged_entry,rule:v4_web_exploit; term:user authentication
+37954,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity,
+37960,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity,
+38000,Jeopardy,System Access,,rule:v6_account_impersonation,
+38205,Jeopardy,Access Control,,rule:v6_object_ownership,
+38237,Jeopardy,,System Access,rule:v6_token_verification,rule:auth_bypass
+38279,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+38374,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity,
+38625,Attack-Defense,Implementation,,rule:v6_state_management,
+39632,Attack-Defense,Implementation,,rule:v6_application_logic,
+39637,Attack-Defense,Access Control; Data Integrity and Authentication,,rule:v6_data_authenticity; rule:v6_resource_policy,
+38756,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+38929,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity,
+39028,Jeopardy,Implementation,,rule:v6_input_validation,
+39283,Jeopardy,System Access,,rule:v6_privileged_entry,
+39293,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+39296,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+39392,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity,
+39402,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+39403,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+39404,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+39405,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+39575,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass; rule:v4_web_exploit
+39608,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+39630,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+39655,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+39682,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity,
+39720,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+40349,Attack-Defense,Data Integrity and Authentication; System Access,,rule:v6_account_impersonation; rule:v6_token_verification,
+40445,Attack-Defense,Access Control; Implementation; System Access,,rule:v6_account_impersonation; rule:v6_resource_policy; rule:v6_state_management,
+40450,Attack-Defense,Implementation,,rule:v6_application_logic; rule:v6_object_ownership; rule:v6_resource_policy,term:broken access control
+39825,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+39963,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity,
+40006,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+40084,Jeopardy,System Access,,rule:v6_privileged_entry,
+40219,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+40222,Jeopardy,System Access,,rule:v6_privileged_entry,
+40281,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,
+40294,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity; rule:v6_token_verification,
+40354,Jeopardy,Data Integrity and Authentication,,rule:v6_data_authenticity,
+40393,Jeopardy,Data Integrity and Authentication; Implementation,,rule:v6_state_management; rule:v6_token_verification,
+40407,Jeopardy,Data Integrity and Authentication,Implementation,rule:v6_privileged_entry; rule:v6_token_verification,rule:v4_auth_or_session_bypass; rule:v4_web_exploit
+40423,Jeopardy,Data Integrity and Authentication; Implementation,,rule:v6_application_logic; rule:v6_state_management; rule:v6_token_verification,
+40424,Jeopardy,,Implementation,,rule:v4_web_exploit
+40426,Jeopardy,Implementation; System Access,,rule:v6_application_logic; rule:v6_privileged_entry,
+40491,Jeopardy,Implementation,,rule:v6_application_logic,
+40527,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+41122,Attack-Defense,Access Control,,rule:v6_object_ownership,
+40546,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+40585,Jeopardy,Implementation,,rule:v6_state_management,
+40637,Jeopardy,,System Access,,rule:v4_auth_or_session_bypass
+40694,Jeopardy,Data Integrity and Authentication,,rule:v6_token_verification,

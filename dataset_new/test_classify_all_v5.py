@@ -37,34 +37,17 @@ class ClassificationTests(unittest.TestCase):
             "We fixed the script and started a container.",
         ])
 
-    def test_network_controls(self):
-        self.check_pairs("Network Defense", [
-            "We configured the firewall to drop incoming traffic.",
-            "Suricata detected suspicious connections.",
-            "Using Wireshark we identified malicious traffic.",
-            "An IDS rule detected the intrusion.",
-        ], [
-            "Login allowed access to a list of ids.",
-            "Blocked users have different IDs.",
-            "We used Wireshark to list the IPs in the pcap.",
-            "A block of data from the pcap contained the flag.",
-            "The file was named firewall.",
-            "The guide covers bypass filters like Web Application Firewalls.",
-            "The firewall function blocked a serialized object.",
-        ])
-
-    def test_administration(self):
-        self.check_pairs("Systems Administration", [
-            "We hardened all hosts in our fleet.",
-            "We configured backups for our production database.",
-            "The operations team patched the servers.",
-            "They disabled root login across the fleet.",
-        ], [
-            "We deployed our copy of the service.",
-            "The server is configured to return a string.",
-            "We extracted credentials from the database backup.",
-            "Our service lets users configure a profile.",
-        ])
+    def test_network_and_admin_match_v4(self):
+        baseline = v4.compile_rules()
+        for ku, text in [
+            ("Network Defense", "We examined the firewall rules."),
+            ("Network Defense", "Wireshark showed malicious traffic."),
+            ("Systems Administration", "We configured the server."),
+        ]:
+            with self.subTest(text=text):
+                old, _ = v4.classify_text(text, self.trie, self.depth, baseline)
+                self.assertIn(ku, old)
+                self.assertEqual(self.classify(text)[0].get(ku), old[ku])
 
     def test_team_lookup(self):
         for text in [

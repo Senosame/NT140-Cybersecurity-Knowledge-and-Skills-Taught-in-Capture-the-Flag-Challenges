@@ -2,179 +2,213 @@
 
 ## Phân tích kiến thức và kỹ năng an ninh mạng trong write-up Capture the Flag theo CSEC2017
 
-**Nhóm thực hiện:** Nhóm 9 — học phần NT140.R12.ANTT<br>
-**Giảng viên hướng dẫn:** Nghi Hoàng Khoa<br>
-**Bài báo nền tảng:** Švábenský, Čeleda, Vykopal và Brišáková, *Cybersecurity Knowledge and Skills Taught in Capture the Flag Challenges* (2020), DOI [10.1016/j.cose.2020.102154](https://doi.org/10.1016/j.cose.2020.102154)<br>
-**Ngày chốt số liệu:** 21/12/2026<br>
-**Phiên bản phân loại hiện hành:** v4 (`team_rules_v4_2026-12-21`; các phiên bản cũ đã lưu trữ ngoài repo).<br>
-**Trạng thái:** Đã có dữ liệu 2021–2026, phương pháp phân loại v4, bảng G1 theo năm, đối chiếu v4 với nhãn G2 100 case tập phát triển (in-sample), **G3 audit v4 trên 34 bài Attack–Defense (AI full review, chưa qua người rà chốt)** và G4 3 phiếu kỹ năng. Chưa có kiểm định chính thức đầy đủ; không kết luận xu hướng 2012–2020 so với 2021–2026.
+**Nhóm thực hiện:** Nhóm 9 — học phần NT140.R12.ANTT  
+**Giảng viên hướng dẫn:** Nghi Hoàng Khoa  
+**Bài báo nền tảng:** Švábenský, Čeleda, Vykopal và Brišáková, *Cybersecurity Knowledge and Skills Taught in Capture the Flag Challenges* (2020), DOI [10.1016/j.cose.2020.102154](https://doi.org/10.1016/j.cose.2020.102154)  
+**Ngày chốt số liệu:** 23/12/2026  
+**Phiên bản phân loại chốt:** **v11** (`team_rules_v11_2026-12-22`, 122 luật ngữ cảnh)  
+**Trạng thái:** kết quả phân loại là **đối chiếu thăm dò có kiểm toán**, chưa phải kiểm định chính thức; nhãn tham chiếu hiện là nhãn AI rà soát toàn bộ, chưa qua người rà chốt (`ai_full_review_not_human_verified`).
 
-> **Tóm tắt:** Nhóm thu thập, làm sạch và phân loại write-up CTF 2021–2026 theo 8 KA/55 KU của CSEC2017, mô tả độ phủ v4, rà tập phát triển G2 và audit v4 trên 34 bài Attack–Defense.
+> **Tóm tắt:** Nhóm xây dựng corpus dẫn xuất 7.744 tệp từ 14.713 URL write-up CTF 2021–2026, ánh xạ theo 8 KA/55 KU CSEC2017 bằng bộ quy tắc chốt v11 (254 từ/cụm từ nền + 122 luật ngữ cảnh), đánh giá trên 100 ID cuối đã khóa và ghi rõ giới hạn. Kết quả chốt: khớp trọn tập KU **34/100** (28/93 bài có nhãn KU), TP/FP/FN **71/28/69**, micro F1 **59,41%**; nhãn tham chiếu chưa qua người rà chốt.
 
 ---
 
-## 1. Bối cảnh và vấn đề
+## 1. Bối cảnh và câu hỏi nghiên cứu
 
-Capture the Flag (CTF) là hình thức thực hành an ninh mạng phổ biến. Write-up CTF mô tả cách giải thử thách, nhưng tên loại đề *Web, Pwn, Crypto, Rev, Forensics, Misc* **không phải** đơn vị kiến thức trong chương trình đào tạo.
+Write-up CTF mô tả cách người giải tiếp cận và vượt qua thử thách, nhưng tên loại đề như *Web, Pwn, Crypto, Rev, Forensics* **không phải Knowledge Unit (KU)**. Khoảng trống mà nhóm giải quyết là thiếu một quy trình có thể kiểm toán để ánh xạ nội dung write-up 2021–2026 vào **8 Knowledge Area (KA) / 55 Knowledge Unit (KU)** của CSEC2017 và đánh giá độ tin cậy của việc ánh xạ đó.
 
-Bài báo nền tảng khảo sát **15.963 write-up** trên CTFtime giai đoạn **01/01/2012–09/10/2020**, ánh xạ nội dung vào **8 KA/55 KU** của CSEC2017 bằng **1.623 từ khóa**, phân tích phân bố chung (RQ1), hai thể thức Jeopardy/Attack–Defense (RQ2) và theo năm (RQ3). Theo công bố của bài báo, *Data Security* và *Connection Security* là các KA nổi bật, *Cryptography* đứng đầu cấp KU; chỉ **8.688/15.963** bài có ít nhất một từ khóa khớp. Việc một chủ đề được nhắc trong write-up **không tự chứng minh người học đã đạt kỹ năng**.
-
-**Vấn đề của đồ án:**
-
-1. Dữ liệu bài báo dừng ở 2020; cần mô tả write-up giai đoạn **2021–2026**.
-2. Không có toàn văn và bộ 1.623 từ khóa gốc trong repo nên **không thể chạy lại đúng pipeline bài báo**.
-3. Đếm từ khóa rời rạc dễ sai do từ đa nghĩa, phủ định, văn bản thiếu hoặc quy ước mở rộng: **độ phủ gợi ý không phải độ đúng**.
-4. Cần quy trình phân loại + đối chiếu có thể giải thích, ghi rõ giới hạn và không suy diễn quá dữ liệu.
-
-## 2. Khoảng trống và câu hỏi nghiên cứu
-
-| Mã | Khoảng trống / câu hỏi | Trạng thái hiện nay |
+| Mã | Câu hỏi | Trạng thái hiện tại |
 |---|---|---|
-| **G1** | Phân bố KA/KU trong write-up 2021–2026 ra sao? Có thay đổi so với 2012–2020 không? | Đã có bảng/biểu đồ **v4 thăm dò** theo năm; chưa kết luận tăng/giảm hai giai đoạn vì thiếu toàn văn/từ điển cũ để chạy cùng pipeline và nhãn chưa kiểm định chính thức. |
-| **G2** | Nhãn KA/KU có đúng nghĩa không; sai kiểu gì? | Đã có v4, G2 100 case **tập phát triển** (assisted review; in-sample 96/100 khớp đúng tập KU; 83 `full_enough`: 80/83). Đây là kết quả in-sample, không phải kiểm định chính thức. |
-| **G3** | V4 và AI khác nhau ở những KU nào trên 34 bài Attack–Defense? | Trên cùng 34 bài, v4 và AI khớp toàn bộ tập KU ở **7/34** bài (4 bài cùng trống), tập KA ở **11/34** bài. Nhãn AI chưa qua người rà chốt; chỉ dùng để chẩn đoán sai khác, không đo độ chính xác chính thức. |
-| **G4** | Có thể quan sát thao tác/kỹ năng nào từ write-up? | Đã có **3 phiếu kỹ năng** minh họa (`37971`, `38238`, `40450`) phân biệt kiến thức nền với thao tác/kỹ năng quan sát được, kèm bằng chứng ngắn, tiêu chí và giới hạn. |
+| **G1** | Write-up CTF 2021–2026 thể hiện những KA/KU nào? Có thay đổi so với 2012–2020 không? | Đã có bảng quét mô tả v11 theo năm và bảng đối chiếu mô tả với bài báo. Không kết luận xu hướng 2012–2020 so với 2021–2026. |
+| **G2** | Nhãn KA/KU có đúng nghĩa không; sai kiểu gì? | G2 100 case assisted review (người rà chốt): v11 khớp trọn KU 97/100, in-sample. |
+| **G3** | Bộ phân loại và nhãn AI tham chiếu khác nhau ở đâu trên 34 bài Attack–Defense? | G3 34 bài, nhãn AI full review chưa qua người rà chốt: v11 khớp trọn KU 30/34 (tập KA 33/34), còn 4 bất đồng. |
 
-## 3. Phương pháp và kết quả theo ba giai đoạn
+---
 
-### 3.1. Giai đoạn 1 — Tái hiện bài báo 2012–2020
+## 2. Dữ liệu và kiểm toán
 
-- Có log `dataset_new/audit/tai_hien/analysis_output_64bit.txt` và báo cáo chi tiết `BAO_CAO_TAI_HIEN_2012_2020.md`: **14.383 write-up** (14.301 Jeopardy / 82 Attack–Defense), bộ từ khóa tái hiện **1.162 từ**, **143.504 lượt khớp**, **9.590 bài (66,68%)** có ≥1 từ khóa, **466/1.162 từ** xuất hiện ít nhất một lần.
-- Đối chiếu bài báo: ít hơn 1.580 bài và 461 từ khóa; RQ1/RQ3 tương đồng định tính, RQ2 khác (p = 0,0534 so với p = 0,02 của bài báo).
-- **Giới hạn kiểm chứng:** chưa có danh sách ID 14.383, snapshot bộ 1.162 từ, mã tải/làm sạch và môi trường chạy trong repo; không gọi là chạy lại đúng pipeline gốc và **không trộn** số liệu này với tập 2021–2026.
+### 2.1. Thu thập, lọc và chốt corpus
 
-### 3.2. Giai đoạn 2 — Dataset 2021–2026, kiểm toán và bộ phân loại v4
-
-#### a) Dữ liệu mới 2021–2026
-
-- Thu thập theo CTFtime, ngưỡng ID ≥25000 (ID không phải năm; năm/thể thức lấy từ metadata sự kiện); tải văn bản bằng `download_full_text.py`, lưu metadata + hash, không ghi đè bản gốc.
-- `audit_corpus.py` phát hiện và loại đoạn rác `ctftimecanary` **trong bản dẫn xuất**, giữ nguyên bản tải về; không thực thi nội dung.
-
-| Chỉ tiêu | Số lượng | Ý nghĩa / giới hạn |
+| Bước | Số lượng | Ghi chú |
 |---|---:|---|
-| URL đã xử lý | **14.713** | Không phải toàn bộ write-up CTFtime có thể có |
-| Có tệp văn bản (`ok`) | **11.836** | Có chữ lưu về; có thể còn tóm tắt/script-only/liên dẫn |
-| `no_full_text` / ngoài khoảng năm / HTTP 404 | **2.004 / 832 / 41** | Trạng thái tải/metadata |
-| Tệp `ok` chứa `ctftimecanary` đã nhận biết | **11.782/11.836** | Bỏ ở bản dẫn xuất; bản gốc giữ nguyên |
-| Ứng viên thô sau kiểm toán | **7.746** | Đã đọc mẫu loại thêm 2 ID không phải lời giải |
-| **Đầu vào corpus v1 đã chốt** | **7.744** | **7.710 Jeopardy / 34 Attack–Defense / 624 sự kiện** |
+| URL write-up đã xử lý | **14.713** | Nguồn CTFtime và một số tệp GitHub trực tiếp |
+| Tệp có văn bản (`ok`) | **11.836** | Chỉ xác nhận có chữ lưu trên đĩa, không chứng nhận lời giải đầy đủ |
+| Không lấy được toàn văn (`no_full_text`) | 2.004 | Trạng thái tải |
+| URL ngoài giai đoạn 2021–2026 | 832 | Theo metadata sự kiện |
+| HTTP 404 | 41 | Lỗi tải |
+| Ứng viên thô sau kiểm toán | 7.746 | Lọc từ 11.836 tệp `ok` |
+| Loại thủ công sau đọc mẫu | 2 | `33968`, `32537` |
+| **Corpus dẫn xuất ưu tiên chốt** | **7.744** | **7.710 Jeopardy · 34 Attack–Defense · 624 sự kiện** |
 
-Phân bố theo năm của 7.744 tệp ưu tiên: 2021: **3.450**; 2022: **1.450**; 2023: **1.413**; 2024: **794**; 2025: **419**; 2026: **218** (2026 chưa trọn kỳ).
+- Phân bố theo năm của 7.744 bài: 2021: **3.450**; 2022: **1.450**; 2023: **1.413**; 2024: **794**; 2025: **419**; 2026: **218** (2026 chưa trọn kỳ).
+- Độ dài sau làm sạch: trung vị **2.021 ký tự** (p10/p90: 413 / 10.340).
+- **Manifest SHA-256** cho từng tệp: 7.603 hash khác nhau, phát hiện **141 tệp trùng nội dung**.
+- Bản gốc và bản dẫn xuất chỉ lưu local (`dataset_new/downloaded/`, `dataset_new/analysis_ready/`), **không đưa lên Git**.
 
-- **Khóa phiên bản:** `audit/du_lieu/corpus_sha256_manifest_v1.csv` ghi SHA-256 từng tệp trong 7.744 bản dẫn xuất (7.603 hash khác nhau → **141 tệp trùng nội dung**). Toàn văn chỉ lưu cục bộ, **không push lên GitHub**.
+### 2.2. Làm sạch và quy tắc sàng lọc
 
-#### b) Phương pháp phân loại v4
+- Phát hiện **11.782/11.836** tệp chứa đoạn `ctftimecanary`; loại đoạn này **trong bộ nhớ** khi tạo bản dẫn xuất, giữ nguyên bản gốc và không thực thi nội dung.
+- Sau khi bỏ đoạn rác, phân loại 11.836 tệp:
 
-- **Khung CSEC2017:** 8 KA/55 KU; `KA_KU_DEFINITIONS.md` định nghĩa tham khảo, `KA_KU_REVIEW_GUIDE.md` hướng dẫn nhận diện và các cặp dễ nhầm.
-- **v0:** từ điển nhóm **254 từ/cụm từ**; kết quả 2.906/7.744 bài khớp ≥1 từ (37,53%) — chỉ là độ phủ từ khóa.
-- **v4 hiện hành (`classify_all_v4.py`, `team_rules_v4_2026-12-21`):** giữ từ điển v0 + **62 luật ngữ cảnh** (bộ lọc trang HTML rỗng; OSINT theo ngữ cảnh; luật Implementation web/pwn, Component Reverse Engineering bảng cấu trúc/gadget, System Access, Access Control, Cryptography/Cryptanalysis, Digital Forensics, Data Integrity and Authentication, System Control/Stack pivot, Information Storage Security, System Thinking; siết các luật từ khóa thô dễ gây dương tính giả). Cho phép **đa KU**; KA suy từ KU; **OSINT → Human Security / Social Engineering** + `osint_signal` (không tạo KU thứ 56).
-- **Quy ước mở rộng của nhóm:** đọc PCAP/artifact để tìm chứng cứ → `Digital Forensics`; giải Base64/hex/đổi cơ số/ROT13 để lấy flag → `Cryptography` (nghĩa CTF nhập môn); khám phá đường dẫn/nội dung web → `Implementation` (nghĩa mở rộng). Đây không phải định nghĩa gốc CSEC2017.
-- **Vai trò AI:** không dùng AI gán nhãn hàng loạt 7.744 bài. AI hỗ trợ thảo luận/soạn mã/tài liệu; trong G2 100 case, LLM gợi ý theo rubric và người rà chốt (`assisted_review_2026-12-20`); ở G3, AI rà toàn bộ 34 bài Attack–Defense theo rubric (chưa qua người rà chốt).
+| Nhóm sàng lọc | Tiêu chí | Số tệp | Xử lý |
+|---|---|---:|---|
+| `reject_short` | Dưới 40 ký tự (gồm 280 bài trống) | 840 | Loại khỏi tập ưu tiên |
+| `reject_link_stub` | Có URL; còn ≤ 70 ký tự chữ/số ngoài URL và không có từ khóa bước giải quen thuộc | 2.485 | Loại khỏi tập ưu tiên |
+| `review_short` | Còn 40–199 ký tự, cần duyệt riêng | 765 | Để riêng, chưa đưa vào 7.744 |
+| `candidate` | Còn lại, từ 200 ký tự trở lên | **7.746** | Giữ làm ứng viên; loại thủ công 2 bài → **7.744** |
 
-#### c) Kết quả phân loại v4 trên 7.744 bài (thăm dò, chưa kiểm định)
+- Đọc mẫu 41 bài (phân tầng theo năm): 27/41 có bước giải rõ, 14/41 là liên kết/tóm tắt/đề bài. Mẫu nhỏ, không suy rộng.
+- **7.744 là tập tệp dẫn xuất ưu tiên**, chưa xác nhận thủ công toàn bộ là lời giải đầy đủ; `ok` không đồng nghĩa có lời giải hoàn chỉnh.
 
-- Có ≥1 KU: **5.248/7.744 (67,77%)**; không KU: **2.496 (32,23%)**; OSINT: **417 bài (5,38%)**.
-- Theo thể thức: Jeopardy **5.223/7.710 (67,74%)**; Attack–Defense **25/34 (73,53%)**.
-- Theo năm: xem mục 3.3.
+---
 
-**8 KA (đa nhãn, mẫu số 7.744):**
+## 3. Phương pháp và phiên bản phân loại
 
-| KA | Số bài có nhãn | Tỷ lệ |
-|---|---:|---:|
-| Data Security | 2.551 | 32,94% |
-| Software Security | 2.104 | 27,17% |
-| Component Security | 1.218 | 15,73% |
-| System Security | 726 | 9,38% |
-| Human Security | 463 | 5,98% |
-| Connection Security | 142 | 1,83% |
-| Organizational Security | 49 | 0,63% |
-| Societal Security | 1 | 0,01% |
+### 3.1. Khung CSEC2017 và quy ước của nhóm
 
-**Các KU có nhiều bài nhất (đa nhãn):** Implementation **2.101 (27,13%)**; Cryptography **1.648 (21,28%)**; Component Reverse Engineering **1.215 (15,69%)**; Digital Forensics **935 (12,07%)**; Cryptanalysis **553 (7,14%)**; System Control **434 (5,60%)**; Social Engineering **430 (5,55%)**; System Access **264 (3,41%)**.
+- Khung **8 KA/55 KU**; một bài có thể nhận nhiều KU, KA được suy từ các KU có bằng chứng; không ép gán KU khi thiếu căn cứ.
+- Không dùng tag loại đề làm KU; nhãn phải bám thao tác thực tế trong lời giải.
+- **OSINT** được gộp vào **Human Security / Social Engineering**, không tạo KU thứ 56; lưu cờ `osint_signal` để truy vết.
+- Quy ước mở rộng của nhóm (ghi rõ khi báo cáo):
+  - Đọc PCAP/artifact để tìm chứng cứ → `Digital Forensics`.
+  - Giải Base64/hex/đổi cơ số/ROT13 để lấy flag → `Cryptography` (nghĩa CTF nhập môn).
+  - Khám phá đường dẫn/nội dung web → `Implementation` (nghĩa mở rộng).
 
-Các tỷ lệ trên có mẫu số 7.744, có thể đa nhãn nên không cộng thành 100%; phản ánh từ điển/quy tắc của nhóm, **không chứng minh** tần suất thực hay độ đúng. Trên tập tái hiện 2012–2020 (14.383 bài), v4 có ≥1 KU cho **8.455 bài (58,78%)**, OSINT 570 bài — chỉ là mô tả phân bố nhãn tự động, không dùng để kết luận xu hướng hai giai đoạn.
+### 3.2. Tiến hóa bộ phân loại
 
-### 3.3. G1 — Bảng thăm dò v4 theo năm sự kiện
+| Phiên bản | Tổng luật ngữ cảnh | Tăng thêm | Nội dung chính |
+|---|---:|---:|---|
+| **v4** | **62** | — | Mốc ban đầu: đa KU, OSINT → Human Security / Social Engineering |
+| v5 | 65 | +3 | Bản vá, sửa lỗi, cấu hình triển khai, tra cứu `teams.json` |
+| v6 | 74 | +9 | Phân biệt lỗi ứng dụng, quyền tài nguyên, xác thực dữ liệu, quyền hệ thống |
+| v7 | 87 | +13 | Lọc dương tính giả do từ khóa chung; bổ sung ngữ cảnh Cryptanalysis, Implementation, Access Control, System Access, System Control, CRE tiếng Nga |
+| v9 | 111 | +24 | Mở rộng Digital Forensics, Implementation, Cryptanalysis, System Access/Control, network/OSINT |
+| v10 | 116 | +5 | Bổ sung luật cookie/Solidity/same-origin/bearer token |
+| **v11 (chốt)** | **122** | **+6** | Mobile AES, WPA decrypt, Wiener plural, RE shorthand, buffer/checksec redirect, SSH keys access; bỏ CRE chỉ từ tín hiệu yếu trên văn bản ngắn |
 
-| Năm | Bài ưu tiên | Có ≥1 KU v4 | Tỷ lệ có KU / ưu tiên | Không KU | OSINT |
+- Từ điển nền `keywords_team_pilot_v0.json` có **254 từ/cụm từ**; các từ bổ sung nằm trong `V4_EXTRA_TERMS` của mã.
+- **v11** được khóa SHA-256 trước đánh giá (`dataset_new/audit/v11_eval/v11_lock.txt`); kết quả khóa tại `v11_eval_result_lock.txt`.
+- **32 test** hồi quy đạt (v5, v6, v7, v9, v10, v11 và downloader).
+- v11 phát triển chỉ từ G2, G3 và tập chẩn đoán cũ; không dùng lỗi của 100 ID cuối để sửa luật.
+
+---
+
+## 4. Kết quả
+
+### 4.1. Tái hiện 2012–2020 từ log
+
+Theo log `dataset_new/audit/tai_hien/analysis_output_64bit.txt` (`BAO_CAO_TAI_HIEN_2012_2020.md`):
+
+- **14.383 write-up** (14.301 Jeopardy / 82 Attack–Defense), **1.162 từ khóa**, **143.504 lượt khớp**; **9.590 bài (66,68%)** có ≥1 từ khóa; 466/1.162 từ khóa xuất hiện ít nhất một lần.
+- RQ1: Data Security **34,00%**, Connection Security **23,35%**, Cryptography **20,83%** là KU đứng đầu.
+- RQ2: Attack–Defense có mật độ khớp/bài cao hơn (15,55 so với 9,95), Mann–Whitney U = 1.243,0; p = 0,0534.
+- RQ3: KU khác biệt theo năm (χ² = 37,61; p = 8,88×10⁻⁶); KA không khác biệt (χ² = 0,134; p ≈ 0,999999).
+- **Giới hạn:** thiếu danh sách ID 14.383, snapshot bộ 1.162 từ, mã làm sạch/môi trường chạy; không gọi là chạy lại đúng pipeline gốc và không trộn với corpus 2021–2026.
+
+### 4.2. G1 — Phân bố 2021–2026 (quét mô tả v11)
+
+- v11 gợi ý ≥1 KU cho **5.464/7.744 bài (70,56%)**; **2.280 bài** không KU; **444 bài (5,73%)** có tín hiệu OSINT.
+- Theo thể thức: Jeopardy **5.434/7.710 (70,48%)**; Attack–Defense **30/34 (88,24%)**.
+- Theo năm:
+
+| Năm | Tổng bài ưu tiên | Có ≥1 KU v11 | Tỷ lệ | OSINT |
+|---|---:|---:|---:|---:|
+| 2021 | 3.450 | 2.407 | 69,77% | 217 |
+| 2022 | 1.450 | 1.027 | 70,83% | 71 |
+| 2023 | 1.413 | 1.015 | 71,83% | 63 |
+| 2024 | 794 | 552 | 69,52% | 67 |
+| 2025 | 419 | 299 | 71,36% | 16 |
+| 2026* | 218 | 164 | 75,23% | 10 |
+
+\* 2026 chưa trọn kỳ. Đây là **tỷ lệ bài ưu tiên được v11 gợi ý nhãn**, không phải độ đúng.
+
+- 8 KA theo v11 (toàn tập 7.744): Data Security **2.748 (35,49%)**; Software Security **2.307 (29,79%)**; Component Security **1.143 (14,76%)**; Connection Security **124 (1,60%)**; System Security **799 (10,32%)**; Human Security **490 (6,33%)**; Organizational Security **47 (0,61%)**; Societal Security **1 (0,01%)**.
+- KU nổi bật: Implementation **2.302**; Cryptography **1.596**; Component Reverse Engineering **1.140**; Digital Forensics **1.087**; Cryptanalysis **684**; System Control **510**; Social Engineering **457**; System Access **269**.
+- Không kết luận xu hướng 2012–2020 so với 2021–2026 vì khác corpus, từ điển/quy tắc và đơn vị đo (tỷ lệ bài có nhãn so với tỷ trọng lượt khớp từ khóa chuẩn hóa).
+
+### 4.3. G2 — 100 case assisted review
+
+- 100 ID Jeopardy, seed `14020261221`, từ 7.370 ID đủ điều kiện, phân bổ năm 45/19/18/10/5/3.
+- Nhãn: LLM gợi ý theo rubric, **người rà chốt** (`assisted_review_2026-12-20`). Chất lượng: 83 `full_enough`, 8 `summary_or_link`, 7 `unclear`, 2 `unreadable_or_blocked`.
+- Kết quả v11 (in-sample):
+
+| Tập | n | Khớp trọn KU | Khớp trọn KA | TP / FP / FN | Micro P / R / F1 |
 |---|---:|---:|---:|---:|---:|
-| 2021 | 3.450 | 2.323 | 67,33% | 1.127 | 209 |
-| 2022 | 1.450 | 991 | 68,34% | 459 | 66 |
-| 2023 | 1.413 | 961 | 68,01% | 452 | 57 |
-| 2024 | 794 | 522 | 65,74% | 272 | 60 |
-| 2025 | 419 | 287 | 68,50% | 132 | 15 |
-| 2026* | 218 | 164 | 75,23% | 54 | 10 |
+| Tất cả G2 | 100 | **97/100** | **98/100** | 137 / 3 / 0 | 0,9786 / 1,0000 / 0,9892 |
+| 83 bài `full_enough` | 83 | **80/83** | **81/83** | 129 / 3 / 0 | 0,9773 / 1,0000 / 0,9885 |
 
-\* 2026 chưa trọn kỳ. Mỗi điểm là số bài ưu tiên của năm có nhãn v4 / tổng bài ưu tiên cùng năm; biến động có thể do độ phủ/lỗi quy tắc, **không phải xu hướng chủ đề đã được chứng minh**. Tỷ lệ này **không cùng phép đo** với tỷ trọng lượt khớp từ khóa chuẩn hóa của bài báo. Chi tiết: `dataset_new/audit/g1/g1_exploratory_v4.md` và `.svg`.
+- Trên 88 bài có ≥1 nhãn KU: **85/88** khớp trọn.
+- 3 sai khác còn lại đều là gán thừa: `26520` (Access Control), `27052` (System Access), `36883` (Cryptography).
+- **Xung đột nhãn:** `26517` và `26520` có nội dung giống hệt nhau nhưng phiếu G2 chỉ gán Access Control cho `26517`; một bộ quy tắc theo văn bản không thể khớp cả hai. Cần người rà lại phiếu.
+- v4 trước đó 96/100 → v11 97/100; G2 đã được dùng điều chỉnh luật nên kết quả là in-sample.
 
-### 3.4. Đối chiếu G2 — tập phát triển 100 case mới (assisted review)
+### 4.4. G3 — 34 bài Attack–Defense
 
-- **Mẫu:** 100 ID mới, seed `14020261221`, từ 7.370 ID đủ điều kiện trong corpus 7.744 (loại 374 ID đã dùng trước đó), phân bổ năm **45/19/18/10/5/3**, cả 100 Jeopardy.
-- **Nhãn:** LLM gợi ý theo rubric, người rà kiểm tra/chốt, gắn `assisted_review_2026-12-20`; khóa SHA-256 `bca873e8...14f0d`.
-- **Kết quả v4 in-sample (tập phát triển — v4 đã được điều chỉnh sau khi xem các case này):**
+- 34/34 bài Attack–Defense thuộc 14 sự kiện; nhãn tham chiếu là **AI full review**, chưa qua người rà chốt.
+- Chất lượng: 26 `full_enough`, 7 `summary_or_link`, 1 `script_only`.
+- Kết quả v11 (in-sample):
 
-| Tập so sánh | n | Khớp đúng tập KU | Khớp đúng tập KA | TP / FP / FN | Micro P / R / F1 | OSINT đồng thuận |
+| Tập | n | Khớp trọn KU | Khớp trọn KA | TP / FP / FN | Micro P / R / F1 |
+|---|---:|---:|---:|---:|---:|
+| Toàn bộ G3 | 34 | **30/34** | **33/34** | 89 / 3 / 1 | 0,9674 / 0,9889 / 0,9780 |
+| 30 bài có ≥1 nhãn KU | 30 | **26/30** | — | — | — |
+
+- 4 bất đồng còn lại: `28789` gán thừa Social Engineering; `38238` bỏ sót Access Control; `40107` và `38625` gán thừa Cryptography.
+- Tiến bộ in-sample từ v4 7/34 → v7/v11 30/34; v5–v11 đã dùng G2/G3 nên không phải kiểm định độc lập.
+
+### 4.5. 100 ID cuối đã khóa — kết quả chốt v11
+
+- Mẫu: 100 ID mới, seed `22120261222`; loại 605 ID đã dùng, còn 7.139 ID đủ điều kiện; phân bổ năm 45/19/18/10/5/3; cả 100 Jeopardy.
+- Nhãn tham chiếu: AI rà soát toàn bộ, **chưa qua người rà chốt**; 93 bài có ≥1 KU, 7 bài rỗng; chất lượng 82 `full_enough`, 10 `summary_or_link`, 7 `script_only`, 1 `unreadable_or_blocked`.
+- v11 khóa trước đánh giá và chạy một lần; **0/100 ID đổi nhãn** giữa v9, v10 và v11.
+
+| Tập | n | Khớp trọn KU | Khớp trọn KA | TP / FP / FN | Micro P / R / F1 | OSINT đồng thuận |
 |---|---:|---:|---:|---:|---:|---:|
-| Tất cả 100 case | 100 | **96 (96,0%)** | 97 (97,0%) | 136 / 3 / 1 | 0,978 / 0,993 / 0,986 | 100/100 |
-| 83 case `full_enough` | 83 | **80 (96,4%)** | 81 (97,6%) | 128 / 2 / 1 | 0,985 / 0,992 / 0,988 | 83/83 |
+| Tất cả 100 bài | 100 | **34/100** | **46/100** | 71 / 28 / 69 | 0,7172 / 0,5071 / 0,5941 | 92/100 |
+| Chỉ 82 bài `full_enough` | 82 | **25/82** | **37/82** | 61 / 25 / 61 | 0,7093 / 0,5000 / 0,5865 | 75/82 |
 
-Chất lượng văn bản: 83 `full_enough`, 8 `summary_or_link`, 7 `unclear`, 2 `unreadable_or_blocked`. Người rà chốt có ≥1 KU 88/100; v4 gợi ý ≥1 KU 89/100. Bốn sai khác còn lại: `25752` (FP Implementation), `27052` (FP System Access), `36883` (FP Cryptography), `26517` (FN Access Control). Chi tiết: `dataset_new/audit/kiem_dinh/g2_assisted_100_summary.md` và `g2_assisted_100_comparison.csv`.
+- 7 bài nhãn AI rỗng; v11 dự đoán rỗng đúng 6 bài (6 cặp rỗng–rỗng).
+- Trên 93 bài có ≥1 nhãn KU: **28/93 (30,1%)**; trên 93 bài có ≥1 nhãn KA: **40/93 (43,0%)**.
+- Theo số nhãn KU tham chiếu: 1 KU **22/54**; 2 KU **6/31**; 3 KU **0/8**.
+- Lệch đúng 1 KU: 42/100 (thiếu 33, thừa 9); lệch đúng 1 KA: 38/100 (thiếu 31, thừa 7) — chỉ mô tả, không phải tiêu chí đạt.
+- Nhóm 18 bài dự đoán rỗng trong 54 bài có đúng 1 KU: Implementation 7, Social Engineering 3, Digital Forensics 3, Component Reverse Engineering 3, Cryptography 1, System Control 1; tất cả không khớp từ khóa/luật nào.
 
-**Lưu ý:** 96/100 là kết quả **in-sample** trên tập đã dùng để phát triển quy tắc; không phải kết quả chính thức và không chứng minh v4 tổng quát tốt.
+---
 
-## 4. G3 — Audit bộ phân loại v4 trên 34 write-up Attack–Defense
+## 5. Những gì đã làm được, chưa làm được và việc tiếp theo
 
-**Câu hỏi:** v4 và AI gán khác KU nào trên cùng một write-up? Nhóm ghép theo ID toàn bộ 34 bài thuộc 14 sự kiện, đối chiếu tập nhãn v4 với AI full review theo rubric 8 KA/55 KU. Nhãn AI chưa qua người rà chốt; chỉ dùng để chẩn đoán sai khác, không đo độ chính xác chính thức.
+### 5.1. Đã làm được
 
-| Chỉ số trên 34 bài | v4 tự động | AI full review |
-|---|---:|---:|
-| Bài có ≥1 KU | 25/34 (73,53%) | 30/34 (88,2%) |
-| Tổng lượt KU | 51 | 90 |
-| KU trung bình trên bài có nhãn | 2,04 | 3,00 |
-| Bài có `Deployment and Maintenance` | 0 | 15 |
-| Bài có `Implementation` | 10 | 22 |
+- Corpus 7.744 tệp dẫn xuất ưu tiên có manifest SHA-256, quy trình làm sạch và kiểm toán; không đưa toàn văn lên Git.
+- Bộ phân loại có phiên bản, kiểm thử, khóa hash; bản chốt v11 gồm 254 từ/cụm từ nền + 122 luật ngữ cảnh.
+- Hồ sơ G1, G2, G3, tái hiện 2012–2020, hồ sơ chốt và báo cáo/slide.
+- Kết quả chốt trên 100 ID cuối được ghi rõ nguồn, khóa hash và giới hạn thăm dò.
 
-- Trên cùng 34 bài, v4 và AI khớp toàn bộ tập KU ở **7/34** bài (4 bài cùng trống), tập KA ở **11/34** bài. Trong 26 bài `full_enough`, chỉ 1 bài khớp toàn bộ tập KU.
-- Theo từng cặp (ID, KU), có **35** nhãn chung, **16** chỉ v4 và **55** chỉ AI. Chỉ AI: `Deployment and Maintenance` 15, `Implementation` 12, `Cryptanalysis` 7. Chỉ v4: `Cryptography` 5, `Network Defense` 4.
-- `Deployment and Maintenance` có ở 15 bài theo AI, gồm cả lỗi cấu hình. `has_defense_or_patch` ghi nhận 12 có, 3 một phần, 19 không. Hai nhóm 15 bài chỉ trùng 14: `39632` có KU nhưng không có hành động phòng thủ; `29106` có dấu hiệu phòng thủ một phần nhưng không mang KU này.
+### 5.2. Chưa làm được / hạn chế
 
-**V5 sau audit:** nhận diện bản vá, sửa lỗi và cấu hình triển khai; siết `Network Defense` và `Systems Administration`; xét tra cứu công khai `teams.json` trước khi lọc URL. Trên 34 bài G3, số cặp (ID, KU) chung với AI từ 35 lên 52, chỉ luật từ 16 xuống 11, chỉ AI từ 55 xuống 38. Khớp tập KA từ 11/34 lên 17/34; khớp trọn tập KU vẫn 7/34 (4 cùng trống). V5 được xây dựng sau khi xem G3 nên đây là đối chiếu in-sample với nhãn AI chưa qua người rà chốt. [Đối chiếu v4/v5](dataset_new/audit/phan_loai/v5_comparison.md).
+- Chưa có nhãn người rà chốt cho 100 ID cuối và G3; phiếu `v9_eval_human_check.csv` chưa được điền. Chưa có nhãn vàng, chưa có đồng thuận hai người rà/Cohen's κ, chưa kiểm định thống kê.
+- Không suy rộng 34/100 cho 7.744 bài; không kết luận xu hướng 2012–2020 so với 2021–2026; mẫu lệch Jeopardy, G3 chỉ 34 Attack–Defense, 2026 chưa trọn kỳ.
+- Còn 765 bài 40–199 ký tự, 2.485 link-stub, 840 bài dưới 40 ký tự chưa đưa vào phân tích; 7.744 vẫn chưa xác nhận thủ công toàn bộ là lời giải đầy đủ.
+- Bộ phân loại dựa trên luật thủ công chưa hiểu ngữ nghĩa như người đọc; còn bỏ sót web/OSINT/reverse/forensic và văn bản tiếng Hàn/Nhật; lỗi tập trung ở biên KU và độ phủ từ vựng.
+- Chưa tái lập đủ danh sách ID, snapshot từ khóa và môi trường của bài báo 2012–2020.
 
-**V5 sau audit (in-sample):** 15/15 bài AI gán `Deployment and Maintenance` cũng được v5 gán KU này; bỏ 4 nhãn mạng và 2 nhãn quản trị mà chỉ v4 gán. OSINT: 4 bài theo v5, 3 theo AI; cần rà `28789`. Hai KU mạng và quản trị không có mẫu dương trong phiếu G3. Cần rà lại những nhãn bị loại ở tập rộng hơn.
+### 5.3. Việc tiếp theo
 
-## 5. G4 — Phiếu kỹ năng thực hành (3 ca minh họa)
+1. Người rà điền `dataset_new/audit/v9_eval/v9_eval_human_check.csv` để chốt nhãn tham chiếu cho 100 ID cuối.
+2. Xử lý xung đột nhãn G2 `26517`/`26520`; mở rộng mẫu người rà nếu muốn suy rộng.
+3. Giữ nguyên v11 làm bản chốt; không tinh chỉnh từ lỗi của 100 ID cuối.
+4. Hoàn thiện hồ sơ tái hiện 2012–2020 nếu có artifact gốc; duyệt nhóm 765 bài `review_short`.
 
-Đã tạo `dataset_new/audit/g4/g4_skill_sheets.md` cho 3 write-up Attack–Defense:
+---
 
-- `37971` (2023, tic-tac-toe): sửa ELF header/hex, đọc binary bằng Ghidra, patch anti-debug `ptrace`, đọc bug so sánh mật khẩu, viết script brute-force 2 ký tự + lệnh ẩn `trollolo`.
-- `38238` (2023, Django Bells): đọc source Python/Django, phân tích custom XML parser, smuggling request qua `/read`, phát hiện lỗi thứ tự tham số sinh token, viết script khai thác web.
-- `40450` (2025, Birthdaygram): đọc source Flask, nhận diện JWT secret mặc định, tạo JWT giả danh, khai thác lỗi phân quyền ảnh/bình luận/profile, base64 decode + `zsteg` lấy flag, viết script tự động.
+## 6. Tệp dẫn chứng
 
-Mỗi phiếu phân biệt **kiến thức nền (KA/KU gợi ý)** với **thao tác/kỹ năng quan sát được**, ghi bằng chứng ngắn, tiêu chí đánh giá và giới hạn. Đây là minh họa từ 3 write-up tự thuật; **không đo hiệu quả học tập** và không suy rộng cho toàn corpus.
-
-## 6. Hạn chế và liêm chính học thuật
-
-1. **Không có nhãn chuẩn vàng cho toàn tập:** v4 là bộ quy tắc thăm dò, chưa kiểm định chính thức; 67,77% là **độ phủ gợi ý**, không phải độ đúng.
-2. **G2 100 case là tập phát triển:** 96/100 là in-sample; không suy rộng và không phải kết quả chính thức.
-3. **Không kết luận xu hướng 2012–2020 vs 2021–2026:** khác corpus, từ điển, đơn vị đo và thiếu dữ liệu cũ cùng pipeline.
-4. **Mẫu nhỏ, lệch thể thức:** G2 100 case đều Jeopardy; G3 audit v4 trên 34 bài Attack–Defense nhưng nhãn do AI rà chưa qua người rà chốt, 4 bài không có KU và không kiểm định thống kê.
-5. **Dữ liệu và bản quyền:** toàn văn write-up bên thứ ba chỉ lưu cục bộ, không đưa lên repo; không thực thi mã/lệnh trong văn bản không tin cậy.
-6. **Tái hiện còn thiếu artifact gốc:** chưa có danh sách ID 14.383, snapshot từ điển 1.162 từ, mã làm sạch/môi trường; các phiên bản phân loại cũ đã lưu trữ ngoài repo.
-
-## 7. Kết luận và việc tiếp theo
-
-**Kết luận:** Nhóm đã xây dựng corpus có thể kiểm toán, bộ quy tắc v4 và bảng G1 theo năm. G2 ghi nhận 96/100 khớp tập KU trên tập phát triển. G3 chỉ ra nhóm nhãn cần rà trước tiên là `Deployment and Maintenance` và `Implementation`. G4 minh họa kỹ năng qua ba phiếu.
-
-**Việc tiếp theo:** (1) nhờ người rà chốt lại nhãn G3 (34 Attack–Defense) nếu muốn kết quả chắc hơn; (2) kiểm tra v5 trên tập khác có nhãn do người rà chốt; (3) hoàn thiện hồ sơ tái hiện 2012–2020; (4) dựng slide/diễn tập demo và đồng bộ số liệu v4/G3.
-
-## 8. Nguồn và tệp dẫn chứng
-
-- Báo cáo chi tiết: [`NT140.md`](NT140.md); luồng đồ án: [`dataset_new/FLOW_DO_AN.md`](dataset_new/FLOW_DO_AN.md); kế hoạch: [`dataset_new/KE_HOACH_DU_AN.md`](dataset_new/KE_HOACH_DU_AN.md); hướng dẫn demo: [`dataset_new/HUONG_DAN_DEMO.md`](dataset_new/HUONG_DAN_DEMO.md); bản đồ tệp: [`PROJECT_FILES.md`](PROJECT_FILES.md).
-- Định nghĩa/ranh giới KA/KU: [`dataset_new/KA_KU_DEFINITIONS.md`](dataset_new/KA_KU_DEFINITIONS.md), [`dataset_new/KA_KU_REVIEW_GUIDE.md`](dataset_new/KA_KU_REVIEW_GUIDE.md).
-- Dữ liệu: `dataset_new/audit/du_lieu/quality_report.md`, `corpus_sha256_manifest_v1.csv`, `manifest.csv`, `priority_ids.csv`.
-- Phân loại v4: `dataset_new/classify_all_v4.py`, `dataset_new/audit/phan_loai/classified_all_v4.csv`, `.md`, `v4_percentages.csv`; tập cũ `dataset_new/audit/phan_loai_old/classified_old_v4.csv`.
-- G1: `dataset_new/audit/g1/g1_exploratory_v4.md`, `.svg`, `g1_yearly_overview_v4.csv`, `g1_yearly_labels_v4.csv`, `g1_doi_chieu_mo_ta_bai_bao.md`, `.svg`.
-- G2: `dataset_new/audit/kiem_dinh/g2_assisted_100_locked.csv`, `g2_assisted_100_summary.md`, `g2_assisted_100_comparison.csv`.
-- G3: `dataset_new/audit/g3/g3_full_review_34.csv`, `g3_full_review_summary.md`, `g3_qualitative_notes.csv`, `g3_overview.md`.
-- G4: `dataset_new/audit/g4/g4_skill_sheets.md`.
-- Tái hiện: `BAO_CAO_TAI_HIEN_2012_2020.md`, `dataset_new/audit/tai_hien/analysis_output_64bit.txt`.
+- Tổng hợp: [`BAO_CAO_TONG_HOP_DU_AN.md`](BAO_CAO_TONG_HOP_DU_AN.md); chi tiết phương pháp: [`NT140.md`](NT140.md); tái hiện: [`BAO_CAO_TAI_HIEN_2012_2020.md`](BAO_CAO_TAI_HIEN_2012_2020.md).
+- Hồ sơ chốt: [`dataset_new/audit/CHOT_DU_AN.md`](dataset_new/audit/CHOT_DU_AN.md); kết quả 100 ID cuối: [`dataset_new/audit/KET_QUA_BENCHMARK_100_ID_CUOI.md`](dataset_new/audit/KET_QUA_BENCHMARK_100_ID_CUOI.md).
+- G1: [`dataset_new/audit/g1/g1_exploratory_v11.md`](dataset_new/audit/g1/g1_exploratory_v11.md), [`g1_ka_theo_nam_v11.md`](dataset_new/audit/g1/g1_ka_theo_nam_v11.md), [`g1_doi_chieu_mo_ta_bai_bao.md`](dataset_new/audit/g1/g1_doi_chieu_mo_ta_bai_bao.md).
+- G2: [`dataset_new/audit/kiem_dinh/g2_assisted_100_summary.md`](dataset_new/audit/kiem_dinh/g2_assisted_100_summary.md).
+- G3: [`dataset_new/audit/g3/g3_overview.md`](dataset_new/audit/g3/g3_overview.md), [`g3_full_review_summary.md`](dataset_new/audit/g3/g3_full_review_summary.md).
+- Kiểm toán dữ liệu: [`dataset_new/audit/du_lieu/quality_report.md`](dataset_new/audit/du_lieu/quality_report.md).
+- Phân loại v11 toàn corpus: [`dataset_new/audit/phan_loai/classified_all_v11.md`](dataset_new/audit/phan_loai/classified_all_v11.md).
+- Đánh giá 100 ID cuối: [`dataset_new/audit/v11_eval/v11_eval_summary.md`](dataset_new/audit/v11_eval/v11_eval_summary.md).
+- Định nghĩa KA/KU: [`dataset_new/KA_KU_DEFINITIONS.md`](dataset_new/KA_KU_DEFINITIONS.md); nội dung slide: [`SLIDE_CHOT_NT140.md`](SLIDE_CHOT_NT140.md).

@@ -1,0 +1,101 @@
+case,id,year,format,ai_text_quality,ai_KA,ai_KU,ai_osint_signal,v9_KA,v9_KU,v9_osint_signal,v11_KA,v11_KU,v11_osint_signal
+1,32388,2022,Jeopardy,summary_or_link,Data Security,Digital Forensics,no,Data Security,Digital Forensics,no,Data Security,Digital Forensics,no
+2,33346,2022,Jeopardy,full_enough,Data Security,Cryptanalysis,no,Data Security,Cryptography,no,Data Security,Cryptography,no
+3,38047,2023,Jeopardy,full_enough,Data Security,Cryptography,no,Data Security,Cryptography,no,Data Security,Cryptography,no
+4,31816,2021,Jeopardy,full_enough,Data Security; System Security,Digital Forensics; System Control,no,,,no,,,no
+5,31147,2021,Jeopardy,full_enough,Software Security; System Security,Implementation; System Access; System Control,no,Software Security; System Security,Implementation; System Access,no,Software Security; System Security,Implementation; System Access,no
+6,40642,2026,Jeopardy,full_enough,Software Security,Implementation,no,Software Security,Implementation,no,Software Security,Implementation,no
+7,28837,2021,Jeopardy,full_enough,Software Security,Implementation,no,Software Security,Implementation,no,Software Security,Implementation,no
+8,34060,2022,Jeopardy,full_enough,Human Security,Social Engineering,yes,,,no,,,no
+9,30950,2021,Jeopardy,script_only,,,no,,,no,,,no
+10,40084,2025,Jeopardy,full_enough,Software Security; System Security,Implementation; System Access,no,Software Security; System Security,Implementation; System Access,no,Software Security; System Security,Implementation; System Access,no
+11,39684,2024,Jeopardy,full_enough,Software Security,Implementation,no,Software Security,Implementation,no,Software Security,Implementation,no
+12,25868,2021,Jeopardy,full_enough,Software Security,Deployment and Maintenance,no,Software Security,Implementation,no,Software Security,Implementation,no
+13,38426,2024,Jeopardy,full_enough,Data Security; Human Security,Cryptanalysis; Social Engineering,yes,Data Security,Data Integrity and Authentication,no,Data Security,Data Integrity and Authentication,no
+14,29919,2021,Jeopardy,full_enough,Component Security; Data Security,Component Reverse Engineering; Cryptography,no,,,no,,,no
+15,28922,2021,Jeopardy,full_enough,Data Security,Cryptography,no,Component Security,Component Reverse Engineering,no,Component Security,Component Reverse Engineering,no
+16,40430,2025,Jeopardy,full_enough,Software Security,Implementation,no,Software Security,Implementation,no,Software Security,Implementation,no
+17,28430,2021,Jeopardy,summary_or_link,Data Security,Digital Forensics,no,,,no,,,no
+18,31360,2021,Jeopardy,full_enough,Software Security,Implementation,no,Software Security,Implementation,no,Software Security,Implementation,no
+19,34313,2022,Jeopardy,full_enough,Component Security; Data Security,Component Reverse Engineering; Cryptography,no,Component Security,Component Reverse Engineering,no,Component Security,Component Reverse Engineering,no
+20,30580,2021,Jeopardy,unreadable_or_blocked,,,no,,,no,,,no
+21,28439,2021,Jeopardy,full_enough,,,no,,,no,,,no
+22,32973,2022,Jeopardy,full_enough,Component Security,Component Reverse Engineering,no,Component Security; Software Security,Component Reverse Engineering; Implementation,no,Component Security; Software Security,Component Reverse Engineering; Implementation,no
+23,34350,2022,Jeopardy,full_enough,Software Security; System Security,Implementation; System Access,no,,,no,,,no
+24,30890,2021,Jeopardy,full_enough,Component Security; Data Security,Component Reverse Engineering; Digital Forensics,no,Data Security,Digital Forensics,no,Data Security,Digital Forensics,no
+25,28238,2021,Jeopardy,full_enough,Human Security,Social Engineering,yes,Human Security,Social Engineering,yes,Human Security,Social Engineering,yes
+26,29619,2021,Jeopardy,full_enough,Data Security,Cryptography; Digital Forensics,no,Data Security,Digital Forensics,no,Data Security,Digital Forensics,no
+27,29561,2021,Jeopardy,summary_or_link,Software Security,Implementation,no,,,no,,,no
+28,25978,2021,Jeopardy,full_enough,Software Security; System Security,Implementation; System Access,no,Software Security,Implementation,no,Software Security,Implementation,no
+29,36361,2022,Jeopardy,summary_or_link,,,no,,,no,,,no
+30,40345,2025,Jeopardy,full_enough,Data Security,Cryptanalysis; Cryptography,no,Data Security,Cryptanalysis; Cryptography,no,Data Security,Cryptanalysis; Cryptography,no
+31,40292,2025,Jeopardy,full_enough,Software Security,Implementation,no,Data Security,Cryptography,no,Data Security,Cryptography,no
+32,33439,2022,Jeopardy,script_only,,,no,Human Security,Social Engineering,yes,Human Security,Social Engineering,yes
+33,30388,2021,Jeopardy,full_enough,Component Security; Software Security; System Security,Component Reverse Engineering; Implementation; System Control,no,Data Security; Software Security,Digital Forensics; Implementation,no,Data Security; Software Security,Digital Forensics; Implementation,no
+34,36733,2023,Jeopardy,full_enough,Data Security; Software Security,Access Control; Implementation,no,Component Security; Human Security; Software Security; System Security,Component Reverse Engineering; Implementation; Social and Behavioral Privacy; System Control,no,Component Security; Human Security; Software Security; System Security,Component Reverse Engineering; Implementation; Social and Behavioral Privacy; System Control,no
+35,27125,2021,Jeopardy,full_enough,Software Security,Implementation,no,Software Security,Implementation,no,Software Security,Implementation,no
+36,39438,2024,Jeopardy,script_only,Data Security,Cryptanalysis; Cryptography,no,,,no,,,no
+37,26749,2021,Jeopardy,full_enough,Component Security; Software Security,Component Reverse Engineering; Implementation,no,Component Security; Software Security,Component Reverse Engineering; Implementation,no,Component Security; Software Security,Component Reverse Engineering; Implementation,no
+38,39202,2024,Jeopardy,full_enough,Software Security,Implementation,no,,,no,,,no
+39,38598,2023,Jeopardy,full_enough,Human Security,Social Engineering,yes,,,no,,,no
+40,32501,2022,Jeopardy,full_enough,Software Security; System Security,Implementation; System Access,no,,,no,,,no
+41,33169,2022,Jeopardy,full_enough,Data Security,Digital Forensics,no,Data Security,Digital Forensics,no,Data Security,Digital Forensics,no
+42,40586,2026,Jeopardy,full_enough,Component Security,Component Reverse Engineering,no,,,no,,,no
+43,38145,2023,Jeopardy,full_enough,Software Security,Implementation,no,Software Security,Implementation,no,Software Security,Implementation,no
+44,26367,2021,Jeopardy,full_enough,Human Security; Software Security,Implementation; Social Engineering,yes,Human Security,Social Engineering,yes,Human Security,Social Engineering,yes
+45,27373,2021,Jeopardy,full_enough,Software Security,Implementation,no,Software Security,Implementation,no,Software Security,Implementation,no
+46,33072,2022,Jeopardy,full_enough,Data Security; Human Security; System Security,Data Integrity and Authentication; Social Engineering; System Access,yes,,,no,,,no
+47,37000,2023,Jeopardy,script_only,Software Security,Implementation,no,Software Security; System Security,Implementation; System Control,no,Software Security; System Security,Implementation; System Control,no
+48,31749,2021,Jeopardy,summary_or_link,Connection Security; System Security,Network Implementations; System Access,no,Connection Security,Network Implementations,no,Connection Security,Network Implementations,no
+49,37394,2023,Jeopardy,full_enough,Connection Security; Data Security,Digital Forensics; Network Implementations,no,Data Security,Digital Forensics,no,Data Security,Digital Forensics,no
+50,34776,2022,Jeopardy,full_enough,Data Security,Cryptanalysis; Cryptography; Secure Communication Protocols,no,Data Security,Cryptanalysis; Cryptography; Data Integrity and Authentication,no,Data Security,Cryptanalysis; Cryptography; Data Integrity and Authentication,no
+51,30052,2021,Jeopardy,full_enough,Data Security; System Security,Digital Forensics; System Access,no,Data Security,Digital Forensics,no,Data Security,Digital Forensics,no
+52,39241,2024,Jeopardy,script_only,Data Security,Cryptography,no,Data Security,Cryptography,no,Data Security,Cryptography,no
+53,36657,2023,Jeopardy,full_enough,Data Security; Human Security,Digital Forensics; Social Engineering,yes,Data Security,Digital Forensics,no,Data Security,Digital Forensics,no
+54,37460,2023,Jeopardy,full_enough,Component Security,Component Reverse Engineering,no,Component Security; System Security,Common Systems Architecture; Component Reverse Engineering,no,Component Security; System Security,Common Systems Architecture; Component Reverse Engineering,no
+55,29559,2021,Jeopardy,full_enough,Data Security; Human Security,Digital Forensics; Social Engineering,yes,Data Security; Human Security,Digital Forensics; Social Engineering,yes,Data Security; Human Security,Digital Forensics; Social Engineering,yes
+56,27117,2021,Jeopardy,summary_or_link,Software Security,Implementation,no,Software Security,Implementation,no,Software Security,Implementation,no
+57,36939,2023,Jeopardy,full_enough,Component Security; Software Security,Component Reverse Engineering; Implementation,no,Component Security; Data Security; Software Security,Component Reverse Engineering; Digital Forensics; Implementation,no,Component Security; Data Security; Software Security,Component Reverse Engineering; Digital Forensics; Implementation,no
+58,26717,2021,Jeopardy,full_enough,Data Security,Cryptanalysis; Cryptography,no,Data Security,Cryptanalysis; Cryptography,no,Data Security,Cryptanalysis; Cryptography,no
+59,27465,2021,Jeopardy,full_enough,Data Security,Digital Forensics,no,,,no,,,no
+60,32707,2022,Jeopardy,full_enough,Data Security; Software Security; System Security,Data Integrity and Authentication; Implementation; System Access,no,Software Security,Implementation,no,Software Security,Implementation,no
+61,29484,2021,Jeopardy,full_enough,Software Security,Implementation,no,Software Security,Implementation,no,Software Security,Implementation,no
+62,31498,2021,Jeopardy,full_enough,Data Security,Digital Forensics,no,Data Security,Digital Forensics,no,Data Security,Digital Forensics,no
+63,30735,2021,Jeopardy,full_enough,Component Security,Component Reverse Engineering,no,,,no,,,no
+64,26775,2021,Jeopardy,full_enough,Component Security,Component Reverse Engineering,no,,,no,,,no
+65,40457,2025,Jeopardy,full_enough,Data Security,Digital Forensics,no,Data Security,Cryptography; Digital Forensics,no,Data Security,Cryptography; Digital Forensics,no
+66,27381,2021,Jeopardy,full_enough,Data Security,Cryptography; Digital Forensics,no,Data Security,Digital Forensics,no,Data Security,Digital Forensics,no
+67,27016,2021,Jeopardy,full_enough,Software Security; System Security,Implementation; System Access,no,Component Security; Data Security; Software Security; System Security,Component Reverse Engineering; Data Integrity and Authentication; Implementation; System Access,no,Component Security; Data Security; Software Security; System Security,Component Reverse Engineering; Data Integrity and Authentication; Implementation; System Access,no
+68,31614,2021,Jeopardy,full_enough,Human Security,Social Engineering,yes,Human Security,Social Engineering,yes,Human Security,Social Engineering,yes
+69,29046,2021,Jeopardy,full_enough,Data Security,Digital Forensics,no,Data Security,Access Control; Digital Forensics,no,Data Security,Access Control; Digital Forensics,no
+70,36347,2023,Jeopardy,full_enough,Software Security,Implementation,no,Data Security; Software Security,Digital Forensics; Implementation,no,Data Security; Software Security,Digital Forensics; Implementation,no
+71,30165,2021,Jeopardy,full_enough,Data Security,Cryptanalysis; Data Integrity and Authentication,no,Data Security,Data Integrity and Authentication,no,Data Security,Data Integrity and Authentication,no
+72,34649,2022,Jeopardy,full_enough,Human Security,Social Engineering,yes,,,no,,,no
+73,26049,2021,Jeopardy,full_enough,Component Security; Data Security,Component Reverse Engineering; Digital Forensics,no,,,no,,,no
+74,33448,2022,Jeopardy,script_only,Software Security,Implementation,no,Software Security; System Security,Implementation; System Control,no,Software Security; System Security,Implementation; System Control,no
+75,38760,2024,Jeopardy,full_enough,Software Security,Implementation,no,,,no,,,no
+76,38203,2023,Jeopardy,script_only,Software Security; System Security,Implementation; System Control,no,Software Security; System Security,Implementation; System Control,no,Software Security; System Security,Implementation; System Control,no
+77,31035,2021,Jeopardy,full_enough,Data Security,Digital Forensics,no,Data Security,Digital Forensics,no,Data Security,Digital Forensics,no
+78,36414,2023,Jeopardy,full_enough,Software Security,Implementation,no,,,no,,,no
+79,38548,2023,Jeopardy,summary_or_link,,,no,,,no,,,no
+80,39031,2024,Jeopardy,full_enough,Software Security; System Security,Implementation; System Access,no,Data Security,Cryptography,no,Data Security,Cryptography,no
+81,37741,2023,Jeopardy,full_enough,Data Security,Cryptography,no,,,no,,,no
+82,26366,2021,Jeopardy,summary_or_link,Human Security,Social Engineering,yes,Human Security,Social Engineering,yes,Human Security,Social Engineering,yes
+83,36102,2023,Jeopardy,full_enough,Software Security,Implementation,no,Software Security,Implementation,no,Software Security,Implementation,no
+84,25816,2021,Jeopardy,full_enough,Software Security,Implementation,no,,,no,,,no
+85,30181,2021,Jeopardy,full_enough,Software Security,Implementation,no,Human Security; Software Security; System Security,Implementation; Social Engineering; System Control,yes,Human Security; Software Security; System Security,Implementation; Social Engineering; System Control,yes
+86,29870,2021,Jeopardy,full_enough,Data Security,Cryptanalysis; Cryptography,no,Data Security,Cryptography,no,Data Security,Cryptography,no
+87,36476,2023,Jeopardy,full_enough,Data Security,Digital Forensics,no,,,no,,,no
+88,25947,2021,Jeopardy,full_enough,Data Security,Cryptography,no,Data Security,Cryptanalysis,no,Data Security,Cryptanalysis,no
+89,37170,2023,Jeopardy,full_enough,Component Security; Data Security,Component Reverse Engineering; Cryptography,no,Component Security,Component Reverse Engineering,no,Component Security,Component Reverse Engineering,no
+90,39522,2024,Jeopardy,full_enough,Connection Security; Data Security,Cryptography; Digital Forensics; Network Implementations,no,Data Security,Cryptography; Digital Forensics,no,Data Security,Cryptography; Digital Forensics,no
+91,34525,2022,Jeopardy,full_enough,Software Security,Implementation,no,Software Security,Implementation,no,Software Security,Implementation,no
+92,40259,2021,Jeopardy,full_enough,Data Security,Cryptanalysis; Secure Communication Protocols,no,Data Security,Cryptography,no,Data Security,Cryptography,no
+93,33807,2022,Jeopardy,full_enough,Software Security,Implementation,no,,,no,,,no
+94,33412,2022,Jeopardy,full_enough,Software Security; System Security,Analysis and Testing; Implementation; System Control,no,System Security,System Control,no,System Security,System Control,no
+95,36582,2023,Jeopardy,full_enough,Software Security,Implementation,no,Connection Security; Data Security; Software Security,Digital Forensics; Implementation; Network Implementations,no,Connection Security; Data Security; Software Security,Digital Forensics; Implementation; Network Implementations,no
+96,34290,2022,Jeopardy,full_enough,,,no,,,no,,,no
+97,40814,2026,Jeopardy,summary_or_link,System Security,System Control,no,,,no,,,no
+98,27139,2021,Jeopardy,full_enough,Software Security,Implementation,no,,,no,,,no
+99,39286,2024,Jeopardy,full_enough,Data Security,Cryptography,no,Data Security,Cryptography,no,Data Security,Cryptography,no
+100,39362,2024,Jeopardy,summary_or_link,Component Security; Software Security; System Security,Common Systems Architecture; Component Reverse Engineering; Implementation,no,Software Security,Implementation,no,Software Security,Implementation,no

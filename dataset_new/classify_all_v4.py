@@ -896,7 +896,7 @@ def compile_rules(context_rules=V4_CONTEXT_RULES):
             for ku, source, pattern in context_rules]
 
 
-def classify_text(text, trie, max_depth, rules, *, team_lookup=None):
+def classify_text(text, trie, max_depth, rules, *, team_lookup=None, refine=None):
     # v4: scraped HTML/GitHub directory shells are not write-up text; return no labels.
     stripped = text.lstrip()
     if (re.match(r"(?is)^(?:<!doctype\s+html|<html\b)", stripped)
@@ -946,6 +946,11 @@ def classify_text(text, trie, max_depth, rules, *, team_lookup=None):
             and hits["Cryptography"] <= {"term:cipher", "rule:ctf_basic_encoding_extended",
                                          "rule:v4_crypto_cipher_context"}):
         hits.pop("Cryptography", None)
+    # Apply later versions' label refinements after the baseline filters.
+    # In particular, a newly inferred Implementation must not suppress an
+    # unrelated Cryptography label in the frozen baseline.
+    if refine is not None:
+        refine(clean, hits)
     # OSINT: require the public-source term and a lookup action in the same
     # local window, ignore explicitly unsuccessful lookups, and require
     # social/media terms to be about an account/profile/repo/post rather than

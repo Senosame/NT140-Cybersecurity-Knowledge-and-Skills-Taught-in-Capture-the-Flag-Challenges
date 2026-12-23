@@ -1,0 +1,360 @@
+id,format,added_KU,removed_KU,added_signals,removed_signals,v6_osint,v7_osint
+28789,Attack-Defense,,Cryptography,,rule:ctf_basic_encoding_extended,1,1
+28791,Attack-Defense,System Control,,rule:v7_libc_leak,,0,0
+29098,Attack-Defense,Component Reverse Engineering; Implementation,,rule:v7_cre_russian; rule:v7_sql_interpolation,,0,0
+29099,Attack-Defense,Component Reverse Engineering,,rule:v7_cre_russian,,0,0
+29105,Attack-Defense,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+29108,Attack-Defense,Cryptanalysis,,rule:v7_known_bits,,0,0
+25728,Jeopardy,,Cryptography; System Control,,rule:v4_cryptography_context; term:AES; term:decrypt; term:ransomware,0,0
+25729,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context; term:angr,0,0
+25751,Jeopardy,,Cryptography,,term:decrypt,0,0
+25752,Jeopardy,,Implementation,,rule:v4_pwn_exploit,0,0
+25804,Jeopardy,,Cryptography,,term:decrypt,0,0
+25806,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+25822,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+25839,Jeopardy,Cryptography,,rule:v7_iv_forgery; rule:v7_xor_cipher_context,,0,0
+25848,Jeopardy,,Cryptography,,term:elliptic curve,0,0
+25849,Jeopardy,,Cryptography; Implementation,,rule:v4_web_exploit; rule:web_exploit; term:RSA; term:path traversal,0,0
+25851,Jeopardy,,Network Defense,,rule:conn_defense_tool_action,0,0
+25859,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context; term:decompile; term:decompiled; term:disassemble,0,0
+25891,Jeopardy,,Digital Forensics,,rule:artifact_forensics; term:memory dump,0,0
+25892,Jeopardy,,Cryptanalysis,,term:cryptanalysis,0,0
+25917,Jeopardy,,Component Reverse Engineering; Cryptography,,rule:v4_binary_reverse_context; term:decrypt,0,0
+25999,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+26000,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+26086,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+26105,Jeopardy,,Cryptography,,term:decrypt,0,0
+26111,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+26115,Jeopardy,,Component Reverse Engineering; Cryptography,,rule:v4_binary_reverse_context; term:decrypt,0,0
+26147,Jeopardy,,Component Reverse Engineering; Cryptography,,rule:v4_binary_reverse_context; term:decrypt,0,0
+26208,Jeopardy,,Cryptography,,term:decrypt,0,0
+26231,Jeopardy,,Component Reverse Engineering,rule:v7_iv_forgery; rule:v7_xor_cipher_context,rule:v4_binary_reverse_context,0,0
+26269,Jeopardy,,Cryptanalysis,,rule:v4_crypto_break,0,0
+26271,Jeopardy,,Cryptography,,term:elliptic curve,0,0
+26279,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+26318,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+26356,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+26370,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+26408,Jeopardy,Cryptography,,rule:v7_xor_cipher_context,,0,0
+26424,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+26491,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+26493,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce; rule:v7_xor_cipher_context,,0,0
+26514,Jeopardy,Access Control,,rule:v7_idor_resource,,1,1
+26515,Jeopardy,Access Control,,rule:v7_idor_resource,,1,1
+26516,Jeopardy,Access Control,,rule:v7_idor_resource,,1,1
+26517,Jeopardy,Access Control,,rule:v7_idor_resource,,1,1
+26518,Jeopardy,Access Control,,rule:v7_idor_resource,,1,1
+26519,Jeopardy,Access Control,,rule:v7_idor_resource,,1,1
+26520,Jeopardy,Access Control,,rule:v7_idor_resource,,1,1
+26522,Jeopardy,,Cryptography,,term:decrypt,0,0
+26540,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+26541,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+26602,Jeopardy,,Cryptography,,rule:ctf_basic_encoding_extended; term:Diffie-Hellman,0,0
+26610,Jeopardy,Implementation,,rule:v7_prng_state,,0,0
+26696,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+26773,Jeopardy,Cryptanalysis,,rule:v7_factorization,,0,0
+26887,Jeopardy,,Network Implementations,,rule:conn_protocol_mechanism,0,0
+26975,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+26984,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+27127,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+27267,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+27268,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+27269,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+27303,Jeopardy,,Cryptography,,term:decrypt,0,0
+27366,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+27376,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+27658,Jeopardy,,Cryptography,,term:decrypt,0,0
+27692,Jeopardy,,Cryptography,,term:decrypt,0,0
+27693,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+27724,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+27728,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+27729,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce; rule:v7_xor_cipher_context,term:decrypt,0,0
+28077,Jeopardy,,Cryptography,,term:decrypt,0,0
+28164,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+28214,Jeopardy,Cryptanalysis; System Control,,rule:v7_key_bruteforce; rule:v7_libc_leak,,0,0
+28466,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+28564,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+28603,Jeopardy,,Cryptography,,term:decrypt,0,0
+28605,Jeopardy,,Component Reverse Engineering,rule:v7_xor_cipher_context,rule:v4_binary_reverse_context,0,0
+28624,Jeopardy,,Component Reverse Engineering,rule:v7_libc_leak,rule:v4_binary_reverse_context,0,0
+28724,Jeopardy,,Cryptography,,term:decrypt,0,0
+28750,Jeopardy,,Cryptography,,term:decrypt,0,0
+28774,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+28803,Jeopardy,,Cryptography,,term:decrypt,0,0
+28870,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+28888,Jeopardy,,Cryptography,,term:decrypt,0,0
+28892,Jeopardy,Cryptography,,rule:v7_xor_cipher_context,,0,0
+28899,Jeopardy,,Cryptography,,term:decrypt,0,0
+29050,Jeopardy,,Cryptography,,term:decrypt,0,0
+29056,Jeopardy,Implementation,,rule:v7_sql_interpolation,,0,0
+29118,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+29120,Jeopardy,System Control,Component Reverse Engineering,rule:v7_libc_leak,rule:v4_binary_reverse_context,0,0
+29132,Jeopardy,,Network Defense,,rule:conn_defense_tool_action,1,1
+29138,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+29140,Jeopardy,,Cryptography,,term:decrypt,0,0
+29321,Jeopardy,,Cryptography,,term:AES; term:decrypt,0,0
+29328,Jeopardy,,Cryptography,,term:decrypt,0,0
+29340,Jeopardy,,Cryptography,,term:decrypt,0,0
+29353,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+29448,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+29450,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+29540,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+29550,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+29594,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+29634,Jeopardy,Cryptanalysis,Cryptography,rule:v7_key_bruteforce,term:decrypt,0,0
+29650,Jeopardy,,Cryptography,,term:decrypt,0,0
+29653,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+29663,Jeopardy,,Cryptography,,term:decrypt,0,0
+29683,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+29805,Jeopardy,Implementation,,rule:v7_known_bits; rule:v7_prng_state,,0,0
+29912,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+29920,Jeopardy,Cryptanalysis,,rule:v7_factorization,,0,0
+29958,Jeopardy,,Component Reverse Engineering,rule:v7_libc_leak,rule:v4_binary_reverse_context,0,0
+29998,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+30035,Jeopardy,Component Reverse Engineering,,rule:v7_cre_russian,,0,0
+30075,Jeopardy,,Network Defense,,rule:conn_defense_tool_action,0,0
+30077,Jeopardy,,Network Defense,,rule:conn_defense_tool_action,0,0
+30122,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,1,1
+30226,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+30346,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+30354,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+30381,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+30563,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+30566,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+30577,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+30599,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+30810,Jeopardy,,Cryptography,,term:decrypt,0,0
+30825,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+30830,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+30871,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+30922,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+30957,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+30980,Jeopardy,,Network Implementations,,rule:conn_protocol_mechanism,0,0
+31077,Jeopardy,,Network Defense,,rule:conn_defense_tool_action,0,0
+31153,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+31238,Jeopardy,Cryptography,,rule:v7_xor_cipher_context,,0,0
+31253,Jeopardy,Cryptography,,rule:v7_xor_cipher_context,,0,0
+31325,Jeopardy,,Cryptography,,term:RSA,0,0
+31326,Jeopardy,,Cryptography,,term:RSA,0,0
+31390,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+31435,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+31450,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+31572,Jeopardy,Component Reverse Engineering,,rule:v7_cre_russian,,0,0
+31590,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+31609,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+31632,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+31659,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+31661,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+31665,Jeopardy,,Component Reverse Engineering; Cryptography,,rule:v4_binary_reverse_context; term:decrypt,0,0
+31667,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+31710,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+31821,Jeopardy,,Cryptanalysis,,rule:v4_crypto_break; term:lattice attack,0,0
+31843,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+31893,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+31948,Jeopardy,,Cryptography,,term:decrypt,0,0
+31954,Jeopardy,,Cryptography,,term:decrypt,0,0
+31973,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+31975,Jeopardy,Cryptanalysis,,rule:v7_iv_forgery; rule:v7_xor_cipher_context,,0,0
+32005,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+32907,Jeopardy,,Cryptography,,term:decrypt,0,0
+32341,Attack-Defense,Cryptanalysis,,rule:v7_factorization,,0,0
+34556,Attack-Defense,,Cryptography,,term:decrypt,0,0
+34560,Attack-Defense,Implementation,,rule:v7_condition_logic,,0,0
+34561,Attack-Defense,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+34565,Attack-Defense,Implementation,,rule:v7_prng_state,,0,0
+32216,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+32259,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+32276,Jeopardy,Access Control,,rule:v7_idor_resource,,0,0
+32330,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+32427,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+32493,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+32554,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+32575,Jeopardy,Cryptanalysis,,rule:v7_factorization,,0,0
+32640,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+32662,Jeopardy,Cryptography,,rule:v7_xor_cipher_context,,0,0
+32671,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+32812,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+32910,Jeopardy,,Cryptography,,term:decrypt,0,0
+32919,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+32927,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+33001,Jeopardy,,Cryptography,,rule:ctf_basic_encoding_extended,0,0
+33004,Jeopardy,,Cryptography,,term:decrypt,0,0
+33005,Jeopardy,,Cryptography,,term:decrypt,0,0
+33091,Jeopardy,,Cryptography,,term:decrypt,0,0
+33192,Jeopardy,,Cryptography,,term:decrypt,0,0
+33273,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+33285,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+33286,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+33291,Jeopardy,,Cryptography,,term:decrypt,0,0
+33336,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+33346,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+33372,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+33389,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+33456,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+33457,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+33465,Jeopardy,,Implementation,,rule:v4_web_exploit; rule:web_exploit; term:SSTI,0,0
+33543,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+33546,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+33615,Jeopardy,,Cryptography,,term:decrypt,0,0
+33616,Jeopardy,Cryptanalysis,,rule:v7_iv_forgery,,0,0
+33658,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+33659,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+33665,Jeopardy,,Implementation,,rule:v4_pwn_exploit,0,0
+33673,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+33786,Jeopardy,Access Control,,rule:v7_idor_resource,,0,0
+33801,Jeopardy,Implementation,,rule:v7_sql_interpolation,,0,0
+33866,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+33887,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+33980,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+33981,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+34103,Jeopardy,System Access,,rule:v7_recovered_login,,0,0
+34160,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+34282,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,1,1
+34301,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+34570,Jeopardy,,Cryptography,,term:decrypt,0,0
+34577,Jeopardy,System Control,,rule:v7_libc_leak,,1,1
+34583,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+34792,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+34849,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+34883,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+35352,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+35419,Jeopardy,,Cryptography,,term:decrypt,0,0
+35423,Jeopardy,Implementation,,rule:v7_key_bruteforce; rule:v7_prng_state,,0,0
+35427,Jeopardy,System Access,,rule:v7_recovered_login,,0,0
+35596,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+35604,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+35678,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+35681,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+35744,Jeopardy,,Cryptography,,term:decrypt,0,0
+35884,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+35974,Jeopardy,,Cryptography,,term:decrypt,0,0
+35975,Jeopardy,,Cryptography,,term:decrypt,0,0
+35987,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+36095,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+36096,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+36187,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+37943,Attack-Defense,Cryptography,Systems Administration,rule:v7_xor_cipher_context,rule:org_admin_hardening,0,0
+37971,Attack-Defense,,Network Defense,rule:v7_recovered_login,rule:conn_defense_tool_action,0,0
+37974,Attack-Defense,Cryptanalysis,,rule:v7_factorization,,0,0
+38238,Attack-Defense,,Cryptography,,rule:ctf_basic_encoding_extended,0,0
+40108,Attack-Defense,Access Control,,rule:v7_share_arbitrary,,0,0
+36073,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+36114,Jeopardy,,Implementation,,rule:v4_web_exploit,0,0
+36159,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+36163,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+36177,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+36211,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+36236,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+36298,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+36306,Jeopardy,Cryptanalysis,Component Reverse Engineering,rule:v7_key_bruteforce,rule:conn_defense_tool_action; rule:v4_binary_reverse_context,0,0
+36479,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+36517,Jeopardy,,Data Integrity and Authentication; Implementation,,rule:v4_web_exploit; rule:v6_token_verification,0,0
+36626,Jeopardy,,Network Implementations,,rule:conn_protocol_mechanism,1,1
+36656,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+36707,Jeopardy,,Cryptography,,term:decrypt,0,0
+36841,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+36847,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+36933,Jeopardy,Cryptanalysis,,rule:v7_iv_forgery,,0,0
+37022,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+37025,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+37083,Jeopardy,,Network Defense,,rule:conn_defense_tool_action,0,0
+37109,Jeopardy,,Cryptography,,term:decrypt,0,0
+37114,Jeopardy,,Network Implementations,,rule:conn_protocol_mechanism,0,0
+37118,Jeopardy,,Digital Forensics,,rule:v4_image_qr_history_artifact,0,0
+37124,Jeopardy,,Cryptography,,term:AES; term:encryption,0,0
+37125,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+37126,Jeopardy,,Component Reverse Engineering,rule:v7_libc_leak,rule:v4_binary_reverse_context,0,0
+37128,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+37131,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+37269,Jeopardy,,Cryptography,,term:decrypt,0,0
+37300,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+37313,Jeopardy,,Implementation,,rule:v4_web_exploit,0,0
+37348,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+37400,Jeopardy,,Cryptography,,term:decrypt,0,0
+37451,Jeopardy,,Network Defense,,rule:conn_defense_tool_action,0,0
+37454,Jeopardy,System Access,,rule:v7_recovered_login,,0,0
+37461,Jeopardy,Implementation,,rule:v7_condition_logic,,0,0
+37576,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+37705,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+37749,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+37787,Jeopardy,,Network Defense,,rule:conn_defense_tool_action,0,0
+37852,Jeopardy,,Cryptography,,term:decrypt,0,0
+37873,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+37874,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+37958,Jeopardy,,Cryptography,,term:decrypt,0,0
+37972,Jeopardy,Cryptography,,rule:v7_xor_cipher_context,,0,0
+38000,Jeopardy,,Network Defense,,rule:conn_defense_tool_action,0,0
+38006,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+38097,Jeopardy,,Cryptography,,term:decrypt,1,1
+38114,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+38122,Jeopardy,Implementation,,rule:v7_condition_logic,,0,0
+38153,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+38181,Jeopardy,Implementation,,rule:v7_condition_logic,,0,0
+38185,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+38186,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+38196,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+38208,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+38227,Jeopardy,,Cryptography,,term:decrypt,0,0
+38228,Jeopardy,,Cryptography,,term:decrypt,0,0
+38375,Jeopardy,,Cryptanalysis,,rule:v4_crypto_break,0,0
+38849,Jeopardy,Cryptanalysis,,rule:v7_factorization,,0,0
+38625,Attack-Defense,System Access,,rule:v7_recovered_login,,0,0
+39538,Attack-Defense,System Control,Common Systems Architecture,rule:v7_libc_leak,term:virtual machine,0,0
+39633,Attack-Defense,Cryptanalysis,,rule:v7_key_bruteforce,,1,1
+39637,Attack-Defense,Cryptanalysis,,rule:v7_iv_forgery,,0,0
+39694,Attack-Defense,,Access Control,,rule:v4_access_control_context,0,0
+38474,Jeopardy,,Cryptography,,term:decrypt,0,0
+38559,Jeopardy,,Network Defense,,rule:conn_defense_tool_action,0,0
+38692,Jeopardy,Implementation,,rule:v7_condition_logic; rule:v7_xor_cipher_context,,0,0
+38750,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+38781,Jeopardy,Cryptography,,rule:v7_xor_cipher_context,,0,0
+38936,Jeopardy,Cryptography,,rule:v7_xor_cipher_context,,0,0
+38946,Jeopardy,,Cryptography,,term:decrypt,0,0
+39109,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+39161,Jeopardy,Access Control,,rule:v7_idor_resource,,0,0
+39242,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+39247,Jeopardy,,Cryptography,,term:decrypt,0,0
+39274,Jeopardy,,Cryptography,,term:decrypt,0,0
+39292,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+39336,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+39398,Jeopardy,,Implementation; System Control,,rule:v4_pwn_exploit; rule:v4_system_exploit_chain; rule:v4_web_exploit; rule:web_exploit; term:SQL injection,0,0
+39399,Jeopardy,,Implementation,,rule:v4_web_exploit,0,0
+39402,Jeopardy,,Component Reverse Engineering,rule:v7_xor_cipher_context,rule:v4_binary_reverse_context,0,0
+39403,Jeopardy,,Component Reverse Engineering,rule:v7_xor_cipher_context,rule:v4_binary_reverse_context,0,0
+39404,Jeopardy,,Component Reverse Engineering,rule:v7_xor_cipher_context,rule:v4_binary_reverse_context,0,0
+39509,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+39513,Jeopardy,,Cryptography,,term:decrypt,0,0
+39581,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+39668,Jeopardy,,Cryptography,,term:decrypt,0,0
+39670,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+39698,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+39708,Jeopardy,Cryptography,,rule:v7_xor_cipher_context,,0,0
+39723,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+39724,Jeopardy,System Control,Component Reverse Engineering,rule:v7_libc_leak,rule:v4_binary_reverse_context,0,0
+40349,Attack-Defense,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+40445,Attack-Defense,,Network Defense; Systems Administration,,rule:conn_defense_tool_action; rule:org_admin_hardening,0,0
+40450,Attack-Defense,,Network Defense,,rule:conn_defense_tool_action,1,1
+39894,Jeopardy,Cryptanalysis,,rule:v7_known_bits,,0,0
+39909,Jeopardy,System Control,,rule:v7_libc_leak,,0,0
+39917,Jeopardy,,Cryptography,,term:decrypt,0,0
+40008,Jeopardy,,Network Defense,,rule:conn_defense_tool_action,0,0
+40041,Jeopardy,Cryptanalysis,,rule:v7_factorization,,0,0
+40164,Jeopardy,,Cryptography; Data Integrity and Authentication,,rule:v4_signature_or_hash_forgery; term:AES,0,0
+40343,Jeopardy,,Cryptography,,term:decrypt,0,0
+40354,Jeopardy,Cryptanalysis,,rule:v7_factorization,,0,0
+40363,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+40416,Jeopardy,,Network Defense,,rule:conn_defense_tool_action,0,0
+40421,Jeopardy,Implementation,Network Defense,rule:v7_prng_state,rule:conn_defense_tool_action,0,0
+40436,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+40501,Jeopardy,,Implementation,,rule:v4_pwn_exploit,0,0
+41122,Attack-Defense,,Component Reverse Engineering; Network Defense; Network Implementations,rule:v7_sql_interpolation,rule:conn_defense_tool_action; rule:conn_protocol_mechanism; rule:v4_binary_reverse_context,1,1
+40538,Jeopardy,,Network Defense,,rule:conn_defense_tool_action,1,1
+40556,Jeopardy,,Cryptography,,term:decrypt,0,0
+40581,Jeopardy,,Network Defense,,rule:conn_defense_tool_action,0,0
+40637,Jeopardy,Cryptanalysis,,rule:v7_key_bruteforce,,0,0
+40640,Jeopardy,,Network Defense,,rule:conn_defense_tool_action,0,0
+40645,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+40654,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+40707,Jeopardy,,Component Reverse Engineering,,rule:v4_binary_reverse_context,0,0
+40720,Jeopardy,Cryptography,,rule:v7_xor_cipher_context,,0,0
+40743,Jeopardy,,Cryptography,,term:decrypt,1,1

@@ -106,7 +106,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 25847,2021,Jeopardy,2343,unclassified,,,0,,,
 25848,2021,Jeopardy,248,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,term:elliptic curve
 25849,2021,Jeopardy,516,automatic_exploratory,Data Security; Software Security,Cryptography; Implementation,0,Data Security; Software Security,Cryptography; Implementation,rule:v4_web_exploit; rule:web_exploit; term:RSA; term:path traversal
-25851,2021,Jeopardy,16987,automatic_exploratory,Data Security,Cryptanalysis; Digital Forensics,0,Data Security,Cryptanalysis; Digital Forensics,rule:v4_disk_archive_artifact; rule:v4_weak_key_or_oracle
+25851,2021,Jeopardy,16987,automatic_exploratory,Connection Security; Data Security,Cryptanalysis; Digital Forensics; Network Defense,0,Connection Security; Data Security,Cryptanalysis; Digital Forensics; Network Defense,rule:conn_defense_tool_action; rule:v4_disk_archive_artifact; rule:v4_weak_key_or_oracle
 25852,2021,Jeopardy,618,unclassified,,,0,,,
 25853,2021,Jeopardy,15965,automatic_exploratory,Data Security,Cryptanalysis; Cryptography,0,Data Security,Cryptanalysis; Cryptography,rule:recover_xor_key; rule:v4_crypto_cipher_context; term:cryptanalysis; term:decrypt
 25857,2021,Jeopardy,3955,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,term:RSA; term:decrypt
@@ -559,7 +559,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 26779,2021,Jeopardy,4204,unclassified,,,0,,,
 26780,2021,Jeopardy,9579,automatic_exploratory,Component Security; Data Security,Component Reverse Engineering; Cryptanalysis; Cryptography; Digital Forensics,0,Component Security; Data Security,Component Reverse Engineering; Cryptanalysis; Cryptography; Digital Forensics,rule:artifact_forensics; rule:recover_xor_key; rule:v4_binary_reverse_context; rule:v4_crypto_cipher_context; term:AES; term:Wireshark; term:decompile; term:decompiled; term:decrypt
 26781,2021,Jeopardy,4138,automatic_exploratory,Software Security; System Security,Implementation; System Control,0,Software Security; System Security,Implementation; System Control,rule:v4_pwn_exploit; term:ASLR; term:buffer overflow
-26782,2021,Jeopardy,2281,automatic_exploratory,Software Security; System Security,Implementation; System Access,0,Software Security; System Security,Implementation; System Access,rule:v4_auth_or_session_bypass; rule:v4_web_exploit
+26782,2021,Jeopardy,2281,automatic_exploratory,Organizational Security; Software Security; System Security,Implementation; System Access; Systems Administration,0,Organizational Security; Software Security; System Security,Implementation; System Access; Systems Administration,rule:org_admin_hardening; rule:v4_auth_or_session_bypass; rule:v4_web_exploit
 26783,2021,Jeopardy,4105,unclassified,,,0,,,
 26784,2021,Jeopardy,551,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:template injection
 26785,2021,Jeopardy,1008,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:ctf_basic_encoding_extended
@@ -692,7 +692,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 27055,2021,Jeopardy,5333,automatic_exploratory,Component Security; Software Security,Component Reverse Engineering; Implementation,0,Component Security; Software Security,Component Reverse Engineering; Implementation,rule:v4_binary_reverse_context; rule:v4_pwn_exploit; term:decompile
 27056,2021,Jeopardy,7677,automatic_exploratory,Component Security,Component Reverse Engineering,0,Component Security,Component Reverse Engineering,rule:v4_binary_reverse_context
 27059,2021,Jeopardy,2191,automatic_exploratory,Component Security,Component Reverse Engineering,0,Component Security,Component Reverse Engineering,rule:re_strings_binary_context; rule:v4_binary_reverse_context; term:Ghidra; term:ghidra
-27061,2021,Jeopardy,1322,unclassified,,,0,,,
+27061,2021,Jeopardy,1322,automatic_exploratory,Organizational Security,Systems Administration,0,Organizational Security,Systems Administration,rule:org_admin_hardening
 27065,2021,Jeopardy,2123,unclassified,,,0,,,
 27079,2021,Jeopardy,3286,automatic_exploratory,Component Security; Software Security,Component Reverse Engineering; Implementation,0,Component Security; Software Security,Component Reverse Engineering; Implementation,rule:v4_pwn_exploit; term:disassembly; term:objdump
 27082,2021,Jeopardy,1599,automatic_exploratory,Data Security,Cryptanalysis; Cryptography,0,Data Security,Cryptanalysis; Cryptography,rule:recover_xor_key; rule:v4_crypto_cipher_context; term:AES; term:decrypt
@@ -953,7 +953,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 27471,2021,Jeopardy,692,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit
 27472,2021,Jeopardy,392,unclassified,,,0,,,
 27473,2021,Jeopardy,995,unclassified,,,0,,,
-27474,2021,Jeopardy,2243,automatic_exploratory,Data Security; Software Security,Digital Forensics; Implementation,0,Data Security; Software Security,Digital Forensics; Implementation,rule:v4_image_qr_history_artifact; rule:v4_pwn_exploit
+27474,2021,Jeopardy,2243,automatic_exploratory,Data Security; Organizational Security; Software Security,Digital Forensics; Implementation; Systems Administration,0,Data Security; Organizational Security; Software Security,Digital Forensics; Implementation; Systems Administration,rule:org_admin_hardening; rule:v4_image_qr_history_artifact; rule:v4_pwn_exploit
 27475,2021,Jeopardy,1288,automatic_exploratory,Data Security,Digital Forensics,0,Data Security,Digital Forensics,rule:v4_disk_archive_artifact
 27476,2021,Jeopardy,1361,unclassified,,,0,,,
 27477,2021,Jeopardy,457,unclassified,,,0,,,
@@ -1471,7 +1471,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 28538,2021,Jeopardy,388,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,term:decrypt
 28539,2021,Jeopardy,3452,unclassified,,,0,,,
 28540,2021,Jeopardy,966,automatic_exploratory,Human Security,Social Engineering,1,Human Security,Social Engineering,rule:osint_to_human_social_engineering
-28541,2021,Jeopardy,922,unclassified,,,0,,,
+28541,2021,Jeopardy,922,automatic_exploratory,Organizational Security,Systems Administration,0,Organizational Security,Systems Administration,rule:org_admin_hardening
 28542,2021,Jeopardy,727,unclassified,,,0,,,
 28543,2021,Jeopardy,606,automatic_exploratory,Data Security,Digital Forensics,0,Data Security,Digital Forensics,rule:v4_image_qr_history_artifact
 28544,2021,Jeopardy,485,unclassified,,,0,,,
@@ -1846,8 +1846,8 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 29126,2021,Jeopardy,8983,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_pwn_exploit
 29127,2021,Jeopardy,1512,unclassified,,,0,,,
 29128,2021,Jeopardy,219,unclassified,,,0,,,
-29131,2021,Jeopardy,7003,automatic_exploratory,Connection Security,Network Defense,0,Connection Security,Network Defense,rule:v5_network_control
-29132,2021,Jeopardy,3671,automatic_exploratory,Human Security,Social Engineering,1,Human Security,Social Engineering,rule:osint_to_human_social_engineering
+29131,2021,Jeopardy,7003,automatic_exploratory,Connection Security,Network Defense,0,Connection Security,Network Defense,rule:conn_defense_tool_action
+29132,2021,Jeopardy,3671,automatic_exploratory,Connection Security; Human Security,Network Defense; Social Engineering,1,Connection Security; Human Security,Network Defense; Social Engineering,rule:conn_defense_tool_action; rule:osint_to_human_social_engineering
 29134,2021,Jeopardy,3698,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:SQL injection
 29135,2021,Jeopardy,17491,automatic_exploratory,Component Security,Component Reverse Engineering,0,Component Security,Component Reverse Engineering,term:reverse engineering
 29136,2021,Jeopardy,7788,automatic_exploratory,Component Security,Component Reverse Engineering,0,Component Security,Component Reverse Engineering,rule:re_strings_binary_context; term:reverse engineering
@@ -2013,7 +2013,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 29484,2021,Jeopardy,1327,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:command injection
 29486,2021,Jeopardy,1144,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:template injection
 29487,2021,Jeopardy,1334,unclassified,,,0,,,
-29496,2021,Jeopardy,13044,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit
+29496,2021,Jeopardy,13044,automatic_exploratory,Connection Security; Software Security,Implementation; Network Defense,0,Connection Security; Software Security,Implementation; Network Defense,rule:conn_defense_tool_action; rule:v4_web_exploit
 29498,2021,Jeopardy,4074,unclassified,,,0,,,
 29499,2021,Jeopardy,5602,unclassified,,,0,,,
 29500,2021,Jeopardy,919,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,term:decrypt; term:encryption
@@ -2098,7 +2098,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 29625,2021,Jeopardy,6807,automatic_exploratory,Human Security; Software Security; System Security,Implementation; Social Engineering; System Access,1,Human Security; Software Security; System Security,Implementation; Social Engineering; System Access,rule:auth_bypass; rule:osint_to_human_social_engineering; rule:v4_auth_or_session_bypass; rule:v4_pwn_exploit; rule:v4_web_exploit; rule:web_exploit; term:path traversal; term:privilege escalation
 29626,2021,Jeopardy,9885,automatic_exploratory,Component Security; Data Security,Component Reverse Engineering; Cryptography,0,Component Security; Data Security,Component Reverse Engineering; Cryptography,rule:v4_binary_reverse_context; term:AES; term:decrypt
 29628,2021,Jeopardy,7153,automatic_exploratory,Connection Security; Software Security,Distributed Systems Architecture; Implementation,0,Connection Security; Software Security,Distributed Systems Architecture; Implementation,rule:conn_distributed_cloud; rule:v4_web_exploit
-29631,2021,Jeopardy,12381,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:file inclusion
+29631,2021,Jeopardy,12381,automatic_exploratory,Organizational Security; Software Security,Implementation; Systems Administration,0,Organizational Security; Software Security,Implementation; Systems Administration,rule:org_admin_hardening; rule:v4_web_exploit; rule:web_exploit; term:file inclusion
 29634,2021,Jeopardy,7969,automatic_exploratory,Data Security; Software Security,Cryptography; Data Integrity and Authentication; Implementation,0,Data Security; Software Security,Cryptography; Data Integrity and Authentication; Implementation,rule:v4_signature_or_hash_forgery; rule:v4_web_exploit; term:decrypt
 29638,2021,Jeopardy,10310,automatic_exploratory,Human Security; Software Security,Identity Management; Implementation,0,Human Security; Software Security,Identity Management; Implementation,rule:human_identity_context; rule:v4_web_exploit; term:NoSQL injection
 29639,2021,Jeopardy,7411,automatic_exploratory,Data Security; System Security,Cryptography; System Access,0,Data Security; System Security,Cryptography; System Access,rule:v4_auth_or_session_bypass; term:AES
@@ -2265,7 +2265,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 29896,2021,Jeopardy,612,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:ctf_basic_encoding_extended; rule:v4_crypto_rot13_context
 29897,2021,Jeopardy,590,unclassified,,,0,,,
 29898,2021,Jeopardy,369,unclassified,,,0,,,
-29899,2021,Jeopardy,428,unclassified,,,0,,,
+29899,2021,Jeopardy,428,automatic_exploratory,Organizational Security,Systems Administration,0,Organizational Security,Systems Administration,rule:org_admin_hardening
 29900,2021,Jeopardy,1895,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:XSS
 29901,2021,Jeopardy,208,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_pwn_exploit; rule:v4_web_exploit
 29902,2021,Jeopardy,258,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_pwn_exploit; term:integer overflow
@@ -2349,9 +2349,9 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 30054,2021,Jeopardy,1474,automatic_exploratory,Human Security; Software Security,Implementation; Social Engineering,1,Human Security; Software Security,Implementation; Social Engineering,rule:osint_to_human_social_engineering; rule:v4_web_exploit; rule:web_exploit; term:directory traversal; term:template injection
 30072,2021,Jeopardy,206,unclassified,,,0,,,
 30074,2021,Jeopardy,738,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:SQL injection
-30075,2021,Jeopardy,2090,unclassified,,,0,,,
+30075,2021,Jeopardy,2090,automatic_exploratory,Connection Security,Network Defense,0,Connection Security,Network Defense,rule:conn_defense_tool_action
 30076,2021,Jeopardy,280,unclassified,,,0,,,
-30077,2021,Jeopardy,2090,unclassified,,,0,,,
+30077,2021,Jeopardy,2090,automatic_exploratory,Connection Security,Network Defense,0,Connection Security,Network Defense,rule:conn_defense_tool_action
 30078,2021,Jeopardy,621,unclassified,,,0,,,
 30079,2021,Jeopardy,765,unclassified,,,0,,,
 30081,2021,Jeopardy,1533,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_content_discovery
@@ -2551,7 +2551,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 30541,2021,Jeopardy,15220,automatic_exploratory,Data Security; Software Security,Cryptography; Data Integrity and Authentication; Implementation,0,Data Security; Software Security,Cryptography; Data Integrity and Authentication; Implementation,rule:v4_signature_or_hash_forgery; rule:v4_web_content_discovery; term:RSA
 30543,2021,Jeopardy,1896,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:SQL injection
 30544,2021,Jeopardy,1724,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:SSRF
-30545,2021,Jeopardy,2006,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:ctf_basic_encoding_extended; term:decrypt
+30545,2021,Jeopardy,2006,automatic_exploratory,Data Security; Organizational Security,Cryptography; Systems Administration,0,Data Security; Organizational Security,Cryptography; Systems Administration,rule:ctf_basic_encoding_extended; rule:org_admin_hardening; term:decrypt
 30546,2021,Jeopardy,4199,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_content_discovery; rule:v4_web_exploit; rule:web_exploit; term:XSS
 30547,2021,Jeopardy,2247,unclassified,,,0,,,
 30551,2021,Jeopardy,4607,automatic_exploratory,Software Security; System Security,Implementation; System Control,0,Software Security; System Security,Implementation; System Control,rule:v4_pwn_exploit; rule:v4_system_exploit_chain; rule:v4_web_exploit; term:ASLR
@@ -2748,7 +2748,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 30918,2021,Jeopardy,327,unclassified,,,0,,,
 30919,2021,Jeopardy,371,unclassified,,,0,,,
 30920,2021,Jeopardy,774,unclassified,,,0,,,
-30921,2021,Jeopardy,460,unclassified,,,0,,,
+30921,2021,Jeopardy,460,automatic_exploratory,Organizational Security,Systems Administration,0,Organizational Security,Systems Administration,rule:org_admin_hardening
 30922,2021,Jeopardy,460,unclassified,,,0,,,
 30923,2021,Jeopardy,349,unclassified,,,0,,,
 30924,2021,Jeopardy,453,unclassified,,,0,,,
@@ -2793,10 +2793,10 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 30986,2021,Jeopardy,1173,automatic_exploratory,Human Security,Social Engineering,1,Human Security,Social Engineering,rule:osint_to_human_social_engineering
 30987,2021,Jeopardy,903,unclassified,,,0,,,
 30988,2021,Jeopardy,1178,unclassified,,,0,,,
-30989,2021,Jeopardy,8030,automatic_exploratory,Data Security; Human Security; System Security,Awareness and Understanding; Digital Forensics; System Access; System Control,0,Data Security; Human Security; System Security,Awareness and Understanding; Digital Forensics; System Access; System Control,rule:artifact_forensics; rule:v4_auth_or_session_bypass; rule:v4_disk_archive_artifact; term:Volatility; term:cyber hygiene; term:malware; term:memory dump
-30990,2021,Jeopardy,42505,automatic_exploratory,Data Security; System Security,Digital Forensics; System Access,0,Data Security; System Security,Digital Forensics; System Access,rule:artifact_forensics; rule:v4_auth_or_session_bypass; term:Volatility; term:memory dump
-30991,2021,Jeopardy,10073,automatic_exploratory,Data Security; System Security,Digital Forensics; System Access,0,Data Security; System Security,Digital Forensics; System Access,rule:artifact_forensics; rule:v4_auth_or_session_bypass; term:memory dump
-30992,2021,Jeopardy,1735,automatic_exploratory,Data Security; System Security,Digital Forensics; System Access,0,Data Security; System Security,Digital Forensics; System Access,rule:artifact_forensics; rule:v4_auth_or_session_bypass; term:Volatility; term:memory dump
+30989,2021,Jeopardy,8030,automatic_exploratory,Data Security; Human Security; Organizational Security; System Security,Awareness and Understanding; Digital Forensics; System Access; System Control; Systems Administration,0,Data Security; Human Security; Organizational Security; System Security,Awareness and Understanding; Digital Forensics; System Access; System Control; Systems Administration,rule:artifact_forensics; rule:org_admin_hardening; rule:v4_auth_or_session_bypass; rule:v4_disk_archive_artifact; term:Volatility; term:cyber hygiene; term:malware; term:memory dump
+30990,2021,Jeopardy,42505,automatic_exploratory,Data Security; Organizational Security; System Security,Digital Forensics; System Access; Systems Administration,0,Data Security; Organizational Security; System Security,Digital Forensics; System Access; Systems Administration,rule:artifact_forensics; rule:org_admin_hardening; rule:v4_auth_or_session_bypass; term:Volatility; term:memory dump
+30991,2021,Jeopardy,10073,automatic_exploratory,Data Security; Organizational Security; System Security,Digital Forensics; System Access; Systems Administration,0,Data Security; Organizational Security; System Security,Digital Forensics; System Access; Systems Administration,rule:artifact_forensics; rule:org_admin_hardening; rule:v4_auth_or_session_bypass; term:memory dump
+30992,2021,Jeopardy,1735,automatic_exploratory,Data Security; Organizational Security; System Security,Digital Forensics; System Access; Systems Administration,0,Data Security; Organizational Security; System Security,Digital Forensics; System Access; Systems Administration,rule:artifact_forensics; rule:org_admin_hardening; rule:v4_auth_or_session_bypass; term:Volatility; term:memory dump
 30993,2021,Jeopardy,18701,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:ctf_basic_encoding_extended
 30994,2021,Jeopardy,3062,automatic_exploratory,System Security,System Access,0,System Security,System Access,rule:v4_auth_or_session_bypass
 30995,2021,Jeopardy,2558,unclassified,,,0,,,
@@ -2806,7 +2806,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 31003,2021,Jeopardy,11412,unclassified,,,0,,,
 31004,2021,Jeopardy,4660,unclassified,,,0,,,
 31005,2021,Jeopardy,2472,unclassified,,,0,,,
-31006,2021,Jeopardy,4032,unclassified,,,0,,,
+31006,2021,Jeopardy,4032,automatic_exploratory,Organizational Security,Systems Administration,0,Organizational Security,Systems Administration,rule:org_admin_hardening
 31007,2021,Jeopardy,3735,automatic_exploratory,System Security,System Access,0,System Security,System Access,rule:v4_auth_or_session_bypass
 31008,2021,Jeopardy,5529,automatic_exploratory,Data Security,Cryptography; Digital Forensics,0,Data Security,Cryptography; Digital Forensics,rule:artifact_forensics; term:PCAP; term:RSA
 31009,2021,Jeopardy,4283,unclassified,,,0,,,
@@ -2865,7 +2865,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 31069,2021,Jeopardy,1037,unclassified,,,0,,,
 31070,2021,Jeopardy,805,unclassified,,,0,,,
 31073,2021,Jeopardy,1693,unclassified,,,0,,,
-31077,2021,Jeopardy,4132,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit
+31077,2021,Jeopardy,4132,automatic_exploratory,Connection Security; Software Security,Implementation; Network Defense,0,Connection Security; Software Security,Implementation; Network Defense,rule:conn_defense_tool_action; rule:v4_web_exploit
 31078,2021,Jeopardy,2979,automatic_exploratory,Data Security,Cryptanalysis; Cryptography,0,Data Security,Cryptanalysis; Cryptography,rule:v4_crypto_break; rule:v4_crypto_cipher_context; term:discrete log; term:encryption; term:known plaintext
 31079,2021,Jeopardy,224,unclassified,,,0,,,
 31081,2021,Jeopardy,20968,automatic_exploratory,Software Security; System Security,Implementation; System Control,0,Software Security; System Security,Implementation; System Control,rule:v4_pwn_exploit; rule:v4_system_exploit_chain
@@ -3148,7 +3148,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 31562,2021,Jeopardy,3014,automatic_exploratory,Component Security; Software Security,Component Reverse Engineering; Implementation,0,Component Security; Software Security,Component Reverse Engineering; Implementation,rule:v4_binary_reverse_context; rule:v4_web_exploit
 31563,2021,Jeopardy,6373,automatic_exploratory,Component Security; Software Security,Component Reverse Engineering; Implementation,0,Component Security; Software Security,Component Reverse Engineering; Implementation,rule:v4_binary_reverse_context; rule:v4_web_exploit
 31564,2021,Jeopardy,76669,unclassified,,,0,,,
-31565,2021,Jeopardy,16227,automatic_exploratory,Connection Security; Data Security,Cryptography; Digital Forensics; Network Architecture,0,Connection Security; Data Security,Cryptography; Digital Forensics; Network Architecture,rule:artifact_forensics; rule:conn_network_architecture; rule:ctf_basic_encoding_extended; term:PCAP; term:Wireshark
+31565,2021,Jeopardy,16227,automatic_exploratory,Connection Security; Data Security,Cryptography; Digital Forensics; Network Architecture; Network Defense,0,Connection Security; Data Security,Cryptography; Digital Forensics; Network Architecture; Network Defense,rule:artifact_forensics; rule:conn_defense_tool_action; rule:conn_network_architecture; rule:conn_traffic_analysis; rule:ctf_basic_encoding_extended; term:PCAP; term:Wireshark
 31566,2021,Jeopardy,3311,automatic_exploratory,Component Security,Component Reverse Engineering,0,Component Security,Component Reverse Engineering,rule:v4_binary_reverse_context; term:IDA Pro
 31567,2021,Jeopardy,10176,automatic_exploratory,Component Security; Data Security; System Security,Component Reverse Engineering; Cryptography; Digital Forensics; System Control,0,Component Security; Data Security; System Security,Component Reverse Engineering; Cryptography; Digital Forensics; System Control,rule:artifact_forensics; rule:ctf_basic_encoding_extended; rule:v4_binary_reverse_context; rule:v4_crypto_cipher_context; term:AES; term:PCAP; term:RSA; term:decrypt; term:malware; term:memory dump
 31569,2021,Jeopardy,1760,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,term:AES
@@ -3173,7 +3173,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 31604,2021,Jeopardy,1193,automatic_exploratory,Data Security,Cryptanalysis; Cryptography,0,Data Security,Cryptanalysis; Cryptography,rule:ctf_basic_encoding_extended; rule:recover_xor_key; rule:v4_crypto_cipher_context; term:RSA
 31605,2021,Jeopardy,2739,automatic_exploratory,Component Security; Software Security,Component Reverse Engineering; Implementation,0,Component Security; Software Security,Component Reverse Engineering; Implementation,rule:v4_binary_reverse_context; rule:v4_pwn_exploit
 31607,2021,Jeopardy,2332,automatic_exploratory,Software Security; System Security,Implementation; System Control,0,Software Security; System Security,Implementation; System Control,rule:v4_pwn_exploit; rule:v4_system_exploit_chain
-31608,2021,Jeopardy,5162,automatic_exploratory,Data Security,Cryptanalysis; Cryptography,0,Data Security,Cryptanalysis; Cryptography,rule:ctf_basic_encoding_extended; rule:v4_crypto_break; rule:v4_crypto_cipher_context; rule:v4_cryptography_context; term:AES; term:decrypt; term:encryption; term:known plaintext
+31608,2021,Jeopardy,5162,automatic_exploratory,Data Security; Organizational Security,Cryptanalysis; Cryptography; Systems Administration,0,Data Security; Organizational Security,Cryptanalysis; Cryptography; Systems Administration,rule:ctf_basic_encoding_extended; rule:org_admin_hardening; rule:v4_crypto_break; rule:v4_crypto_cipher_context; rule:v4_cryptography_context; term:AES; term:decrypt; term:encryption; term:known plaintext
 31609,2021,Jeopardy,1069,automatic_exploratory,Component Security; Software Security,Component Reverse Engineering; Implementation,0,Component Security; Software Security,Component Reverse Engineering; Implementation,rule:v4_binary_reverse_context; rule:v4_pwn_exploit
 31612,2021,Jeopardy,3039,automatic_exploratory,Human Security,Social Engineering,1,Human Security,Social Engineering,rule:osint_to_human_social_engineering
 31614,2021,Jeopardy,5538,automatic_exploratory,Human Security,Social Engineering,1,Human Security,Social Engineering,rule:osint_to_human_social_engineering
@@ -3328,10 +3328,10 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 31874,2021,Jeopardy,87322,unclassified,,,0,,,
 31875,2021,Jeopardy,5910,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:v4_crypto_math_context; term:elliptic curve
 31876,2021,Jeopardy,3222,automatic_exploratory,Data Security,Cryptanalysis; Cryptography,0,Data Security,Cryptanalysis; Cryptography,rule:ctf_basic_encoding_extended; rule:v4_crypto_break; term:AES; term:decrypt
-31877,2021,Jeopardy,10551,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,term:AES; term:decrypt; term:encryption
+31877,2021,Jeopardy,10551,automatic_exploratory,Data Security; Organizational Security,Cryptography; Systems Administration,0,Data Security; Organizational Security,Cryptography; Systems Administration,rule:org_admin_hardening; term:AES; term:decrypt; term:encryption
 31878,2021,Jeopardy,1590,unclassified,,,0,,,
 31879,2021,Jeopardy,2021,unclassified,,,0,,,
-31880,2021,Jeopardy,7147,automatic_exploratory,Data Security,Cryptanalysis; Cryptography,0,Data Security,Cryptanalysis; Cryptography,rule:recover_xor_key; rule:v4_crypto_break; rule:v4_crypto_cipher_context; term:AES; term:decrypt; term:encryption; term:known plaintext
+31880,2021,Jeopardy,7147,automatic_exploratory,Data Security; Organizational Security,Cryptanalysis; Cryptography; Systems Administration,0,Data Security; Organizational Security,Cryptanalysis; Cryptography; Systems Administration,rule:org_admin_hardening; rule:recover_xor_key; rule:v4_crypto_break; rule:v4_crypto_cipher_context; term:AES; term:decrypt; term:encryption; term:known plaintext
 31881,2021,Jeopardy,3517,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:ctf_basic_encoding_extended
 31882,2021,Jeopardy,2875,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; term:SQL injection
 31883,2021,Jeopardy,3258,automatic_exploratory,System Security,System Access,0,System Security,System Access,rule:v4_auth_or_session_bypass
@@ -3462,7 +3462,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 32003,2022,Jeopardy,8453,automatic_exploratory,Connection Security; Software Security,Implementation; Network Implementations,0,Connection Security; Software Security,Implementation; Network Implementations,rule:conn_protocol_mechanism; rule:v4_web_exploit
 32004,2022,Jeopardy,15040,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_pwn_exploit; term:buffer overflow
 32009,2022,Jeopardy,1030,unclassified,,,0,,,
-32011,2022,Jeopardy,2141,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit
+32011,2022,Jeopardy,2141,automatic_exploratory,Organizational Security; Software Security,Implementation; Systems Administration,0,Organizational Security; Software Security,Implementation; Systems Administration,rule:org_admin_hardening; rule:v4_web_exploit
 32012,2022,Jeopardy,5203,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_pwn_exploit
 32037,2022,Jeopardy,255,automatic_exploratory,Data Security,Cryptanalysis,0,Data Security,Cryptanalysis,rule:v4_crypto_break
 32038,2022,Jeopardy,766,unclassified,,,0,,,
@@ -3687,7 +3687,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 32640,2022,Jeopardy,1834,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:ctf_basic_encoding_extended
 32641,2022,Jeopardy,643,unclassified,,,0,,,
 32642,2022,Jeopardy,402,automatic_exploratory,Data Security,Cryptanalysis,0,Data Security,Cryptanalysis,rule:recover_xor_key; rule:v4_crypto_break
-32643,2022,Jeopardy,4088,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:ctf_basic_encoding_extended; rule:v4_crypto_cipher_context; term:AES; term:decrypt; term:encryption
+32643,2022,Jeopardy,4088,automatic_exploratory,Data Security; Organizational Security,Cryptography; Systems Administration,0,Data Security; Organizational Security,Cryptography; Systems Administration,rule:ctf_basic_encoding_extended; rule:org_admin_hardening; rule:v4_crypto_cipher_context; term:AES; term:decrypt; term:encryption
 32644,2022,Jeopardy,503,unclassified,,,0,,,
 32645,2022,Jeopardy,4800,automatic_exploratory,Data Security,Cryptanalysis; Cryptography,0,Data Security,Cryptanalysis; Cryptography,rule:v4_crypto_break; term:RSA; term:decrypt
 32646,2022,Jeopardy,7003,automatic_exploratory,Data Security,Cryptanalysis; Cryptography,0,Data Security,Cryptanalysis; Cryptography,rule:v4_crypto_break; term:RSA; term:encryption
@@ -3859,7 +3859,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 33015,2022,Jeopardy,5963,unclassified,,,0,,,
 33018,2022,Jeopardy,731,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:ctf_basic_encoding_extended; rule:v4_crypto_cipher_context; rule:v4_crypto_rot13_context
 33025,2022,Jeopardy,413,automatic_exploratory,Data Security,Cryptanalysis,0,Data Security,Cryptanalysis,rule:recover_xor_key
-33032,2022,Jeopardy,16497,automatic_exploratory,Component Security; Software Security; System Security,Component Reverse Engineering; Implementation; System Control,0,Component Security; Software Security; System Security,Component Reverse Engineering; Implementation; System Control,rule:v4_binary_reverse_context; rule:v4_pwn_exploit; rule:v4_system_sandbox; rule:v4_web_exploit; term:ASLR; term:Ghidra; term:ghidra
+33032,2022,Jeopardy,16497,automatic_exploratory,Component Security; Connection Security; Software Security; System Security,Component Reverse Engineering; Implementation; Network Defense; System Control,0,Component Security; Connection Security; Software Security; System Security,Component Reverse Engineering; Implementation; Network Defense; System Control,rule:conn_defense_tool_action; rule:v4_binary_reverse_context; rule:v4_pwn_exploit; rule:v4_system_sandbox; rule:v4_web_exploit; term:ASLR; term:Ghidra; term:ghidra
 33033,2022,Jeopardy,1801,unclassified,,,0,,,
 33036,2022,Jeopardy,5097,unclassified,,,0,,,
 33037,2022,Jeopardy,2521,unclassified,,,0,,,
@@ -4169,7 +4169,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 33666,2022,Jeopardy,4184,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:ctf_basic_encoding_extended
 33667,2022,Jeopardy,2033,unclassified,,,0,,,
 33668,2022,Jeopardy,3878,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,term:decrypt
-33672,2022,Jeopardy,14312,automatic_exploratory,Connection Security; Data Security; System Security,Digital Forensics; Network Defense; Network Implementations; System Access,0,Connection Security; Data Security; System Security,Digital Forensics; Network Defense; Network Implementations; System Access,rule:artifact_forensics; rule:conn_protocol_mechanism; rule:v4_auth_or_session_bypass; rule:v5_network_control; term:PCAP
+33672,2022,Jeopardy,14312,automatic_exploratory,Connection Security; Data Security; System Security,Digital Forensics; Network Defense; Network Implementations; System Access,0,Connection Security; Data Security; System Security,Digital Forensics; Network Defense; Network Implementations; System Access,rule:artifact_forensics; rule:conn_defense_tool_action; rule:conn_protocol_mechanism; rule:v4_auth_or_session_bypass; term:PCAP
 33673,2022,Jeopardy,5997,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_pwn_exploit; term:use after free; term:use-after-free
 33674,2022,Jeopardy,1437,unclassified,,,0,,,
 33675,2022,Jeopardy,708,unclassified,,,0,,,
@@ -4183,7 +4183,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 33698,2022,Jeopardy,1984,automatic_exploratory,Component Security,Component Reverse Engineering,0,Component Security,Component Reverse Engineering,rule:v4_binary_reverse_context; term:decompile
 33699,2022,Jeopardy,4413,automatic_exploratory,Component Security,Component Reverse Engineering,0,Component Security,Component Reverse Engineering,rule:v4_binary_reverse_context; term:decompile; term:decompiled; term:decompiler
 33700,2022,Jeopardy,1198,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:ctf_basic_encoding_extended
-33701,2022,Jeopardy,18440,automatic_exploratory,Data Security; Human Security,Cryptography; Data Integrity and Authentication; Social Engineering,1,Data Security; Human Security,Cryptography; Data Integrity and Authentication; Social Engineering,rule:human_phishing_context; rule:osint_to_human_social_engineering; rule:v4_signature_or_hash_forgery; term:AES
+33701,2022,Jeopardy,18440,automatic_exploratory,Connection Security; Data Security; Human Security,Cryptography; Data Integrity and Authentication; Network Defense; Social Engineering,1,Connection Security; Data Security; Human Security,Cryptography; Data Integrity and Authentication; Network Defense; Social Engineering,rule:conn_defense_tool_action; rule:human_phishing_context; rule:osint_to_human_social_engineering; rule:v4_signature_or_hash_forgery; term:AES
 33702,2022,Jeopardy,4429,unclassified,,,0,,,
 33703,2022,Jeopardy,1438,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit
 33704,2022,Jeopardy,3995,unclassified,,,0,,,
@@ -4301,7 +4301,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 33890,2022,Jeopardy,265,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_pwn_exploit
 33893,2022,Jeopardy,2114,automatic_exploratory,Software Security; System Security,Implementation; System Control,0,Software Security; System Security,Implementation; System Control,rule:v4_pwn_exploit; term:ASLR
 33900,2022,Jeopardy,628,automatic_exploratory,Data Security,Digital Forensics,0,Data Security,Digital Forensics,rule:v4_disk_archive_artifact
-33901,2022,Jeopardy,2283,automatic_exploratory,Component Security; Connection Security; Data Security,Component Reverse Engineering; Cryptography; Digital Forensics; Network Defense,0,Component Security; Connection Security; Data Security,Component Reverse Engineering; Cryptography; Digital Forensics; Network Defense,rule:artifact_forensics; rule:ctf_basic_encoding_extended; rule:re_strings_binary_context; rule:v5_network_control; term:PCAP; term:decrypt
+33901,2022,Jeopardy,2283,automatic_exploratory,Component Security; Connection Security; Data Security,Component Reverse Engineering; Cryptography; Digital Forensics; Network Defense,0,Component Security; Connection Security; Data Security,Component Reverse Engineering; Cryptography; Digital Forensics; Network Defense,rule:artifact_forensics; rule:conn_defense_tool_action; rule:ctf_basic_encoding_extended; rule:re_strings_binary_context; term:PCAP; term:decrypt
 33903,2022,Jeopardy,1689,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit
 33904,2022,Jeopardy,3129,unclassified,,,0,,,
 33905,2022,Jeopardy,2085,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit
@@ -4697,7 +4697,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 34878,2022,Jeopardy,10391,automatic_exploratory,Component Security; Data Security; System Security,Component Reverse Engineering; Cryptography; System Control,0,Component Security; Data Security; System Security,Component Reverse Engineering; Cryptography; System Control,rule:v4_binary_reverse_context; term:AES; term:Ghidra; term:decrypt; term:encryption; term:ghidra; term:malware; term:ransomware
 34881,2022,Jeopardy,25587,automatic_exploratory,Component Security; Software Security; System Security,Component Reverse Engineering; Implementation; System Control,0,Component Security; Software Security; System Security,Component Reverse Engineering; Implementation; System Control,rule:v4_binary_reverse_context; rule:v4_pwn_exploit; term:ASLR; term:disassemble
 34882,2022,Jeopardy,21928,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_pwn_exploit
-34883,2022,Jeopardy,12719,automatic_exploratory,Component Security; Software Security; System Security,Component Reverse Engineering; Implementation; System Control,0,Component Security; Software Security; System Security,Component Reverse Engineering; Implementation; System Control,rule:v4_binary_reverse_context; rule:v4_pwn_exploit; term:ASLR
+34883,2022,Jeopardy,12719,automatic_exploratory,Component Security; Organizational Security; Software Security; System Security,Component Reverse Engineering; Implementation; System Control; Systems Administration,0,Component Security; Organizational Security; Software Security; System Security,Component Reverse Engineering; Implementation; System Control; Systems Administration,rule:org_admin_hardening; rule:v4_binary_reverse_context; rule:v4_pwn_exploit; term:ASLR
 34888,2022,Jeopardy,433,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_pwn_exploit
 34908,2022,Jeopardy,2540,unclassified,,,0,,,
 34961,2022,Jeopardy,12743,automatic_exploratory,Data Security; Human Security; System Security,Cryptography; Social Engineering; System Access,1,Data Security; Human Security; System Security,Cryptography; Social Engineering; System Access,rule:ctf_basic_encoding_extended; rule:osint_to_human_social_engineering; rule:v4_auth_or_session_bypass; rule:v4_cryptography_context; term:decrypt; term:elliptic curve; term:encryption
@@ -4741,7 +4741,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 35424,2022,Jeopardy,7367,automatic_exploratory,Data Security,Cryptanalysis; Cryptography,0,Data Security,Cryptanalysis; Cryptography,rule:ctf_basic_encoding_extended; rule:v4_crypto_break; rule:v4_crypto_cipher_context; rule:v4_cryptography_context; rule:v4_weak_key_or_oracle; term:AES; term:decrypt
 35425,2022,Jeopardy,7226,automatic_exploratory,Data Security,Cryptanalysis; Cryptography,0,Data Security,Cryptanalysis; Cryptography,rule:v4_crypto_break; term:RSA; term:decrypt
 35426,2022,Jeopardy,1060,automatic_exploratory,Connection Security; Software Security,Implementation; Network Implementations,0,Connection Security; Software Security,Implementation; Network Implementations,rule:v4_http_request_smuggling; rule:v4_web_exploit
-35427,2022,Jeopardy,5169,automatic_exploratory,Data Security; Software Security; System Security,Data Integrity and Authentication; Implementation; System Access,0,Data Security; Software Security; System Security,Data Integrity and Authentication; Implementation; System Access,rule:auth_bypass; rule:jwt_weak_secret; rule:v4_auth_or_session_bypass; rule:v4_signature_or_hash_forgery; rule:v4_web_exploit; rule:web_exploit; term:SSRF
+35427,2022,Jeopardy,5169,automatic_exploratory,Data Security; Organizational Security; Software Security; System Security,Data Integrity and Authentication; Implementation; System Access; Systems Administration,0,Data Security; Organizational Security; Software Security; System Security,Data Integrity and Authentication; Implementation; System Access; Systems Administration,rule:auth_bypass; rule:jwt_weak_secret; rule:org_admin_hardening; rule:v4_auth_or_session_bypass; rule:v4_signature_or_hash_forgery; rule:v4_web_exploit; rule:web_exploit; term:SSRF
 35428,2022,Jeopardy,1713,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:ctf_basic_encoding_extended; term:AES; term:decrypt
 35429,2022,Jeopardy,8434,automatic_exploratory,Software Security; System Security,Implementation; System Access,0,Software Security; System Security,Implementation; System Access,rule:v4_auth_or_session_bypass; rule:v4_web_exploit
 35430,2022,Jeopardy,9549,unclassified,,,0,,,
@@ -4878,7 +4878,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 36047,2022,Jeopardy,34888,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:v4_cryptography_context; term:decrypt; term:encryption
 36048,2022,Jeopardy,34888,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:v4_cryptography_context; term:decrypt; term:encryption
 36049,2022,Jeopardy,3128,automatic_exploratory,Human Security,Social Engineering,1,Human Security,Social Engineering,rule:osint_to_human_social_engineering
-36055,2022,Jeopardy,1090,unclassified,,,0,,,
+36055,2022,Jeopardy,1090,automatic_exploratory,Organizational Security,Systems Administration,0,Organizational Security,Systems Administration,rule:org_admin_hardening
 36056,2022,Jeopardy,1152,unclassified,,,0,,,
 36095,2022,Jeopardy,5057,automatic_exploratory,Component Security,Component Reverse Engineering,0,Component Security,Component Reverse Engineering,rule:v4_binary_reverse_context
 36096,2022,Jeopardy,6101,automatic_exploratory,Component Security,Component Reverse Engineering,0,Component Security,Component Reverse Engineering,rule:v4_binary_reverse_context
@@ -4899,9 +4899,9 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 39200,2022,Jeopardy,13657,automatic_exploratory,Component Security; Software Security,Component Reverse Engineering; Implementation,0,Component Security; Software Security,Component Reverse Engineering; Implementation,rule:v4_binary_reverse_context; rule:v4_web_exploit; term:Ghidra; term:decompiler; term:disassemble; term:disassembly; term:ghidra; term:reverse engineering
 39218,2022,Jeopardy,8510,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:XSS
 40106,2022,Jeopardy,6261,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_pwn_exploit; term:use after free; term:use-after-free
-37943,2023,Attack-Defense,14820,automatic_exploratory,Data Security; Software Security,Cryptanalysis; Deployment and Maintenance; Implementation,0,Data Security; Software Security,Cryptanalysis; Deployment and Maintenance; Implementation,rule:recover_xor_key; rule:v4_web_exploit; rule:v5_remediation_section; rule:v5_security_fix
+37943,2023,Attack-Defense,14820,automatic_exploratory,Data Security; Organizational Security; Software Security,Cryptanalysis; Deployment and Maintenance; Implementation; Systems Administration,0,Data Security; Organizational Security; Software Security,Cryptanalysis; Deployment and Maintenance; Implementation; Systems Administration,rule:org_admin_hardening; rule:recover_xor_key; rule:v4_web_exploit; rule:v5_remediation_section; rule:v5_security_fix
 37944,2023,Attack-Defense,223,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit
-37971,2023,Attack-Defense,12774,automatic_exploratory,Component Security,Component Reverse Engineering,0,Component Security,Component Reverse Engineering,rule:re_strings_binary_context; rule:v4_binary_reverse_context; term:Ghidra; term:ghidra
+37971,2023,Attack-Defense,12774,automatic_exploratory,Component Security; Connection Security,Component Reverse Engineering; Network Defense,0,Component Security; Connection Security,Component Reverse Engineering; Network Defense,rule:conn_defense_tool_action; rule:re_strings_binary_context; rule:v4_binary_reverse_context; term:Ghidra; term:ghidra
 37974,2023,Attack-Defense,4551,automatic_exploratory,Data Security; Software Security,Cryptography; Deployment and Maintenance; Implementation,0,Data Security; Software Security,Cryptography; Deployment and Maintenance; Implementation,rule:v4_web_exploit; rule:v5_remediation_section; term:RSA; term:decrypt; term:encryption
 38238,2023,Attack-Defense,5325,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:ctf_basic_encoding_extended
 38256,2023,Attack-Defense,734,unclassified,,,0,,,
@@ -4911,7 +4911,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 36051,2023,Jeopardy,4005,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit
 36053,2023,Jeopardy,8473,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit
 36054,2023,Jeopardy,7060,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:SQL injection; term:file inclusion; term:path traversal
-36057,2023,Jeopardy,3373,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:XSS; term:cross-site scripting
+36057,2023,Jeopardy,3373,automatic_exploratory,Connection Security; Software Security,Implementation; Network Defense,0,Connection Security; Software Security,Implementation; Network Defense,rule:conn_defense_tool_action; rule:v4_web_exploit; rule:web_exploit; term:XSS; term:cross-site scripting
 36058,2023,Jeopardy,6626,automatic_exploratory,Software Security; System Security,Implementation; System Control,0,Software Security; System Security,Implementation; System Control,rule:v4_pwn_exploit; term:ASLR; term:buffer overflow
 36059,2023,Jeopardy,397,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,term:decrypt
 36061,2023,Jeopardy,2046,automatic_exploratory,Component Security,Component Reverse Engineering,0,Component Security,Component Reverse Engineering,rule:v4_binary_reverse_context; term:Ghidra; term:decompile; term:ghidra
@@ -5048,7 +5048,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 36270,2023,Jeopardy,876,automatic_exploratory,Human Security,Social Engineering,1,Human Security,Social Engineering,rule:osint_to_human_social_engineering
 36271,2023,Jeopardy,1273,automatic_exploratory,Data Security,Digital Forensics,0,Data Security,Digital Forensics,rule:artifact_forensics; rule:v4_image_qr_history_artifact; term:exiftool
 36275,2023,Jeopardy,601,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit
-36276,2023,Jeopardy,2845,automatic_exploratory,Component Security; Software Security; System Security,Component Reverse Engineering; Implementation; System Control,0,Component Security; Software Security; System Security,Component Reverse Engineering; Implementation; System Control,rule:v4_pwn_exploit; rule:v4_web_exploit; term:ASLR; term:Ghidra; term:ghidra
+36276,2023,Jeopardy,2845,automatic_exploratory,Component Security; Organizational Security; Software Security; System Security,Component Reverse Engineering; Implementation; System Control; Systems Administration,0,Component Security; Organizational Security; Software Security; System Security,Component Reverse Engineering; Implementation; System Control; Systems Administration,rule:org_admin_hardening; rule:v4_pwn_exploit; rule:v4_web_exploit; term:ASLR; term:Ghidra; term:ghidra
 36278,2023,Jeopardy,921,automatic_exploratory,Data Security,Digital Forensics,0,Data Security,Digital Forensics,rule:artifact_forensics; term:PCAP
 36285,2023,Jeopardy,14012,automatic_exploratory,Component Security; Software Security,Component Reverse Engineering; Implementation,0,Component Security; Software Security,Component Reverse Engineering; Implementation,rule:v4_binary_reverse_context; rule:v4_pwn_exploit; term:disassemble; term:objdump
 36298,2023,Jeopardy,16240,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_pwn_exploit; term:buffer overflow
@@ -5056,7 +5056,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 36300,2023,Jeopardy,1965,unclassified,,,0,,,
 36301,2023,Jeopardy,2213,unclassified,,,0,,,
 36302,2023,Jeopardy,11550,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:ctf_basic_encoding_extended
-36306,2023,Jeopardy,13950,automatic_exploratory,Component Security; Data Security,Component Reverse Engineering; Cryptography; Digital Forensics,0,Component Security; Data Security,Component Reverse Engineering; Cryptography; Digital Forensics,rule:artifact_forensics; rule:v4_binary_reverse_context; term:AES; term:PCAP; term:RSA; term:encryption
+36306,2023,Jeopardy,13950,automatic_exploratory,Component Security; Connection Security; Data Security,Component Reverse Engineering; Cryptography; Digital Forensics; Network Defense,0,Component Security; Connection Security; Data Security,Component Reverse Engineering; Cryptography; Digital Forensics; Network Defense,rule:artifact_forensics; rule:conn_defense_tool_action; rule:conn_traffic_analysis; rule:v4_binary_reverse_context; term:AES; term:PCAP; term:RSA; term:encryption
 36307,2023,Jeopardy,1214,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:ctf_basic_encoding_extended
 36308,2023,Jeopardy,18203,unclassified,,,0,,,
 36309,2023,Jeopardy,1487,unclassified,,,0,,,
@@ -5088,7 +5088,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 36367,2023,Jeopardy,18671,automatic_exploratory,Component Security; System Security,Component Reverse Engineering; System Control,0,Component Security; System Security,Component Reverse Engineering; System Control,rule:v4_binary_reverse_context; term:ASLR; term:disassembly; term:objdump
 36368,2023,Jeopardy,14440,automatic_exploratory,Component Security; Software Security; System Security,Component Reverse Engineering; Implementation; System Control,0,Component Security; Software Security; System Security,Component Reverse Engineering; Implementation; System Control,rule:v4_binary_reverse_context; rule:v4_pwn_exploit; rule:v4_system_exploit_chain; rule:v4_web_exploit; term:ASLR; term:Ghidra; term:buffer overflow; term:disassemble; term:disassembly; term:ghidra; term:objdump
 36373,2023,Jeopardy,2108,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:XSS
-36374,2023,Jeopardy,2520,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:XSS
+36374,2023,Jeopardy,2520,automatic_exploratory,Organizational Security; Software Security,Implementation; Systems Administration,0,Organizational Security; Software Security,Implementation; Systems Administration,rule:org_admin_hardening; rule:v4_web_exploit; rule:web_exploit; term:XSS
 36375,2023,Jeopardy,2549,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:XSS
 36376,2023,Jeopardy,3406,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:XSS
 36377,2023,Jeopardy,782,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_content_discovery
@@ -5126,7 +5126,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 36423,2023,Jeopardy,2621,automatic_exploratory,Component Security,Component Reverse Engineering,0,Component Security,Component Reverse Engineering,rule:v4_binary_reverse_context; term:Ghidra; term:disassemble; term:ghidra; term:objdump; term:readelf
 36424,2023,Jeopardy,3814,automatic_exploratory,Component Security,Component Reverse Engineering,0,Component Security,Component Reverse Engineering,rule:v4_binary_reverse_context; term:disassemble; term:objdump
 36435,2023,Jeopardy,986,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:SSRF
-36440,2023,Jeopardy,6618,automatic_exploratory,Organizational Security; Software Security; System Security,Implementation; Security Governance and Policy; System Access; System Control,0,Organizational Security; Software Security; System Security,Implementation; Security Governance and Policy; System Access; System Control,rule:org_governance_policy; rule:v4_auth_or_session_bypass; rule:v4_web_exploit; rule:web_exploit; term:XSS; term:cross-site scripting; term:malware
+36440,2023,Jeopardy,6618,automatic_exploratory,Organizational Security; Software Security; System Security,Implementation; Security Governance and Policy; System Access; System Control; Systems Administration,0,Organizational Security; Software Security; System Security,Implementation; Security Governance and Policy; System Access; System Control; Systems Administration,rule:org_admin_hardening; rule:org_governance_policy; rule:v4_auth_or_session_bypass; rule:v4_web_exploit; rule:web_exploit; term:XSS; term:cross-site scripting; term:malware
 36457,2023,Jeopardy,1715,automatic_exploratory,Component Security,Component Reverse Engineering,0,Component Security,Component Reverse Engineering,term:angr
 36458,2023,Jeopardy,2964,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_pwn_exploit; term:buffer overflow
 36459,2023,Jeopardy,4208,automatic_exploratory,Component Security; Software Security,Component Reverse Engineering; Implementation,0,Component Security; Software Security,Component Reverse Engineering; Implementation,rule:v4_binary_structure_table; rule:v4_pwn_exploit; term:buffer overflow
@@ -5193,7 +5193,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 36624,2023,Jeopardy,4195,unclassified,,,0,,,
 36625,2023,Jeopardy,1053,automatic_exploratory,Component Security,Component Reverse Engineering,0,Component Security,Component Reverse Engineering,rule:re_strings_binary_context
 36626,2023,Jeopardy,13083,automatic_exploratory,Component Security; Connection Security; Human Security,Component Reverse Engineering; Network Implementations; Social Engineering,1,Component Security; Connection Security; Human Security,Component Reverse Engineering; Network Implementations; Social Engineering,rule:conn_protocol_mechanism; rule:osint_to_human_social_engineering; rule:v4_binary_reverse_context
-36627,2023,Jeopardy,8056,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit
+36627,2023,Jeopardy,8056,automatic_exploratory,Organizational Security; Software Security,Implementation; Systems Administration,0,Organizational Security; Software Security,Implementation; Systems Administration,rule:org_admin_hardening; rule:v4_web_exploit
 36628,2023,Jeopardy,8518,automatic_exploratory,Connection Security; Software Security,Implementation; Network Implementations,0,Connection Security; Software Security,Implementation; Network Implementations,rule:conn_protocol_mechanism; rule:v4_pwn_exploit; rule:v4_web_exploit
 36629,2023,Jeopardy,2429,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_content_discovery
 36630,2023,Jeopardy,1927,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:command injection
@@ -5312,7 +5312,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 36802,2023,Jeopardy,2070,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_pwn_exploit; rule:v4_web_exploit; rule:web_exploit
 36803,2023,Jeopardy,1054,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:XSS
 36804,2023,Jeopardy,1386,unclassified,,,0,,,
-36806,2023,Jeopardy,5118,automatic_exploratory,Data Security; System Security,Cryptanalysis; Digital Forensics; System Control,0,Data Security; System Security,Cryptanalysis; Digital Forensics; System Control,rule:recover_xor_key; term:disk image; term:malware
+36806,2023,Jeopardy,5118,automatic_exploratory,Data Security; Organizational Security; System Security,Cryptanalysis; Digital Forensics; System Control; Systems Administration,0,Data Security; Organizational Security; System Security,Cryptanalysis; Digital Forensics; System Control; Systems Administration,rule:org_admin_hardening; rule:recover_xor_key; term:disk image; term:malware
 36807,2023,Jeopardy,663,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_content_discovery
 36808,2023,Jeopardy,382,unclassified,,,0,,,
 36809,2023,Jeopardy,362,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:SQL injection
@@ -5447,7 +5447,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 37014,2023,Jeopardy,5825,automatic_exploratory,Data Security,Cryptanalysis; Cryptography; Digital Forensics,0,Data Security,Cryptanalysis; Cryptography; Digital Forensics,rule:artifact_forensics; rule:recover_xor_key; rule:v4_crypto_cipher_context; term:AES; term:decrypt; term:steganography
 37015,2023,Jeopardy,9490,automatic_exploratory,Data Security,Digital Forensics,0,Data Security,Digital Forensics,rule:artifact_forensics; rule:v4_image_qr_history_artifact; term:EXIF; term:steganography
 37016,2023,Jeopardy,2663,unclassified,,,0,,,
-37017,2023,Jeopardy,5489,automatic_exploratory,Connection Security; System Security,Network Implementations; System Access,0,Connection Security; System Security,Network Implementations; System Access,rule:conn_protocol_mechanism; rule:v4_auth_or_session_bypass
+37017,2023,Jeopardy,5489,automatic_exploratory,Connection Security; Organizational Security; System Security,Network Implementations; System Access; Systems Administration,0,Connection Security; Organizational Security; System Security,Network Implementations; System Access; Systems Administration,rule:conn_protocol_mechanism; rule:org_admin_hardening; rule:v4_auth_or_session_bypass
 37018,2023,Jeopardy,3993,automatic_exploratory,Connection Security; System Security,Network Implementations; System Access,0,Connection Security; System Security,Network Implementations; System Access,rule:auth_bypass; rule:conn_protocol_mechanism; rule:v4_auth_or_session_bypass; term:privilege escalation
 37019,2023,Jeopardy,20056,automatic_exploratory,Connection Security; Software Security; System Security,Implementation; Network Implementations; System Access,0,Connection Security; Software Security; System Security,Implementation; Network Implementations; System Access,rule:auth_bypass; rule:conn_protocol_mechanism; rule:v4_auth_or_session_bypass; rule:v4_web_exploit; rule:web_exploit; term:SSTI; term:privilege escalation; term:template injection
 37020,2023,Jeopardy,7359,unclassified,,,0,,,
@@ -5474,7 +5474,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 37047,2023,Jeopardy,1018,unclassified,,,0,,,
 37081,2023,Jeopardy,5283,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:v4_crypto_cipher_context; term:RSA
 37082,2023,Jeopardy,5894,automatic_exploratory,Data Security,Cryptanalysis; Cryptography,0,Data Security,Cryptanalysis; Cryptography,rule:ctf_basic_encoding_extended; rule:v4_crypto_break; rule:v4_crypto_cipher_context; rule:v4_weak_key_or_oracle; term:RSA; term:chosen plaintext; term:decrypt; term:encryption
-37083,2023,Jeopardy,6562,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:ctf_basic_encoding_extended; rule:v4_crypto_cipher_context; term:AES; term:decrypt; term:encryption
+37083,2023,Jeopardy,6562,automatic_exploratory,Connection Security; Data Security,Cryptography; Network Defense,0,Connection Security; Data Security,Cryptography; Network Defense,rule:conn_defense_tool_action; rule:ctf_basic_encoding_extended; rule:v4_crypto_cipher_context; term:AES; term:decrypt; term:encryption
 37084,2023,Jeopardy,4702,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:ctf_basic_encoding_extended
 37085,2023,Jeopardy,6264,automatic_exploratory,Data Security,Cryptanalysis; Cryptography,0,Data Security,Cryptanalysis; Cryptography,rule:recover_xor_key; rule:v4_crypto_cipher_context; term:decrypt
 37086,2023,Jeopardy,8688,automatic_exploratory,Data Security,Cryptanalysis,0,Data Security,Cryptanalysis,rule:v4_crypto_break
@@ -5727,7 +5727,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 37447,2023,Jeopardy,3483,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_pwn_exploit
 37448,2023,Jeopardy,4881,automatic_exploratory,Software Security; System Security,Implementation; System Control,0,Software Security; System Security,Implementation; System Control,rule:v4_pwn_exploit; rule:v4_system_exploit_chain
 37449,2023,Jeopardy,6614,automatic_exploratory,Component Security; Software Security,Component Reverse Engineering; Implementation,0,Component Security; Software Security,Component Reverse Engineering; Implementation,rule:v4_binary_reverse_context; rule:v4_pwn_exploit; term:Ghidra; term:decompile; term:decompiler; term:ghidra
-37451,2023,Jeopardy,4750,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:directory traversal
+37451,2023,Jeopardy,4750,automatic_exploratory,Connection Security; Software Security,Implementation; Network Defense,0,Connection Security; Software Security,Implementation; Network Defense,rule:conn_defense_tool_action; rule:v4_web_exploit; rule:web_exploit; term:directory traversal
 37453,2023,Jeopardy,8947,automatic_exploratory,Component Security; Software Security,Component Reverse Engineering; Implementation,0,Component Security; Software Security,Component Reverse Engineering; Implementation,rule:v4_pwn_exploit; term:disassemble
 37454,2023,Jeopardy,2732,automatic_exploratory,Software Security; System Security,Implementation; System Access,0,Software Security; System Security,Implementation; System Access,rule:v4_auth_or_session_bypass; rule:v4_web_exploit
 37455,2023,Jeopardy,3691,automatic_exploratory,Data Security; Software Security,Digital Forensics; Implementation,0,Data Security; Software Security,Digital Forensics; Implementation,rule:artifact_forensics; rule:v4_web_exploit; term:Wireshark
@@ -5846,9 +5846,9 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 37780,2023,Jeopardy,4197,automatic_exploratory,Data Security,Cryptanalysis; Cryptography,0,Data Security,Cryptanalysis; Cryptography,rule:recover_xor_key; rule:v4_crypto_cipher_context; term:RSA; term:decrypt; term:encryption
 37781,2023,Jeopardy,3387,unclassified,,,0,,,
 37784,2023,Jeopardy,1984,automatic_exploratory,Software Security; System Security,Implementation; System Access,0,Software Security; System Security,Implementation; System Access,rule:v4_auth_or_session_bypass; rule:v4_web_content_discovery; rule:v4_web_exploit
-37787,2023,Jeopardy,3500,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_content_discovery
+37787,2023,Jeopardy,3500,automatic_exploratory,Connection Security; Software Security,Implementation; Network Defense,0,Connection Security; Software Security,Implementation; Network Defense,rule:conn_defense_tool_action; rule:v4_web_content_discovery
 37788,2023,Jeopardy,2142,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit
-37790,2023,Jeopardy,2619,automatic_exploratory,Data Security; Human Security,Cryptography; Digital Forensics; Social Engineering,1,Data Security; Human Security,Cryptography; Digital Forensics; Social Engineering,rule:artifact_forensics; rule:ctf_basic_encoding_extended; rule:osint_to_human_social_engineering; rule:v4_disk_archive_artifact; term:PCAP; term:Wireshark
+37790,2023,Jeopardy,2619,automatic_exploratory,Connection Security; Data Security; Human Security,Cryptography; Digital Forensics; Network Defense; Social Engineering,1,Connection Security; Data Security; Human Security,Cryptography; Digital Forensics; Network Defense; Social Engineering,rule:artifact_forensics; rule:conn_defense_tool_action; rule:ctf_basic_encoding_extended; rule:osint_to_human_social_engineering; rule:v4_disk_archive_artifact; term:PCAP; term:Wireshark
 37791,2023,Jeopardy,6740,automatic_exploratory,Connection Security,Network Architecture; Network Implementations,0,Connection Security,Network Architecture; Network Implementations,rule:conn_network_architecture; rule:conn_protocol_mechanism
 37800,2023,Jeopardy,7656,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:ctf_basic_encoding_extended
 37804,2023,Jeopardy,2049,unclassified,,,0,,,
@@ -5995,7 +5995,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 37997,2023,Jeopardy,5508,automatic_exploratory,Data Security,Digital Forensics,0,Data Security,Digital Forensics,rule:artifact_forensics; term:exiftool
 37998,2023,Jeopardy,2524,unclassified,,,0,,,
 37999,2023,Jeopardy,11939,automatic_exploratory,Data Security; System Security,Cryptography; Digital Forensics; System Control,0,Data Security; System Security,Cryptography; Digital Forensics; System Control,rule:ctf_basic_encoding_extended; rule:v4_disk_archive_artifact; term:malware
-38000,2023,Jeopardy,5588,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_content_discovery; rule:v4_web_exploit; rule:web_exploit; term:XSS; term:cross-site scripting
+38000,2023,Jeopardy,5588,automatic_exploratory,Connection Security; Software Security,Implementation; Network Defense,0,Connection Security; Software Security,Implementation; Network Defense,rule:conn_defense_tool_action; rule:v4_web_content_discovery; rule:v4_web_exploit; rule:web_exploit; term:XSS; term:cross-site scripting
 38001,2023,Jeopardy,1926,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_pwn_exploit; term:buffer overflow
 38002,2023,Jeopardy,2357,automatic_exploratory,Data Security,Cryptography; Digital Forensics,0,Data Security,Cryptography; Digital Forensics,rule:artifact_forensics; rule:ctf_basic_encoding_extended
 38003,2023,Jeopardy,2470,automatic_exploratory,Component Security,Component Reverse Engineering,0,Component Security,Component Reverse Engineering,rule:v4_binary_reverse_context
@@ -6251,7 +6251,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 38354,2023,Jeopardy,6614,automatic_exploratory,Component Security,Component Reverse Engineering,0,Component Security,Component Reverse Engineering,rule:v4_binary_reverse_context; term:decompile; term:decompiled; term:decompiler
 38355,2023,Jeopardy,4500,unclassified,,,0,,,
 38356,2023,Jeopardy,9118,automatic_exploratory,Data Security,Data Integrity and Authentication,0,Data Security,Data Integrity and Authentication,rule:v4_signature_or_hash_forgery
-38357,2023,Jeopardy,5844,automatic_exploratory,Component Security; Data Security; Software Security,Component Reverse Engineering; Digital Forensics; Implementation,0,Component Security; Data Security; Software Security,Component Reverse Engineering; Digital Forensics; Implementation,rule:artifact_forensics; rule:v4_pwn_exploit; term:decompiler
+38357,2023,Jeopardy,5844,automatic_exploratory,Component Security; Data Security; Organizational Security; Software Security,Component Reverse Engineering; Digital Forensics; Implementation; Systems Administration,0,Component Security; Data Security; Organizational Security; Software Security,Component Reverse Engineering; Digital Forensics; Implementation; Systems Administration,rule:artifact_forensics; rule:org_admin_hardening; rule:v4_pwn_exploit; term:decompiler
 38358,2023,Jeopardy,2851,unclassified,,,0,,,
 38359,2023,Jeopardy,5200,automatic_exploratory,Data Security,Digital Forensics,0,Data Security,Digital Forensics,rule:v4_disk_archive_artifact
 38360,2023,Jeopardy,2998,automatic_exploratory,Component Security,Component Reverse Engineering,0,Component Security,Component Reverse Engineering,rule:v4_binary_reverse_context; term:disassembly; term:objdump
@@ -6303,7 +6303,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 38717,2023,Jeopardy,324,unclassified,,,0,,,
 38845,2023,Jeopardy,2051,unclassified,,,0,,,
 38846,2023,Jeopardy,4126,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit
-38847,2023,Jeopardy,3571,automatic_exploratory,Software Security; System Security,Implementation; System Access,0,Software Security; System Security,Implementation; System Access,rule:v4_auth_or_session_bypass; rule:v4_web_exploit
+38847,2023,Jeopardy,3571,automatic_exploratory,Organizational Security; Software Security; System Security,Implementation; System Access; Systems Administration,0,Organizational Security; Software Security; System Security,Implementation; System Access; Systems Administration,rule:org_admin_hardening; rule:v4_auth_or_session_bypass; rule:v4_web_exploit
 38848,2023,Jeopardy,3135,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:ctf_basic_encoding_extended; term:decrypt
 38849,2023,Jeopardy,7285,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,term:RSA
 38850,2023,Jeopardy,10918,automatic_exploratory,Data Security,Digital Forensics,0,Data Security,Digital Forensics,rule:artifact_forensics; term:Wireshark
@@ -6411,7 +6411,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 38555,2024,Jeopardy,569,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:NoSQL injection
 38556,2024,Jeopardy,274,automatic_exploratory,System Security,System Access,0,System Security,System Access,rule:v4_auth_or_session_bypass
 38558,2024,Jeopardy,565,unclassified,,,0,,,
-38559,2024,Jeopardy,366,unclassified,,,0,,,
+38559,2024,Jeopardy,366,automatic_exploratory,Connection Security,Network Defense,0,Connection Security,Network Defense,rule:conn_defense_tool_action
 38561,2024,Jeopardy,214,unclassified,,,0,,,
 38562,2024,Jeopardy,250,unclassified,,,0,,,
 38563,2024,Jeopardy,330,unclassified,,,0,,,
@@ -6464,7 +6464,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 38694,2024,Jeopardy,9166,automatic_exploratory,Component Security; Software Security,Component Reverse Engineering; Implementation,0,Component Security; Software Security,Component Reverse Engineering; Implementation,rule:v4_binary_reverse_context; rule:v4_pwn_exploit; term:Ghidra; term:disassembly; term:ghidra; term:objdump
 38695,2024,Jeopardy,2281,automatic_exploratory,Component Security; Software Security,Component Reverse Engineering; Implementation,0,Component Security; Software Security,Component Reverse Engineering; Implementation,rule:v4_binary_reverse_context; rule:v4_web_exploit; term:Ghidra; term:ghidra
 38696,2024,Jeopardy,2961,automatic_exploratory,Component Security; Software Security,Component Reverse Engineering; Implementation,0,Component Security; Software Security,Component Reverse Engineering; Implementation,rule:v4_binary_reverse_context; rule:v4_web_exploit; term:Ghidra; term:ghidra
-38697,2024,Jeopardy,9310,automatic_exploratory,Component Security; Software Security,Component Reverse Engineering; Implementation,0,Component Security; Software Security,Component Reverse Engineering; Implementation,rule:v4_binary_reverse_context; rule:v4_web_exploit; term:decompiler
+38697,2024,Jeopardy,9310,automatic_exploratory,Component Security; Connection Security; Software Security,Component Reverse Engineering; Implementation; Network Defense,0,Component Security; Connection Security; Software Security,Component Reverse Engineering; Implementation; Network Defense,rule:conn_defense_tool_action; rule:v4_binary_reverse_context; rule:v4_web_exploit; term:decompiler
 38698,2024,Jeopardy,6568,unclassified,,,0,,,
 38699,2024,Jeopardy,8700,automatic_exploratory,Component Security; Data Security,Component Reverse Engineering; Digital Forensics,0,Component Security; Data Security,Component Reverse Engineering; Digital Forensics,rule:v4_binary_reverse_context; rule:v4_disk_archive_artifact; term:Ghidra; term:decompile; term:decompiled; term:ghidra
 38700,2024,Jeopardy,2378,unclassified,,,0,,,
@@ -6578,7 +6578,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 38895,2024,Jeopardy,8628,automatic_exploratory,Component Security; Human Security,Component Reverse Engineering; Social Engineering,1,Component Security; Human Security,Component Reverse Engineering; Social Engineering,rule:osint_to_human_social_engineering; rule:v4_binary_reverse_context; term:decompile; term:decompiled; term:decompiler; term:reverse engineering
 38898,2024,Jeopardy,1480,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_content_discovery
 38899,2024,Jeopardy,3249,automatic_exploratory,Data Security,Digital Forensics,0,Data Security,Digital Forensics,rule:artifact_forensics; term:PCAP; term:Wireshark
-38900,2024,Jeopardy,3216,automatic_exploratory,Connection Security; Data Security,Digital Forensics; Network Defense; Network Implementations,0,Connection Security; Data Security,Digital Forensics; Network Defense; Network Implementations,rule:artifact_forensics; rule:conn_protocol_mechanism; rule:v5_network_control; term:PCAP
+38900,2024,Jeopardy,3216,automatic_exploratory,Connection Security; Data Security,Digital Forensics; Network Defense; Network Implementations,0,Connection Security; Data Security,Digital Forensics; Network Defense; Network Implementations,rule:artifact_forensics; rule:conn_defense_tool_action; rule:conn_protocol_mechanism; term:PCAP
 38901,2024,Jeopardy,5224,automatic_exploratory,Component Security; Software Security,Component Reverse Engineering; Implementation,0,Component Security; Software Security,Component Reverse Engineering; Implementation,rule:v4_binary_reverse_context; rule:v4_pwn_exploit; term:Ghidra; term:buffer overflow; term:ghidra; term:input validation
 38910,2024,Jeopardy,972,automatic_exploratory,Data Security; Human Security,Cryptography; Social Engineering,1,Data Security; Human Security,Cryptography; Social Engineering,rule:osint_to_human_social_engineering; rule:v4_crypto_cipher_context; term:encryption
 38911,2024,Jeopardy,1184,automatic_exploratory,Human Security,Social Engineering,1,Human Security,Social Engineering,rule:osint_to_human_social_engineering
@@ -6712,7 +6712,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 39111,2024,Jeopardy,336,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_pwn_exploit
 39113,2024,Jeopardy,2737,unclassified,,,0,,,
 39114,2024,Jeopardy,542,unclassified,,,0,,,
-39115,2024,Jeopardy,2153,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:ctf_basic_encoding_extended
+39115,2024,Jeopardy,2153,automatic_exploratory,Data Security; Organizational Security,Cryptography; Systems Administration,0,Data Security; Organizational Security,Cryptography; Systems Administration,rule:ctf_basic_encoding_extended; rule:org_admin_hardening
 39116,2024,Jeopardy,1846,automatic_exploratory,Data Security,Cryptography; Digital Forensics,0,Data Security,Cryptography; Digital Forensics,rule:artifact_forensics; rule:ctf_basic_encoding_extended; rule:v4_image_qr_history_artifact; term:zsteg
 39118,2024,Jeopardy,664,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:v4_crypto_cipher_context
 39119,2024,Jeopardy,368,unclassified,,,0,,,
@@ -7105,10 +7105,10 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 40063,2024,Jeopardy,14598,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:directory traversal
 40242,2024,Jeopardy,8181,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_pwn_exploit
 40243,2024,Jeopardy,917,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_pwn_exploit
-40257,2024,Jeopardy,2475,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:ctf_basic_encoding_extended; rule:v4_crypto_cipher_context; term:decrypt; term:encryption
+40257,2024,Jeopardy,2475,automatic_exploratory,Data Security; Organizational Security,Cryptography; Systems Administration,0,Data Security; Organizational Security,Cryptography; Systems Administration,rule:ctf_basic_encoding_extended; rule:org_admin_hardening; rule:v4_crypto_cipher_context; term:decrypt; term:encryption
 40349,2025,Attack-Defense,2661,unclassified,,,0,,,
-40445,2025,Attack-Defense,12745,automatic_exploratory,Software Security,Deployment and Maintenance,0,Software Security,Deployment and Maintenance,rule:v5_security_fix
-40450,2025,Attack-Defense,7188,automatic_exploratory,Data Security; Human Security; System Security,Access Control; Data Integrity and Authentication; Digital Forensics; Social Engineering; System Access,1,Data Security; Human Security; System Security,Access Control; Data Integrity and Authentication; Digital Forensics; Social Engineering; System Access,rule:artifact_forensics; rule:auth_bypass; rule:jwt_weak_secret; rule:osint_to_human_social_engineering; rule:v4_access_control_context; rule:v4_auth_or_session_bypass; rule:v4_signature_or_hash_forgery; rule:v5_public_team_lookup; term:authentication bypass; term:broken access control; term:zsteg
+40445,2025,Attack-Defense,12745,automatic_exploratory,Connection Security; Organizational Security; Software Security,Deployment and Maintenance; Network Defense; Systems Administration,0,Connection Security; Organizational Security; Software Security,Deployment and Maintenance; Network Defense; Systems Administration,rule:conn_defense_tool_action; rule:org_admin_hardening; rule:v5_security_fix
+40450,2025,Attack-Defense,7188,automatic_exploratory,Connection Security; Data Security; Human Security; System Security,Access Control; Data Integrity and Authentication; Digital Forensics; Network Defense; Social Engineering; System Access,1,Connection Security; Data Security; Human Security; System Security,Access Control; Data Integrity and Authentication; Digital Forensics; Network Defense; Social Engineering; System Access,rule:artifact_forensics; rule:auth_bypass; rule:conn_defense_tool_action; rule:jwt_weak_secret; rule:osint_to_human_social_engineering; rule:v4_access_control_context; rule:v4_auth_or_session_bypass; rule:v4_signature_or_hash_forgery; rule:v5_public_team_lookup; term:authentication bypass; term:broken access control; term:zsteg
 39761,2025,Jeopardy,12452,automatic_exploratory,Component Security; Data Security,Component Reverse Engineering; Cryptanalysis; Cryptography,0,Component Security; Data Security,Component Reverse Engineering; Cryptanalysis; Cryptography,rule:ctf_basic_encoding_extended; rule:recover_xor_key; rule:v4_binary_reverse_context; rule:v4_crypto_break; term:decompile; term:decompiled; term:decrypt; term:reverse engineering
 39762,2025,Jeopardy,7267,automatic_exploratory,Component Security; Data Security,Component Reverse Engineering; Digital Forensics,0,Component Security; Data Security,Component Reverse Engineering; Digital Forensics,rule:v4_binary_reverse_context; term:decompile; term:decompiled; term:memory dump; term:reverse engineering
 39807,2025,Jeopardy,54744,automatic_exploratory,Component Security; System Security,Common Systems Architecture; Component Reverse Engineering,0,Component Security; System Security,Common Systems Architecture; Component Reverse Engineering,rule:v4_binary_reverse_context; term:decompile; term:decompiled; term:decompiler; term:reverse engineering; term:virtual machine
@@ -7233,7 +7233,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 40005,2025,Jeopardy,5202,automatic_exploratory,Component Security,Component Reverse Engineering,0,Component Security,Component Reverse Engineering,rule:re_strings_binary_context
 40006,2025,Jeopardy,3163,automatic_exploratory,System Security,System Access,0,System Security,System Access,rule:v4_auth_or_session_bypass
 40007,2025,Jeopardy,1009,automatic_exploratory,Data Security,Cryptanalysis; Cryptography,0,Data Security,Cryptanalysis; Cryptography,rule:v4_crypto_break; term:AES; term:decrypt; term:discrete logarithm
-40008,2025,Jeopardy,611,unclassified,,,0,,,
+40008,2025,Jeopardy,611,automatic_exploratory,Connection Security,Network Defense,0,Connection Security,Network Defense,rule:conn_defense_tool_action
 40012,2025,Jeopardy,760,unclassified,,,0,,,
 40016,2025,Jeopardy,2014,automatic_exploratory,Human Security,Social Engineering,1,Human Security,Social Engineering,rule:osint_to_human_social_engineering
 40022,2025,Jeopardy,2424,unclassified,,,0,,,
@@ -7277,7 +7277,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 40083,2025,Jeopardy,4468,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:SQL injection
 40084,2025,Jeopardy,3439,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:SQL injection
 40085,2025,Jeopardy,420,automatic_exploratory,Data Security,Digital Forensics,0,Data Security,Digital Forensics,rule:artifact_forensics; term:Volatility; term:memory dump
-40086,2025,Jeopardy,8428,automatic_exploratory,Component Security; Data Security,Component Reverse Engineering; Digital Forensics,0,Component Security; Data Security,Component Reverse Engineering; Digital Forensics,rule:artifact_forensics; rule:re_strings_binary_context; rule:v4_disk_archive_artifact; term:disk image
+40086,2025,Jeopardy,8428,automatic_exploratory,Component Security; Data Security; Organizational Security,Component Reverse Engineering; Digital Forensics; Systems Administration,0,Component Security; Data Security; Organizational Security,Component Reverse Engineering; Digital Forensics; Systems Administration,rule:artifact_forensics; rule:org_admin_hardening; rule:re_strings_binary_context; rule:v4_disk_archive_artifact; term:disk image
 40087,2025,Jeopardy,14469,automatic_exploratory,Component Security; Software Security,Component Reverse Engineering; Implementation,0,Component Security; Software Security,Component Reverse Engineering; Implementation,rule:v4_binary_reverse_context; rule:v4_pwn_exploit; term:Ghidra; term:decompile; term:decompiled; term:decompiler; term:ghidra; term:integer overflow
 40114,2025,Jeopardy,2373,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:ctf_basic_encoding_extended
 40115,2025,Jeopardy,3437,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit
@@ -7292,7 +7292,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 40128,2025,Jeopardy,2341,automatic_exploratory,Connection Security; Data Security; Software Security; System Security,Digital Forensics; Implementation; Network Implementations; System Access,0,Connection Security; Data Security; Software Security; System Security,Digital Forensics; Implementation; Network Implementations; System Access,rule:artifact_forensics; rule:conn_protocol_mechanism; rule:v4_auth_or_session_bypass; rule:v4_web_exploit; rule:web_exploit; term:SQL injection; term:Wireshark
 40130,2025,Jeopardy,2860,unclassified,,,0,,,
 40131,2025,Jeopardy,1758,unclassified,,,0,,,
-40132,2025,Jeopardy,1980,automatic_exploratory,Data Security; Software Security,Digital Forensics; Implementation,0,Data Security; Software Security,Digital Forensics; Implementation,rule:artifact_forensics; rule:v4_web_exploit; term:PCAP
+40132,2025,Jeopardy,1980,automatic_exploratory,Connection Security; Data Security; Software Security,Digital Forensics; Implementation; Network Defense,0,Connection Security; Data Security; Software Security,Digital Forensics; Implementation; Network Defense,rule:artifact_forensics; rule:conn_traffic_analysis; rule:v4_web_exploit; term:PCAP
 40133,2025,Jeopardy,5999,automatic_exploratory,Data Security; Human Security,Cryptography; Social Engineering,1,Data Security; Human Security,Cryptography; Social Engineering,rule:ctf_basic_encoding_extended; rule:osint_to_human_social_engineering; rule:v4_crypto_cipher_context; rule:v4_crypto_rot13_context; term:decrypt; term:encryption
 40134,2025,Jeopardy,5233,automatic_exploratory,Software Security; System Security,Implementation; System Access,0,Software Security; System Security,Implementation; System Access,rule:v4_auth_or_session_bypass; rule:v4_web_content_discovery; rule:v4_web_exploit; rule:web_exploit; term:SQL injection
 40136,2025,Jeopardy,13045,automatic_exploratory,Component Security; Data Security; Software Security,Component Reverse Engineering; Cryptanalysis; Cryptography; Implementation,0,Component Security; Data Security; Software Security,Component Reverse Engineering; Cryptanalysis; Cryptography; Implementation,rule:ctf_basic_encoding_extended; rule:re_strings_binary_context; rule:recover_xor_key; rule:v4_web_exploit; rule:web_exploit; term:decrypt; term:path traversal
@@ -7343,7 +7343,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 40267,2025,Jeopardy,4366,automatic_exploratory,Data Security,Cryptanalysis; Cryptography,0,Data Security,Cryptanalysis; Cryptography,rule:v4_crypto_break; term:RSA; term:decrypt
 40268,2025,Jeopardy,3482,automatic_exploratory,Data Security,Cryptanalysis; Cryptography,0,Data Security,Cryptanalysis; Cryptography,rule:v4_crypto_break; term:RSA; term:encryption
 40270,2025,Jeopardy,1938,automatic_exploratory,Data Security,Digital Forensics,0,Data Security,Digital Forensics,rule:artifact_forensics
-40271,2025,Jeopardy,12204,automatic_exploratory,System Security,System Control,0,System Security,System Control,term:ransomware
+40271,2025,Jeopardy,12204,automatic_exploratory,Connection Security; System Security,Network Defense; System Control,0,Connection Security; System Security,Network Defense; System Control,rule:conn_defense_tool_action; term:ransomware
 40272,2025,Jeopardy,1606,unclassified,,,0,,,
 40273,2025,Jeopardy,1823,automatic_exploratory,Data Security,Digital Forensics,0,Data Security,Digital Forensics,rule:artifact_forensics
 40274,2025,Jeopardy,2983,automatic_exploratory,Data Security; Software Security,Cryptography; Implementation,0,Data Security; Software Security,Cryptography; Implementation,rule:ctf_basic_encoding_extended; rule:v4_crypto_cipher_context; rule:v4_crypto_rot13_context; rule:v4_web_exploit
@@ -7359,7 +7359,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 40284,2025,Jeopardy,1653,unclassified,,,0,,,
 40285,2025,Jeopardy,4731,automatic_exploratory,System Security,System Access,0,System Security,System Access,rule:auth_bypass; rule:v4_auth_or_session_bypass; term:privilege escalation
 40286,2025,Jeopardy,10812,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit
-40290,2025,Jeopardy,23428,automatic_exploratory,Human Security; Software Security; System Security,Identity Management; Implementation; System Control,0,Human Security; Software Security; System Security,Identity Management; Implementation; System Control,rule:human_identity_context; rule:v4_web_exploit; rule:web_exploit; term:SSRF; term:exploit chain
+40290,2025,Jeopardy,23428,automatic_exploratory,Human Security; Organizational Security; Software Security; System Security,Identity Management; Implementation; System Control; Systems Administration,0,Human Security; Organizational Security; Software Security; System Security,Identity Management; Implementation; System Control; Systems Administration,rule:human_identity_context; rule:org_admin_hardening; rule:v4_web_exploit; rule:web_exploit; term:SSRF; term:exploit chain
 40291,2025,Jeopardy,4972,automatic_exploratory,System Security,System Access,0,System Security,System Access,rule:auth_bypass; rule:v4_auth_or_session_bypass; term:privilege escalation
 40292,2025,Jeopardy,3853,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:ctf_basic_encoding_extended
 40293,2025,Jeopardy,2028,unclassified,,,0,,,
@@ -7450,12 +7450,12 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 40413,2025,Jeopardy,2979,unclassified,,,0,,,
 40414,2025,Jeopardy,2052,unclassified,,,0,,,
 40415,2025,Jeopardy,2236,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_content_discovery
-40416,2025,Jeopardy,5108,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:directory traversal
-40417,2025,Jeopardy,4892,unclassified,,,0,,,
+40416,2025,Jeopardy,5108,automatic_exploratory,Connection Security; Software Security,Implementation; Network Defense,0,Connection Security; Software Security,Implementation; Network Defense,rule:conn_defense_tool_action; rule:v4_web_exploit; rule:web_exploit; term:directory traversal
+40417,2025,Jeopardy,4892,automatic_exploratory,Connection Security,Network Defense,0,Connection Security,Network Defense,rule:conn_defense_tool_action
 40418,2025,Jeopardy,3299,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:command injection; term:path traversal
 40419,2025,Jeopardy,6472,automatic_exploratory,System Security,System Access,0,System Security,System Access,rule:v4_auth_or_session_bypass
 40420,2025,Jeopardy,3202,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_pwn_exploit; term:input validation; term:integer overflow
-40421,2025,Jeopardy,29805,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:ctf_basic_encoding_extended
+40421,2025,Jeopardy,29805,automatic_exploratory,Connection Security; Data Security,Cryptography; Network Defense,0,Connection Security; Data Security,Cryptography; Network Defense,rule:conn_defense_tool_action; rule:ctf_basic_encoding_extended
 40422,2025,Jeopardy,3887,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:template injection
 40423,2025,Jeopardy,9671,unclassified,,,0,,,
 40424,2025,Jeopardy,4637,automatic_exploratory,Software Security; System Security,Implementation; System Access,0,Software Security; System Security,Implementation; System Access,rule:auth_bypass; rule:v4_auth_or_session_bypass; rule:v4_web_exploit; term:privilege escalation
@@ -7463,7 +7463,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 40426,2025,Jeopardy,4129,automatic_exploratory,Human Security,Identity Management,0,Human Security,Identity Management,rule:human_identity_context
 40427,2025,Jeopardy,7709,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit
 40428,2025,Jeopardy,2982,unclassified,,,0,,,
-40429,2025,Jeopardy,5825,unclassified,,,0,,,
+40429,2025,Jeopardy,5825,automatic_exploratory,Connection Security,Network Defense,0,Connection Security,Network Defense,rule:conn_defense_tool_action
 40430,2025,Jeopardy,4368,unclassified,,,0,,,
 40431,2025,Jeopardy,6756,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit
 40432,2025,Jeopardy,354,unclassified,,,0,,,
@@ -7506,7 +7506,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 40483,2025,Jeopardy,3401,automatic_exploratory,Data Security; Software Security,Digital Forensics; Implementation,0,Data Security; Software Security,Digital Forensics; Implementation,rule:v4_disk_archive_artifact; rule:v4_web_content_discovery; rule:v4_web_exploit
 40484,2025,Jeopardy,2395,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:directory traversal; term:path traversal
 40485,2025,Jeopardy,1431,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:ctf_basic_encoding_extended
-40486,2025,Jeopardy,4840,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_pwn_exploit; term:integer overflow
+40486,2025,Jeopardy,4840,automatic_exploratory,Organizational Security; Software Security,Implementation; Systems Administration,0,Organizational Security; Software Security,Implementation; Systems Administration,rule:org_admin_hardening; rule:v4_pwn_exploit; term:integer overflow
 40487,2025,Jeopardy,3795,automatic_exploratory,Component Security,Component Reverse Engineering,0,Component Security,Component Reverse Engineering,rule:re_strings_binary_context
 40488,2025,Jeopardy,9180,automatic_exploratory,Data Security,Cryptography; Digital Forensics,0,Data Security,Cryptography; Digital Forensics,rule:artifact_forensics; rule:v4_disk_archive_artifact; term:encryption
 40490,2025,Jeopardy,3633,unclassified,,,0,,,
@@ -7525,11 +7525,11 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 40529,2025,Jeopardy,10340,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; term:file inclusion
 40530,2025,Jeopardy,16378,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:path traversal
 40679,2025,Jeopardy,6876,automatic_exploratory,Human Security; Software Security,Implementation; Social Engineering,1,Human Security; Software Security,Implementation; Social Engineering,rule:osint_to_human_social_engineering; rule:v4_pwn_exploit
-41122,2026,Attack-Defense,12241,automatic_exploratory,Component Security; Connection Security; Human Security; Software Security,Component Reverse Engineering; Deployment and Maintenance; Implementation; Network Implementations; Social Engineering,1,Component Security; Connection Security; Human Security; Software Security,Component Reverse Engineering; Deployment and Maintenance; Implementation; Network Implementations; Social Engineering,rule:conn_protocol_mechanism; rule:osint_to_human_social_engineering; rule:v4_binary_reverse_context; rule:v4_pwn_exploit; rule:v4_web_exploit; rule:v5_public_team_lookup; rule:v5_security_fix
+41122,2026,Attack-Defense,12241,automatic_exploratory,Component Security; Connection Security; Human Security; Software Security,Component Reverse Engineering; Deployment and Maintenance; Implementation; Network Defense; Network Implementations; Social Engineering,1,Component Security; Connection Security; Human Security; Software Security,Component Reverse Engineering; Deployment and Maintenance; Implementation; Network Defense; Network Implementations; Social Engineering,rule:conn_defense_tool_action; rule:conn_protocol_mechanism; rule:osint_to_human_social_engineering; rule:v4_binary_reverse_context; rule:v4_pwn_exploit; rule:v4_web_exploit; rule:v5_public_team_lookup; rule:v5_security_fix
 40531,2026,Jeopardy,819,unclassified,,,0,,,
 40532,2026,Jeopardy,1478,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,rule:ctf_basic_encoding_extended
 40533,2026,Jeopardy,9727,automatic_exploratory,Human Security; Software Security; System Security,Identity Management; Implementation; Social Engineering; System Control,1,Human Security; Software Security; System Security,Identity Management; Implementation; Social Engineering; System Control,rule:human_identity_context; rule:osint_to_human_social_engineering; rule:v4_web_exploit; rule:web_exploit; term:SSRF; term:XSS; term:exploit chain; term:path traversal
-40538,2026,Jeopardy,13429,automatic_exploratory,Connection Security; Human Security; Software Security,Implementation; Network Services; Social Engineering,1,Connection Security; Human Security; Software Security,Implementation; Network Services; Social Engineering,rule:conn_service_protocol; rule:osint_to_human_social_engineering; rule:v4_web_exploit; rule:web_exploit; term:SSRF
+40538,2026,Jeopardy,13429,automatic_exploratory,Connection Security; Human Security; Software Security,Implementation; Network Defense; Network Services; Social Engineering,1,Connection Security; Human Security; Software Security,Implementation; Network Defense; Network Services; Social Engineering,rule:conn_defense_tool_action; rule:conn_service_protocol; rule:osint_to_human_social_engineering; rule:v4_web_exploit; rule:web_exploit; term:SSRF
 40543,2026,Jeopardy,5076,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit
 40544,2026,Jeopardy,21189,automatic_exploratory,Connection Security; Software Security,Implementation; Network Implementations,0,Connection Security; Software Security,Implementation; Network Implementations,rule:conn_protocol_mechanism; rule:v4_web_exploit; rule:web_exploit; term:SSRF
 40545,2026,Jeopardy,3506,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit
@@ -7540,7 +7540,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 40550,2026,Jeopardy,9748,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_pwn_exploit; rule:v4_web_exploit
 40551,2026,Jeopardy,3691,unclassified,,,0,,,
 40552,2026,Jeopardy,6868,automatic_exploratory,Component Security,Component Reverse Engineering,0,Component Security,Component Reverse Engineering,term:objdump
-40553,2026,Jeopardy,9133,automatic_exploratory,Component Security,Component Reverse Engineering,0,Component Security,Component Reverse Engineering,rule:v4_binary_reverse_context; term:objdump
+40553,2026,Jeopardy,9133,automatic_exploratory,Component Security; Organizational Security,Component Reverse Engineering; Systems Administration,0,Component Security; Organizational Security,Component Reverse Engineering; Systems Administration,rule:org_admin_hardening; rule:v4_binary_reverse_context; term:objdump
 40554,2026,Jeopardy,6639,automatic_exploratory,Data Security,Digital Forensics,0,Data Security,Digital Forensics,rule:v4_disk_archive_artifact
 40555,2026,Jeopardy,5252,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_pwn_exploit
 40556,2026,Jeopardy,5637,automatic_exploratory,Data Security,Cryptography,0,Data Security,Cryptography,term:decrypt
@@ -7567,8 +7567,8 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 40577,2026,Jeopardy,907,unclassified,,,0,,,
 40578,2026,Jeopardy,2212,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:SSRF; term:server-side request forgery
 40579,2026,Jeopardy,1814,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:SSTI; term:file inclusion; term:template injection
-40580,2026,Jeopardy,1668,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit
-40581,2026,Jeopardy,1913,automatic_exploratory,Data Security,Cryptanalysis; Data Integrity and Authentication,0,Data Security,Cryptanalysis; Data Integrity and Authentication,rule:recover_xor_key; rule:v4_crypto_break; rule:v4_signature_or_hash_forgery
+40580,2026,Jeopardy,1668,automatic_exploratory,Organizational Security; Software Security,Implementation; Systems Administration,0,Organizational Security; Software Security,Implementation; Systems Administration,rule:org_admin_hardening; rule:v4_web_exploit
+40581,2026,Jeopardy,1913,automatic_exploratory,Connection Security; Data Security,Cryptanalysis; Data Integrity and Authentication; Network Defense,0,Connection Security; Data Security,Cryptanalysis; Data Integrity and Authentication; Network Defense,rule:conn_defense_tool_action; rule:recover_xor_key; rule:v4_crypto_break; rule:v4_signature_or_hash_forgery
 40582,2026,Jeopardy,1463,automatic_exploratory,Software Security; System Security,Implementation; System Control,0,Software Security; System Security,Implementation; System Control,rule:v4_pwn_exploit; term:ASLR
 40583,2026,Jeopardy,1465,automatic_exploratory,Component Security,Component Reverse Engineering,0,Component Security,Component Reverse Engineering,rule:re_strings_binary_context
 40584,2026,Jeopardy,1843,automatic_exploratory,Data Security,Cryptanalysis; Cryptography,0,Data Security,Cryptanalysis; Cryptography,rule:ctf_basic_encoding_extended; rule:v4_crypto_break; term:decrypt; term:encryption
@@ -7596,7 +7596,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 40637,2026,Jeopardy,5617,automatic_exploratory,Software Security; System Security,Implementation; System Access,0,Software Security; System Security,Implementation; System Access,rule:v4_auth_or_session_bypass; rule:v4_web_exploit; rule:web_exploit; term:SSRF
 40638,2026,Jeopardy,3206,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:path traversal; term:template injection
 40639,2026,Jeopardy,984,automatic_exploratory,Data Security,Digital Forensics,0,Data Security,Digital Forensics,rule:v4_disk_archive_artifact
-40640,2026,Jeopardy,2945,automatic_exploratory,Data Security,Cryptanalysis; Data Integrity and Authentication,0,Data Security,Cryptanalysis; Data Integrity and Authentication,rule:v4_crypto_break; rule:v4_signature_or_hash_forgery
+40640,2026,Jeopardy,2945,automatic_exploratory,Connection Security; Data Security,Cryptanalysis; Data Integrity and Authentication; Network Defense,0,Connection Security; Data Security,Cryptanalysis; Data Integrity and Authentication; Network Defense,rule:conn_defense_tool_action; rule:v4_crypto_break; rule:v4_signature_or_hash_forgery
 40641,2026,Jeopardy,1063,unclassified,,,0,,,
 40642,2026,Jeopardy,2850,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_pwn_exploit; rule:v4_web_exploit
 40643,2026,Jeopardy,1783,unclassified,,,0,,,
@@ -7662,7 +7662,7 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 40731,2026,Jeopardy,1379,automatic_exploratory,Data Security,Cryptanalysis; Cryptography,0,Data Security,Cryptanalysis; Cryptography,rule:v4_crypto_break; term:RSA
 40732,2026,Jeopardy,1325,unclassified,,,0,,,
 40733,2026,Jeopardy,1051,automatic_exploratory,Data Security,Digital Forensics,0,Data Security,Digital Forensics,rule:artifact_forensics; term:exiftool
-40734,2026,Jeopardy,2039,automatic_exploratory,Data Security,Digital Forensics,0,Data Security,Digital Forensics,rule:artifact_forensics; term:PCAP; term:Wireshark
+40734,2026,Jeopardy,2039,automatic_exploratory,Connection Security; Data Security,Digital Forensics; Network Defense,0,Connection Security; Data Security,Digital Forensics; Network Defense,rule:artifact_forensics; rule:conn_traffic_analysis; term:PCAP; term:Wireshark
 40735,2026,Jeopardy,2184,unclassified,,,0,,,
 40736,2026,Jeopardy,2129,automatic_exploratory,Data Security,Digital Forensics,0,Data Security,Digital Forensics,rule:artifact_forensics; term:disk image
 40737,2026,Jeopardy,894,automatic_exploratory,Data Security,Cryptography; Digital Forensics,0,Data Security,Cryptography; Digital Forensics,rule:artifact_forensics; rule:ctf_basic_encoding_extended
@@ -7711,9 +7711,9 @@ id,year,format,clean_characters,label_status,KA,KU,osint_signal,automatic_KA,aut
 40865,2026,Jeopardy,1185,automatic_exploratory,Human Security; Software Security,Implementation; Social Engineering,1,Human Security; Software Security,Implementation; Social Engineering,rule:osint_to_human_social_engineering; rule:v4_web_content_discovery; rule:v4_web_exploit; rule:web_exploit; term:path traversal
 40866,2026,Jeopardy,1185,automatic_exploratory,Human Security; Software Security,Implementation; Social Engineering,1,Human Security; Software Security,Implementation; Social Engineering,rule:osint_to_human_social_engineering; rule:v4_web_content_discovery; rule:v4_web_exploit; rule:web_exploit; term:path traversal
 40867,2026,Jeopardy,1185,automatic_exploratory,Human Security; Software Security,Implementation; Social Engineering,1,Human Security; Software Security,Implementation; Social Engineering,rule:osint_to_human_social_engineering; rule:v4_web_content_discovery; rule:v4_web_exploit; rule:web_exploit; term:path traversal
-40900,2026,Jeopardy,3182,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit; rule:web_exploit; term:command injection; term:input validation
+40900,2026,Jeopardy,3182,automatic_exploratory,Connection Security; Software Security,Implementation; Network Defense,0,Connection Security; Software Security,Implementation; Network Defense,rule:conn_defense_tool_action; rule:v4_web_exploit; rule:web_exploit; term:command injection; term:input validation
 40901,2026,Jeopardy,2480,automatic_exploratory,Software Security,Implementation,0,Software Security,Implementation,rule:v4_web_exploit
-40961,2026,Jeopardy,12598,automatic_exploratory,Data Security; Software Security,Cryptography; Digital Forensics; Implementation,0,Data Security; Software Security,Cryptography; Digital Forensics; Implementation,rule:artifact_forensics; rule:v4_disk_archive_artifact; rule:v4_web_exploit; term:RSA; term:decrypt; term:encryption
+40961,2026,Jeopardy,12598,automatic_exploratory,Data Security; Organizational Security; Software Security,Cryptography; Digital Forensics; Implementation; Systems Administration,0,Data Security; Organizational Security; Software Security,Cryptography; Digital Forensics; Implementation; Systems Administration,rule:artifact_forensics; rule:org_admin_hardening; rule:v4_disk_archive_artifact; rule:v4_web_exploit; term:RSA; term:decrypt; term:encryption
 41123,2026,Jeopardy,6429,automatic_exploratory,Data Security,Cryptanalysis; Digital Forensics,0,Data Security,Cryptanalysis; Digital Forensics,rule:v4_crypto_break; rule:v4_disk_archive_artifact
 41124,2026,Jeopardy,871,unclassified,,,0,,,
 41125,2026,Jeopardy,6433,automatic_exploratory,Human Security,Social Engineering,1,Human Security,Social Engineering,rule:osint_to_human_social_engineering

@@ -386,7 +386,7 @@ Bảng dưới là toàn bộ 8 KA theo 9 năm trong log (đơn vị: % tỷ tr�
 
 Báo cáo này **chỉ** thuộc mạch **A — bài báo gốc vs bản tái hiện 2012–2020**. Không sử dụng các số liệu trên để:
 
-- thay thế hoặc trộn với kết quả **dataset 2021–2026** (7.744 tệp dẫn xuất, phân loại v4 thăm dò) trong `dataset_new/`;
+- thay thế hoặc trộn với kết quả **dataset 2021–2026** (7.744 tệp dẫn xuất, phân loại thăm dò v11) trong `dataset_new/`;
 - kết luận KA/KU tăng/giảm giữa 2012–2020 và 2021–2026 (khác corpus, khác từ điển, khác đơn vị đo: NTF trên từng bài so với nhãn đa KU trên từng bài);
 - suy rộng cho toàn bộ write-up CTF sau 2020 hoặc cho mọi bài trên CTFtime.
 

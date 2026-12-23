@@ -1,0 +1,27 @@
+locked_at: 2026-12-22
+version: team_rules_v10_2026-12-22
+rules: 116 context rules (111 v9 + 5 v10)
+developed_from: G2 + G3 + old diagnostic set only; no errors/labels from new 100-ID sample
+status: LOCKED before evaluation on the new locked sample; files must not change during evaluation
+files:
+classify_all_v10.py: dataset_new/classify_all_v10.py
+  sha256: 063122b49278c3511071d0d6a4713dc1aed69fe6276ea1c1346cf15badae4ac9
+  bytes: 3044
+classify_all_v9.py: dataset_new/classify_all_v9.py
+  sha256: b010ae370258f21f24aa504bc4ecd40993d6d62e390404551a8b8b3c0101af56
+  bytes: 10143
+classify_all_v7.py: dataset_new/classify_all_v7.py
+  sha256: 6ea9dd84d4aee8f015842f543e04db0e64f4098770ae0a212b6a9a45dc0b23ca
+  bytes: 11624
+classify_all_v6.py: dataset_new/classify_all_v6.py
+  sha256: a140eaeed1b7aa22b8deaaeb5999a35d557b07a2dcdf0add8a3eefa84fb1dbaa
+  bytes: 11410
+classify_all_v5.py: dataset_new/classify_all_v5.py
+  sha256: 6a2387a037dbcc8662a5ffa4d8d2d4983a5cfc4458f16d4d79d40b76c86c0de8
+  bytes: 4784
+classify_all_v4.py: dataset_new/classify_all_v4.py
+  sha256: 2a4217eb70d284f583b9c29647fa3ff0eedc1e6c483d770a9d2e55f5a4d220b3
+  bytes: 66262
+keywords_team_pilot_v0.json: dataset_new/keywords_team_pilot_v0.json
+  sha256: 58ce26dd8854721db915aa6a172dea5ffa9938b4ab2a50a54b9962df8b8ebe43
+  bytes: 20858

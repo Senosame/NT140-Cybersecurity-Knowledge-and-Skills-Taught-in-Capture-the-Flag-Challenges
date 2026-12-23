@@ -1,0 +1,101 @@
+case,id,year,format,clean_text_path,v9_KA,v9_KU,v9_osint_signal,v9_signals
+1,32388,2022,Jeopardy,dataset_new/analysis_ready/writeups/2022/Jeopardy/32388.txt,Data Security,Digital Forensics,no,rule:v9_forensic_tools
+2,33346,2022,Jeopardy,dataset_new/analysis_ready/writeups/2022/Jeopardy/33346.txt,Data Security,Cryptography,no,term:RSA
+3,38047,2023,Jeopardy,dataset_new/analysis_ready/writeups/2023/Jeopardy/38047.txt,Data Security,Cryptography,no,rule:ctf_basic_encoding_extended
+4,31816,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/31816.txt,,,no,
+5,31147,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/31147.txt,Software Security; System Security,Implementation; System Access,no,rule:v4_auth_or_session_bypass; rule:v4_pwn_exploit; rule:v9_injection_extra; term:use after free; term:use-after-free
+6,40642,2026,Jeopardy,dataset_new/analysis_ready/writeups/2026/Jeopardy/40642.txt,Software Security,Implementation,no,rule:v4_pwn_exploit; rule:v4_web_exploit; rule:v9_injection_extra
+7,28837,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/28837.txt,Software Security,Implementation,no,rule:v4_pwn_exploit; rule:v9_injection_extra; term:buffer overflow
+8,34060,2022,Jeopardy,dataset_new/analysis_ready/writeups/2022/Jeopardy/34060.txt,,,no,
+9,30950,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/30950.txt,,,no,
+10,40084,2025,Jeopardy,dataset_new/analysis_ready/writeups/2025/Jeopardy/40084.txt,Software Security; System Security,Implementation; System Access,no,rule:v4_web_exploit; rule:v6_privileged_entry; rule:v7_sql_interpolation; rule:web_exploit; term:SQL injection
+11,39684,2024,Jeopardy,dataset_new/analysis_ready/writeups/2024/Jeopardy/39684.txt,Software Security,Implementation,no,rule:v4_web_exploit; rule:v9_injection_extra; rule:web_exploit; term:XSS; term:path traversal
+12,25868,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/25868.txt,Software Security,Implementation,no,rule:v4_web_exploit
+13,38426,2024,Jeopardy,dataset_new/analysis_ready/writeups/2024/Jeopardy/38426.txt,Data Security,Data Integrity and Authentication,no,rule:v4_signature_or_hash_forgery
+14,29919,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/29919.txt,,,no,
+15,28922,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/28922.txt,Component Security,Component Reverse Engineering,no,term:reverse engineering
+16,40430,2025,Jeopardy,dataset_new/analysis_ready/writeups/2025/Jeopardy/40430.txt,Software Security,Implementation,no,rule:v9_cmd_curl
+17,28430,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/28430.txt,,,no,
+18,31360,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/31360.txt,Software Security,Implementation,no,rule:v4_web_exploit; rule:v9_injection_extra; rule:web_exploit; term:SSTI; term:template injection
+19,34313,2022,Jeopardy,dataset_new/analysis_ready/writeups/2022/Jeopardy/34313.txt,Component Security,Component Reverse Engineering,no,rule:v4_binary_reverse_context; term:Ghidra; term:decompile; term:ghidra
+20,30580,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/30580.txt,,,no,
+21,28439,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/28439.txt,,,no,
+22,32973,2022,Jeopardy,dataset_new/analysis_ready/writeups/2022/Jeopardy/32973.txt,Component Security; Software Security,Component Reverse Engineering; Implementation,no,rule:v4_binary_reverse_context; rule:v4_pwn_exploit; rule:v9_injection_extra; term:Ghidra; term:decompiler; term:disassembly; term:ghidra; term:reverse engineering
+23,34350,2022,Jeopardy,dataset_new/analysis_ready/writeups/2022/Jeopardy/34350.txt,,,no,
+24,30890,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/30890.txt,Data Security,Digital Forensics,no,rule:artifact_forensics; term:PCAP; term:Wireshark
+25,28238,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/28238.txt,Human Security,Social Engineering,yes,rule:osint_to_human_social_engineering
+26,29619,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/29619.txt,Data Security,Digital Forensics,no,rule:v4_image_qr_history_artifact
+27,29561,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/29561.txt,,,no,
+28,25978,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/25978.txt,Software Security,Implementation,no,rule:v4_web_exploit; rule:web_exploit; term:SQL injection
+29,36361,2022,Jeopardy,dataset_new/analysis_ready/writeups/2022/Jeopardy/36361.txt,,,no,
+30,40345,2025,Jeopardy,dataset_new/analysis_ready/writeups/2025/Jeopardy/40345.txt,Data Security,Cryptanalysis; Cryptography,no,rule:v4_crypto_break; rule:v7_factorization; rule:v9_wiener_attack; term:RSA; term:decrypt
+31,40292,2025,Jeopardy,dataset_new/analysis_ready/writeups/2025/Jeopardy/40292.txt,Data Security,Cryptography,no,rule:ctf_basic_encoding_extended
+32,33439,2022,Jeopardy,dataset_new/analysis_ready/writeups/2022/Jeopardy/33439.txt,Human Security,Social Engineering,yes,rule:osint_to_human_social_engineering
+33,30388,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/30388.txt,Data Security; Software Security,Digital Forensics; Implementation,no,rule:v4_disk_archive_artifact; rule:v4_pwn_exploit
+34,36733,2023,Jeopardy,dataset_new/analysis_ready/writeups/2023/Jeopardy/36733.txt,Component Security; Human Security; Software Security; System Security,Component Reverse Engineering; Implementation; Social and Behavioral Privacy; System Control,no,rule:v4_binary_reverse_context; rule:v4_web_content_discovery; term:malware; term:privacy settings
+35,27125,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/27125.txt,Software Security,Implementation,no,rule:v4_web_exploit; rule:v9_injection_extra; rule:web_exploit; term:XSS
+36,39438,2024,Jeopardy,dataset_new/analysis_ready/writeups/2024/Jeopardy/39438.txt,,,no,
+37,26749,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/26749.txt,Component Security; Software Security,Component Reverse Engineering; Implementation,no,rule:v4_binary_reverse_context; rule:v4_pwn_exploit; term:Ghidra; term:buffer overflow; term:ghidra
+38,39202,2024,Jeopardy,dataset_new/analysis_ready/writeups/2024/Jeopardy/39202.txt,,,no,
+39,38598,2023,Jeopardy,dataset_new/analysis_ready/writeups/2023/Jeopardy/38598.txt,,,no,
+40,32501,2022,Jeopardy,dataset_new/analysis_ready/writeups/2022/Jeopardy/32501.txt,,,no,
+41,33169,2022,Jeopardy,dataset_new/analysis_ready/writeups/2022/Jeopardy/33169.txt,Data Security,Digital Forensics,no,rule:artifact_forensics; term:PCAP
+42,40586,2026,Jeopardy,dataset_new/analysis_ready/writeups/2026/Jeopardy/40586.txt,,,no,
+43,38145,2023,Jeopardy,dataset_new/analysis_ready/writeups/2023/Jeopardy/38145.txt,Software Security,Implementation,no,rule:v4_web_exploit; rule:v9_injection_extra; rule:web_exploit; term:XSS
+44,26367,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/26367.txt,Human Security,Social Engineering,yes,rule:osint_to_human_social_engineering
+45,27373,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/27373.txt,Software Security,Implementation,no,rule:v4_web_exploit; rule:web_exploit; term:path traversal
+46,33072,2022,Jeopardy,dataset_new/analysis_ready/writeups/2022/Jeopardy/33072.txt,,,no,
+47,37000,2023,Jeopardy,dataset_new/analysis_ready/writeups/2023/Jeopardy/37000.txt,Software Security; System Security,Implementation; System Control,no,rule:v4_pwn_exploit; rule:v4_stack_pivot_context
+48,31749,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/31749.txt,Connection Security,Network Implementations,no,rule:conn_protocol_mechanism
+49,37394,2023,Jeopardy,dataset_new/analysis_ready/writeups/2023/Jeopardy/37394.txt,Data Security,Digital Forensics,no,rule:artifact_forensics; rule:v9_forensic_tools; term:Wireshark
+50,34776,2022,Jeopardy,dataset_new/analysis_ready/writeups/2022/Jeopardy/34776.txt,Data Security,Cryptanalysis; Cryptography; Data Integrity and Authentication,no,rule:ctf_basic_encoding_extended; rule:recover_xor_key; rule:v4_crypto_cipher_context; rule:v6_data_authenticity; rule:v7_xor_cipher_context; term:AES; term:Diffie-Hellman; term:RSA; term:decrypt; term:encryption
+51,30052,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/30052.txt,Data Security,Digital Forensics,no,rule:artifact_forensics; term:PCAP
+52,39241,2024,Jeopardy,dataset_new/analysis_ready/writeups/2024/Jeopardy/39241.txt,Data Security,Cryptography,no,rule:ctf_basic_encoding_extended
+53,36657,2023,Jeopardy,dataset_new/analysis_ready/writeups/2023/Jeopardy/36657.txt,Data Security,Digital Forensics,no,rule:v9_forensic_tools
+54,37460,2023,Jeopardy,dataset_new/analysis_ready/writeups/2023/Jeopardy/37460.txt,Component Security; System Security,Common Systems Architecture; Component Reverse Engineering,no,rule:v4_binary_reverse_context; term:Ghidra; term:decompile; term:decompiled; term:decompiler; term:disassemble; term:disassembly; term:ghidra; term:virtual machine
+55,29559,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/29559.txt,Data Security; Human Security,Digital Forensics; Social Engineering,yes,rule:artifact_forensics; rule:osint_to_human_social_engineering; term:EXIF
+56,27117,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/27117.txt,Software Security,Implementation,no,rule:v4_web_exploit; rule:v9_hidden_client; rule:v9_injection_extra; rule:web_exploit; term:XSS
+57,36939,2023,Jeopardy,dataset_new/analysis_ready/writeups/2023/Jeopardy/36939.txt,Component Security; Data Security; Software Security,Component Reverse Engineering; Digital Forensics; Implementation,no,rule:v4_binary_reverse_context; rule:v4_image_qr_history_artifact; rule:v4_pwn_exploit; rule:v9_injection_extra; term:Ghidra; term:buffer overflow; term:decompile; term:decompiled; term:ghidra
+58,26717,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/26717.txt,Data Security,Cryptanalysis; Cryptography,no,rule:ctf_basic_encoding_extended; rule:recover_xor_key; rule:v4_crypto_cipher_context; rule:v7_iv_forgery; term:AES; term:decrypt
+59,27465,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/27465.txt,,,no,
+60,32707,2022,Jeopardy,dataset_new/analysis_ready/writeups/2022/Jeopardy/32707.txt,Software Security,Implementation,no,rule:v4_web_exploit; rule:v9_injection_extra; rule:web_exploit; term:SSTI
+61,29484,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/29484.txt,Software Security,Implementation,no,rule:v4_web_exploit; rule:v9_cmd_curl; rule:v9_injection_extra; rule:web_exploit; term:command injection
+62,31498,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/31498.txt,Data Security,Digital Forensics,no,rule:artifact_forensics; rule:v4_disk_archive_artifact
+63,30735,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/30735.txt,,,no,
+64,26775,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/26775.txt,,,no,
+65,40457,2025,Jeopardy,dataset_new/analysis_ready/writeups/2025/Jeopardy/40457.txt,Data Security,Cryptography; Digital Forensics,no,rule:artifact_forensics; rule:ctf_basic_encoding_extended; rule:v4_disk_archive_artifact; rule:v4_image_qr_history_artifact; rule:v9_forensic_tools; term:digital forensics; term:disk image; term:file carving
+66,27381,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/27381.txt,Data Security,Digital Forensics,no,rule:artifact_forensics; term:Wireshark
+67,27016,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/27016.txt,Component Security; Data Security; Software Security; System Security,Component Reverse Engineering; Data Integrity and Authentication; Implementation; System Access,no,rule:v4_auth_or_session_bypass; rule:v4_binary_reverse_context; rule:v4_web_content_discovery; rule:v4_web_exploit; rule:v9_cookie_tamper; rule:web_exploit; term:SQL injection; term:reverse engineering
+68,31614,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/31614.txt,Human Security,Social Engineering,yes,rule:osint_to_human_social_engineering
+69,29046,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/29046.txt,Data Security,Access Control; Digital Forensics,no,rule:artifact_forensics; rule:v4_access_control_context; term:exiftool
+70,36347,2023,Jeopardy,dataset_new/analysis_ready/writeups/2023/Jeopardy/36347.txt,Data Security; Software Security,Digital Forensics; Implementation,no,rule:v4_disk_archive_artifact; rule:v4_web_content_discovery; rule:v4_web_exploit
+71,30165,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/30165.txt,Data Security,Data Integrity and Authentication,no,rule:v4_signature_or_hash_forgery
+72,34649,2022,Jeopardy,dataset_new/analysis_ready/writeups/2022/Jeopardy/34649.txt,,,no,
+73,26049,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/26049.txt,,,no,
+74,33448,2022,Jeopardy,dataset_new/analysis_ready/writeups/2022/Jeopardy/33448.txt,Software Security; System Security,Implementation; System Control,no,rule:v4_pwn_exploit; rule:v4_system_exploit_chain; rule:v9_injection_extra
+75,38760,2024,Jeopardy,dataset_new/analysis_ready/writeups/2024/Jeopardy/38760.txt,,,no,
+76,38203,2023,Jeopardy,dataset_new/analysis_ready/writeups/2023/Jeopardy/38203.txt,Software Security; System Security,Implementation; System Control,no,rule:v4_pwn_exploit; term:ASLR
+77,31035,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/31035.txt,Data Security,Digital Forensics,no,rule:artifact_forensics; rule:v9_forensic_tools; term:steganography
+78,36414,2023,Jeopardy,dataset_new/analysis_ready/writeups/2023/Jeopardy/36414.txt,,,no,
+79,38548,2023,Jeopardy,dataset_new/analysis_ready/writeups/2023/Jeopardy/38548.txt,,,no,
+80,39031,2024,Jeopardy,dataset_new/analysis_ready/writeups/2024/Jeopardy/39031.txt,Data Security,Cryptography,no,rule:ctf_basic_encoding_extended
+81,37741,2023,Jeopardy,dataset_new/analysis_ready/writeups/2023/Jeopardy/37741.txt,,,no,
+82,26366,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/26366.txt,Human Security,Social Engineering,yes,rule:osint_to_human_social_engineering
+83,36102,2023,Jeopardy,dataset_new/analysis_ready/writeups/2023/Jeopardy/36102.txt,Software Security,Implementation,no,rule:v4_web_content_discovery; rule:v4_web_exploit
+84,25816,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/25816.txt,,,no,
+85,30181,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/30181.txt,Human Security; Software Security; System Security,Implementation; Social Engineering; System Control,yes,rule:osint_to_human_social_engineering; rule:v4_pwn_exploit; term:ASLR; term:buffer overflow
+86,29870,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/29870.txt,Data Security,Cryptography,no,term:encryption
+87,36476,2023,Jeopardy,dataset_new/analysis_ready/writeups/2023/Jeopardy/36476.txt,,,no,
+88,25947,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/25947.txt,Data Security,Cryptanalysis,no,rule:recover_xor_key
+89,37170,2023,Jeopardy,dataset_new/analysis_ready/writeups/2023/Jeopardy/37170.txt,Component Security,Component Reverse Engineering,no,rule:re_strings_binary_context; rule:v4_binary_reverse_context; term:decompile; term:decompiled
+90,39522,2024,Jeopardy,dataset_new/analysis_ready/writeups/2024/Jeopardy/39522.txt,Data Security,Cryptography; Digital Forensics,no,rule:artifact_forensics; term:Wireshark; term:decrypt; term:encryption
+91,34525,2022,Jeopardy,dataset_new/analysis_ready/writeups/2022/Jeopardy/34525.txt,Software Security,Implementation,no,rule:v4_web_content_discovery
+92,40259,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/40259.txt,Data Security,Cryptography,no,term:encryption
+93,33807,2022,Jeopardy,dataset_new/analysis_ready/writeups/2022/Jeopardy/33807.txt,,,no,
+94,33412,2022,Jeopardy,dataset_new/analysis_ready/writeups/2022/Jeopardy/33412.txt,System Security,System Control,no,rule:v9_jail_escape
+95,36582,2023,Jeopardy,dataset_new/analysis_ready/writeups/2023/Jeopardy/36582.txt,Connection Security; Data Security; Software Security,Digital Forensics; Implementation; Network Implementations,no,rule:conn_protocol_mechanism; rule:v4_disk_archive_artifact; rule:v4_pwn_exploit; rule:v4_web_exploit; rule:v9_cmd_curl; rule:v9_injection_extra; rule:web_exploit; term:command injection
+96,34290,2022,Jeopardy,dataset_new/analysis_ready/writeups/2022/Jeopardy/34290.txt,,,no,
+97,40814,2026,Jeopardy,dataset_new/analysis_ready/writeups/2026/Jeopardy/40814.txt,,,no,
+98,27139,2021,Jeopardy,dataset_new/analysis_ready/writeups/2021/Jeopardy/27139.txt,,,no,
+99,39286,2024,Jeopardy,dataset_new/analysis_ready/writeups/2024/Jeopardy/39286.txt,Data Security,Cryptography,no,term:encryption
+100,39362,2024,Jeopardy,dataset_new/analysis_ready/writeups/2024/Jeopardy/39362.txt,Software Security,Implementation,no,rule:v4_pwn_exploit

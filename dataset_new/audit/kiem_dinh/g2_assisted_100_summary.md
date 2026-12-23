@@ -1,38 +1,36 @@
-# Tóm tắt G2 — Đối chiếu tập phát triển 100 case mới (assisted review, 20/12/2026)
+# G2 — Tập phát triển 100 case assisted review (kết quả v11, in-sample)
 
-**Trạng thái:** nhãn cuối do người rà chốt sau khi xem gợi ý LLM; mọi case được gắn `assisted_review_2026-12-20`. Tập 100 case này đã được dùng làm **tập phát triển** để chẩn đoán và điều chỉnh quy tắc v4; vì vậy kết quả dưới đây là **in-sample**, không phải kết quả chính thức và không dùng để tuyên bố độ chính xác ngoài tập.
+**Trạng thái:** nhãn G2 do LLM gợi ý theo rubric + **người rà chốt** (`assisted_review_2026-12-20`). G2 đã được dùng điều chỉnh luật v4–v11, vì vậy mọi kết quả dưới đây là **in-sample**, không phải kiểm định chính thức.
 
 ## 1. Thiết kế mẫu
 
-- 100 ID mới rút ngẫu nhiên không lặp, seed `14020261221`, từ **7.370 ID đủ điều kiện** trong corpus 7.744 (loại 374 ID đã dùng trước đó trong corpus).
+- 100 ID mới, seed `14020261221`, từ **7.370 ID đủ điều kiện** trong corpus 7.744 (loại 374 ID đã dùng trước đó).
 - Phân bổ năm 2021–2026: **45/19/18/10/5/3**; cả 100 là Jeopardy.
-- Nhãn: gợi ý LLM từ văn bản + rubric theo quy ước nhóm (OSINT → Human Security / Social Engineering + `osint_signal=yes`); người rà đã kiểm tra và chốt; ghi dấu `assisted_review_2026-12-20` cho mọi case.
-- Khóa phiếu: `g2_assisted_100_locked.csv`, SHA-256 `bca873e874063819c71dbfe175b2e656ef6be8ed26302f96fb0c551a7ae14f0d`.
+- Chất lượng văn bản: **83 `full_enough`**, 8 `summary_or_link`, 7 `unclear`, 2 `unreadable_or_blocked`.
+- Có 88/100 bài mang ≥1 KU; 12/100 bài để trống KU (và v11 cũng dự đoán rỗng đúng 12 bài).
 
-## 2. Kết quả v4 in-sample trên tập phát triển G2
+## 2. Kết quả bản chốt v11
 
-Đơn vị so sánh: **tập KU cấp bài** (đa nhãn); TP = cả hai cùng gán; FP = v4 gán thêm; FN = nhãn người rà chốt có nhưng v4 bỏ sót. So sánh sau khi chuẩn hóa chữ hoa/thường và khoảng trắng.
+| Tập | n | Khớp trọn KU | Khớp trọn KA | TP / FP / FN | Micro P / R / F1 |
+|---|---:|---:|---:|---:|---:|
+| **Tất cả 100 bài** | 100 | **97/100 (97,0%)** | **98/100 (98,0%)** | **137 / 3 / 0** | **0,9786 / 1,0000 / 0,9892** |
+| **83 bài `full_enough`** | 83 | **80/83 (96,4%)** | **81/83 (97,6%)** | **129 / 3 / 0** | **0,9773 / 1,0000 / 0,9885** |
 
-| Tập so sánh | n | Khớp đúng tập KU | Khớp đúng tập KA | TP / FP / FN | Micro Precision | Micro Recall | Micro F1 | OSINT signal đồng thuận |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Tất cả 100 case mới** | 100 | **96 (96,0%)** | 97 (97,0%) | **136 / 3 / 1** | **0,978** | **0,993** | **0,986** | 100/100 |
-| **Chỉ 83 case `full_enough`** | 83 | **80 (96,4%)** | 81 (97,6%) | **128 / 2 / 1** | **0,985** | **0,992** | **0,988** | 83/83 |
+- Trên 88 bài có ≥1 nhãn KU: **85/88** khớp trọn.
+- Tiến bộ in-sample: v4 96/100 → v7/v11 **97/100**.
 
-- Người rà chốt có ≥1 KU: **88/100**; v4 gợi ý ≥1 KU: **89/100**. V4 khớp 96/100 trên tập này là do quy tắc đã được điều chỉnh sau khi xem các case (in-sample).
-- Chất lượng văn bản (nhãn cuối): **83 `full_enough`**, **8 `summary_or_link`**, **7 `unclear`**, **2 `unreadable_or_blocked`**.
-- OSINT: đồng thuận tín hiệu 100/100.
+## 3. Ba sai khác còn lại
 
-## 3. Bốn sai khác còn lại trên tập phát triển
+| ID | Chất lượng | Sai khác của v11 | Ghi chú |
+|---|---|---|---|
+| `26520` | `full_enough` | FP `Access Control` | Nội dung trùng `26517` nhưng phiếu G2 chỉ gán Access Control cho `26517` → xung đột nhãn, không thể tách hai văn bản giống nhau bằng luật |
+| `27052` | `full_enough` | FP `System Access` | Luật bắt thêm System Access từ ngữ cảnh “login bypass” |
+| `36883` | `full_enough` | FP `Cryptography` | Bài có RSA/`decrypt`; ranh giới Cryptography–Cryptanalysis chưa tách được bằng luật hiện tại |
 
-| Case | ID | Chất lượng | Nhãn người rà chốt | V4 dự đoán | Sai khác | Ghi chú |
-|---:|---|---|---|---|---|---|
-| 05 | `25752` | `unclear` | (trống) | `Implementation` | FP `Implementation` | Văn bản chỉ là đoạn tóm tắt ngắn có nhắc "ROP chain"; người rà để trống vì chất lượng `unclear`. |
-| 25 | `27052` | `full_enough` | `Data Integrity and Authentication; Implementation` | thêm `System Access` | FP `System Access` | Bài có cụm "login bypass problem" nên luật bắt thêm System Access; giới hạn của luật dựa trên cụm từ. |
-| 77 | `36883` | `full_enough` | `Cryptanalysis` | thêm `Cryptography` | FP `Cryptography` | Bài có mã RSA và từ `decrypt` nên tín hiệu Cryptography mạnh vẫn giữ; ranh giới Cryptography/Cryptanalysis chưa tách được bằng luật hiện tại. |
-| 78 | `26517` | `full_enough` | `Access Control; Implementation; System Access; Social Engineering` | thiếu `Access Control` | FN `Access Control` | Văn bản giống hệt case 70 (`26520`) nhưng nhãn người rà của case 70 không có Access Control; không thể tách hai văn bản giống nhau bằng luật văn bản. |
+## 4. Giới hạn
 
-## 4. Ý nghĩa và giới hạn
+- Kết quả **in-sample**; không dùng để tuyên bố độ chính xác tổng quát hay suy rộng cho 7.744 bài.
+- G2 còn xung đột nhãn `26517`/`26520` cần người rà lại phiếu.
+- Không suy rộng hay kết luận xu hướng 2012–2020 so với 2021–2026.
 
-- Đây là kết quả **in-sample trên tập phát triển**; 96/100 không phải bằng chứng v4 tổng quát tốt.
-- Không dùng kết quả G2 in-sample để suy rộng cho 7.744 bài, không kết luận xu hướng 2012–2020 vs 2021–2026.
-- Nếu muốn đánh giá thêm ngoài tập phát triển, cần thiết kế quy trình rà mới và không tối ưu trực tiếp trên chính tập đánh giá đó.
+**Nguồn:** `dataset_new/audit/kiem_dinh/g2_assisted_100_locked.csv`, `g2_assisted_100_comparison.csv`, `classify_all_v11.py`.

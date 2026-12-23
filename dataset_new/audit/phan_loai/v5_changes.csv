@@ -1,90 +1,22 @@
 id,format,added_KU,removed_KU,v4_osint,v5_osint,g3_ai_KU
 28789,Attack-Defense,Deployment and Maintenance; Social Engineering,,0,1,Implementation; Deployment and Maintenance
-25851,Jeopardy,,Network Defense,0,0,
-26782,Jeopardy,,Systems Administration,0,0,
-27061,Jeopardy,,Systems Administration,0,0,
-27474,Jeopardy,,Systems Administration,0,0,
-28541,Jeopardy,,Systems Administration,0,0,
 28600,Jeopardy,Deployment and Maintenance,,0,0,
-29132,Jeopardy,,Network Defense,1,1,
-29496,Jeopardy,,Network Defense,0,0,
-29631,Jeopardy,,Systems Administration,0,0,
-29899,Jeopardy,,Systems Administration,0,0,
-30075,Jeopardy,,Network Defense,0,0,
-30077,Jeopardy,,Network Defense,0,0,
-30545,Jeopardy,,Systems Administration,0,0,
-30921,Jeopardy,,Systems Administration,0,0,
-30989,Jeopardy,,Systems Administration,0,0,
-30990,Jeopardy,,Systems Administration,0,0,
-30991,Jeopardy,,Systems Administration,0,0,
-30992,Jeopardy,,Systems Administration,0,0,
-31006,Jeopardy,,Systems Administration,0,0,
-31077,Jeopardy,,Network Defense,0,0,
-31565,Jeopardy,,Network Defense,0,0,
-31608,Jeopardy,,Systems Administration,0,0,
-31877,Jeopardy,,Systems Administration,0,0,
-31880,Jeopardy,,Systems Administration,0,0,
 34556,Attack-Defense,Deployment and Maintenance,,0,0,Implementation; Deployment and Maintenance
 34560,Attack-Defense,Deployment and Maintenance,,0,0,Implementation; Deployment and Maintenance; Component Reverse Engineering
 34561,Attack-Defense,Deployment and Maintenance,,0,0,Implementation; Deployment and Maintenance
 34565,Attack-Defense,Deployment and Maintenance,,0,0,Cryptanalysis; Implementation; Deployment and Maintenance
-32011,Jeopardy,,Systems Administration,0,0,
-32643,Jeopardy,,Systems Administration,0,0,
-33032,Jeopardy,,Network Defense,0,0,
-33701,Jeopardy,,Network Defense,1,1,
 34804,Jeopardy,Deployment and Maintenance,,0,0,
-34883,Jeopardy,,Systems Administration,0,0,
-35427,Jeopardy,,Systems Administration,0,0,
-36055,Jeopardy,,Systems Administration,0,0,
-37943,Attack-Defense,Deployment and Maintenance,Systems Administration,0,0,Cryptography; Access Control; Cryptanalysis; Implementation; Deployment and Maintenance
-37971,Attack-Defense,,Network Defense,0,0,Implementation; Component Reverse Engineering; System Access
+37943,Attack-Defense,Deployment and Maintenance,,0,0,Cryptography; Access Control; Cryptanalysis; Implementation; Deployment and Maintenance
 37974,Attack-Defense,Deployment and Maintenance,,0,0,Cryptography; Cryptanalysis; Implementation; Deployment and Maintenance
 40107,Attack-Defense,Deployment and Maintenance,,0,0,Cryptanalysis; Deployment and Maintenance
 40108,Attack-Defense,Deployment and Maintenance,,0,0,Access Control; Implementation; Deployment and Maintenance
-36057,Jeopardy,,Network Defense,0,0,
-36276,Jeopardy,,Systems Administration,0,0,
-36306,Jeopardy,,Network Defense,0,0,
-36374,Jeopardy,,Systems Administration,0,0,
-36440,Jeopardy,,Systems Administration,0,0,
-36627,Jeopardy,,Systems Administration,0,0,
-36806,Jeopardy,,Systems Administration,0,0,
 36954,Jeopardy,Deployment and Maintenance,,0,0,
-37017,Jeopardy,,Systems Administration,0,0,
-37083,Jeopardy,,Network Defense,0,0,
-37451,Jeopardy,,Network Defense,0,0,
-37787,Jeopardy,,Network Defense,0,0,
-37790,Jeopardy,,Network Defense,1,1,
-38000,Jeopardy,,Network Defense,0,0,
-38357,Jeopardy,,Systems Administration,0,0,
-38847,Jeopardy,,Systems Administration,0,0,
 38625,Attack-Defense,Deployment and Maintenance,,0,0,Cryptanalysis; Implementation; Deployment and Maintenance; Component Reverse Engineering; System Access
 39538,Attack-Defense,Deployment and Maintenance,,0,0,Implementation; Deployment and Maintenance; Component Reverse Engineering; System Control
 39632,Attack-Defense,Deployment and Maintenance,,0,0,Implementation; Deployment and Maintenance
 39633,Attack-Defense,Social Engineering,,0,1,Cryptography; Cryptanalysis; Component Reverse Engineering; Social Engineering
 39694,Attack-Defense,Deployment and Maintenance,,0,0,Implementation; Deployment and Maintenance; System Access
-38559,Jeopardy,,Network Defense,0,0,
-38697,Jeopardy,,Network Defense,0,0,
-39115,Jeopardy,,Systems Administration,0,0,
-40257,Jeopardy,,Systems Administration,0,0,
-40445,Attack-Defense,Deployment and Maintenance,Network Defense; Systems Administration,0,0,Access Control; Implementation; Deployment and Maintenance; System Access
-40450,Attack-Defense,Social Engineering,Network Defense,0,1,Digital Forensics; Data Integrity and Authentication; Access Control; Implementation; System Access; Social Engineering
-40008,Jeopardy,,Network Defense,0,0,
-40086,Jeopardy,,Systems Administration,0,0,
-40132,Jeopardy,,Network Defense,0,0,
-40271,Jeopardy,,Network Defense,0,0,
-40290,Jeopardy,,Systems Administration,0,0,
-40416,Jeopardy,,Network Defense,0,0,
-40417,Jeopardy,,Network Defense,0,0,
-40421,Jeopardy,,Network Defense,0,0,
-40429,Jeopardy,,Network Defense,0,0,
-40486,Jeopardy,,Systems Administration,0,0,
-41122,Attack-Defense,Deployment and Maintenance,Network Defense,1,1,Access Control; Implementation; Deployment and Maintenance; Social Engineering
-40538,Jeopardy,,Network Defense,1,1,
-40553,Jeopardy,,Systems Administration,0,0,
-40580,Jeopardy,,Systems Administration,0,0,
-40581,Jeopardy,,Network Defense,0,0,
-40640,Jeopardy,,Network Defense,0,0,
-40734,Jeopardy,,Network Defense,0,0,
-40900,Jeopardy,,Network Defense,0,0,
-40961,Jeopardy,,Systems Administration,0,0,
+40445,Attack-Defense,Deployment and Maintenance,,0,0,Access Control; Implementation; Deployment and Maintenance; System Access
+40450,Attack-Defense,Social Engineering,,0,1,Digital Forensics; Data Integrity and Authentication; Access Control; Implementation; System Access; Social Engineering
+41122,Attack-Defense,Deployment and Maintenance,,1,1,Access Control; Implementation; Deployment and Maintenance; Social Engineering
 41147,Jeopardy,Deployment and Maintenance,,0,0,

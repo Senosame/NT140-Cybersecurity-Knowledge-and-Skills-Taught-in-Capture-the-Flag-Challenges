@@ -1,0 +1,485 @@
+id,format,added_KU,removed_KU,added_signals,removed_signals,v7_osint,v9_osint
+25663,Jeopardy,Implementation,,rule:v9_hidden_client,,0,0
+25671,Jeopardy,Component Reverse Engineering,,rule:v9_qemu_re,,0,0
+25700,Jeopardy,Implementation,,rule:v9_cmd_curl,,0,0
+25802,Jeopardy,Implementation,,rule:v9_cmd_curl,,0,0
+25803,Jeopardy,Implementation,,rule:v9_cmd_curl,,0,0
+25813,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper; rule:v9_hidden_client,,0,0
+25814,Jeopardy,System Control,,rule:v9_jail_escape,,0,0
+25833,Jeopardy,Cryptanalysis,,rule:v9_prng_predict,,0,0
+25836,Jeopardy,Data Integrity and Authentication,,rule:v9_client_validation; rule:v9_cookie_tamper,,0,0
+25869,Jeopardy,Implementation,,rule:v9_regex_injection,,0,0
+25880,Jeopardy,Cryptanalysis,,rule:v9_forensic_tools; rule:v9_password_crack,,1,1
+25925,Jeopardy,System Control,,rule:v9_jail_escape,,0,0
+25939,Jeopardy,Cryptanalysis,,rule:v9_password_crack,,0,0
+26011,Jeopardy,Implementation,,rule:v9_hidden_client,,0,0
+26059,Jeopardy,Component Reverse Engineering,,rule:v9_re_strings,,0,0
+26103,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+26118,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+26127,Jeopardy,Network Architecture,,rule:v9_injection_extra; rule:v9_ipv6_net; rule:v9_web_ssrf,,0,0
+26149,Jeopardy,Implementation,,rule:v9_hidden_client,,0,0
+26174,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+26265,Jeopardy,Cryptanalysis,,rule:v9_wiener_attack,,0,0
+26317,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper; rule:v9_injection_extra,,0,0
+26352,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,1,1
+26435,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+26437,Jeopardy,Digital Forensics,,rule:v9_forensic_tools; rule:v9_git_forensics,,1,1
+26458,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+26460,Jeopardy,Cryptanalysis,,rule:v9_password_crack,,0,0
+26510,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+26511,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+26512,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+26513,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+26521,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+26599,Jeopardy,Digital Forensics,,rule:v9_forensic_tools; rule:v9_git_forensics,,0,0
+26606,Jeopardy,Implementation,,rule:v9_web_ssrf,,0,0
+26608,Jeopardy,Digital Forensics,,rule:v9_forensic_tools; rule:v9_git_forensics,,0,0
+26610,Jeopardy,Cryptanalysis,,rule:v9_prng_predict,,0,0
+26676,Jeopardy,Cryptanalysis,,rule:v9_forensic_tools; rule:v9_password_crack,,0,0
+26684,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+26705,Jeopardy,Implementation,,rule:v9_client_validation,,0,0
+26734,Jeopardy,Cryptanalysis,,rule:v9_password_crack,,0,0
+26767,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+26799,Jeopardy,System Control,,rule:v9_jail_escape,,0,0
+26819,Jeopardy,Cryptanalysis,,rule:v9_xor_code,,0,0
+26828,Jeopardy,Cryptanalysis,,rule:v9_forensic_tools; rule:v9_password_crack,,0,0
+26912,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+26913,Jeopardy,Implementation,,rule:v9_client_validation,,0,0
+26928,Jeopardy,Implementation,,rule:v9_client_validation,,0,0
+27013,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper,,0,0
+27014,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper,,0,0
+27015,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper,,0,0
+27016,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper,,0,0
+27036,Jeopardy,Implementation,,rule:v9_hidden_client,,0,0
+27043,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+27115,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+27116,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+27122,Jeopardy,Cryptanalysis,,rule:v9_classical,,0,0
+27158,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+27159,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper,,0,0
+27162,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper,,0,0
+27189,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper,,0,0
+27236,Jeopardy,Digital Forensics,,rule:v9_forensic_tools; rule:v9_git_forensics,,0,0
+27256,Jeopardy,Digital Forensics,,rule:v9_forensic_tools; rule:v9_git_forensics,,0,0
+27259,Jeopardy,Digital Forensics,,rule:v9_forensic_tools; rule:v9_git_forensics,,0,0
+27266,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+27270,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+27281,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+27296,Jeopardy,Digital Forensics,,rule:v9_forensic_tools; rule:v9_git_forensics,,0,0
+27346,Jeopardy,Digital Forensics,,rule:v9_forensic_tools; rule:v9_git_forensics,,0,0
+27371,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+27372,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper,,0,0
+27380,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+27391,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+27396,Jeopardy,Digital Forensics,,rule:v9_forensic_tools; rule:v9_git_forensics,,0,0
+27398,Jeopardy,Social Engineering,,rule:v9_public_lookup,,0,1
+27429,Jeopardy,Digital Forensics,,rule:v9_forensic_tools; rule:v9_git_forensics,,0,0
+27436,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+27437,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper,,0,0
+27448,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+27459,Jeopardy,Digital Forensics,,rule:v9_forensic_tools; rule:v9_git_forensics,,0,0
+27470,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+27472,Jeopardy,Implementation,,rule:v9_hidden_client,,0,0
+27542,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+27553,Jeopardy,Secure Communication Protocols,,rule:v9_tls_cert,,0,0
+27588,Jeopardy,Cryptanalysis,,rule:v9_xor_code,,0,0
+27592,Jeopardy,Digital Forensics,,rule:v9_forensic_tools; rule:v9_git_forensics,,0,0
+27594,Jeopardy,Digital Forensics,,rule:v9_forensic_tools; rule:v9_git_forensics,,0,0
+27598,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+27631,Jeopardy,Social Engineering,,rule:v9_public_lookup,,0,1
+27667,Jeopardy,Implementation,,rule:v9_cmd_curl,,0,0
+27683,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+27698,Jeopardy,Implementation,,rule:v9_cmd_curl,,0,0
+27704,Jeopardy,Implementation,,rule:v9_cmd_curl,,0,0
+27728,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+27738,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+27750,Jeopardy,Cryptanalysis,,rule:v9_prng_predict,,0,0
+27766,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+27864,Jeopardy,Implementation,,rule:v9_hidden_client,,0,0
+27928,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+27980,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+28001,Jeopardy,Implementation,,rule:v9_client_validation,,0,0
+28007,Jeopardy,Digital Forensics; Social Engineering,,rule:v9_forensic_tools; rule:v9_public_lookup,,0,1
+28023,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+28151,Jeopardy,Implementation,,rule:v9_cmd_curl,,0,0
+28166,Jeopardy,System Control,,rule:v9_jail_escape,,0,0
+28193,Jeopardy,Cryptanalysis,,rule:v9_password_crack,,0,0
+28198,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+28215,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+28275,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+28277,Jeopardy,Digital Forensics,,rule:v9_audio_forensics; rule:v9_forensic_tools,,0,0
+28330,Jeopardy,Cryptanalysis,,rule:v9_classical,,0,0
+28347,Jeopardy,Cryptanalysis,,rule:v9_password_crack,,0,0
+28379,Jeopardy,Cryptanalysis,,rule:v9_password_crack,,0,0
+28415,Jeopardy,Component Reverse Engineering,,rule:v9_qemu_re,,0,0
+28432,Jeopardy,Component Reverse Engineering,,rule:v9_qemu_re,,0,0
+28433,Jeopardy,Implementation,,rule:v9_hidden_client,,0,0
+28512,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+28515,Jeopardy,Cryptanalysis,,rule:v9_password_crack,,0,0
+28535,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+28539,Jeopardy,Implementation,,rule:v9_hidden_client,,0,0
+28541,Jeopardy,Digital Forensics,,rule:v9_audio_forensics,,0,0
+28586,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+28620,Jeopardy,Social Engineering,,rule:v9_public_lookup,,0,1
+28642,Jeopardy,Cryptography,,rule:v9_encoding_context,,0,0
+28651,Jeopardy,Cryptanalysis,,rule:v9_prng_predict,,0,0
+28706,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper,,0,0
+28721,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper,,0,0
+28733,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+28758,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+28759,Jeopardy,Network Architecture,,rule:v9_injection_extra; rule:v9_ipv6_net; rule:v9_web_ssrf,,0,0
+28847,Jeopardy,Cryptanalysis,,rule:v9_password_crack,,0,0
+28859,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+28864,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+28868,Jeopardy,Implementation,,rule:v9_client_validation,,0,0
+28890,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+28897,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+28904,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+28954,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper,,0,0
+29028,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+29030,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+29031,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+29049,Jeopardy,Implementation,,rule:v9_hidden_client,,0,0
+29103,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+29131,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+29291,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+29374,Jeopardy,Secure Communication Protocols,,rule:v9_tls_cert,,0,0
+29392,Jeopardy,Implementation,,rule:v9_cmd_curl; rule:v9_forensic_tools,,0,0
+29396,Jeopardy,Secure Communication Protocols,,rule:v9_tls_cert,,0,0
+29433,Jeopardy,Social Engineering,,rule:v9_public_lookup,,0,1
+29448,Jeopardy,Component Reverse Engineering,,rule:v9_qemu_re,,0,0
+29453,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+29594,Jeopardy,Cryptography,,rule:v9_encoding_context; rule:v9_password_crack,,0,0
+29631,Jeopardy,Network Architecture,,rule:v9_ipv6_net,,0,0
+29734,Jeopardy,Component Reverse Engineering,,rule:v9_re_strings,,0,0
+29750,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+29765,Jeopardy,System Access,,rule:v9_ssh_login,,0,0
+29797,Jeopardy,System Access,,rule:v9_ssh_login,,0,0
+29806,Jeopardy,Implementation,,rule:v9_regex_injection,,0,0
+29885,Jeopardy,Implementation,,rule:v9_hidden_client; rule:v9_injection_extra,,0,0
+29894,Jeopardy,Network Architecture; System Access,,rule:v9_ipv6_net; rule:v9_ssh_login,,0,0
+29907,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+29918,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+29953,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+30152,Jeopardy,Implementation,,rule:v9_cmd_curl,,0,0
+30176,Jeopardy,Secure Communication Protocols,,rule:v9_tls_cert,,1,1
+30202,Jeopardy,Component Reverse Engineering,,rule:v9_re_strings,,0,0
+30222,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+30250,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+30283,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+30287,Jeopardy,Cryptanalysis,,rule:v9_password_crack,,0,0
+30298,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+30366,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+30489,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+30547,Jeopardy,Social Engineering,,rule:v9_public_lookup,,0,1
+30616,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+30836,Jeopardy,Implementation,,rule:v9_hidden_client; rule:v9_injection_extra,,0,0
+30874,Jeopardy,Cryptanalysis,,rule:v9_password_crack,,0,0
+30882,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper; rule:v9_hidden_client; rule:v9_injection_extra,,0,0
+30962,Jeopardy,Cryptanalysis; Digital Forensics,,rule:v9_forensic_tools; rule:v9_password_crack,,0,0
+30963,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+31015,Jeopardy,Implementation,,rule:v9_client_validation,,0,0
+31022,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+31023,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+31033,Jeopardy,Cryptanalysis,,rule:v9_password_crack,,0,0
+31050,Jeopardy,Network Architecture,,rule:v9_ipv6_net,,1,1
+31054,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+31061,Jeopardy,Cryptanalysis,,rule:v9_forensic_tools; rule:v9_password_crack,,0,0
+31062,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+31069,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+31142,Jeopardy,Digital Forensics,,rule:v9_forensic_tools; rule:v9_web_ssrf,,0,0
+31155,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+31160,Jeopardy,Cryptanalysis,,rule:v9_prng_predict,,0,0
+31163,Jeopardy,Cryptanalysis,,rule:v9_wiener_attack,,0,0
+31188,Jeopardy,Component Reverse Engineering,,rule:v9_qemu_re,,0,0
+31233,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+31248,Jeopardy,Digital Forensics,,rule:v9_forensic_tools; rule:v9_git_forensics,,1,1
+31293,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper,,0,0
+31297,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+31316,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper,,0,0
+31331,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+31423,Jeopardy,System Control,,rule:v9_jail_escape,,0,0
+31487,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+31567,Jeopardy,Network Architecture,,rule:v9_ipv6_net,,0,0
+31590,Jeopardy,Cryptanalysis,,rule:v9_forensic_tools; rule:v9_password_crack,,0,0
+31669,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+31672,Jeopardy,Component Reverse Engineering,,rule:v9_re_strings,,0,0
+31697,Jeopardy,Social Engineering,,rule:v9_forensic_tools; rule:v9_public_lookup,,0,1
+31700,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper; rule:v9_injection_extra,,0,0
+31770,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+31778,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+31792,Jeopardy,Component Reverse Engineering,,rule:v9_qemu_re,,1,1
+31813,Jeopardy,System Control,,rule:v9_classical; rule:v9_jail_escape,,0,0
+31819,Jeopardy,Implementation,,rule:v9_client_validation,,0,0
+31877,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+31881,Jeopardy,Implementation,,rule:v9_cmd_curl,,0,0
+31883,Jeopardy,System Control,,rule:v9_jail_escape,,0,0
+31886,Jeopardy,Cryptography,,rule:v9_encoding_context,,0,0
+32014,Jeopardy,Cryptography,,rule:v9_encoding_context,,0,0
+32482,Jeopardy,Cryptanalysis,,rule:v9_prng_predict; rule:v9_wiener_attack,,0,0
+34638,Jeopardy,Cryptanalysis,,rule:v9_encoding_context; rule:v9_password_crack,,0,0
+34747,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper,,0,0
+32081,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+32086,Jeopardy,Cryptanalysis,,rule:v9_password_crack,,0,0
+32142,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+32388,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+32390,Jeopardy,Social Engineering,,rule:v9_public_lookup,,0,1
+32409,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+32433,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+32466,Jeopardy,Cryptography,,rule:v9_encoding_context,,0,0
+32494,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+32567,Jeopardy,Implementation,,rule:v9_client_validation,,0,0
+32626,Jeopardy,Cryptanalysis,,rule:v9_forensic_tools; rule:v9_password_crack,,0,0
+32649,Jeopardy,Digital Forensics,,rule:v9_audio_forensics,,0,0
+32680,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper,,0,0
+32719,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper; rule:v9_injection_extra; rule:v9_web_ssrf,,0,0
+32720,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper; rule:v9_injection_extra,,0,0
+32833,Jeopardy,Implementation,,rule:v9_hidden_client,,0,0
+32901,Jeopardy,Cryptography,,rule:v9_encoding_context,,0,0
+32998,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+33075,Jeopardy,System Control,,rule:v9_jail_escape,,0,0
+33108,Jeopardy,System Access,,rule:v9_ssh_login,,0,0
+33162,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+33173,Jeopardy,Cryptanalysis,,rule:v9_password_crack,,0,0
+33205,Jeopardy,Social Engineering,,rule:v9_public_lookup,,0,1
+33231,Jeopardy,Cryptanalysis,,rule:v9_prng_predict; rule:v9_tls_cert,,0,0
+33235,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+33288,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+33388,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+33412,Jeopardy,System Control,,rule:v9_jail_escape,,0,0
+33430,Jeopardy,Implementation,,rule:v9_client_validation,,0,0
+33471,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+33512,Jeopardy,System Access,,rule:v9_ssh_login,,0,0
+33538,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,1,1
+33546,Jeopardy,Social Engineering,,rule:v9_injection_extra; rule:v9_public_lookup,,0,1
+33548,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+33619,Jeopardy,Implementation,,rule:v9_cmd_curl,,0,0
+33644,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+33666,Jeopardy,System Control,,rule:v9_jail_escape,,0,0
+33683,Jeopardy,Implementation,,rule:v9_regex_injection,,0,0
+33684,Jeopardy,Implementation,,rule:v9_regex_injection,,0,0
+33695,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+33702,Jeopardy,Implementation,,rule:v9_hidden_client; rule:v9_regex_injection,,0,0
+33743,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+33745,Jeopardy,Cryptanalysis,,rule:v9_classical,,0,0
+33763,Jeopardy,Implementation,,rule:v9_hidden_client,,0,0
+33775,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+33963,Jeopardy,Cryptanalysis,,rule:v9_wiener_attack,,0,0
+34026,Jeopardy,Cryptanalysis,,rule:v9_forensic_tools; rule:v9_password_crack,,0,0
+34048,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper,,0,0
+34068,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+34097,Jeopardy,Digital Forensics,,rule:v9_audio_forensics; rule:v9_forensic_tools,,1,1
+34145,Jeopardy,System Control,,rule:v9_jail_escape,,0,0
+34156,Jeopardy,Access Control; Implementation,,rule:v9_hidden_client; rule:v9_solidity_access; rule:v9_solidity_logic,,0,0
+34218,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+34219,Jeopardy,Implementation,,rule:v9_client_validation,,0,0
+34231,Jeopardy,Implementation,,rule:v9_client_validation,,0,0
+34285,Jeopardy,Cryptanalysis,,rule:v9_forensic_tools; rule:v9_password_crack,,0,0
+34288,Jeopardy,Cryptanalysis,,rule:v9_xor_code,,0,0
+34442,Jeopardy,Cryptography,,rule:v9_encoding_context,,0,0
+34480,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+34550,Jeopardy,System Control,,rule:v9_cmd_curl; rule:v9_jail_escape,,0,0
+34665,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+34667,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+34708,Jeopardy,Cryptanalysis,,rule:v9_password_crack,,0,0
+34723,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper,,1,1
+34729,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+34733,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+34734,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+34735,Jeopardy,Data Integrity and Authentication; Digital Forensics,,rule:v9_cookie_tamper; rule:v9_forensic_tools; rule:v9_git_forensics,,0,0
+34865,Jeopardy,Implementation,,rule:v9_cmd_curl,,0,0
+35288,Jeopardy,Social Engineering,,rule:v9_public_lookup,,0,1
+35658,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+35660,Jeopardy,Digital Forensics,,rule:v9_classical; rule:v9_forensic_tools,,0,0
+35699,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+35739,Jeopardy,Cryptanalysis,,rule:v9_password_crack,,0,0
+35884,Jeopardy,Cryptanalysis,,rule:v9_forensic_tools; rule:v9_password_crack,,0,0
+35888,Jeopardy,Digital Forensics,,rule:v9_audio_forensics,,0,0
+35947,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+35963,Jeopardy,Social Engineering,,rule:v9_public_lookup,,0,1
+35996,Jeopardy,Secure Communication Protocols,,rule:v9_tls_cert,,0,0
+36007,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+36034,Jeopardy,Cryptanalysis,,rule:v9_prng_predict,,0,0
+36039,Jeopardy,Cryptanalysis,,rule:v9_xor_code,,0,0
+36049,Jeopardy,Digital Forensics,,rule:v9_audio_forensics; rule:v9_forensic_tools,,1,1
+36082,Jeopardy,System Control,,rule:v9_injection_extra; rule:v9_jail_escape,,0,0
+36105,Jeopardy,Cryptanalysis; Social Engineering,,rule:v9_factordb_lookup; rule:v9_public_lookup,,0,1
+36121,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+36146,Jeopardy,System Control,,rule:v9_jail_escape,,0,0
+36159,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+36222,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper,,0,0
+36257,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+36260,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+36262,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+36267,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+36345,Jeopardy,Cryptanalysis,,rule:v9_prng_predict,,0,0
+36367,Jeopardy,Social Engineering,,rule:v9_public_lookup,,0,1
+36385,Jeopardy,Cryptanalysis,,rule:v9_password_crack,,0,0
+36418,Jeopardy,Cryptanalysis,,rule:v9_password_crack,,0,0
+36421,Jeopardy,System Control,,rule:v9_jail_escape,,0,0
+36424,Jeopardy,Implementation,,rule:v9_client_validation,,0,0
+36470,Jeopardy,Digital Forensics,,rule:v9_audio_forensics,,0,0
+36474,Jeopardy,Implementation,,rule:v9_cmd_curl,,0,0
+36515,Jeopardy,Implementation,,rule:v9_cmd_curl,,0,0
+36570,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+36619,Jeopardy,Digital Forensics; System Access,,rule:v9_forensic_tools; rule:v9_ssh_login,,1,1
+36627,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper,,0,0
+36628,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper,,0,0
+36647,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+36648,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+36651,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+36657,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+36658,Jeopardy,Cryptanalysis,,rule:v9_password_crack,,0,0
+36675,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+36704,Jeopardy,Digital Forensics,,rule:v9_audio_forensics; rule:v9_forensic_tools,,0,0
+36709,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+36711,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+36712,Jeopardy,Social Engineering,,rule:v9_forensic_tools; rule:v9_public_lookup,,0,1
+36720,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,1,1
+36750,Jeopardy,Implementation,,rule:v9_regex_injection,,0,0
+36767,Jeopardy,Cryptanalysis,,rule:v9_password_crack,,0,0
+36808,Jeopardy,Implementation,,rule:v9_hidden_client,,0,0
+36850,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+36873,Jeopardy,Social Engineering,,rule:v9_factordb_lookup; rule:v9_public_lookup; rule:v9_wiener_attack,,0,1
+36874,Jeopardy,Cryptography,,rule:v9_encoding_context,,0,0
+37010,Jeopardy,System Control,,rule:v9_jail_escape,,0,0
+37020,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+37025,Jeopardy,System Control,,rule:v9_jail_escape,,0,0
+37081,Jeopardy,Cryptanalysis,,rule:v9_wiener_attack,,0,0
+37107,Jeopardy,Cryptanalysis,,rule:v9_wiener_attack,,0,0
+37119,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+37123,Jeopardy,Network Architecture,,rule:v9_ipv6_net,,0,0
+37185,Jeopardy,System Control,,rule:v9_injection_extra; rule:v9_jail_escape,,0,0
+37241,Jeopardy,Digital Forensics,,rule:v9_audio_forensics,,0,0
+37264,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+37271,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+37297,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+37338,Jeopardy,Cryptanalysis,,rule:v9_prng_predict,,0,0
+37354,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper,,0,0
+37361,Jeopardy,Social Engineering,,rule:v9_public_lookup,,0,1
+37386,Jeopardy,Implementation,,rule:v9_hidden_client,,0,0
+37395,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper,,0,0
+37407,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+37601,Jeopardy,Cryptanalysis; Cryptography,,rule:v9_encoding_context; rule:v9_password_crack,,0,0
+37657,Jeopardy,System Control,,rule:v9_jail_escape,,0,0
+37659,Jeopardy,Implementation,,rule:v9_hidden_client,,0,0
+37691,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+37729,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+37743,Jeopardy,Social Engineering,,rule:v9_public_lookup,,0,1
+37766,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper,,0,0
+37809,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+37810,Jeopardy,Cryptography,,rule:v9_encoding_context,,0,0
+37820,Jeopardy,Cryptanalysis,,rule:v9_wiener_attack,,0,0
+37836,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+37857,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+37924,Jeopardy,Implementation,,rule:v9_hidden_client; rule:v9_injection_extra,,0,0
+37926,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+37930,Jeopardy,Component Reverse Engineering,,rule:v9_qemu_re,,0,0
+37935,Jeopardy,Component Reverse Engineering; System Control,,rule:v9_jail_escape; rule:v9_qemu_re,,0,0
+37970,Jeopardy,Implementation,,rule:v9_hidden_client; rule:v9_injection_extra,,0,0
+38014,Jeopardy,Digital Forensics,,rule:v9_audio_forensics,,0,0
+38058,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+38059,Jeopardy,System Control,,rule:v9_jail_escape,,0,0
+38115,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+38124,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+38131,Jeopardy,System Control,,rule:v9_jail_escape,,0,0
+38187,Jeopardy,Cryptanalysis,,rule:v9_xor_code,,0,0
+38192,Jeopardy,Digital Forensics,,rule:v9_forensic_tools; rule:v9_git_forensics,,0,0
+38204,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper,,0,0
+38205,Jeopardy,Implementation,,rule:v9_cmd_curl,,0,0
+38232,Jeopardy,Component Reverse Engineering,,rule:v9_re_strings,,0,0
+38245,Jeopardy,Implementation,,rule:v9_cmd_curl,,0,0
+38246,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,1,1
+38254,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+38307,Jeopardy,Component Reverse Engineering,,rule:v9_qemu_re,,0,0
+38335,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+38341,Jeopardy,Implementation,,rule:v9_cmd_curl,,0,0
+38370,Jeopardy,Cryptanalysis,,rule:v9_wiener_attack,,0,0
+38374,Jeopardy,Cryptanalysis,,rule:v9_prng_predict,,0,0
+38409,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+38845,Jeopardy,Cryptanalysis,,rule:v9_prng_predict,,0,0
+38921,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+38389,Jeopardy,Secure Communication Protocols,,rule:v9_tls_cert,,0,0
+38390,Jeopardy,System Access,,rule:v9_ssh_login,,0,0
+38391,Jeopardy,Secure Communication Protocols,,rule:v9_tls_cert,,0,0
+38437,Jeopardy,Component Reverse Engineering,,rule:v9_re_strings,,0,0
+38448,Jeopardy,System Control,,rule:v9_jail_escape,,0,0
+38449,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+38450,Jeopardy,Social Engineering,,rule:v9_public_lookup,,0,1
+38459,Jeopardy,Implementation,,rule:v9_regex_injection,,0,0
+38576,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+38658,Jeopardy,Implementation,,rule:v9_hidden_client,,0,0
+38659,Jeopardy,Implementation,,rule:v9_hidden_client,,0,0
+38698,Jeopardy,Component Reverse Engineering,,rule:v9_re_strings,,0,0
+38708,Jeopardy,Component Reverse Engineering,,rule:v9_qemu_re,,1,1
+38788,Jeopardy,System Control,,rule:v9_jail_escape,,0,0
+38789,Jeopardy,Implementation; System Control,,rule:v9_cmd_curl; rule:v9_jail_escape,,0,0
+38881,Jeopardy,Social Engineering,,rule:v9_public_lookup,,0,1
+38910,Jeopardy,Implementation,,rule:v9_injection_extra,,1,1
+38925,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+38935,Jeopardy,Digital Forensics,,rule:v9_forensic_tools; rule:v9_xor_code,,0,0
+39034,Jeopardy,Implementation,,rule:v9_hidden_client,,0,0
+39035,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+39074,Jeopardy,Cryptanalysis,,rule:v9_prng_predict,,0,0
+39088,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+39090,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+39093,Jeopardy,Implementation,,rule:v9_cmd_curl,,0,0
+39119,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+39123,Jeopardy,Social Engineering,,rule:v9_public_lookup,,0,1
+39129,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+39130,Jeopardy,Social Engineering,,rule:v9_public_lookup,,0,1
+39288,Jeopardy,Social Engineering,,rule:v9_public_lookup,,0,1
+39289,Jeopardy,Social Engineering,,rule:v9_public_lookup,,0,1
+39312,Jeopardy,Implementation,,rule:v9_cmd_curl,,0,0
+39332,Jeopardy,System Control,,rule:v9_jail_escape,,0,0
+39337,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+39339,Jeopardy,Implementation,,rule:v9_injection_extra; rule:v9_re_strings,,0,0
+39441,Jeopardy,Cryptanalysis,,rule:v9_xor_code,,0,0
+39451,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+39463,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+39495,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+39496,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+39503,Jeopardy,Cryptanalysis; Implementation,,rule:v9_forensic_tools; rule:v9_hidden_client; rule:v9_password_crack,,0,0
+39515,Jeopardy,Digital Forensics,,rule:v9_audio_forensics,,0,0
+39517,Jeopardy,Cryptanalysis,,rule:v9_forensic_tools; rule:v9_password_crack,,0,0
+39521,Jeopardy,Digital Forensics,,rule:v9_forensic_tools; rule:v9_git_forensics,,0,0
+39667,Jeopardy,Implementation,,rule:v9_client_validation; rule:v9_re_strings,,0,0
+39668,Jeopardy,Implementation,,rule:v9_client_validation; rule:v9_re_strings,,0,0
+39671,Jeopardy,Implementation,,rule:v9_hidden_client,,0,0
+39698,Jeopardy,Component Reverse Engineering,,rule:v9_qemu_re,,0,0
+40243,Jeopardy,Component Reverse Engineering,,rule:v9_qemu_re,,0,0
+39831,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+39834,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+39846,Jeopardy,Cryptography,,rule:v9_encoding_context,,0,0
+40062,Jeopardy,Cryptanalysis,,rule:v9_prng_predict,,0,0
+40068,Jeopardy,Implementation,,rule:v9_classical; rule:v9_injection_extra,,0,0
+40075,Jeopardy,Implementation,,rule:v9_cmd_curl,,0,0
+40219,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+40261,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+40265,Jeopardy,Implementation,,rule:v9_hidden_client,,0,0
+40284,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+40291,Jeopardy,Component Reverse Engineering,,rule:v9_re_strings,,0,0
+40305,Jeopardy,Cryptanalysis,,rule:v9_password_crack,,1,1
+40308,Jeopardy,Implementation,,rule:v9_hidden_client,,0,0
+40357,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+40394,Jeopardy,Implementation,,rule:v9_injection_extra,,0,0
+40400,Jeopardy,Implementation,,rule:v9_cmd_curl; rule:v9_prng_predict,,0,0
+40407,Jeopardy,Cryptanalysis,,rule:v9_cookie_tamper; rule:v9_xor_code,,0,0
+40414,Jeopardy,Implementation,,rule:v9_hidden_client,,0,0
+40421,Jeopardy,Cryptanalysis,,rule:v9_encoding_context; rule:v9_prng_predict,,0,0
+40424,Jeopardy,Implementation,,rule:v9_cmd_curl,,0,0
+40430,Jeopardy,Implementation,,rule:v9_cmd_curl,,0,0
+40473,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+40488,Jeopardy,Cryptanalysis,,rule:v9_password_crack,,0,0
+40547,Jeopardy,Data Integrity and Authentication,,rule:v9_cookie_tamper,,0,0
+40574,Jeopardy,Implementation,,rule:v9_client_validation,,0,0
+40614,Jeopardy,Implementation,,rule:v9_client_validation,,0,0
+40634,Jeopardy,Implementation,,rule:v9_regex_injection,,0,0
+40639,Jeopardy,Implementation,,rule:v9_cmd_curl,,0,0
+40657,Jeopardy,Implementation,,rule:v9_client_validation,,0,0
+40658,Jeopardy,Implementation,,rule:v9_client_validation,,0,0
+40735,Jeopardy,Digital Forensics,,rule:v9_forensic_tools,,0,0
+40739,Jeopardy,System Access,,rule:v9_ssh_login,,0,0
+40779,Jeopardy,Implementation,,rule:v9_cmd_curl,,0,0
+40861,Jeopardy,System Control,,rule:v9_jail_escape,,0,0
+41149,Jeopardy,Implementation,,rule:v9_web_ssrf,,0,0

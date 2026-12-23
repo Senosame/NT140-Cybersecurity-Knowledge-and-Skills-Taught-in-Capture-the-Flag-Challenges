@@ -37,4 +37,4 @@ Kiểm tra cả 15.963 tệp cũ: mỗi tệp chỉ chứa đúng URL `https://c
 - **Chốt tập mới hiện có để kiểm toán:** giữ nguyên metadata và 11.836 tệp văn bản; loại `outside_year_range`, `no_full_text`, `error` khỏi tập văn bản phân tích. Tiếp tục rà thủ công mẫu `ok` để phân biệt toàn văn với tóm tắt và báo tỷ lệ bao phủ theo năm/thể thức.
 - **Điều kiện so sánh chủ đề trực tiếp:** cần có quyền truy cập corpus toàn văn cũ, từ điển KA/KU đầy đủ, áp dụng **cùng phiên bản trích xuất/làm sạch/từ điển/analyzer** cho cả hai giai đoạn; nếu không có, chỉ đối chiếu mô tả với bài báo và ghi rõ giới hạn, không khẳng định thay đổi chủ đề đã được kiểm định.
 
-Nguồn: `dataset/README.md`; bài báo tại `../2101.01421.pdf` (§4.2, Bảng 2, §5.4); `dataset_new/README.md`; kiểm kê tệp và metadata ở các đường dẫn nêu trên.
+Nguồn: `dataset/README.md`; bài báo tại `../2101.01421.pdf` (§4.2, Bảng 2, §5.4); `BAO_CAO_DU_AN.md`; kiểm kê tệp và metadata ở các đường dẫn nêu trên.

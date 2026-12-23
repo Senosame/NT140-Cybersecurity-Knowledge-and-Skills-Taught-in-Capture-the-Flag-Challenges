@@ -44,25 +44,32 @@ def ids_with(rows, signal):
     return {i for i, row in rows.items() if signal in labels(row["KU"])}
 
 
-def main():
-    v4, v5 = [read_rows(OUTPUT / f"classified_all_{tag}.csv", 7744) for tag in ("v4", "v5")]
+def load_reviews(corpus):
     locked = AUDIT / "kiem_dinh/g2_assisted_100_locked.csv"
     if hashlib.sha256(locked.read_bytes()).hexdigest() != (
             "bca873e874063819c71dbfe175b2e656ef6be8ed26302f96fb0c551a7ae14f0d"):
         raise ValueError("G2 review differs from the locked file")
     g2 = read_rows(locked, 100)
     g3 = read_rows(AUDIT / "g3/g3_full_review_34.csv", 34)
-    if v4.keys() != v5.keys() or not g2.keys() <= v5.keys():
+    if not g2.keys() <= corpus.keys():
         raise ValueError("Missing or inconsistent corpus IDs")
-    if g3.keys() != {i for i, row in v5.items() if row["format"] == "Attack-Defense"}:
+    if g3.keys() != {i for i, row in corpus.items() if row["format"] == "Attack-Defense"}:
         raise ValueError("G3 must cover all Attack-Defense IDs")
+    return g2, g3
+
+
+def main():
+    v4, v5 = [read_rows(OUTPUT / f"classified_all_{tag}.csv", 7744) for tag in ("v4", "v5")]
+    if v4.keys() != v5.keys():
+        raise ValueError("Inconsistent corpus IDs")
+    g2, g3 = load_reviews(v5)
     changed = []
     for ident, old in v4.items():
         new = v5[ident]
         if any(old[k] != new[k] for k in ("year", "format", "clean_characters")):
             raise ValueError("Mismatched input metadata: " + ident)
         before, after = labels(old["KU"]), labels(new["KU"])
-        if (before ^ after) - set(TARGETS) - {"Social Engineering"}:
+        if (before ^ after) - {"Deployment and Maintenance", "Social Engineering"}:
             raise ValueError("Unexpected KU change: " + ident)
         if before != after or old["osint_signal"] != new["osint_signal"]:
             changed.append([ident, new["format"], "; ".join(sorted(after - before)),
@@ -102,7 +109,7 @@ def main():
         "Khớp tập xét toàn bộ nhãn trên một bài, không xét thứ tự. Ba cột KU chung/riêng "
         "đếm theo cặp (ID, KU). OSINT là cờ riêng, không tạo KU mới.",
         "",
-        "## G3 — Các nhãn chịu tác động",
+        "## G3 — Nhãn thay đổi và hai KU giữ nguyên luật v4",
         "",
         "| Nhãn/cờ | v4 | v5 | AI | ID chỉ v5 so với AI | ID chỉ AI so với v5 |",
         "|---|---:|---:|---:|---|---|",
@@ -113,9 +120,9 @@ def main():
                      f"{', '.join(sorted(new - ref)) or '—'} | {', '.join(sorted(ref - new)) or '—'} |")
     lines.extend([
         "",
-        "Cần người rà xác nhận các bất đồng và kiểm tra cả các nhãn bị loại ở những bài khác. "
-        "G3 không có ví dụ dương theo AI cho hai KU mạng và quản trị, nên chưa đo được "
-        "khả năng giữ lại nhãn phù hợp của hai luật này.",
+        "V5 giữ nguyên luật v4 cho `Network Defense` và `Systems Administration`. "
+        "Hai KU này khớp giữa v4 và v5 theo từng ID trên cả 7.744 bài. "
+        "Các bất đồng với phiếu AI trong G3 cần người rà xác nhận.",
     ])
     with (OUTPUT / "v5_changes.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle, lineterminator="\n")
