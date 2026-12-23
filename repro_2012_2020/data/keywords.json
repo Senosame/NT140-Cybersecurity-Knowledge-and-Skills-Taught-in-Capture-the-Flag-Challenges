@@ -1,0 +1,2914 @@
+[
+  {
+    "name": "Data Security",
+    "Knowledge Units": [
+      {
+        "name": "Cryptography",
+        "topics": [
+          {
+            "name": "Basic concepts",
+            "keywords": [
+              "encrypt",
+              "decrypt",
+              "sender authentication",
+              "data integrity",
+              "non-repudiation",
+              "ciphertext-only",
+              "known plaintext",
+              "chosen plaintext",
+              "chosen ciphertext",
+              "secret key",
+              "public-key",
+              "asymmetric",
+              "information-theoretic security",
+              "one-time pad",
+              "Shannon theorem",
+              "computational security",
+              "attack classification"
+            ]
+          },
+          {
+            "name": "Advanced concepts",
+            "keywords": [
+              "zero-knowledge proof",
+              "secret sharing",
+              "commitment",
+              "oblivious transfer",
+              "secure multiparty computation",
+              "homomorphic encrypt",
+              "obfuscation",
+              "quantum cryptography",
+              "KLJN"
+            ]
+          },
+          {
+            "name": "Mathematical background",
+            "keywords": [
+              "modular arithmetic",
+              "Fermat",
+              "Euler theorem",
+              "primitive root",
+              "discrete log",
+              "primality test",
+              "factoring",
+              "elliptic curve",
+              "lattice",
+              "abstract algebra",
+              "finite field",
+              "information theory"
+            ]
+          },
+          {
+            "name": "Historical ciphers",
+            "keywords": [
+              "shift cipher",
+              "affine cipher",
+              "substitution cipher",
+              "Vigenere",
+              "ROT-13",
+              "Hill cipher",
+              "Enigma"
+            ]
+          },
+          {
+            "name": "Symmetric (private key) ciphers",
+            "keywords": [
+              "block cipher",
+              "stream cipher",
+              "pseudo-random permutation",
+              "pseudo-random generator",
+              "Feistel",
+              "data encryption standard",
+              "DES",
+              "advanced encryption standard",
+              "AES",
+              "modes of operation",
+              "differential attack",
+              "linear attack",
+              "linear feedback shift register",
+              "RC4"
+            ]
+          },
+          {
+            "name": "Asymmetric (public-key) ciphers",
+            "keywords": [
+              "computational complexity",
+              "one-way trapdoor",
+              "RSA",
+              "Diffie-Hellman",
+              "El Gamal",
+              "Goldwasser-Micali",
+              "Rabin",
+              "Paillier",
+              "McEliece"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Digital Forensics",
+        "topics": [
+          {
+            "name": "Introduction",
+            "keywords": [
+              "open source",
+              "closed source"
+            ]
+          },
+          {
+            "name": "Legal Issues",
+            "keywords": [
+              "right to privacy",
+              "fourth amendment",
+              "fifth amendment",
+              "encryption key",
+              "owner consent",
+              "search warrant",
+              "FISA",
+              "wiretap",
+              "exigent circumstance",
+              "ISP",
+              "subpoena",
+              "preservation of digital evidence",
+              "affidavit",
+              "testimony",
+              "legal authority",
+              "abandonment",
+              "plain sight",
+              "transactional data",
+              "court order",
+              "preservation letter",
+              "testifying",
+              "e-mail server",
+              "Title III"
+            ]
+          },
+          {
+            "name": "Digital forensic tools",
+            "keywords": [
+              "artifact-focused",
+              "all-in-one tool"
+            ]
+          },
+          {
+            "name": "Investigatory process",
+            "keywords": [
+              "identification of evidence",
+              "preservation of evidence",
+              "chain of custody",
+              "authentication of evidence",
+              "collection of evidence"
+            ]
+          },
+          {
+            "name": "Acquisition and preservation of evidence",
+            "keywords": [
+              "pull-the-plug",
+              "triage",
+              "write-block",
+              "forensically-prepared",
+              "imaging procedure",
+              "volatile evidence",
+              "live forensics",
+              "destination media"
+            ]
+          },
+          {
+            "name": "Analysis of evidence",
+            "keywords": [
+              "digital evidence",
+              "deleted file",
+              "undeleted file",
+              "temporary file",
+              "metadata",
+              "print spool",
+              "slack space",
+              "hibernation file",
+              "windows registry",
+              "browser history",
+              "log file",
+              "file system",
+              "file recovery",
+              "file carving"
+            ]
+          },
+          {
+            "name": "Presentation of results",
+            "keywords": [
+              "timeline analysis",
+              "executive summar",
+              "detailed report",
+              "technical explanation"
+            ]
+          },
+          {
+            "name": "Authentication of evidence",
+            "keywords": [
+              "hashing algorithm",
+              "MD5",
+              "SHA-1",
+              "verification hashing"
+            ]
+          },
+          {
+            "name": "Reporting, incident response and handling",
+            "keywords": [
+              "incident detection",
+              "incident analysis",
+              "containment",
+              "eradication",
+              "post-incident",
+              "information sharing",
+              "report structure"
+            ]
+          },
+          {
+            "name": "Mobile forensics",
+            "keywords": [
+              "wireless technolog",
+              "mobile device",
+              "mobile operating system",
+              "mobile artifact"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Data Integrity and Authentication",
+        "topics": [
+          {
+            "name": "Authentication strength",
+            "keywords": [
+              "multifactor authentication",
+              "cryptographic token",
+              "cryptographic device",
+              "biometric authentication",
+              "one-time password",
+              "knowledge-based authentication"
+            ]
+          },
+          {
+            "name": "Password attack techniques",
+            "keywords": [
+              "dictionary attack",
+              "brute force",
+              "rainbow table",
+              "phishing",
+              "social engineering",
+              "malware-based",
+              "spidering",
+              "off-line analysis",
+              "password cracking"
+            ]
+          },
+          {
+            "name": "Password storage techniques",
+            "keywords": [
+              "cryptographic hash",
+              "SHA-256",
+              "SHA-3",
+              "collision resistance",
+              "salting",
+              "iteration count",
+              "password-based key derivation"
+            ]
+          },
+          {
+            "name": "Data integrity",
+            "keywords": [
+              "message authentication code",
+              "HMAC",
+              "CBC-MAC",
+              "digital signature",
+              "authenticated encryption",
+              "hash tree"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Access Control",
+        "topics": [
+          {
+            "name": "Physical data security",
+            "keywords": [
+              "data center security",
+              "keyed access",
+              "key card",
+              "video surveillance",
+              "rack-level security",
+              "data destruction",
+              "man trips"
+            ]
+          },
+          {
+            "name": "Logical data access control",
+            "keywords": [
+              "access control list",
+              "group polic",
+              "discretionary access control",
+              "DAC",
+              "mandatory access control",
+              "MAC",
+              "role-based access control",
+              "RBAC",
+              "attribute-based access control",
+              "ABAC",
+              "rule-based access control",
+              "RAC",
+              "history-based access control",
+              "HBAC",
+              "identity-based access control",
+              "IBAC",
+              "organization-based access control",
+              "OrBAC",
+              "federated identit"
+            ]
+          },
+          {
+            "name": "Secure architecture design",
+            "keywords": [
+              "security architecture",
+              "protection of information"
+            ]
+          },
+          {
+            "name": "Data leak prevention techniques",
+            "keywords": [
+              "authorized boundar",
+              "data sharing"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Secure Communication Protocols",
+        "topics": [
+          {
+            "name": "Application and transport layer protocols",
+            "keywords": [
+              "HTTP",
+              "HTTPS",
+              "SSH",
+              "SSL",
+              "TLS"
+            ]
+          },
+          {
+            "name": "Attacks on TLS",
+            "keywords": [
+              "downgrade attack",
+              "certificate forgery",
+              "root certificate",
+              "certificate transparency"
+            ]
+          },
+          {
+            "name": "Internet/Network layer",
+            "keywords": [
+              "IPsec",
+              "VPN"
+            ]
+          },
+          {
+            "name": "Privacy preserving protocols",
+            "keywords": [
+              "Mixnet",
+              "Tor",
+              "off-the-record"
+            ]
+          },
+          {
+            "name": "Data link layer",
+            "keywords": [
+              "L2TP",
+              "PPP",
+              "RADIUS"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Cryptanalysis",
+        "topics": [
+          {
+            "name": "Classical attacks",
+            "keywords": [
+              "brute-force attack",
+              "frequency-based attack",
+              "birthday-paradox attack"
+            ]
+          },
+          {
+            "name": "Side-channel attacks",
+            "keywords": [
+              "timing attack",
+              "power-consumption attack",
+              "differential fault analysis"
+            ]
+          },
+          {
+            "name": "Attacks against private- key ciphers",
+            "keywords": [
+              "meet-in-the-middle"
+            ]
+          },
+          {
+            "name": "Attacks against public- key ciphers",
+            "keywords": [
+              "Pollard",
+              "quadratic sieve",
+              "number field sieve"
+            ]
+          },
+          {
+            "name": "Algorithms for solving the Discrete Log Problem",
+            "keywords": [
+              "Pohlig-Hellman",
+              "baby step",
+              "giant step"
+            ]
+          },
+          {
+            "name": "Attacks on RSA",
+            "keywords": [
+              "shared modulus",
+              "small public exponent",
+              "prime factor"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Data Privacy",
+        "topics": [
+          {
+            "name": "Overview",
+            "keywords": [
+              "Brandeis",
+              "Solove",
+              "HIPAA",
+              "FERPA",
+              "GLBA",
+              "data collection",
+              "data aggregation",
+              "data dissemination",
+              "privacy invasion",
+              "social media"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Information Storage Security",
+        "topics": [
+          {
+            "name": "Disk and file encryption",
+            "keywords": [
+              "hardware-level",
+              "software encryption"
+            ]
+          },
+          {
+            "name": "Data erasure",
+            "keywords": [
+              "overwriting",
+              "degauss",
+              "physical destruction",
+              "memory remanence"
+            ]
+          },
+          {
+            "name": "Data masking",
+            "keywords": [
+              "data masking"
+            ]
+          },
+          {
+            "name": "Database security",
+            "keywords": [
+              "auditing",
+              "app integration"
+            ]
+          },
+          {
+            "name": "Data security law",
+            "keywords": [
+              "legal aspects of data security"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Software Security",
+    "Knowledge Units": [
+      {
+        "name": "Fundamental Principles",
+        "topics": [
+          {
+            "name": "Least privilege",
+            "keywords": [
+              "privilege"
+            ]
+          },
+          {
+            "name": "Fail-safe defaults",
+            "keywords": [
+              "deny access",
+              "denied access",
+              "protection state",
+              "explicit access"
+            ]
+          },
+          {
+            "name": "Complete mediation",
+            "keywords": [
+              "validate every access",
+              "access to objects"
+            ]
+          },
+          {
+            "name": "Separation",
+            "keywords": [
+              "security-relevant action",
+              "single condition"
+            ]
+          },
+          {
+            "name": "Minimize trust",
+            "keywords": [
+              "check all inputs"
+            ]
+          },
+          {
+            "name": "Economy of mechanism",
+            "keywords": [
+              "security features",
+              "simplicity principle"
+            ]
+          },
+          {
+            "name": "Minimize common mechanism",
+            "keywords": [
+              "sharing of resources"
+            ]
+          },
+          {
+            "name": "Least astonishment",
+            "keywords": [
+              "security mechanism"
+            ]
+          },
+          {
+            "name": "Open design",
+            "keywords": [
+              "secrecy of its design",
+              "methodology principle"
+            ]
+          },
+          {
+            "name": "Layering",
+            "keywords": [
+              "separation",
+              "top-down",
+              "bottom-up",
+              "access point",
+              "software in layers"
+            ]
+          },
+          {
+            "name": "Abstraction",
+            "keywords": [
+              "internals of each layer"
+            ]
+          },
+          {
+            "name": "Modularity",
+            "keywords": [
+              "co-operating component",
+              "module interface",
+              "abstraction"
+            ]
+          },
+          {
+            "name": "Complete linkage",
+            "keywords": [
+              "security specification"
+            ]
+          },
+          {
+            "name": "Design for iteration",
+            "keywords": [
+              "security of changing the design"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Design",
+        "topics": [
+          {
+            "name": "Derivation of security requirements",
+            "keywords": [
+              "security requirement"
+            ]
+          },
+          {
+            "name": "Specification of security requirements",
+            "keywords": [
+              "formal specification",
+              "informal specification"
+            ]
+          },
+          {
+            "name": "Software development lifecycle/Security development lifecycle",
+            "keywords": [
+              "waterfall",
+              "agile development"
+            ]
+          },
+          {
+            "name": "Programming languages and type-safe languages",
+            "keywords": [
+              "programming language",
+              "type-safety"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Implementation",
+        "topics": [
+          {
+            "name": "Validating input and checking its representation",
+            "keywords": [
+              "buffer",
+              "integer",
+              "check input"
+            ]
+          },
+          {
+            "name": "Using APIs correctly",
+            "keywords": [
+              "API",
+              "security policy"
+            ]
+          },
+          {
+            "name": "Using security features",
+            "keywords": [
+              "cryptographic randomness",
+              "process privilege"
+            ]
+          },
+          {
+            "name": "Checking time and state relationships",
+            "keywords": [
+              "file acted upon"
+            ]
+          },
+          {
+            "name": "Handling exceptions and errors properly",
+            "keywords": [
+              "queue signal",
+              "signal processing",
+              "usability",
+              "block signal"
+            ]
+          },
+          {
+            "name": "Programming robustly",
+            "keywords": [
+              "secure programming",
+              "defensive programming",
+              "deallocate",
+              "allocated memory",
+              "initialize variable",
+              "undefined behavior"
+            ]
+          },
+          {
+            "name": "Encapsulating structures and modules",
+            "keywords": [
+              "isolating process"
+            ]
+          },
+          {
+            "name": "Taking environment into account",
+            "keywords": [
+              "sensitive information",
+              "source code"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Analysis and Testing",
+        "topics": [
+          {
+            "name": "Static and dynamic analysis",
+            "keywords": [
+              "static analysis",
+              "dynamic analysis",
+              "robustness"
+            ]
+          },
+          {
+            "name": "Unit testing",
+            "keywords": [
+              "test component",
+              "component parts"
+            ]
+          },
+          {
+            "name": "Integration testing",
+            "keywords": [
+              "software component"
+            ]
+          },
+          {
+            "name": "Software testing",
+            "keywords": [
+              "unit and integration testing"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Deployment and Maintenance",
+        "topics": [
+          {
+            "name": "Configuring",
+            "keywords": [
+              "software system"
+            ]
+          },
+          {
+            "name": "Patching and the vulnerability lifecycle",
+            "keywords": [
+              "vulnerability report",
+              "fixing the vulnerabil",
+              "testing the patch",
+              "patch distribution"
+            ]
+          },
+          {
+            "name": "Checking environment",
+            "keywords": [
+              "environment matches",
+              "handle the conflict"
+            ]
+          },
+          {
+            "name": "DevOps",
+            "keywords": [
+              "automation",
+              "development and operation"
+            ]
+          },
+          {
+            "name": "Decommissioning/Retiring",
+            "keywords": [
+              "software is removed"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Documentation",
+        "topics": [
+          {
+            "name": "Installation documents",
+            "keywords": [
+              "configuration documentation",
+              "installation documentation"
+            ]
+          },
+          {
+            "name": "User guides and manuals",
+            "keywords": [
+              "tutorial",
+              "cheat sheet"
+            ]
+          },
+          {
+            "name": "Assurance documentation",
+            "keywords": [
+              "correctness was established"
+            ]
+          },
+          {
+            "name": "Security documentation",
+            "keywords": [
+              "security problem"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Ethics",
+        "topics": [
+          {
+            "name": "Ethical issues in software development",
+            "keywords": [
+              "code reuse",
+              "licensing",
+              "professional responsibility",
+              "codes of ethics",
+              "ACM",
+              "IEEE-CS",
+              "professional practice",
+              "code of ethics"
+            ]
+          },
+          {
+            "name": "Social aspects of software development",
+            "keywords": [
+              "secure programming practice"
+            ]
+          },
+          {
+            "name": "Legal aspects of software development",
+            "keywords": [
+              "liability"
+            ]
+          },
+          {
+            "name": "Vulnerability disclosure",
+            "keywords": [
+              "responsible disclosure"
+            ]
+          },
+          {
+            "name": "What, when and why to test",
+            "keywords": [
+              "ethical implication",
+              "corner case"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Component Security",
+    "Knowledge Units": [
+      {
+        "name": "Component Design",
+        "topics": [
+          {
+            "name": "Component design security",
+            "keywords": [
+              "schematic",
+              "netlist",
+              "hardware Trojan",
+              "intellectual property piracy",
+              "reverse engineering",
+              "tampering",
+              "side-channel analysis",
+              "counterfeit",
+              "design artifact"
+            ]
+          },
+          {
+            "name": "Principles of secure component design",
+            "keywords": [
+              "trusted computing",
+              "chain of trust",
+              "layered security",
+              "simplicity of design"
+            ]
+          },
+          {
+            "name": "Component identification",
+            "keywords": [
+              "watermark",
+              "fingerprint",
+              "metering",
+              "encrypted ID",
+              "physical unclonable function",
+              "intellectual property theft",
+              "component authenticity"
+            ]
+          },
+          {
+            "name": "Anti-reverse engineering techniques",
+            "keywords": [
+              "design obfuscation",
+              "camouflag"
+            ]
+          },
+          {
+            "name": "Side-channel attack mitigation",
+            "keywords": [
+              "side-channel attack",
+              "cryptographic algorithm",
+              "leakage reduction",
+              "noise injection",
+              "key update",
+              "physical random function",
+              "secure scan chain"
+            ]
+          },
+          {
+            "name": "Anti-tamper technologies",
+            "keywords": [
+              "physical protection",
+              "tamper evident",
+              "tamper responding",
+              "physical attack",
+              "electronic attack"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Component Procurement",
+        "topics": [
+          {
+            "name": "Supply chain risks",
+            "keywords": [
+              "component procurement",
+              "security threat",
+              "hardware and software"
+            ]
+          },
+          {
+            "name": "Supply chain security",
+            "keywords": [
+              "physical security",
+              "split manufacturing",
+              "traceability",
+              "cargo screening",
+              "component security",
+              "inspection"
+            ]
+          },
+          {
+            "name": "Supplier vetting",
+            "keywords": [
+              "supplier credential",
+              "trusted supplier",
+              "transporter"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Component Testing",
+        "topics": [
+          {
+            "name": "Principles of unit testing",
+            "keywords": [
+              "unit testing",
+              "system-level testing"
+            ]
+          },
+          {
+            "name": "Security testing",
+            "keywords": [
+              "fuzz",
+              "functional correctness"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Component Reverse Engineering",
+        "topics": [
+          {
+            "name": "Design reverse engineering",
+            "keywords": [
+              "design of a component"
+            ]
+          },
+          {
+            "name": "Hardware reverse engineering",
+            "keywords": [
+              "integrated circuit",
+              "component's hardware"
+            ]
+          },
+          {
+            "name": "Software reverse engineering",
+            "keywords": [
+              "component's software"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Connection Security",
+    "Knowledge Units": [
+      {
+        "name": "Physical Media",
+        "topics": [
+          {
+            "name": "Transmission in a medium",
+            "keywords": [
+              "coax",
+              "twisted pair",
+              "optical fiber",
+              "physical signaling",
+              "broadcast domain",
+              "CSMA/CD",
+              "hub",
+              "payload",
+              "collision avoidance"
+            ]
+          },
+          {
+            "name": "Shared and point-to-point media",
+            "keywords": [
+              "communication characteristic"
+            ]
+          },
+          {
+            "name": "Sharing models",
+            "keywords": [
+              "MAC addressing"
+            ]
+          },
+          {
+            "name": "Common technologies",
+            "keywords": [
+              "Ethernet",
+              "Wi-Fi",
+              "wireless broadband"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Physical Interfaces and Connectors",
+        "topics": [
+          {
+            "name": "Hardware characteristics and materials",
+            "keywords": [
+              "physical connection",
+              "signal transmission"
+            ]
+          },
+          {
+            "name": "Standards",
+            "keywords": [
+              "standards for connectors"
+            ]
+          },
+          {
+            "name": "Common connectors",
+            "keywords": [
+              "RJ 11",
+              "RJ 45",
+              "MTRJ",
+              "SFF",
+              "ISA"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Hardware Architecture",
+        "topics": [
+          {
+            "name": "Standard architectures",
+            "keywords": [
+              "PC motherboard",
+              "PCI",
+              "router",
+              "multiport"
+            ]
+          },
+          {
+            "name": "Hardware interface standards",
+            "keywords": [
+              "IC package",
+              "networking standard"
+            ]
+          },
+          {
+            "name": "Common architectures",
+            "keywords": [
+              "CPU",
+              "CPU chips"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Distributed Systems Architecture",
+        "topics": [
+          {
+            "name": "General concepts",
+            "keywords": [
+              "operating system",
+              "symmetric multiprocessing",
+              "shared memory",
+              "interprocess communication"
+            ]
+          },
+          {
+            "name": "World-wide-web",
+            "keywords": [
+              "HTTP/HTTPS",
+              "distributed processing"
+            ]
+          },
+          {
+            "name": "The Internet",
+            "keywords": [
+              "Internet",
+              "world-wide-web"
+            ]
+          },
+          {
+            "name": "Protocols and layering",
+            "keywords": [
+              "OSI",
+              "encapsulation",
+              "layering"
+            ]
+          },
+          {
+            "name": "High performance computing (supercomputers)",
+            "keywords": [
+              "HPC",
+              "supercomputer infrastructure"
+            ]
+          },
+          {
+            "name": "Hypervisors and cloud computing implementations",
+            "keywords": [
+              "infrastructure as a service",
+              "IaaS",
+              "software as a service",
+              "SaaS",
+              "platform as a service",
+              "PaaS"
+            ]
+          },
+          {
+            "name": "Vulnerabilities and example exploits",
+            "keywords": [
+              "attack surface",
+              "hypervisor",
+              "virtual networking",
+              "physical network"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Network Architecture",
+        "topics": [
+          {
+            "name": "General concepts",
+            "keywords": [
+              "topolog",
+              "transmission characteristic"
+            ]
+          },
+          {
+            "name": "Common architectures",
+            "keywords": [
+              "LAN",
+              "MAN"
+            ]
+          },
+          {
+            "name": "Forwarding",
+            "keywords": [
+              "packet forwarding",
+              "SDN",
+              "forwarding table",
+              "switch"
+            ]
+          },
+          {
+            "name": "Routing",
+            "keywords": [
+              "routing",
+              "graph analysis",
+              "link-state",
+              "distance vector"
+            ]
+          },
+          {
+            "name": "Switching/Bridging",
+            "keywords": [
+              "spanning tree",
+              "STP",
+              "Trill",
+              "learning algorithm"
+            ]
+          },
+          {
+            "name": "Emerging trends",
+            "keywords": [
+              "enhanced learning bridge",
+              "layer 2"
+            ]
+          },
+          {
+            "name": "Virtualization and virtual hypervisor architecture",
+            "keywords": [
+              "native virtualization",
+              "host operating system"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Network Implementations",
+        "topics": [
+          {
+            "name": "IEEE 802/ISO networks",
+            "keywords": [
+              "ISO standard"
+            ]
+          },
+          {
+            "name": "IETF networks and TCP/IP",
+            "keywords": [
+              "TCP"
+            ]
+          },
+          {
+            "name": "Practical integration and glue protocols",
+            "keywords": [
+              "ARP",
+              "IP address",
+              "MAC address",
+              "Infiniband",
+              "shim",
+              "glue code"
+            ]
+          },
+          {
+            "name": "Vulnerabilities and example exploits",
+            "keywords": [
+              "ARP poisoning",
+              "MitM",
+              "USB",
+              "serial connection"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Network Services",
+        "topics": [
+          {
+            "name": "Concept of a service",
+            "keywords": [
+              "distributed computing",
+              "network-centric"
+            ]
+          },
+          {
+            "name": "Service models (client-server, peer-to-peer)",
+            "keywords": [
+              "P2P"
+            ]
+          },
+          {
+            "name": "Service protocol concepts (IPC, APIs, IDLs)",
+            "keywords": [
+              "procedure call",
+              "IPC",
+              "interface definition language",
+              "stub code",
+              "private protocol",
+              "socket",
+              "RPC"
+            ]
+          },
+          {
+            "name": "Common service communication architectures",
+            "keywords": [
+              "SMTP",
+              "SNMP",
+              "REST",
+              "CORBA",
+              "medical device"
+            ]
+          },
+          {
+            "name": "Service virtualization",
+            "keywords": [
+              "service virtualization",
+              "cloud-based application",
+              "service-oriented architecture"
+            ]
+          },
+          {
+            "name": "Vulnerabilities and example exploits",
+            "keywords": [
+              "peer-to-peer",
+              "virtualization network",
+              "service signature",
+              "vulnerability profil",
+              "client-server"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Network Defense",
+        "topics": [
+          {
+            "name": "Network hardening",
+            "keywords": [
+              "unauthorized access",
+              "network protection",
+              "eavesdropp",
+              "base-line capture",
+              "man-in-the-middle"
+            ]
+          },
+          {
+            "name": "Implementing IDS/IPS",
+            "keywords": [
+              "intrusion detection",
+              "intrusion prevention",
+              "network traffic"
+            ]
+          },
+          {
+            "name": "Implementing firewalls and virtual private networks (VPNs)",
+            "keywords": [
+              "firewall",
+              "virtual private network"
+            ]
+          },
+          {
+            "name": "Defense in depth",
+            "keywords": [
+              "defenses must be layered"
+            ]
+          },
+          {
+            "name": "Honeypots and honeynets",
+            "keywords": [
+              "intentionally vulnerable",
+              "isolated network"
+            ]
+          },
+          {
+            "name": "Network monitoring",
+            "keywords": [
+              "network device",
+              "associated log"
+            ]
+          },
+          {
+            "name": "Network traffic analysis",
+            "keywords": [
+              "packet",
+              "threat hunting",
+              "attack pattern"
+            ]
+          },
+          {
+            "name": "Minimizing exposure (attack surface and vectors)",
+            "keywords": [
+              "mitigating vulnerabil",
+              "potential weakness"
+            ]
+          },
+          {
+            "name": "Network access control (internal and external)",
+            "keywords": [
+              "network admission control",
+              "machine certificate",
+              "machine profil",
+              "DHCP",
+              "DNS",
+              "LDAP",
+              "NMAP"
+            ]
+          },
+          {
+            "name": "Perimeter networks (also known as demilitarized zones or DMZs) / Proxy Servers",
+            "keywords": [
+              "defense in depth",
+              "special server"
+            ]
+          },
+          {
+            "name": "Network policy development and enforcement",
+            "keywords": [
+              "creation of polic"
+            ]
+          },
+          {
+            "name": "Network operational procedures",
+            "keywords": [
+              "operate the network"
+            ]
+          },
+          {
+            "name": "Network attacks (e.g., session hijacking, man-in-the- middle)",
+            "keywords": [
+              "exploit vulnerabil"
+            ]
+          },
+          {
+            "name": "Threat hunting and machine learning",
+            "keywords": [
+              "machine learning",
+              "attack vector"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "System Security",
+    "Knowledge Units": [
+      {
+        "name": "System Thinking",
+        "topics": [
+          {
+            "name": "What is a system?",
+            "keywords": [
+              "definition of system"
+            ]
+          },
+          {
+            "name": "What is systems engineering?",
+            "keywords": [
+              "systems engineering",
+              "security risk management"
+            ]
+          },
+          {
+            "name": "Holistic approaches",
+            "keywords": [
+              "interconnected component",
+              "environmental consideration"
+            ]
+          },
+          {
+            "name": "Security of general-purpose systems",
+            "keywords": [
+              "security considerations of computing"
+            ]
+          },
+          {
+            "name": "Security of special-purposes systems",
+            "keywords": [
+              "security consideration"
+            ]
+          },
+          {
+            "name": "Threat models",
+            "keywords": [
+              "security problems"
+            ]
+          },
+          {
+            "name": "Requirements analysis",
+            "keywords": [
+              "requirements derivation",
+              "requirements validation",
+              "system lifecycle"
+            ]
+          },
+          {
+            "name": "Fundamental principles",
+            "keywords": [
+              "software security"
+            ]
+          },
+          {
+            "name": "Development for testing",
+            "keywords": [
+              "designing systems",
+              "effectiveness of testing"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "System Management",
+        "topics": [
+          {
+            "name": "Policy models",
+            "keywords": [
+              "Bell-LaPadula",
+              "Clark-Wilson",
+              "Chinese Wall",
+              "clinical information systems security"
+            ]
+          },
+          {
+            "name": "Policy composition",
+            "keywords": [
+              "restrictiveness"
+            ]
+          },
+          {
+            "name": "Use of automation",
+            "keywords": [
+              "data mining"
+            ]
+          },
+          {
+            "name": "Patching and the vulnerability life cycle",
+            "keywords": [
+              "patching",
+              "patch a system"
+            ]
+          },
+          {
+            "name": "Operation",
+            "keywords": [
+              "security in operation"
+            ]
+          },
+          {
+            "name": "Commissioning and decommissioning",
+            "keywords": [
+              "installing and removing"
+            ]
+          },
+          {
+            "name": "Insider threat",
+            "keywords": [
+              "data exfiltration",
+              "sabotage",
+              "insider threat"
+            ]
+          },
+          {
+            "name": "Documentation",
+            "keywords": [
+              "assurance documentation",
+              "user guide"
+            ]
+          },
+          {
+            "name": "Systems and procedures",
+            "keywords": [
+              "manage systems"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "System Access",
+        "topics": [
+          {
+            "name": "Authentication methods",
+            "keywords": [
+              "biometric",
+              "dongle",
+              "single sign-on",
+              "human-to-system",
+              "system-to-system"
+            ]
+          },
+          {
+            "name": "Identity",
+            "keywords": [
+              "identity represented"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "System Control",
+        "topics": [
+          {
+            "name": "Access control",
+            "keywords": [
+              "access to resources",
+              "integrity of the control"
+            ]
+          },
+          {
+            "name": "Authorization models",
+            "keywords": [
+              "authorization"
+            ]
+          },
+          {
+            "name": "Intrusion detection",
+            "keywords": [
+              "anomaly",
+              "misuse",
+              "rule-based",
+              "signature-based",
+              "specification-based"
+            ]
+          },
+          {
+            "name": "Attacks",
+            "keywords": [
+              "attack tree",
+              "attack graph",
+              "attack model"
+            ]
+          },
+          {
+            "name": "Defenses",
+            "keywords": [
+              "ASLR",
+              "IP hopping",
+              "intrusion tolerance"
+            ]
+          },
+          {
+            "name": "Audit",
+            "keywords": [
+              "logging",
+              "log analysis"
+            ]
+          },
+          {
+            "name": "Malware",
+            "keywords": [
+              "computer virus",
+              "worm",
+              "ransomware",
+              "malware"
+            ]
+          },
+          {
+            "name": "Vulnerabilities models",
+            "keywords": [
+              "RISOS",
+              "PA",
+              "CVE",
+              "CWE"
+            ]
+          },
+          {
+            "name": "Penetration testing",
+            "keywords": [
+              "flaw hypothesis",
+              "ISSAF",
+              "OSSTMM",
+              "GISTA",
+              "PTES"
+            ]
+          },
+          {
+            "name": "Forensics",
+            "keywords": [
+              "forensics"
+            ]
+          },
+          {
+            "name": "Recovery, resilience",
+            "keywords": [
+              "availability mechanism"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "System Retirement",
+        "topics": [
+          {
+            "name": "Decommissioning",
+            "keywords": [
+              "retiring a system",
+              "end of life",
+              "removing a system"
+            ]
+          },
+          {
+            "name": "Disposal",
+            "keywords": [
+              "wiping media",
+              "PII"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "System Testing",
+        "topics": [
+          {
+            "name": "Validating requirements",
+            "keywords": [
+              "requirements meet objectives"
+            ]
+          },
+          {
+            "name": "Validating composition of components",
+            "keywords": [
+              "test a system"
+            ]
+          },
+          {
+            "name": "Unit versus system testing",
+            "keywords": [
+              "system testing",
+              "component and connection testing"
+            ]
+          },
+          {
+            "name": "Formal verification of systems",
+            "keywords": [
+              "theorem prover",
+              "hierarchical decomposition"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Common Systems Architecture",
+        "topics": [
+          {
+            "name": "Virtual machines",
+            "keywords": [
+              "virtualization of disks",
+              "virtualization of memory",
+              "virtual machine"
+            ]
+          },
+          {
+            "name": "Industrial control systems",
+            "keywords": [
+              "SCADA"
+            ]
+          },
+          {
+            "name": "Internet of Things (IoT)",
+            "keywords": [
+              "refrigerator",
+              "sensor"
+            ]
+          },
+          {
+            "name": "Embedded systems",
+            "keywords": [
+              "spacecraft",
+              "hostile environment"
+            ]
+          },
+          {
+            "name": "Mobile systems",
+            "keywords": [
+              "laptop",
+              "smartphone"
+            ]
+          },
+          {
+            "name": "Autonomous systems",
+            "keywords": [
+              "robot",
+              "UAV"
+            ]
+          },
+          {
+            "name": "General-purpose systems",
+            "keywords": [
+              "desktop",
+              "mainframe"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Human Security",
+    "Knowledge Units": [
+      {
+        "name": "Identity Management",
+        "topics": [
+          {
+            "name": "Identification and authentication of people and devices",
+            "keywords": [
+              "network access control",
+              "NAC",
+              "identity access management",
+              "IAM",
+              "multi-method",
+              "FAR",
+              "FRR",
+              "tolerability",
+              "access control method",
+              "authentication system"
+            ]
+          },
+          {
+            "name": "Physical and logical assets control",
+            "keywords": [
+              "network asset",
+              "backup/storage device",
+              "inventory tracking",
+              "identity creation",
+              "user ID",
+              "system hardware",
+              "physical asset",
+              "rules-based access control",
+              "roles-based access control"
+            ]
+          },
+          {
+            "name": "Identity as a Service (IaaS)",
+            "keywords": [
+              "cloud identity",
+              "auditing access",
+              "revoke permission",
+              "identity management as a service"
+            ]
+          },
+          {
+            "name": "Third-party identity services",
+            "keywords": [
+              "authentication infrastructure",
+              "centralized identity",
+              "password management",
+              "end-point privilege",
+              "on-premises"
+            ]
+          },
+          {
+            "name": "Access control attacks and mitigation measures",
+            "keywords": [
+              "brute force attack",
+              "spoofing attack",
+              "strong password",
+              "secure password file",
+              "user credential",
+              "restrict access to systems"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Social Engineering",
+        "topics": [
+          {
+            "name": "Types of social engineering attacks",
+            "keywords": [
+              "spear phishing",
+              "impersonation",
+              "vishing",
+              "phone phishing",
+              "email compromise",
+              "baiting"
+            ]
+          },
+          {
+            "name": "Psychology of social engineering attacks",
+            "keywords": [
+              "adversarial thinking",
+              "emotional response",
+              "cognitive bias",
+              "trust building"
+            ]
+          },
+          {
+            "name": "Misleading users",
+            "keywords": [
+              "spoofing message",
+              "misleading URL",
+              "browser warning"
+            ]
+          },
+          {
+            "name": "Detection and mitigation of social engineering attacks",
+            "keywords": [
+              "email filter",
+              "blacklist",
+              "security information and event management",
+              "SIEM",
+              "IDS",
+              "IPS"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Personal Compliance with Cybersecurity ...",
+        "topics": [
+          {
+            "name": "System misuse and user misbehavior",
+            "keywords": [
+              "system misuse",
+              "cyberbully",
+              "cyber hacking",
+              "naive behavior",
+              "ethical dilemma"
+            ]
+          },
+          {
+            "name": "Enforcement and rules of behavior",
+            "keywords": [
+              "ethical norm",
+              "audit trail",
+              "accountability",
+              "legally liable",
+              "evidence of compliance",
+              "security rule"
+            ]
+          },
+          {
+            "name": "Proper behavior under uncertainty",
+            "keywords": [
+              "CyberIQ",
+              "intellectual adaptability",
+              "critical thinking",
+              "irrational thinking",
+              "ethical thinking",
+              "human error mitigation",
+              "point of contact"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Awareness and Understanding",
+        "topics": [
+          {
+            "name": "Risk perception and communication",
+            "keywords": [
+              "mental model",
+              "folk model",
+              "communicating particular security risk",
+              "user behavior"
+            ]
+          },
+          {
+            "name": "Cyber hygiene",
+            "keywords": [
+              "password creation",
+              "password storage",
+              "anti-virus",
+              "safe website",
+              "privacy setting"
+            ]
+          },
+          {
+            "name": "Cybersecurity user education",
+            "keywords": [
+              "user awareness",
+              "computer-based training",
+              "gamification",
+              "message framing",
+              "cognitive impairment",
+              "cybersecurity education",
+              "reinforcement of education",
+              "individuals with disabilities",
+              "communication style"
+            ]
+          },
+          {
+            "name": "Cyber vulnerabilities and threats awareness",
+            "keywords": [
+              "FUD",
+              "identity theft",
+              "business email compromise",
+              "spyware",
+              "open Wi-Fi",
+              "warning sign",
+              "employee vulnerabilit"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Social and Behavioral Privacy",
+        "topics": [
+          {
+            "name": "Social theories of privacy",
+            "keywords": [
+              "social psychology",
+              "data consent",
+              "personal information monitoring",
+              "regulatory protection",
+              "social privacy",
+              "social science"
+            ]
+          },
+          {
+            "name": "Social media privacy and security",
+            "keywords": [
+              "online disclosure",
+              "persona",
+              "social access control",
+              "social media site",
+              "privacy behavior",
+              "coping mechanism",
+              "time boundar",
+              "workplace boundar"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Personal Data Privacy and Security",
+        "topics": [
+          {
+            "name": "Sensitive personal data (SPD)",
+            "keywords": [
+              "personal data",
+              "SPD",
+              "social security number",
+              "social insurance number",
+              "driver's license",
+              "passport number",
+              "bank account",
+              "credit card",
+              "medical information",
+              "genetic data",
+              "personally identifiable information",
+              "health information",
+              "biometric data",
+              "government issued identification number"
+            ]
+          },
+          {
+            "name": "Personal tracking and digital footprint",
+            "keywords": [
+              "location tracking",
+              "web traffic tracking",
+              "network tracking",
+              "device tracking",
+              "digital assistant",
+              "Siri",
+              "Alexa"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Usable Security and Privacy",
+        "topics": [
+          {
+            "name": "Usability and user experience",
+            "keywords": [
+              "usability problem",
+              "user experience",
+              "security tradeoff"
+            ]
+          },
+          {
+            "name": "Human security factors",
+            "keywords": [
+              "human factor",
+              "quality assurance",
+              "applied psychology",
+              "security economics",
+              "self-determination",
+              "fraud",
+              "deception",
+              "security policies",
+              "regulatory environment"
+            ]
+          },
+          {
+            "name": "Policy awareness and understanding",
+            "keywords": [
+              "policy update",
+              "knowledge test",
+              "data protection",
+              "refresher training"
+            ]
+          },
+          {
+            "name": "Privacy policy",
+            "keywords": [
+              "privacy polic",
+              "informed choice",
+              "jurisdictional variance"
+            ]
+          },
+          {
+            "name": "Design guidance and implications",
+            "keywords": [
+              "user burden",
+              "secure default",
+              "privacy error",
+              "security error",
+              "technical language"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Organizational Security",
+    "Knowledge Units": [
+      {
+        "name": "Risk Management",
+        "topics": [
+          {
+            "name": "Risk identification",
+            "keywords": [
+              "asset identification",
+              "threat intelligence",
+              "threat modeling",
+              "information asset"
+            ]
+          },
+          {
+            "name": "Risk assessment and analysis",
+            "keywords": [
+              "risk analysis",
+              "threat analysis",
+              "accidental or intentional loss"
+            ]
+          },
+          {
+            "name": "Insider threats",
+            "keywords": [
+              "violation of trust",
+              "proprietary information",
+              "motive-means-opportunity",
+              "FBI",
+              "malicious human behavior",
+              "motivation and discipline factor"
+            ]
+          },
+          {
+            "name": "Risk measurement and evaluation models and methodologies",
+            "keywords": [
+              "risk assessment",
+              "quantitative",
+              "qualitative",
+              "cyber resilience review",
+              "CSET",
+              "security risk assessment",
+              "risk model",
+              "Cybersecurity Evaluation Tool",
+              "healthcare facilit"
+            ]
+          },
+          {
+            "name": "Risk control",
+            "keywords": [
+              "residual risk",
+              "risk control",
+              "risk ranking"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Security Governance and Policy",
+        "topics": [
+          {
+            "name": "Organizational context",
+            "keywords": [
+              "import/export restriction",
+              "industry/sector",
+              "jurisdiction",
+              "statute",
+              "country-specific"
+            ]
+          },
+          {
+            "name": "Privacy",
+            "keywords": [
+              "right to be forgotten",
+              "choice and consent",
+              "privacy definition",
+              "consumer protection",
+              "health care regulation",
+              "privacy law"
+            ]
+          },
+          {
+            "name": "Laws, ethics, and compliance",
+            "keywords": [
+              "professional codes of conduct",
+              "breach notification",
+              "GDPR",
+              "ISO/IEC 27000",
+              "Sarbanes-Oxley",
+              "ethical standard",
+              "judicial structure",
+              "international law",
+              "national law"
+            ]
+          },
+          {
+            "name": "Security governance",
+            "keywords": [
+              "corporate governance",
+              "regulatory compliance",
+              "budgetary control",
+              "security governance",
+              "information security function",
+              "managerial policy",
+              "strategic planning"
+            ]
+          },
+          {
+            "name": "Executive and board level communication",
+            "keywords": [
+              "communication skill",
+              "critical analysis",
+              "meaningful feedback",
+              "information security leader",
+              "external decision maker"
+            ]
+          },
+          {
+            "name": "Managerial policy",
+            "keywords": [
+              "security program policy",
+              "issue-specific policy",
+              "system-specific policy",
+              "NIST SP 800-12",
+              "security policy development"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Analytical Tools",
+        "topics": [
+          {
+            "name": "Performance measurements (metrics)",
+            "keywords": [
+              "performance measurement",
+              "statistical analysis"
+            ]
+          },
+          {
+            "name": "Data analytics",
+            "keywords": [
+              "data analytics",
+              "real-time network",
+              "visualization dashboard",
+              "OpenSOC",
+              "security event",
+              "network forensics",
+              "packet analysis",
+              "Windows",
+              "Linux",
+              "UNIX",
+              "cyber forensics",
+              "security control",
+              "security analytic",
+              "forensic tool",
+              "analytic tool",
+              "malicious activit"
+            ]
+          },
+          {
+            "name": "Security intelligence",
+            "keywords": [
+              "adversary capabil",
+              "security intelligence",
+              "information sharing and analysis center",
+              "InfraGard",
+              "intelligence service"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Systems Administration",
+        "topics": [
+          {
+            "name": "Operating system administration",
+            "keywords": [
+              "account management",
+              "disk administration",
+              "system process",
+              "task automation",
+              "performance monitoring",
+              "multi-user system",
+              "troubleshooting",
+              "optimization",
+              "backup of disk"
+            ]
+          },
+          {
+            "name": "Database system administration",
+            "keywords": [
+              "database server",
+              "schema",
+              "stored procedure",
+              "user account",
+              "database backup",
+              "data storage",
+              "Oracle",
+              "SQL"
+            ]
+          },
+          {
+            "name": "Network administration",
+            "keywords": [
+              "WAN",
+              "intranet",
+              "extranet",
+              "perimeter network",
+              "data communication",
+              "OSI model",
+              "network system architecture",
+              "configuration of service"
+            ]
+          },
+          {
+            "name": "Cloud administration",
+            "keywords": [
+              "remote resource",
+              "resource scaling",
+              "cloud platform",
+              "cloud infrastructure"
+            ]
+          },
+          {
+            "name": "Cyber-physical system administration",
+            "keywords": [
+              "CPS",
+              "computational algorithm",
+              "Zigbee",
+              "middleware",
+              "real-time control",
+              "power grid",
+              "nuclear facility",
+              "IoT",
+              "cyber-physical system"
+            ]
+          },
+          {
+            "name": "System hardening",
+            "keywords": [
+              "firmware",
+              "honeypot",
+              "system software",
+              "securing configuration"
+            ]
+          },
+          {
+            "name": "Availability",
+            "keywords": [
+              "redundancy",
+              "backup and recovery",
+              "system backup",
+              "recoverable from failure"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Cybersecurity Planning",
+        "topics": [
+          {
+            "name": "Strategic planning",
+            "keywords": [
+              "SWOT",
+              "long-term objective",
+              "key performance indicator",
+              "KPI",
+              "cybersecurity strategy"
+            ]
+          },
+          {
+            "name": "Operational and tactical management",
+            "keywords": [
+              "privacy by default",
+              "process improvement",
+              "supply chain management",
+              "capacity planning",
+              "lean production",
+              "inventory management",
+              "six sigma",
+              "quality management",
+              "operations strategy",
+              "tactical strategy",
+              "product and service design",
+              "process design"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Business Continuity, Disaster Recovery, and Incident Management",
+        "topics": [
+          {
+            "name": "Incident response",
+            "keywords": [
+              "incident response",
+              "IR",
+              "senior management"
+            ]
+          },
+          {
+            "name": "Disaster recovery",
+            "keywords": [
+              "disaster recovery",
+              "DR",
+              "recovery of the system"
+            ]
+          },
+          {
+            "name": "Business continuity",
+            "keywords": [
+              "business continuity",
+              "BC",
+              "contingency planning",
+              "emergency response",
+              "critical resource",
+              "continuity of organization"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Security Program Management",
+        "topics": [
+          {
+            "name": "Project management",
+            "keywords": [
+              "project management",
+              "project integration",
+              "project scope",
+              "project time",
+              "cost management",
+              "human resource",
+              "procurement management",
+              "project requirement"
+            ]
+          },
+          {
+            "name": "Resource management",
+            "keywords": [
+              "resource management",
+              "financial resource",
+              "human skill",
+              "production resource"
+            ]
+          },
+          {
+            "name": "Security metrics",
+            "keywords": [
+              "security metric",
+              "decision making",
+              "security program evaluation",
+              "security program",
+              "operational planning"
+            ]
+          },
+          {
+            "name": "Quality assurance and quality control",
+            "keywords": [
+              "QA",
+              "QC",
+              "quality control",
+              "QA/QC"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Personnel Security",
+        "topics": [
+          {
+            "name": "Security awareness, training and education",
+            "keywords": [
+              "fear uncertainty",
+              "desktop security",
+              "password security",
+              "file sharing",
+              "copyright",
+              "international travel",
+              "social networking",
+              "wireless network"
+            ]
+          },
+          {
+            "name": "Security hiring practices",
+            "keywords": [
+              "recruit",
+              "resume",
+              "background check",
+              "interview",
+              "fingerprint analysis",
+              "financial review"
+            ]
+          },
+          {
+            "name": "Security termination practices",
+            "keywords": [
+              "asset recovery",
+              "removal of credential"
+            ]
+          },
+          {
+            "name": "Third-party security",
+            "keywords": [
+              "contractor",
+              "consultant",
+              "business partner"
+            ]
+          },
+          {
+            "name": "Security in review processes",
+            "keywords": [
+              "periodic review of staff"
+            ]
+          },
+          {
+            "name": "Special issue in privacy of employee personal information",
+            "keywords": [
+              "personal information of employee"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Security Operations",
+        "topics": [
+          {
+            "name": "Security convergence",
+            "keywords": [
+              "management accountability",
+              "corporate risk",
+              "computer security",
+              "network security",
+              "InfoSec",
+              "corporate security",
+              "sourced system component"
+            ]
+          },
+          {
+            "name": "Global security operations centers (GSOCs)",
+            "keywords": [
+              "GSOC",
+              "global attack",
+              "local compliance",
+              "region of attack",
+              "region of origin",
+              "security operation center"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Societal Security",
+    "Knowledge Units": [
+      {
+        "name": "Cybercrime",
+        "topics": [
+          {
+            "name": "Cybercriminal behavior",
+            "keywords": [
+              "data theft",
+              "spreading virus",
+              "computer infrastructure",
+              "property-rights legislation",
+              "intellectual property rights"
+            ]
+          },
+          {
+            "name": "Cyber terrorism",
+            "keywords": [
+              "cyberspace",
+              "societal fear"
+            ]
+          },
+          {
+            "name": "Cybercriminal investigations",
+            "keywords": [
+              "cyberattack",
+              "cybercriminal",
+              "overseas adversar",
+              "terrorist"
+            ]
+          },
+          {
+            "name": "Economics of cybercrime",
+            "keywords": [
+              "cryptocurrenc",
+              "dark web",
+              "bitcoin"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Cyber Law",
+        "topics": [
+          {
+            "name": "Constitutional foundations of cyber law",
+            "keywords": [
+              "executive power",
+              "legislative power",
+              "first amendment",
+              "tenth amendment"
+            ]
+          },
+          {
+            "name": "Intellectual property related to cybersecurity",
+            "keywords": [
+              "Digital Millennium Copyright Act",
+              "DMCA",
+              "anti-circumvention",
+              "Section 1201",
+              "jurisdictional boundar",
+              "applicable legislation"
+            ]
+          },
+          {
+            "name": "Privacy laws",
+            "keywords": [
+              "Internet privacy",
+              "social media privacy",
+              "electronic surveillance",
+              "Wiretap Act",
+              "Stored Communications Act",
+              "Pen Register Act"
+            ]
+          },
+          {
+            "name": "Data security law",
+            "keywords": [
+              "Federal Trade Commission",
+              "state data security",
+              "data-breach notification",
+              "Health Insurance Portability",
+              "Gramm Leach Bliley",
+              "US-CERT",
+              "Cybersecurity Act"
+            ]
+          },
+          {
+            "name": "Computer hacking laws",
+            "keywords": [
+              "computer crime",
+              "Computer Fraud and Abuse Act",
+              "computer hacking",
+              "overseas hacker",
+              "international framework",
+              "international cooperation",
+              "prosecut"
+            ]
+          },
+          {
+            "name": "Digital evidence",
+            "keywords": [
+              "forensically-sound",
+              "preserving the chain of custody"
+            ]
+          },
+          {
+            "name": "Digital contracts",
+            "keywords": [
+              "browse-wrap",
+              "click-wrap",
+              "shrink-wrap",
+              "Electronic Signatures",
+              "ESGICA",
+              "digital contract"
+            ]
+          },
+          {
+            "name": "Multinational conventions (accords)",
+            "keywords": [
+              "Budapest Convention",
+              "G-7 Cybersecurity Accord",
+              "financial institution",
+              "jurisdictional limitation",
+              "multinational accord"
+            ]
+          },
+          {
+            "name": "Cross-border privacy and data security laws",
+            "keywords": [
+              "General Data Protection Regulation",
+              "Privacy Shield",
+              "transfer of personal data"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Cyber Ethics",
+        "topics": [
+          {
+            "name": "Defining ethics",
+            "keywords": [
+              "virtue ethics",
+              "utilitarian ethics",
+              "deontological ethics",
+              "ethical stance",
+              "ethical consequence",
+              "moral reasoning",
+              "legal framework"
+            ]
+          },
+          {
+            "name": "Professional ethics and codes of conduct",
+            "keywords": [
+              "professional societ",
+              "AIS",
+              "ethical responsibility",
+              "surveillance",
+              "ISC"
+            ]
+          },
+          {
+            "name": "Ethics and equity/diversity",
+            "keywords": [
+              "decision-making algorithm",
+              "minority group",
+              "class bias",
+              "social bias",
+              "gender bias",
+              "majority group"
+            ]
+          },
+          {
+            "name": "Ethics and law",
+            "keywords": [
+              "ethical practice",
+              "legal code",
+              "ethical value",
+              "European Union"
+            ]
+          },
+          {
+            "name": "Autonomy/robot ethics",
+            "keywords": [
+              "autonomous decision-making",
+              "artificial intelligence",
+              "AI",
+              "personhood",
+              "digital personhood",
+              "unmanned",
+              "legislative advance"
+            ]
+          },
+          {
+            "name": "Ethics and conflict",
+            "keywords": [
+              "Just War",
+              "cyber espionage",
+              "cyber terrorism",
+              "conflict cessation",
+              "conflict initiation",
+              "norm and rule violation"
+            ]
+          },
+          {
+            "name": "Ethical hacking",
+            "keywords": [
+              "ethical penetration testing",
+              "ethical hacking",
+              "nuisance hacking",
+              "activist hacking",
+              "criminal hacking",
+              "acts of war"
+            ]
+          },
+          {
+            "name": "Ethical frameworks and normative theories",
+            "keywords": [
+              "ethical framework",
+              "normative theor"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Cyber Policy",
+        "topics": [
+          {
+            "name": "International cyber policy",
+            "keywords": [
+              "international cyber policy",
+              "Cyber Policy Oversight Act",
+              "Department of State",
+              "cyberspace policy",
+              "deterrence",
+              "cyberwar",
+              "national interest",
+              "national cyber policy architecture",
+              "instrument of war"
+            ]
+          },
+          {
+            "name": "U.S. federal cyber policy",
+            "keywords": [
+              "Federal Information Security Modernization Act",
+              "critical infrastructure",
+              "national level"
+            ]
+          },
+          {
+            "name": "Global impact",
+            "keywords": [
+              "international security",
+              "instrument of power",
+              "balance of power",
+              "global governance",
+              "global economy",
+              "normative behavior"
+            ]
+          },
+          {
+            "name": "Cybersecurity policy and national security",
+            "keywords": [
+              "cybersecurity policy",
+              "coercion",
+              "brandishing",
+              "cybersecurity messaging",
+              "doctrine",
+              "execution responsibility"
+            ]
+          },
+          {
+            "name": "National economic implications of cybersecurity",
+            "keywords": [
+              "cost of cybersecurity",
+              "cyberthreat"
+            ]
+          },
+          {
+            "name": "New adjacencies to diplomacy",
+            "keywords": [
+              "cyber diplomacy",
+              "covert collection",
+              "cyberforce",
+              "physical space"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Privacy",
+        "topics": [
+          {
+            "name": "Defining privacy",
+            "keywords": [
+              "confidentiality of communication",
+              "privacy of metadata",
+              "privacy tradeoff",
+              "government scrutiny",
+              "privacy goal",
+              "operational definitions of privacy"
+            ]
+          },
+          {
+            "name": "Privacy rights",
+            "keywords": [
+              "informed consent",
+              "personal data collection",
+              "human right to privacy",
+              "national privacy right"
+            ]
+          },
+          {
+            "name": "Safeguarding privacy",
+            "keywords": [
+              "cyber-hygiene",
+              "privacy-enhancing technolog",
+              "privacy impact assessment",
+              "data trustee",
+              "data localization",
+              "big data",
+              "personal privacy",
+              "privacy enhancing technolog",
+              "privacy-enhancing capability"
+            ]
+          },
+          {
+            "name": "Privacy norms and attitudes",
+            "keywords": [
+              "privacy calculus",
+              "privacy norm",
+              "privacy boundar"
+            ]
+          },
+          {
+            "name": "Privacy breaches",
+            "keywords": [
+              "data privacy",
+              "protecting data"
+            ]
+          },
+          {
+            "name": "Privacy in societies",
+            "keywords": [
+              "public figure",
+              "differential surveillance",
+              "smart cit",
+              "harm matrix"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
