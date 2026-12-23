@@ -26,7 +26,7 @@ python -B demo_web\test_demo_web.py
 
 | Endpoint | Phương thức | Chức năng |
 |---|---|---|
-| `/api/meta` | `GET` | Thông tin bản chốt v11 (122 luật), tóm tắt corpus 7.744 bài, 3 điểm chốt và 5 mẫu demo |
+| `/api/meta` | `GET` | Thông tin bản chốt v11 (122 luật), tóm tắt corpus 7.744 bài và 3 điểm chốt |
 | `/api/classify` | `POST` | Gọi trực tiếp `classify_all_v4.py` (62 luật) và `classify_all_v11.py` (122 luật), lọc `ctftimecanary` trong bộ nhớ, trả về đa nhãn KA/KU, diff v4→v11 và giải thích `term:`/`rule:` |
 | `/api/classify-file` | `POST` | Tải tệp văn bản (`multipart/form-data`, tối đa 2 MB, `.txt`/`.md`/`.log`...) từ trình chọn tệp hoặc kéo thả và chạy phân loại v4 & v11 ngay lập tức |
 | `/api/analytics` | `GET` | Thống kê G1 theo v11 (70,56%) hoặc v4 (67,77%), chuỗi theo năm 2021–2026*, bảng thay đổi v4→v11 và đối chiếu tách biệt với bài báo Švábenský et al. (2020) |

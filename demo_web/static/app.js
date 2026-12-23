@@ -117,36 +117,6 @@ async function loadMeta() {
     data.ka_order.map((ka) => `<option value="${esc(ka)}">${esc(ka)}</option>`).join("");
   document.getElementById("corpusChangedLabel").textContent =
     `Chỉ ${fmtNum(data.corpus_summary.v11_changed_count)} bài đổi nhãn v4→v11`;
-
-  // Render live demo sample chips and pre-run sample 1 so screen is immediately rich
-  renderSampleChips(data.demo_samples);
-}
-
-function renderSampleChips(samples) {
-  const container = document.getElementById("sampleChips");
-  container.innerHTML = samples
-    .map(
-      (s, idx) => `
-      <button class="sample-chip" data-sample-idx="${idx}">
-        <div class="sample-chip-cat">${esc(s.category)}</div>
-        <div class="sample-chip-title">${esc(s.title)}</div>
-      </button>
-    `
-    )
-    .join("");
-
-  container.querySelectorAll(".sample-chip").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const s = samples[Number(btn.dataset.sampleIdx)];
-      container.querySelectorAll(".sample-chip").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      const ta = document.getElementById("classifyInput");
-      clearLoadedFileBadge();
-      ta.value = s.text;
-      updateCharInfo();
-      runLiveClassification();
-    });
-  });
 }
 
 function updateCharInfo() {
@@ -173,7 +143,6 @@ async function handleFileUpload(file) {
   const btn = document.getElementById("runClassifyBtn");
   btn.disabled = true;
   btn.textContent = "Đang đọc & phân loại tệp...";
-  document.querySelectorAll(".sample-chip").forEach((b) => b.classList.remove("active"));
 
   const formData = new FormData();
   formData.append("file", file);
@@ -1052,7 +1021,6 @@ document.addEventListener("DOMContentLoaded", () => {
     clearLoadedFileBadge();
     classifyTa.value = "";
     document.getElementById("classifyResultArea").classList.add("hidden");
-    document.querySelectorAll(".sample-chip").forEach((b) => b.classList.remove("active"));
     updateCharInfo();
   });
 

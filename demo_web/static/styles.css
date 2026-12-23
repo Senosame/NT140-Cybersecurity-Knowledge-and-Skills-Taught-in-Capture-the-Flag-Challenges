@@ -652,42 +652,6 @@ code {
 }
 
 /* Live Classifier */
-.sample-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-
-.sample-chip {
-  border: 1px solid var(--border-strong);
-  background: var(--surface-alt);
-  border-radius: 9px;
-  padding: 8px 12px;
-  cursor: pointer;
-  text-align: left;
-  transition: all 0.15s;
-  max-width: 310px;
-}
-
-.sample-chip:hover, .sample-chip.active {
-  border-color: var(--primary);
-  background: #eff6ff;
-}
-
-.sample-chip-cat {
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: var(--primary);
-  text-transform: uppercase;
-}
-
-.sample-chip-title {
-  font-size: 0.81rem;
-  font-weight: 600;
-  color: var(--text);
-}
-
 .dropzone {
   display: flex;
   align-items: center;

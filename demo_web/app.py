@@ -7,7 +7,6 @@ from collections import Counter
 from flask import Flask, jsonify, render_template, request
 
 from data_loader import (
-    DEMO_SAMPLES,
     KA_META,
     KA_ORDER,
     PAPER_REFERENCE,
@@ -61,7 +60,6 @@ def api_meta():
                 "G2 97/100 và G3 30/34 là kết quả IN-SAMPLE trên tập phát triển; 100 ID cuối (34/100, F1 59,41%) đối chiếu với nhãn AI chưa qua người rà chốt.",
                 "Không suy rộng cho 7.744 bài và không kết luận xu hướng 2012–2020 so với 2021–2026 (2026* chưa trọn kỳ).",
             ],
-            "demo_samples": DEMO_SAMPLES,
         }
     )
 
