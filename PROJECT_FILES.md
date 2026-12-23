@@ -1,15 +1,15 @@
 # Bản đồ tệp và thư mục dự án NT140
 
-**Cập nhật: 21/12/2026.** Tài liệu này dành cho người kiểm tra repository sau khi clone. Phân biệt rõ **dữ liệu tham khảo của bài báo**, **dữ liệu nhóm thu thập**, **mã xử lý** và **kết quả thăm dò chưa kiểm định**. Các số liệu 2021–2026 hiện chỉ nói về **7.744 bài ứng viên sơ bộ**, không phải 7.744 lời giải đã được xác nhận thủ công.
+**Cập nhật: 23/12/2026.** Tài liệu này dành cho người kiểm tra repository sau khi clone. Phân biệt rõ **dữ liệu tham khảo của bài báo**, **dữ liệu nhóm thu thập**, **mã xử lý** và **kết quả thăm dò chưa kiểm định**. Các số liệu 2021–2026 hiện chỉ nói về **7.744 bài ứng viên sơ bộ**, không phải 7.744 lời giải đã được xác nhận thủ công.
 
 ## 1. Tại gốc repository
 
 | Tệp/thư mục | Công dụng |
 |---|---|
 | `README.md` | Trang giới thiệu dự án: mục tiêu, trạng thái, số liệu chính, cấu trúc repo và cách chạy nhanh. |
-| [`BAO_CAO_DU_AN.md`](BAO_CAO_DU_AN.md) | Báo cáo dự án tổng hợp để chuẩn bị slide: bối cảnh, 3 giai đoạn, kết quả v4, G2 tập phát triển 100 case (in-sample), G3 audit v4 trên 34 bài Attack–Defense, G4, giới hạn và kết luận. |
+| [`BAO_CAO_DU_AN.md`](BAO_CAO_DU_AN.md) | Báo cáo dự án tổng hợp (đã gộp `NT140.md` và `BAO_CAO_TONG_HOP_DU_AN.md`): Phần 1 tái hiện 2012–2020; Phần 2 dataset 2021–2026, v4, G1–G4, v5; Phần 3 hạn chế, kết luận và nguồn dẫn chứng. |
 | [`dataset_new/FLOW_DO_AN.md`](dataset_new/FLOW_DO_AN.md) | Sơ đồ và luồng công việc thực tế của đồ án từ tái hiện đến phân tích kết quả. |
-| [`NT140.md`](NT140.md) | Báo cáo chi tiết phương pháp và kết quả: v4, G1 thăm dò, G2 tập phát triển (in-sample), G3 audit v4 trên 34 bài Attack–Defense, G4, hạn chế và kế hoạch tiếp theo. Các số liệu không phải kết luận xu hướng đã kiểm định. |
+| [`BAO_CAO_TAI_HIEN_2012_2020.md`](BAO_CAO_TAI_HIEN_2012_2020.md) | Báo cáo chi tiết phần tái hiện 2012–2020 (bản gộp): phương pháp, kết quả RQ1–RQ3, kiểm tra chất lượng, độ nhạy `payload`, phụ lục 55 KU và trích log. |
 | `.gitignore` | Ngăn đưa `dataset_new/downloaded/` và `dataset_new/analysis_ready/` (có nội dung write-up bên thứ ba) vào Git. **Không dùng `git add -f` cho hai thư mục này.** |
 | `dataset/` | Mã, ví dụ từ điển và chỉ mục URL do tác giả bài báo phát hành. |
 | `dataset_new/` | Bộ công cụ và kết quả tập write-up 2021–2026 do nhóm xây dựng. |

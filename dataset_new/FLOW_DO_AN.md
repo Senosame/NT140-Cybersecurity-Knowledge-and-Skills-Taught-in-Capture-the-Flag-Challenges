@@ -22,7 +22,7 @@ flowchart TD
 
 | Bước | Đầu vào | Xử lý chính | Đầu ra / file | Trạng thái |
 |---:|---|---|---|---|
-| **0** | Bài báo Švábenský et al. (2020), repo gốc | Xác định phạm vi, RQ1–RQ3, dữ liệu và giới hạn của bài báo | `NT140.md` §1–§4; `dataset/README.md` | Đã có |
+| **0** | Bài báo Švábenský et al. (2020), repo gốc | Xác định phạm vi, RQ1–RQ3, dữ liệu và giới hạn của bài báo | `BAO_CAO_DU_AN.md` §1–§4; `dataset/README.md` | Đã có |
 | **1** | 15.963 URL tập cũ, mã analyzer, từ điển tái hiện (nếu có từ bạn cùng nhóm) | Chạy/tổng hợp tái hiện 2012–2020; đối chiếu RQ1–RQ3 với bài gốc; ghi rõ khác biệt (bài gốc 15.963 bài/1.623 từ; bộ từ điển và toàn văn gốc không công bố) | Hồ sơ tái hiện + bảng **bài báo vs tái hiện** | Đã có log + báo cáo tái hiện; còn thiếu danh sách ID, bộ từ khóa, mã làm sạch và môi trường chạy; không trộn với số liệu mới |
 | **2** | CTFtime, URL write-up; ngưỡng ID ≥25000; metadata sự kiện | Tải `ok`/`no_full_text`/404/ngoài năm; lưu metadata + hash; tách bản gốc và bản dẫn xuất | 14.713 URL → **11.836 tệp có chữ**; 2.004 không lấy được; 832 ngoài khoảng năm; 41 HTTP 404 | Đã có |
 | **3** | 11.836 tệp tải về | Phát hiện `ctftimecanary` ở 11.782/11.836 tệp, bỏ trong bản dẫn xuất; lọc độ dài/nội dung; kiểm toán chất lượng | **7.744 tệp dẫn xuất ứng viên** (`analysis_ready/writeups/`), bản gốc giữ nguyên; chất lượng ghi ở `audit/du_lieu/quality_report.md` | Đã chốt v1; **không push toàn văn lên Git** |
@@ -31,8 +31,8 @@ flowchart TD
 | **6** | 7.744 ID v1; loại các mẫu/ID đã dùng | Chọn mẫu G2 **100 case mới**: seed `14020261221`, phân bổ năm 45/19/18/10/5/3 từ 7.370 ID đủ điều kiện (loại 374 ID trong corpus); cả 100 Jeopardy | `audit/kiem_dinh/g2_assisted_100_locked.csv`; bảng gợi ý/khóa trong `g2_assisted_100_*` | Đã tạo mẫu và khóa phiếu |
 | **7** | 100 case + văn bản cục bộ + rubric 8 KA/55 KU | LLM đọc văn bản + rubric, gợi ý `text_quality`, KA, KU, `osint_signal`, `notes`, `evidence`; **người rà kiểm tra và chốt nhãn cuối**; mọi case gắn `assisted_review_2026-12-20` | `g2_assisted_100_locked.csv` (100 dòng, đã khóa), `g2_assisted_100_lock.txt` (SHA-256 `bca873e8...14f0d`) | Đã hoàn tất; là **assisted review**, không phải kiểm định chính thức |
 | **8** | 100 nhãn người rà chốt + nhãn v4 | Chuẩn hóa cách viết (hoa/thường, `/`→`;`, lỗi gõ), so sánh tập KU cấp bài (đa nhãn), đếm TP/FP/FN và OSINT | `audit/kiem_dinh/g2_assisted_100_summary.md`, `g2_assisted_100_comparison.csv` | Đã hoàn tất đối chiếu **thăm dò có hỗ trợ AI**; không phải precision/recall chính thức |
-| **9** | Kết quả bước 1, 5, 8 | Phân tích 3 mạch: (a) bài báo vs tái hiện; (b) dataset mới vs mốc tham khảo — **chỉ mô tả**; (c) nội bộ v4, năm, thể thức, chất lượng | `NT140.md`, `BAO_CAO_DU_AN.md`, biểu đồ `audit/g1/`, báo cáo G2/G3/G4 | Đã có bản thăm dò; chưa kết luận xu hướng 2012–2020 vs 2021–2026 |
-| **10** | Tất cả artifact trên | Đóng gói báo cáo, slide, hướng dẫn demo, checklist tái chạy; rà bản quyền và giới hạn | `NT140.md`, `README.md`, `KE_HOACH_DU_AN.md`, `HUONG_DAN_DEMO.md`, slide | Đã đồng bộ kết quả v4/G2/G3/G4 vào báo cáo, slide và demo |
+| **9** | Kết quả bước 1, 5, 8 | Phân tích 3 mạch: (a) bài báo vs tái hiện; (b) dataset mới vs mốc tham khảo — **chỉ mô tả**; (c) nội bộ v4, năm, thể thức, chất lượng | `BAO_CAO_DU_AN.md`, biểu đồ `audit/g1/`, báo cáo G2/G3/G4 | Đã có bản thăm dò; chưa kết luận xu hướng 2012–2020 vs 2021–2026 |
+| **10** | Tất cả artifact trên | Đóng gói báo cáo, slide, hướng dẫn demo, checklist tái chạy; rà bản quyền và giới hạn | `BAO_CAO_DU_AN.md`, `README.md`, `KE_HOACH_DU_AN.md`, `HUONG_DAN_DEMO.md`, slide | Đã đồng bộ kết quả v4/G2/G3/G4 vào báo cáo, slide và demo |
 
 ## 3. Kết quả đối chiếu hiện có
 
@@ -72,7 +72,7 @@ Chi tiết: `audit/kiem_dinh/g2_assisted_100_summary.md`.
 ## 6. Việc còn lại (ưu tiên)
 
 1. **Đã xong (P0):** đồng bộ kết quả v4/G2/G3/G4 vào báo cáo, slide và hướng dẫn demo; thống nhất câu chữ “assisted review, thăm dò, không kết luận xu hướng”.
-2. **Đã xong (P0):** rà `NT140.md`, `README.md`, `PROJECT_FILES.md`; kiểm tra thuật ngữ/KA/KU và các câu khẳng định quá mức.
+2. **Đã xong (P0):** rà `BAO_CAO_DU_AN.md`, `README.md`, `PROJECT_FILES.md`; kiểm tra thuật ngữ/KA/KU và các câu khẳng định quá mức.
 3. **Đã xong (P1):** 3 phiếu kỹ năng G4 (`g4_skill_sheets.md`); G3 audit v4 trên 34 bài Attack–Defense.
 4. **P1:** rà các nhãn v5 thêm hoặc loại, đánh giá trên tập khác do người rà chốt; ưu tiên bổ sung các KU bị bỏ sót và giảm FP Cryptography.
 5. **P1:** nhờ người rà chốt lại nhãn G3 (34 Attack–Defense) nếu muốn kết quả chắc hơn; không sửa v4 trên chính tập đã dùng để rút kinh nghiệm.
@@ -80,7 +80,7 @@ Chi tiết: `audit/kiem_dinh/g2_assisted_100_summary.md`.
 
 ## 7. File dẫn chứng chính
 
-- Báo cáo tổng hợp: [`NT140.md`](../NT140.md)
+- Báo cáo tổng hợp: [`BAO_CAO_DU_AN.md`](../BAO_CAO_DU_AN.md)
 - Kế hoạch 3 giai đoạn: [`KE_HOACH_DU_AN.md`](KE_HOACH_DU_AN.md)
 - Hướng dẫn demo: [`HUONG_DAN_DEMO.md`](HUONG_DAN_DEMO.md)
 - Định nghĩa/ranh giới KA/KU: [`KA_KU_DEFINITIONS.md`](KA_KU_DEFINITIONS.md), [`KA_KU_REVIEW_GUIDE.md`](KA_KU_REVIEW_GUIDE.md)

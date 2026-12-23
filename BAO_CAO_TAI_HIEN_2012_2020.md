@@ -1,4 +1,4 @@
-# BÁO CÁO TÁI HIỆN BÀI BÁO 2012–2020
+# BÁO CÁO TÁI HIỆN BÀI BÁO 2012–2020 — BẢN CHI TIẾT
 
 ## Phân tích phân bố kiến thức an ninh mạng trong write-up CTF theo CSEC2017
 
@@ -6,11 +6,12 @@
 **Giảng viên hướng dẫn:** Nghi Hoàng Khoa<br>
 **Bài báo nền tảng:** Švábenský, Čeleda, Vykopal và Brišáková (2020), *Cybersecurity Knowledge and Skills Taught in Capture the Flag Challenges*, Elsevier Computers & Security — DOI [10.1016/j.cose.2020.102154](https://doi.org/10.1016/j.cose.2020.102154)<br>
 **Nguồn kết quả:** `analysis_output_64bit.txt` — bản ghi đầu ra của lần chạy phân tích tái hiện, định dạng UTF-16 LE, 97.566 byte, 1.045 dòng; SHA-256: `c05f07b313cf63978ed5336a9eec7d1d2c07be48c151963465183142247a66d2`. Bản sao trong repo: [`dataset_new/audit/tai_hien/analysis_output_64bit.txt`](dataset_new/audit/tai_hien/analysis_output_64bit.txt).<br>
-**Mã phân tích tham chiếu:** [`dataset/src/writeup_analyzer.py`](dataset/src/writeup_analyzer.py) — định dạng đầu ra của log khớp với các mục `1RQ`, `2RQ`, `3RQ`, bảng KU/KA và các kiểm định thống kê của mã này.<br>
+**Mã phân tích tham chiếu:** [`dataset/src/writeup_analyzer.py`](dataset/src/writeup_analyzer.py) — định dạng đầu ra của log khớp với các mục `1RQ`, `2RQ`, `3RQ`, bảng KU/KA và các kiểm định thống kê của mã này. Hai tệp log và analyzer trong repo giống hệt bản trong workspace tái hiện theo SHA-256.<br>
 **Ngày lập báo cáo:** 20/12/2026<br>
+**Cập nhật gộp:** 23/12/2026 — gộp báo cáo chi tiết trong repo với báo cáo rút gọn trong workspace tái hiện; bổ sung kiểm tra chất lượng writeup nhỏ, kiểm tra bổ sung các tệp > 1 KB và phân tích độ nhạy khi bỏ `payload`.<br>
 **Phạm vi:** write-up CTF giai đoạn 2012–2020 theo 8 KA/55 KU CSEC2017.
 
-> **Tóm tắt:** Lần chạy tái hiện phân tích **14.383 write-up** (14.301 Jeopardy, 82 Attack–Defense) bằng bộ từ khóa tái hiện **1.162 từ khóa**, ghi nhận **143.504 lượt khớp từ khóa**; **9.590 bài (66,68%)** có ít nhất một từ khóa và **466/1.162 từ khóa** xuất hiện ít nhất một lần. Kết quả **RQ1** xếp *Data Security* (34,00%) và *Connection Security* (23,35%) lên đầu, *Cryptography* (20,83%) là KU dẫn đầu. **RQ2** cho thấy Attack–Defense có mật độ khớp từ khóa/bài cao hơn (15,55 so với 9,95), nhưng kiểm định Mann–Whitney cho U = 1243,0; p = 0,0534 — không đạt ngưỡng 0,05 trong lần chạy này. **RQ3** cho thấy phân bố KU khác biệt có ý nghĩa thống kê theo năm (χ² = 37,61; p = 8,88×10⁻⁶) trong khi phân bố KA thì không (χ² = 0,134; p = 0,999999). Đây là **kết quả tái hiện độc lập, không khớp tuyệt đối với bài báo gốc**: corpus ít hơn 1.580 bài, bộ từ khóa ít hơn 461 từ so với 1.623 từ của bài báo, nên các khác biệt về tỷ lệ chỉ mô tả hai lần đo khác nhau, **không dùng để kết luận xu hướng chủ đề** và **không trộn với dataset 2021–2026** của đồ án.
+> **Tóm tắt:** Lần chạy tái hiện phân tích **14.383/15.963 write-up** (90,10% số mục tham chiếu; 14.301 Jeopardy, 82 Attack–Defense; thiếu 1.580 bài) bằng bộ từ khóa tái hiện **1.162 từ khóa**, ghi nhận **143.504 lượt khớp từ khóa**; **9.590 bài (66,68%)** có ít nhất một từ khóa và **466/1.162 từ khóa** xuất hiện ít nhất một lần. Kết quả **RQ1** xếp *Data Security* (34,00%) và *Connection Security* (23,35%) lên đầu, *Cryptography* (20,83%) là KU dẫn đầu. **RQ2** cho thấy Attack–Defense có mật độ khớp từ khóa/bài cao hơn (15,55 so với 9,95), nhưng kiểm định Mann–Whitney cho U = 1243,0; p = 0,0534 — không đạt ngưỡng 0,05 trong lần chạy này. **RQ3** cho thấy phân bố KU khác biệt có ý nghĩa thống kê theo năm (χ² = 37,61; p = 8,88×10⁻⁶) trong khi phân bố KA thì không (χ² = 0,134; p = 0,999999). Kiểm tra chất lượng ghi nhận **1.852 write-up vô nghĩa (12,88%)** theo tiêu chuẩn N1–N4 và phát hiện bổ sung **224 tệp HTML/placeholder > 1 KB** (tổng 2.076 tệp nếu tính cả hai nhóm). Phép thử bỏ `payload` làm *Physical Media* giảm từ 11,04% xuống 2,98% và p-value Mann–Whitney chuyển từ 0,05338 xuống 0,03947. Đây là **kết quả tái hiện độc lập, không khớp tuyệt đối với bài báo gốc**: corpus ít hơn 1.580 bài, bộ từ khóa ít hơn 461 từ so với 1.623 từ của bài báo, nên các khác biệt về tỷ lệ chỉ mô tả hai lần đo khác nhau, **không dùng để kết luận xu hướng chủ đề** và **không trộn với dataset 2021–2026** của đồ án.
 
 ---
 
@@ -24,29 +25,33 @@ Báo cáo trình bày đầy đủ kết quả lần chạy tái hiện bài bá
 2. Kết quả ba câu hỏi nghiên cứu của bài báo: **RQ1** — phân bố KA/KU toàn tập; **RQ2** — so sánh Jeopardy và Attack–Defense; **RQ3** — phân bố theo năm 2012–2020.
 3. Đối chiếu kết quả tái hiện với số công bố của bài báo và nêu rõ giới hạn diễn giải.
 4. Danh mục những artifact cần bàn giao để chuyển từ “tái hiện độc lập có log” sang “tái hiện có thể kiểm chứng lại”.
+5. Kiểm tra chất lượng trên mẫu, kiểm tra write-up kích thước nhỏ (N1–N4), kiểm tra bổ sung các tệp > 1 KB và phân tích độ nhạy khi bỏ `payload`.
 
 ### 1.2. Nguồn kết quả và những gì có thể kiểm chứng
 
-Báo cáo chỉ dựa trên một tệp đầu ra duy nhất: `analysis_output_64bit.txt`. Tệp là văn bản UTF-16 LE (có BOM), xuống dòng CRLF; khi đọc sai mã hóa ở UTF-8 sẽ thấy các ký tự đan xen `NUL`. Sau khi giải mã đúng, tệp có 1.045 dòng và chứa đầy đủ các khối:
+Báo cáo dùng nguồn kết quả chính là một tệp đầu ra duy nhất: `analysis_output_64bit.txt`. Tệp là văn bản UTF-16 LE (có BOM), xuống dòng CRLF; khi đọc sai mã hóa ở UTF-8 sẽ thấy các ký tự đan xen `NUL`. Sau khi giải mã đúng, tệp có 1.045 dòng và chứa đầy đủ các khối:
 
 - Thống kê số lượng và độ dài write-up.
 - `1RQ` — bảng 55 KU và 8 KA cho toàn bộ write-up.
 - `2RQ` — bảng 55 KU và 8 KA cho Jeopardy, cho Attack–Defense, và kết quả kiểm định Mann–Whitney U.
 - `3RQ` — bảng 55 KU và 8 KA cho từng năm 2012–2020, và hai kết quả kiểm định Kruskal–Wallis.
 
-**Những gì log không chứa và chưa thể kiểm chứng từ workspace:**
+Các phần kiểm tra chất lượng, kiểm tra bổ sung tệp > 1 KB và phân tích độ nhạy khi bỏ `payload` dùng thêm artifact của workspace tái hiện ngoài repo; trạng thái từng artifact được tóm tắt trong bảng dưới.
+
+**Những gì log không chứa và trạng thái trong repo/workspace tái hiện:**
 
 | Thành phần | Trạng thái trong artifact hiện có |
 |---|---|
-| Toàn văn 14.383 write-up đầu vào | Không có trong log và không có trong repo; không thể tự đếm lại |
-| Danh sách ID write-up của tập tái hiện | Không có trong log |
-| Bộ từ khóa 1.162 từ (tệp `keywords.json` đã dùng) | Không có snapshot hay liên kết trong log; không thể đối chiếu từng từ với bài báo |
-| Mã tải, làm sạch, chọn mẫu của tập tái hiện | Không có trong workspace |
-| Lệnh chạy, phiên bản Python/thư viện, thời điểm chạy | Không có trong log |
-| Ma trận điểm theo từng bài (M × N) | Không có trong log; chỉ có kết quả tổng hợp |
-| Bước kiểm tra thủ công 80 bài của bài báo | Không có trong log; **không phải** kết quả của lần chạy này |
+| Toàn văn 14.383 write-up đầu vào | Không có trong log và repo; có trong workspace tái hiện ngoài repo (`demo/dataset/data/writeups/`, 14.383 tệp) nhưng không được đưa lên Git vì là nội dung bên thứ ba |
+| Danh sách ID write-up của tập tái hiện | Không có trong log/repo; có bản chốt `demo/dataset/input_snapshot_2026-12-03.json` (2.772.288 B) trong workspace tái hiện ngoài repo |
+| Bộ từ khóa 1.162 từ (tệp `keywords.json` đã dùng) | Không có trong log/repo (repo chỉ có `dataset/data/keywords.json` ví dụ 1 KA/1 KU); có `demo/dataset/data/keywords.json` và hồ sơ `demo/keywords2.2_audit.json` trong workspace tái hiện ngoài repo |
+| Mã tải, làm sạch, chọn mẫu của tập tái hiện | Không có trong repo (`dataset/src/writeup_downloader.py` chỉ là placeholder); có `demo/dataset/src/writeup_downloader1.py` và `classify_short_writeups.py` trong workspace tái hiện ngoài repo |
+| Lệnh chạy, phiên bản Python/thư viện, thời điểm chạy | Không có trong log; workspace tái hiện ngoài repo có `demo/dataset/installation.md`, `requirements.txt` và môi trường chạy Python 3.7.9 64-bit (SciPy 1.3.1, NumPy 1.17.5, Pandas 0.25.1) |
+| Ma trận điểm theo từng bài (M × N) | Không có trong log/repo; các phép đếm lại được thực hiện trong bộ nhớ từ corpus và từ điển của workspace tái hiện |
+| Bước kiểm tra thủ công 80 bài của bài báo | Không có trong log/repo; **không phải** kết quả của lần chạy này; workspace tái hiện có mẫu kiểm tra chất lượng riêng (`demo/dataset/quality_sample.md`), không thay thế mẫu 80 bài của bài báo |
+| Tệp từ điển/log thử nghiệm bỏ `payload` | Không có trong repo; có `demo/dataset/data/keywords_no_payload.json` và `demo/dataset/analysis_output_no_payload.txt` trong workspace tái hiện ngoài repo |
 
-Vì vậy, mọi số liệu trong báo cáo được gọi là **“theo log tái hiện”**. Có thể kiểm tra tính nhất quán nội bộ của log (các phép cộng/kiểm tra ở mục 1.3), nhưng không thể từ log xác nhận lại độ chính xác của bước tải dữ liệu, bộ từ khóa hay mã phân tích.
+Vì vậy, các số liệu trong báo cáo được gọi là **“theo log tái hiện”**; các kiểm tra chất lượng và độ nhạy dựa trên artifact của workspace tái hiện được ghi rõ nguồn. Có thể kiểm tra tính nhất quán nội bộ của log (mục 1.3) và đối chiếu lại log/analyzer trong repo (hai tệp giống hệt bản trong workspace tái hiện theo SHA-256), nhưng không thể từ log xác nhận lại độ chính xác của bước tải dữ liệu, bộ từ khóa hay mã phân tích.
 
 ### 1.3. Kiểm tra tính nhất quán nội bộ của log
 
@@ -74,6 +79,8 @@ Theo bài báo (mục 4.3) và `dataset/src/writeup_analyzer.py`, quy trình g�
 3. **Gộp theo KU/KA:** cộng NTF của các từ khóa thuộc từng KU; cộng KU thành KA; sau đó chia cho số hàng của ma trận, tức **số write-up có ít nhất một từ khóa trong tập đang xét** (RQ1: 9.590 bài; Jeopardy: 9.530; Attack–Defense: 60; theo từng năm: cột “Bài có ≥1 từ khóa” ở mục 3.4). Tổng 55 KU và tổng 8 KA vì vậy in ra xấp xỉ 100% trên nhóm bài có từ khóa.
 4. **Biểu diễn:** các giá trị KU/KA in ra là **tỷ trọng lượt khớp từ khóa đã chuẩn hóa (NTF)** trong nhóm write-up có từ khóa, thể hiện bằng %; tổng trên 55 KU hoặc 8 KA bằng 100%. Đây **không phải** tỷ lệ bài có một KU/KA, cũng không phải độ chính xác của phân loại.
 
+Từ điển 1.162 từ khóa được tái dựng thủ công từ cột *Description/Curricular Guidance* của CSEC2017, gán theo KA, KU và Topic; analyzer dùng thứ tự 8 KA và 55 KU cố định. Mã công khai chuyển văn bản về chữ thường, xử lý từ viết tắt ngắn (có chữ cái in hoa và dài dưới 5 ký tự) bằng biên ký tự chữ cái và tìm các từ còn lại theo chuỗi con; không có bước stemmer độc lập trong logic đã đọc. Hồ sơ rà soát từ điển và từ điển đầy đủ nằm ngoài repo trong workspace tái hiện (`demo/keywords2.2_audit.json`, `demo/dataset/data/keywords.json`).
+
 > **Lưu ý về mẫu số chuẩn hóa:** bài báo (mục 4.3.4) mô tả việc chia cho M là tổng số write-up; trong khi đó, mã nguồn công bố (`normalize()` loại hàng 0 trước khi gộp) và log tái hiện cho thấy mẫu số thực tế là số write-up **có từ khóa** (9.590 ở RQ1). Nếu lấy 14.383 làm mẫu số, tổng 8 KA sẽ chỉ còn khoảng 66,68% chứ không phải 100%. Cần ghi rõ cách tính này khi đối chiếu với bài báo và khi trình bày tỷ lệ.
 
 ### 2.2. Các kiểm định thống kê trong log
@@ -92,7 +99,7 @@ Dòng tiêu đề `3RQ - distribution over the years 2012-2019` trong log là ch
 
 ### 3.1. Số lượng write-up theo thể thức
 
-Log ghi nhận đầu vào gồm **14.383 write-up**: **14.301 Jeopardy** và **82 Attack–Defense**. So với Bảng 2 của bài báo (15.963 write-up), tập tái hiện ít hơn **1.580 bài (giảm 9,90%)**; phần thiếu tập trung chủ yếu ở Jeopardy.
+Log ghi nhận đầu vào gồm **14.383 write-up**: **14.301 Jeopardy** và **82 Attack–Defense**. So với Bảng 2 của bài báo (15.963 write-up), tập tái hiện ít hơn **1.580 bài (giảm 9,90%)**, tương ứng bao phủ **14.383/15.963 = 90,10%** số mục tham chiếu; phần thiếu tập trung chủ yếu ở Jeopardy.
 
 | Thể thức | Bài báo gốc | Tái hiện | Chênh lệch |
 |---|---:|---:|---:|
@@ -136,6 +143,8 @@ Bảng dưới so sánh số bài theo năm của tập tái hiện với Bảng
 - Tổng số lượt khớp: **143.504**, tương đương **9,98 lượt/bài**.
 - Số bài có ít nhất một từ khóa: **9.590/14.383 (66,68%)**.
 - So với bài báo: bài báo dùng **1.623 từ khóa**, trong đó **611 từ (37,65%)** xuất hiện và **1.012 từ (62,35%)** không xuất hiện; tổng **232.160 lượt khớp**, khoảng **14,5 lượt/bài**; **8.688/15.963 (54,43%)** bài có ít nhất một từ khóa.
+
+Bản chốt đầu vào ngày 03/12/2026 trong workspace tái hiện ghi nhận 14.383 tệp đọc được bằng UTF-8, 1.580 mục thiếu toàn văn và 0 tệp đọc lỗi tại thời điểm kiểm tra; bản chốt lưu đường dẫn, kích thước, SHA-256 của từng write-up và mã băm của từ điển, analyzer, requirements và hai log. Việc đọc được UTF-8 chỉ xác nhận khả năng đọc tệp, không xác nhận nội dung là lời giải hoàn chỉnh.
 
 Bảng theo năm:
 
@@ -281,7 +290,7 @@ Bảng đầy đủ 55 KU (kèm giá trị Jeopardy và Attack–Defense) ở [P
 | 9 | Network Services | 3,62 | Digital Forensics | 3,13 |
 | 10 | Systems Administration | 3,57 | Identity Management | 2,83 |
 
-Ở Jeopardy, **Cryptography** và **Implementation** vẫn dẫn đầu (20,86% và 13,18%); ở Attack–Defense, **Implementation** đứng đầu (18,28%), kế đến là **Cryptography** (15,96%) và **Network Services** (11,21%). Việc **Network Services** và **Systems Administration** tăng mạnh ở Attack–Defense trong tập tái hiện phù hợp trực giác về bài thi vận hành/hệ thống, nhưng do mẫu chỉ có 82 bài, cần xem đây là quan sát mô tả.
+Ở Jeopardy, **Cryptography** và **Implementation** vẫn dẫn đầu (20,86% và 13,18%); ở Attack–Defense, **Implementation** đứng đầu (18,28%), kế đến là **Cryptography** (15,96%) và **Network Services** (11,21%). Việc **Network Services** và **Systems Administration** tăng mạnh ở Attack–Defense trong tập tái hiện phù hợp trực giác về bài thi vận hành/hệ thống, nhưng do mẫu chỉ có 82 bài, cần xem đây là quan sát mô tả. Trong bài báo, KU dẫn đầu ở Attack–Defense là **Network Implementations** (12,3%), còn trong tái hiện là **Implementation** (18,28%).
 
 ### 5.4. Kiểm định Mann–Whitney U
 
@@ -317,6 +326,7 @@ Bảng dưới là toàn bộ 8 KA theo 9 năm trong log (đơn vị: % tỷ tr�
 - **Organizational Security** cao hơn rõ ở các năm đầu (17,46% năm 2012; 17,87% năm 2013; 17,92% năm 2014; 18,96% năm 2015) so với giai đoạn 2016–2020 (13,76%–16,40%).
 - **Component Security** rất thấp trong tất cả các năm (0,05%–2,37%); **Societal Security** cũng luôn dưới 1,5%.
 - Các năm 2012–2014 có ít bài (98, 142, 118) và tỷ lệ bài có từ khóa thấp (24,49%–45,76%), nên tỷ lệ từng năm dễ dao động mạnh.
+- Trong bài báo, Connection Security từ 2015 dao động khoảng 17–22%, thấp hơn mức 20,14–24,60% của tập tái hiện; Data Security đạt 40,88% năm 2013 — mức cao nhất của chín năm trong tập tái hiện — trong khi bài báo mô tả tỷ lệ tương đối thấp trong 2012–2013. Năm 2013 chỉ có 45 bài có lượt khớp để tính phân bố.
 
 ### 6.2. Ba KU hàng đầu theo năm
 
@@ -346,9 +356,73 @@ Bảng dưới là toàn bộ 8 KA theo 9 năm trong log (đơn vị: % tỷ tr�
 
 ---
 
-## 7. Đối chiếu tổng hợp với bài báo gốc
+## 7. Kiểm tra chất lượng trên mẫu và write-up kích thước nhỏ
 
-### 7.1. Bảng đối chiếu các chỉ tiêu chính
+### 7.1. Kiểm tra chất lượng trên mẫu
+
+| Mẫu | Phát hiện |
+|---|---|
+| Sáu tệp ngắn nhất | Bốn tệp chỉ còn lời dẫn và hai tệp chỉ còn trạng thái tải. |
+| Tám tệp có 0 lượt khớp | Sáu tệp lẫn đoạn canary lặp lại. Có dấu hiệu bỏ sót chủ đề ở bài mô tả dịch ngược Java và bài mô tả tính khóa riêng. |
+| Sáu lượt khớp cho mỗi mục payload, BC, DR và IR | 23/24 lượt sai ngữ cảnh, một lượt chưa rõ. Cả 18 lượt viết tắt sai trong mẫu. |
+
+Các lượt `payload` được gán vào Physical Media dù nhiều đoạn đề cập dữ liệu hoặc tên biến trong lời giải. Các chữ viết tắt có thể xuất hiện trong chuỗi hex, danh xưng, cách viết tóm tắt hoặc thuật ngữ có nghĩa khác. Mẫu tập trung vào tệp bất thường và từ đã bị nghi ngờ; các tỷ lệ trên chỉ áp dụng cho mẫu kiểm tra, không phải precision/recall toàn tập. Biên bản chi tiết nằm ngoài repo trong workspace tái hiện (`demo/dataset/quality_sample.md`).
+
+### 7.2. Kiểm tra write-up kích thước nhỏ (tiêu chuẩn N1–N4)
+
+Trong 14.383 write-up có 5.395 tệp từ 1 KB trở xuống, tất cả đều có nguồn `https://ctftime.org/writeup/<id>`. Một bài được tính là vô nghĩa khi phần còn lại, sau khi bỏ dòng canary CTFtime và các URL, thuộc một trong bốn nhóm: (N1) rỗng; (N2) trang lỗi hoặc thông báo giữ chỗ; (N3) chỉ còn nhãn, lời dẫn hoặc credit mà không có dấu hiệu kỹ thuật; (N4) chỉ là câu chỉ dẫn tới nguồn ngoài. Dấu hiệu kỹ thuật gồm mã, lệnh, chuỗi hex, flag, đuôi tệp, IP, tên công cụ và thuật ngữ như RSA, XOR, SQLi hay stego. Nhãn, lời dẫn và credit gồm các từ như writeup, link, video, tên ngôn ngữ hoặc thông tin liên hệ.
+
+| Nhóm | Số bài | Ví dụ | Nguyên nhân |
+|---|---:|---|---|
+| N1 — Rỗng sau khi bỏ canary | 551 | Tệp 123–148 byte chỉ chứa dòng canary | Trang CTFtime không có văn bản trong vùng mô tả nhưng bản lưu vẫn được tạo |
+| N2 — Trang lỗi hoặc thông báo giữ chỗ | 16 | `performing maintenance — Logdown` (4 bài); `Please, do not write just a link to original writeup here.` (12 bài) | Trang lỗi tại nguồn hoặc chữ giữ chỗ của CTFtime |
+| N3 + N4 — Chỉ còn nhãn, lời dẫn, credit hoặc chỉ dẫn nguồn ngoài | 1.285 | `Loading` (27), `See link`, `Check out YouTube Video!`, `(in Russian)`, `writeup` | Write-up trên CTFtime chỉ có nhãn hoặc lời dẫn; `Loading` là trang render bằng JavaScript |
+| **Tổng vô nghĩa (N1–N4)** | **1.852** | | |
+| Còn lại trong nhóm ≤ 1 KB | 3.543 | `LFI with php:// scheme.`, script kèm flag | Gồm 3.289 bài có nội dung (`D_co_noi_dung`) và 254 bài ngắn, mơ hồ (`C_vung_xam`: không có dấu hiệu kỹ thuật, không quá 12 từ nội dung, không dài quá 250 ký tự) |
+
+Nhóm vô nghĩa chiếm **12,88%** tổng số write-up và **34,3%** nhóm ≤ 1 KB. Kiểm tra tay 25 bài ở nhóm thứ ba chỉ 2–4 bài bị gán nhầm, nhóm thứ hai đúng 14/16, nên ước lượng thực tế khoảng 1.800–1.850 bài. Chưa tính 254 bài vùng xám C vào con số vô nghĩa.
+
+Nguyên nhân nằm ở cả nguồn lẫn khâu tải. Với `ctftime.org`, downloader chỉ lấy vùng `id_description`, còn `clean_text()` xóa mọi URL, nên trang chỉ có liên kết trở thành rỗng. `collect_writeup()` chỉ yêu cầu `len(text) >= 2` (dòng 303 và 318), không có ngưỡng số từ hay kiểm tra từ khóa bắt buộc; `clean_text()` (dòng 100–106) không xóa canary và không có nhánh xử lý `Loading` hay trang lỗi ngoài kiểm tra `<title>` ở dòng 154–155. Vì vậy nhãn, trạng thái `Loading` và tệp chỉ có canary vẫn vào tập phân tích. Trong 14.383 bài, 1.258 bài (8,75%) chỉ là nhãn hoặc lời dẫn tới nguồn ngoài và 594 bài (4,13%) rỗng, lỗi tải hoặc trang render bằng JavaScript.
+
+Phân bố theo năm (vô nghĩa/tổng): 2012: 39/98; 2013: 53/142; 2014: 25/118; 2015: 31/418; 2016: 407/1.838; 2017: 409/2.140; 2018: 232/3.306; 2019: 311/3.051; 2020: 345/3.272. Theo thể thức, Jeopardy có 1.837/14.301 bài (12,85%) và Attack–Defense có 15/82 bài (18,29%).
+
+Ảnh hưởng của việc loại 1.852 bài vô nghĩa: 43 bài có lượt khớp với tổng 49 lượt (42 bài N3 tạo 47 lượt và 1 bài N4 tạo 2 lượt), **tất cả thuộc Jeopardy**; Attack–Defense có 0 bài/0 lượt (15 bài Attack–Defense vô nghĩa đều không khớp). Loại nhóm này còn 12.531 bài, 9.547 bài có khớp, 143.455 lượt khớp; Jeopardy còn 12.464 bài/9.487 bài khớp/142.180 lượt; Attack–Defense còn 67 bài/60 bài khớp/1.275 lượt. RQ1 thay đổi rất nhỏ (Data Security 34,00→34,06%; Connection Security 23,35→23,43%; Organizational Security 14,95→14,79%), Top 5 KU giữ nguyên thứ hạng; RQ2 giữ nguyên Top 3 KA Attack–Defense và Mann–Whitney U = 1243,0; p = 0,053376; RQ3 KU χ² = 38,7861, p = 5,3855×10⁻⁶ và KA χ² = 0,1056, p = 0,99999969. Kết luận định tính RQ1–RQ3 không đổi. Tiêu chuẩn N1–N4 là heuristic; script phân loại `classify_short_writeups.py` nằm ngoài repo trong workspace tái hiện.
+
+### 7.3. Kiểm tra bổ sung các tệp > 1 KB (21/12/2026)
+
+Theo đúng tiêu chuẩn N1–N4, cả 8.988 tệp > 1 KB đều không thuộc N1–N4 (0 tệp); 5.761 tệp có đúng một dòng canary và không tệp nào lặp canary từ hai lần trở lên. Tuy nhiên, kiểm tra sâu hơn sau khi bỏ thẻ HTML/script, canary và URL phát hiện thêm **224 tệp > 1 KB không chứa nội dung lời giải**:
+
+| Loại | Số tệp | Ghi chú |
+|---|---:|---|
+| GitHub `Server Error` | 2 | `2019/Jeopardy/17653.txt`, `2019/Jeopardy/17831.txt`; 10.704 B, nội dung trùng nhau, chỉ ~225 ký tự chữ hiển thị |
+| GitHub HTML chỉ có thanh điều hướng/listing | 220 | Không có `markdown-body`/`readme`/code; chữ hiển thị trung vị ~2.200 ký tự; 218/220 có “Failed to load latest commit information” |
+| Trang chủ Logdown | 2 | `2017/Jeopardy/6653.txt`, `2017/Jeopardy/6654.txt`; 1.789 B, nội dung quảng cáo “The missing blogging platform for hackers” |
+| **Tổng cộng** | **224** | Tất cả đều Jeopardy; 224/224 có lượt khớp, tổng 10.408 lượt (riêng 222 trang GitHub tạo 10.392 lượt, trong đó `hub` chiếm 5.407 lượt) |
+
+Các tệp này bị N1–N4 bỏ sót vì `residual()` vẫn giữ phần lớn thẻ HTML/script nên tệp dài > 300 ký tự, còn N2 chỉ bắt trang lỗi khi phần còn lại ≤ 300 ký tự và N3/N4 yêu cầu gần như không còn chữ. Nếu cộng nhóm này, số bài không có nội dung là **2.076 tệp (14,43% của 14.383)**. Loại thêm 224 tệp này (tổng 2.076 bài) còn 12.307 bài, 9.323 bài có khớp, 133.047 lượt khớp; Top 5 KU đổi vị trí thứ 5 từ Secure Communication Protocols sang System Control; Connection Security giảm 23,35% → 22,26%; Mann–Whitney U = 1242,0, p = 0,05273; RQ3 KU χ² = 38,79, p ≈ 5,38×10⁻⁶. Vì vậy câu “không có bài vô nghĩa nào lớn hơn 1 KB” chỉ đúng theo định nghĩa N1–N4; nếu tính cả vỏ HTML/placeholder thì cần nêu con số 224 tệp và kết quả độ nhạy này. Chi tiết kiểm tra nằm ngoài repo trong workspace tái hiện (`tailieu/kiem_tra_3_diem_1852.md`).
+
+---
+
+## 8. Phân tích độ nhạy khi bỏ `payload`
+
+Từ điển thử nghiệm giảm từ 1.162 xuống 1.161 mục bằng cách bỏ đúng `payload` khỏi KU Physical Media. Cả hai lượt chạy báo cùng 14.383 write-up và cùng số bài theo thể thức. Phép so sánh giữ cùng quy trình đếm và chuẩn hóa. Các artifact thử nghiệm (`demo/dataset/data/keywords_no_payload.json`, `demo/dataset/analysis_output_no_payload.txt`) nằm ngoài repo trong workspace tái hiện.
+
+| Chỉ số | Cơ sở | Bỏ payload |
+|---|---:|---:|
+| Tổng lượt khớp | 143.504 | 127.541 |
+| Write-up có khớp | 9.590 | 9.408 |
+| Physical Media | 11,04%, hạng 3 | 2,98%, hạng 10 |
+| Connection Security | 23,35%, hạng 2 | 16,56%, hạng 3 |
+| Data Security | 34,00%, hạng 1 | 36,14%, hạng 1 |
+| Mann–Whitney, p | 0,05338 | 0,03947 |
+
+Physical Media giảm **8,06 điểm phần trăm**. Data Security và Cryptography vẫn đứng đầu ở cấp tương ứng. Kết luận Mann–Whitney đổi ở ngưỡng 5%, còn hai kết luận kiểm định theo năm giữ nguyên. Việc giảm 182 bài có khớp làm thay đổi mẫu số của trung bình chuẩn hóa. Mức thay đổi vì vậy phản ánh đồng thời việc bỏ các lượt khớp và việc thay đổi tập bài có điểm, gồm cả những lượt `payload` có thể hợp lệ.
+
+---
+
+## 9. Đối chiếu tổng hợp với bài báo gốc
+
+### 9.1. Bảng đối chiếu các chỉ tiêu chính
 
 | Chỉ tiêu | Bài báo gốc (2012–2020) | Tái hiện (theo log) | Chênh lệch / nhận xét |
 |---|---:|---:|---|
@@ -368,13 +442,13 @@ Bảng dưới là toàn bộ 8 KA theo 9 năm trong log (đơn vị: % tỷ tr�
 | RQ3 — Kruskal–Wallis KA | χ² = 0,26; p = 0,9999 | χ² = 0,134; p = 0,999999 | Cùng kết luận: không phát hiện khác biệt có ý nghĩa thống kê |
 | KU không xuất hiện | 1 KU (*Physical Interfaces and Connectors*) | 0 KU (tất cả 55 KU đều dương) | Khác biệt về độ phủ từ khóa |
 
-### 7.2. Những điểm tương đồng
+### 9.2. Những điểm tương đồng
 
 1. **Cấu trúc tổng thể tương tự:** Data Security và Connection Security dẫn đầu; Cryptography là KU phổ biến nhất; Implementation nằm trong top 3.
 2. **Xu hướng thống kê theo năm tương tự:** KU có khác biệt theo năm, còn KA không phát hiện khác biệt có ý nghĩa thống kê; đây là hai kết luận định tính trùng với bài báo.
 3. **Cùng khung lý thuyết và cách đo:** 8 KA/55 KU CSEC2017; NTF chuẩn hóa theo từng bài; dùng kiểm định phi tham số do dữ liệu lệch.
 
-### 7.3. Những điểm khác biệt và cách diễn giải
+### 9.3. Những điểm khác biệt và cách diễn giải
 
 - **Không phải cùng đầu vào:** tập tái hiện ít hơn 1.580 write-up; phân bố theo năm cũng khác (ví dụ 2018 thiếu 634 bài, 2017 thiếu 374 bài, 2020 thiếu 351 bài).
 - **Không phải cùng bộ từ khóa:** 1.162 từ so với 1.623 từ; một số KU như *Component Design*, *Distributed Systems Architecture*, *Network Implementations*, *Identity Management* giảm hạng mạnh, trong khi *Physical Media*, *Analytical Tools*, *Systems Administration* tăng hạng. Đây là dấu hiệu trực tiếp cho thấy từ điển khác có thể làm thay đổi thứ hạng KU.
@@ -382,7 +456,7 @@ Bảng dưới là toàn bộ 8 KA theo 9 năm trong log (đơn vị: % tỷ tr�
 - **Khác kết quả kiểm định RQ2:** p = 0,0534 so với p = 0,02. Với p sát ngưỡng và mẫu Attack–Defense nhỏ, không nên khẳng định “Attack–Defense khác/không khác” như một kết luận chắc chắn từ một lần chạy.
 - **Không dùng các khác biệt này để nói chủ đề CTF đã thay đổi:** cả hai đều đo cùng giai đoạn 2012–2020; khác biệt phản ánh sự khác nhau giữa hai lần xử lý dữ liệu/từ điển, không phải xu hướng thời gian.
 
-### 7.4. Quan hệ với dataset 2021–2026 của đồ án
+### 9.4. Quan hệ với dataset 2021–2026 của đồ án
 
 Báo cáo này **chỉ** thuộc mạch **A — bài báo gốc vs bản tái hiện 2012–2020**. Không sử dụng các số liệu trên để:
 
@@ -392,41 +466,42 @@ Báo cáo này **chỉ** thuộc mạch **A — bài báo gốc vs bản tái hi
 
 ---
 
-## 8. Hạn chế và khuyến nghị
+## 10. Hạn chế và khuyến nghị
 
-### 8.1. Hạn chế của báo cáo và lần chạy tái hiện
+### 10.1. Hạn chế của báo cáo và lần chạy tái hiện
 
-1. **Chưa có artifact gốc để kiểm chứng lại:** chỉ có log tổng hợp; thiếu danh sách ID, toàn văn, snapshot bộ từ khóa, mã tải/làm sạch và thông tin phiên bản môi trường.
-2. **Bộ từ khóa không phải bộ gốc:** 1.162 từ so với 1.623 từ của bài báo; không rõ quy trình xây dựng, phạm vi từ và cách xử lý viết tắt/stem. Đây là nguồn sai lệch tiềm tàng lớn nhất đối với RQ1/RQ2.
-3. **Corpus khác:** ít hơn 1.580 bài; khác biệt lớn về độ dài văn bản; có thể còn khác biệt về thời điểm tải, làm sạch, nguồn nội dung (CTFtime/GitHub) và thành phần thể thức.
-4. **Chưa có kiểm tra thủ công false positive:** bài báo có kiểm tra 80 bài (trong 8.688 bài có từ khóa) và báo không có false positive; lần chạy tái hiện không kèm bước này. Phương pháp so khớp chuỗi con có thể tạo dương tính giả với từ đa nghĩa.
-5. **Cỡ mẫu Attack–Defense nhỏ:** 82 bài, 60 bài có từ khóa; kiểm định Mann–Whitney và tỷ lệ KA của Attack–Defense không ổn định.
-6. **Một số năm rất ít bài:** 2012–2014 chỉ 98–142 bài/năm, tỷ lệ bài có từ khóa dưới 50% ở 2012–2014; biến động theo năm cần đọc thận trọng. Ngoài ra, năm 2020 trong bài báo chưa trọn năm; log tái hiện không ghi rõ mốc cắt ngày.
-7. **Kiểm định thống kê chỉ ở mức mặc định của analyzer:** không có kiểm tra giả định chi tiết, không hiệu chỉnh đa kiểm định, không báo cáo khoảng tin cậy/effect size; p-value phụ thuộc cỡ mẫu và không nên dùng như kết luận nhân quả.
-8. **Ý nghĩa khái niệm:** “từ khóa xuất hiện trong write-up” không đồng nghĩa người học đã đạt kiến thức/kỹ năng đó; đây là hạn chế chung của phương pháp đếm từ khóa mà bài báo cũng thừa nhận.
+1. **Artifact và khả năng kiểm chứng lại:** repo có log tổng hợp `dataset_new/audit/tai_hien/analysis_output_64bit.txt` và analyzer `dataset/src/writeup_analyzer.py`; workspace tái hiện ngoài repo có thêm bản chốt đầu vào, từ điển/audit, downloader, hướng dẫn môi trường và log thử nghiệm bỏ `payload`. Tuy nhiên, repo chưa có ma trận điểm theo từng bài, danh sách ID, snapshot bộ từ khóa, mã tải/làm sạch và thông tin phiên bản môi trường trong log; không thể từ log xác nhận lại độ chính xác của bước tải dữ liệu, bộ từ khóa hay mã phân tích.
+2. **Bộ từ khóa không phải bộ gốc:** 1.162 từ so với 1.623 từ của bài báo; bộ từ khóa được tái dựng thủ công từ CSEC2017, không có bộ gốc để đối chiếu từng mục. Dạng từ, độ phủ, cách gán KU và cách xử lý viết tắt/stem có thể làm thay đổi RQ1/RQ2; không gọi đây là “bộ từ khóa của bài báo”.
+3. **Corpus và chất lượng dữ liệu:** tập tái hiện có 14.383/15.963 mục tham chiếu (90,10%), thiếu 1.580 bài; độ dài trung bình/trung vị cao hơn nhiều so với bài báo (6.689,43/1.970 so với 3.979/309 ký tự), có thể do khác nguồn/nội dung tải, cách làm sạch hoặc thành phần bài dài. Có 1.852 write-up vô nghĩa (12,88%) theo N1–N4 và phát hiện bổ sung 224 tệp HTML/placeholder > 1 KB (tổng 2.076 tệp nếu tính cả hai nhóm). Một số tệp có thể đã thay đổi tại nguồn hoặc chứa phần dẫn đường, trạng thái tải và nội dung thừa; việc đọc được UTF-8 chỉ xác nhận khả năng đọc tệp.
+4. **Hành vi mã tải/làm sạch so với mô tả bài báo:** `writeup_downloader1.py` giữ văn bản từ 2 ký tự (`len >= 2`), không xóa canary trước khi kiểm tra độ dài, không có nhánh kiểm tra `Loading`/`performing maintenance`; `clean_text()` xóa URL và không xử lý thẻ HTML (HTML do `PageParser` tách). Cần ghi rõ đây là hành vi của mã trong workspace tái hiện, không đồng nhất với mô tả bài báo.
+5. **Sai số nhận diện và kiểm tra thủ công:** khớp chuỗi con và biên chữ cái có thể nhận nhầm từ đa nghĩa, tên biến, mã định danh và chữ viết tắt; write-up có 0 lượt khớp vẫn có thể mô tả chủ đề liên quan. Mẫu kiểm tra chất lượng (6 tệp ngắn nhất, 8 tệp 0 lượt khớp, 24 lượt khớp) và kiểm tra tay N1–N4 (25 + 16 bài) chỉ áp dụng cho mẫu, chưa đủ để ước lượng precision hoặc recall cho toàn bộ tập. Bài báo có kiểm tra thủ công 80 bài nhưng bước này không có trong log/repo của lần chạy tái hiện.
+6. **Cỡ mẫu Attack–Defense nhỏ:** 82 bài, 60 bài có từ khóa; kiểm định Mann–Whitney và tỷ lệ KA của Attack–Defense không ổn định.
+7. **Một số năm rất ít bài:** 2012–2014 chỉ 98–142 bài/năm, tỷ lệ bài có từ khóa dưới 50% ở 2012–2014; biến động theo năm cần đọc thận trọng. Năm 2020 trong bài báo chưa trọn năm; log tái hiện không ghi rõ mốc cắt ngày.
+8. **Đơn vị phân tích và kiểm định:** điểm phản ánh tỷ trọng NTF trên nhóm write-up có từ khóa, không phải tỷ lệ bài có một KU/KA; nhiều write-up có thể cùng giải một thử thách; các điểm KU/KA có quan hệ qua bước chuẩn hóa và chênh lệch lớn về số write-up giữa hai thể thức cũng hạn chế diễn giải. Kiểm định chỉ ở mức mặc định của analyzer, không có kiểm tra giả định chi tiết, hiệu chỉnh đa kiểm định, khoảng tin cậy hay effect size; p-value phụ thuộc cỡ mẫu và không nên dùng như kết luận nhân quả.
+9. **Truy vết hai lượt chạy:** mã băm trong bản chốt xác nhận tệp tại thời điểm lập bản chốt. Hai log lịch sử xác nhận cùng số lượng theo thể thức, còn nội dung từng tệp tại hai thời điểm chạy chưa thể xác minh bằng mã băm.
+10. **Phạm vi phép thử:** bỏ `payload` chỉ đánh giá độ nhạy đối với một lựa chọn từ khóa; ba chữ viết tắt đã được kiểm tra ngữ cảnh trên mẫu nhưng ảnh hưởng của việc sửa chúng trên toàn bộ dữ liệu chưa được đo. Kiểm tra các tệp > 1 KB mới ở mức thống kê mô tả, chưa chốt danh sách loại trừ chính thức.
+11. **Ý nghĩa khái niệm:** “từ khóa xuất hiện trong write-up” không đồng nghĩa người học đã đạt kiến thức/kỹ năng đó; đây là hạn chế chung của phương pháp đếm từ khóa mà bài báo cũng thừa nhận.
 
-### 8.2. Khuyến nghị trước khi đưa vào báo cáo chính thức
+### 10.2. Khuyến nghị trước khi đưa vào báo cáo chính thức
 
-1. **Bàn giao đầy đủ hồ sơ tái hiện:** đề nghị bạn cùng nhóm cung cấp (hoặc ghi rõ không còn) các thành phần:
-   - danh sách ID/write-up đầu vào và mã tải/làm sạch;
-   - tệp `keywords.json` đã dùng (hoặc hash + mô tả cách xây dựng 1.162 từ) và mã phân tích phiên bản đã chạy;
-   - lệnh chạy, thời điểm chạy, phiên bản Python/SciPy/NumPy/Pandas/termgraph;
-   - nhật ký tải/lỗi và quy trình chọn mẫu theo năm/thể thức.
-2. **Kiểm tra các khác biệt bất thường:** đối chiếu 1.580 bài thiếu so với Bảng 2 của bài báo theo năm; kiểm tra các bài dài bất thường (max 703.338 ký tự) và quy tắc làm sạch để giải thích độ dài trung bình/trung vị cao hơn bài báo.
-3. **Đối chiếu bộ từ khóa và mẫu số chuẩn hóa:** nếu có thể, so sánh 1.162 từ với 1.623 từ gốc (hoặc mô tả vì sao thiếu 461 từ); ghi rõ đây là bộ từ khóa tái hiện, không gọi là “bộ từ khóa của bài báo”. Đồng thời xác nhận với bạn cùng nhóm cách tính mẫu số NTF (mã công bố dùng số bài có từ khóa; bài báo mô tả M là tổng số write-up) để trình bày nhất quán.
-4. **Bổ sung kiểm tra thủ công:** chọn ngẫu nhiên một mẫu write-up có từ khóa để ước lượng false positive/độ tin cậy của khớp từ khóa trong tập tái hiện; không tuyên bố “không có false positive” nếu chưa làm bước này.
-5. **Trình bày tách bạch:** trong báo cáo/slide, đặt kết quả tái hiện 2012–2020 thành **một mạch riêng** (“bài báo vs tái hiện”), kèm bảng ghi rõ 14.383 bài / 1.162 từ / 9.590 bài có từ khóa; không ghép với dataset 2021–2026 hoặc kết luận G2 100 case mới (assisted review).
+1. **Bàn giao đầy đủ hồ sơ tái hiện:** workspace tái hiện đã có thêm bản chốt đầu vào, từ điển/audit, downloader, hướng dẫn môi trường và log thử nghiệm bỏ `payload`; cần quyết định phạm vi đưa artifact nào vào repo (không đưa toàn văn write-up bên thứ ba) và ghi rõ artifact nào nằm ngoài repo. Vẫn cần bổ sung ma trận điểm theo bài, lệnh chạy và thời điểm chạy vào log/hồ sơ.
+2. **Kiểm tra các khác biệt bất thường:** đối chiếu 1.580 bài thiếu so với Bảng 2 của bài báo theo năm; kiểm tra các bài dài bất thường (max 703.338 ký tự) và quy tắc làm sạch để giải thích độ dài trung bình/trung vị cao hơn bài báo; điều tra thêm 1.852 write-up vô nghĩa và 224 tệp HTML/placeholder > 1 KB.
+3. **Đối chiếu bộ từ khóa và mẫu số chuẩn hóa:** so sánh 1.162 từ với 1.623 từ gốc (hoặc mô tả vì sao thiếu 461 từ); ghi rõ đây là bộ từ khóa tái hiện, không gọi là “bộ từ khóa của bài báo”. Xác nhận cách tính mẫu số NTF (mã công bố dùng số bài có từ khóa; bài báo mô tả M là tổng số write-up) để trình bày nhất quán.
+4. **Bổ sung kiểm tra thủ công:** mở rộng mẫu ngẫu nhiên các write-up có từ khóa để ước lượng false positive/độ tin cậy của khớp từ khóa trong tập tái hiện; giữ và mở rộng biên bản kiểm tra chất lượng hiện có; không tuyên bố “không có false positive” nếu chưa làm bước này.
+5. **Trình bày tách bạch:** trong báo cáo/slide, đặt kết quả tái hiện 2012–2020 thành **một mạch riêng** (“bài báo vs tái hiện”), kèm bảng ghi rõ 14.383 bài / 1.162 từ / 9.590 bài có từ khóa; không ghép với dataset 2021–2026 hoặc kết luận G2 100 case mới (assisted review). Khi nói về chất lượng dữ liệu, nêu rõ 1.852 bài theo N1–N4 và 224 tệp > 1 KB nếu dùng tiêu chuẩn mở rộng.
 6. **Không lặp lại các câu quá mức:** không nói “tái hiện khớp bài báo”, “đã kiểm chứng lại toàn bộ số liệu bài báo”, “chủ đề giảm/tăng so với trước 2020”, hay “tỷ lệ 34% là tỷ lệ bài có nhãn Data Security”. Luôn nói rõ đây là **tỷ trọng NTF**.
+
 
 ---
 
-## 9. Kết luận
+## 11. Kết luận
 
-1. **Đã có kết quả tái hiện có thể đọc và kiểm tra nội bộ:** log `analysis_output_64bit.txt` ghi lại đầy đủ đầu vào 14.383 write-up, bộ từ khóa 1.162 từ, kết quả RQ1–RQ3 và các kiểm định thống kê; các tổng kiểm tra giữa các bảng khớp nhau.
+1. **Đã có kết quả tái hiện có thể đọc và kiểm tra nội bộ:** log `analysis_output_64bit.txt` ghi lại đầy đủ đầu vào 14.383 write-up, bộ từ khóa 1.162 từ, kết quả RQ1–RQ3 và các kiểm định thống kê; các tổng kiểm tra giữa các bảng khớp nhau. Workspace tái hiện ngoài repo bổ sung bản chốt đầu vào, từ điển/audit, downloader, hướng dẫn môi trường và các log kiểm tra chất lượng/độ nhạy.
 2. **Kết quả định tính chính:** Data Security và Connection Security dẫn đầu; Cryptography là KU phổ biến nhất; KU khác biệt theo năm có ý nghĩa thống kê còn KA thì không — các điểm này nhất quán với bài báo.
 3. **Không phải bản sao khớp tuyệt đối:** tập tái hiện ít hơn 1.580 bài, bộ từ khóa ít hơn 461 từ, nhiều tỷ lệ và thứ hạng KU khác biệt; kết quả Mann–Whitney RQ2 không đạt ngưỡng 0,05 (p = 0,0534) so với p = 0,02 của bài báo.
-4. **Giá trị sử dụng:** báo cáo đủ chi tiết để đưa vào phụ lục/phần “Giai đoạn 1 — Tái hiện” của báo cáo đồ án, **với điều kiện** ghi rõ nguồn log, giới hạn artifact và không dùng để suy luận xu hướng 2021–2026.
-5. **Việc cần làm tiếp:** bàn giao/đối chiếu danh sách ID, bộ từ khóa, mã làm sạch và thông tin môi trường; kiểm tra mẫu false positive; sau đó mới có thể gọi đây là tái hiện có thể kiểm chứng lại đầy đủ.
+4. **Chất lượng dữ liệu và độ nhạy:** theo N1–N4 có 1.852 write-up vô nghĩa (12,88%); kiểm tra mở rộng phát hiện thêm 224 tệp HTML/placeholder > 1 KB (tổng 2.076 tệp nếu tính cả hai nhóm). Loại 1.852 bài không làm đổi kết luận RQ1–RQ3; loại thêm 224 tệp làm đổi vị trí thứ 5 của Top 5 KU và p-value Mann–Whitney còn 0,05273. Phép thử bỏ `payload` cho thấy sai lệch từ một mục từ có thể làm đổi thứ hạng một KU, vị trí của một KA và kết luận kiểm định ở ngưỡng 5%.
+5. **Giá trị sử dụng:** báo cáo đủ chi tiết để đưa vào phụ lục/phần “Giai đoạn 1 — Tái hiện” của báo cáo đồ án, **với điều kiện** ghi rõ nguồn log, giới hạn artifact và không dùng để suy luận xu hướng 2021–2026. Mức độ tái hiện là **tái hiện được quy trình và một số kết luận chính**; kết quả nên được báo cáo cùng phạm vi dữ liệu, phiên bản từ điển, cách chuẩn hóa và bằng chứng kiểm tra mẫu.
+6. **Việc cần làm tiếp:** bàn giao/đối chiếu danh sách ID, bộ từ khóa, mã làm sạch và thông tin môi trường; kiểm tra mẫu false positive; sau đó mới có thể gọi đây là tái hiện có thể kiểm chứng lại đầy đủ.
 
 ---
 

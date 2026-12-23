@@ -31,7 +31,7 @@
 | Bộ quét | Script tải/extract hiện có (`download_full_text.py`, `prepare_priority_texts.py`, `audit_corpus.py`...), có kiểm thử đơn vị cho downloader | Bổ sung kiểm thử hồi quy, báo cáo lỗi link/stub, giới hạn host/rate-limit, ghi phiên bản; **không tải lại/ghi đè bừa bãi** |
 | Cách phân loại | Từ điển v0 254 từ/cụm từ cho 8 KA/55 KU; **v4 hiện hành** (`team_rules_v4_2026-12-21`) thêm 62 luật ngữ cảnh, đa KU, OSINT→Human Security/Social Engineering; các phiên bản cũ đã lưu trữ ngoài repo; định nghĩa KA/KU từ CSEC2017 | Chưa có nhãn người chốt cho toàn bộ v4; nếu muốn kết luận chắc hơn cần quy trình rà mới trên tập tách riêng |
 | Đánh giá | G2 100 case tập phát triển (seed `14020261221`) đã khóa, v4 in-sample 96/100; G3 audit v4 trên 34 bài Attack–Defense; G4 có 3 phiếu kỹ năng | Không gọi 96/100 là kết quả chính thức; G3/G4 chỉ là mô tả/định tính, không suy rộng |
-| Tài liệu | `NT140.md`, `BAO_CAO_DU_AN.md`, `README.md`, `PROJECT_FILES.md`, `KA_KU_DEFINITIONS.md`, `KA_KU_REVIEW_GUIDE.md`, `ROADMAP_SAU_KIEM_DINH.md`, slide notes | Đã đồng bộ số liệu v4/G2/G3/G4; tiếp tục rà trước khi nộp |
+| Tài liệu | `BAO_CAO_DU_AN.md`, `BAO_CAO_TAI_HIEN_2012_2020.md`, `README.md`, `PROJECT_FILES.md`, `KA_KU_DEFINITIONS.md`, `KA_KU_REVIEW_GUIDE.md`, `ROADMAP_SAU_KIEM_DINH.md`, slide notes | Đã đồng bộ số liệu v4/G2/G3/G4; tiếp tục rà trước khi nộp |
 
 ## Giai đoạn 1 — Tái hiện bài báo (2012–2020)
 
@@ -146,10 +146,10 @@
 
 ## 5. Danh mục file cần cập nhật theo mốc
 
-- **Tái hiện:** `NT140.md` §4.1/§9, tài liệu bàn giao tái hiện (bên bạn cùng nhóm), `dataset/README.md`.
+- **Tái hiện:** `BAO_CAO_DU_AN.md` (Phần 1, mục 3–5; hạn chế mục 13), `BAO_CAO_TAI_HIEN_2012_2020.md`, tài liệu bàn giao tái hiện (bên bạn cùng nhóm), `dataset/README.md`.
 - **Dataset/bộ quét:** `dataset_new/README.md`, `dataset_new/audit/du_lieu/` (manifest, quality), `PROJECT_FILES.md`, log kỹ thuật.
 - **Nhãn/phân tích:** `dataset_new/audit/kiem_dinh/g2_assisted_100_summary.md`, `g2_assisted_100_locked.csv`, `g2_assisted_100_comparison.csv`, `dataset_new/audit/phan_loai/`, `dataset_new/KA_KU_DEFINITIONS.md`, `KA_KU_REVIEW_GUIDE.md`, `ROADMAP_SAU_KIEM_DINH.md`.
-- **Trình bày:** `NT140.md`, `README.md`, slide ngoài repo (`/home/seno/Downloads/bo_sung_cho_slidev5.md`, `slide_progress_notes.md`), báo cáo cuối.
+- **Trình bày:** `BAO_CAO_DU_AN.md`, `README.md`, slide ngoài repo (`/home/seno/Downloads/bo_sung_cho_slidev5.md`, `slide_progress_notes.md`), báo cáo cuối.
 
 ## 6. Checklist “hoàn thành” tối thiểu
 

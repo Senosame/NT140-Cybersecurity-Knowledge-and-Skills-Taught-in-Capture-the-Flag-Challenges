@@ -4,7 +4,7 @@
 
 Bài báo nền tảng: Švábenský, Čeleda, Vykopal và Brišáková, *Cybersecurity Knowledge and Skills Taught in Capture the Flag Challenges* (2020), DOI [10.1016/j.cose.2020.102154](https://doi.org/10.1016/j.cose.2020.102154).
 
-> **Đọc nhanh:** báo cáo dự án để làm slide ở [`BAO_CAO_DU_AN.md`](BAO_CAO_DU_AN.md); luồng đồ án ở [`dataset_new/FLOW_DO_AN.md`](dataset_new/FLOW_DO_AN.md); kế hoạch 3 giai đoạn ở [`dataset_new/KE_HOACH_DU_AN.md`](dataset_new/KE_HOACH_DU_AN.md); hướng dẫn demo 6 phút ở [`dataset_new/HUONG_DAN_DEMO.md`](dataset_new/HUONG_DAN_DEMO.md); báo cáo chi tiết ở [`NT140.md`](NT140.md); bản đồ từng tệp ở [`PROJECT_FILES.md`](PROJECT_FILES.md); hướng dẫn công cụ ở [`dataset_new/README.md`](dataset_new/README.md); sơ đồ kiểm toán ở [`dataset_new/audit/README.md`](dataset_new/audit/README.md).
+> **Đọc nhanh:** báo cáo dự án (đã gộp báo cáo chi tiết và tổng hợp) ở [`BAO_CAO_DU_AN.md`](BAO_CAO_DU_AN.md); phụ lục tái hiện 2012–2020 ở [`BAO_CAO_TAI_HIEN_2012_2020.md`](BAO_CAO_TAI_HIEN_2012_2020.md); luồng đồ án ở [`dataset_new/FLOW_DO_AN.md`](dataset_new/FLOW_DO_AN.md); kế hoạch 3 giai đoạn ở [`dataset_new/KE_HOACH_DU_AN.md`](dataset_new/KE_HOACH_DU_AN.md); hướng dẫn demo 6 phút ở [`dataset_new/HUONG_DAN_DEMO.md`](dataset_new/HUONG_DAN_DEMO.md); bản đồ từng tệp ở [`PROJECT_FILES.md`](PROJECT_FILES.md); hướng dẫn công cụ ở [`dataset_new/README.md`](dataset_new/README.md); sơ đồ kiểm toán ở [`dataset_new/audit/README.md`](dataset_new/audit/README.md).
 
 ## Trạng thái hiện tại (21/12/2026)
 
@@ -53,8 +53,8 @@ Ba điểm cần đọc đúng:
 
 ```text
 ├── README.md
-├── BAO_CAO_DU_AN.md          # Báo cáo dự án chính (v4 + G3/G4)
-├── NT140.md                  # Báo cáo chi tiết phương pháp/kết quả/giới hạn
+├── BAO_CAO_DU_AN.md          # Báo cáo dự án tổng hợp (đã gộp NT140 + tổng hợp)
+├── BAO_CAO_TAI_HIEN_2012_2020.md  # Báo cáo chi tiết tái hiện 2012–2020
 ├── PROJECT_FILES.md          # Bản đồ tệp
 ├── dataset/                  # Mã, URL-only và ví dụ từ điển của bài báo gốc
 └── dataset_new/

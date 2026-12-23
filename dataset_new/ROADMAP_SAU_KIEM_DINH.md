@@ -135,4 +135,4 @@
 - Định nghĩa KA/KU: [`KA_KU_DEFINITIONS.md`](KA_KU_DEFINITIONS.md), quy ước nhóm: [`KA_KU_REVIEW_GUIDE.md`](KA_KU_REVIEW_GUIDE.md)
 - Manifest đầu vào: [`audit/du_lieu/corpus_sha256_manifest_v1.csv`](audit/du_lieu/corpus_sha256_manifest_v1.csv)
 - Kết quả v4 thăm dò: [`audit/phan_loai/`](audit/phan_loai/), G1: [`audit/g1/`](audit/g1/)
-- Báo cáo tổng hợp: [`../NT140.md`](../NT140.md); bản đồ repo: [`../PROJECT_FILES.md`](../PROJECT_FILES.md)
+- Báo cáo tổng hợp: [`../BAO_CAO_DU_AN.md`](../BAO_CAO_DU_AN.md); bản đồ repo: [`../PROJECT_FILES.md`](../PROJECT_FILES.md)
