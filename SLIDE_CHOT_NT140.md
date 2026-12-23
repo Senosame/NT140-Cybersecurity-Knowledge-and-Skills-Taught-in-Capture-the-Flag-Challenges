@@ -3,7 +3,7 @@
 **Đề tài:** Phân tích kiến thức và kỹ năng an ninh mạng trong write-up Capture the Flag theo CSEC2017  
 **Phiên bản chốt:** v11 (`team_rules_v11_2026-12-22`, 122 luật ngữ cảnh)  
 **Ngày chốt:** 22/12/2026  
-**Tài liệu nguồn:** `BAO_CAO_DU_AN.md`, `NT140.md`, `BAO_CAO_TAI_HIEN_2012_2020.md`, `dataset_new/audit/CHOT_DU_AN.md`, `dataset_new/audit/g1/`, `g3/`
+**Tài liệu nguồn:** `BAO_CAO_DU_AN.md`, `BAO_CAO_TAI_HIEN_2012_2020.md`, `dataset_new/audit/CHOT_DU_AN.md`, `dataset_new/audit/g1/`, `g3/`
 
 ---
 
@@ -562,7 +562,7 @@
 ## Slide 27 — Phụ lục D: Nguồn tham khảo nhanh
 
 - **Bài báo nền tảng:** Švábenský, Čeleda, Vykopal, Brišáková (2020), *Cybersecurity Knowledge and Skills Taught in Capture the Flag Challenges*, Computers & Security, DOI 10.1016/j.cose.2020.102154.
-- **Báo cáo tổng hợp:** `BAO_CAO_DU_AN.md`, `NT140.md`, `BAO_CAO_TONG_HOP_DU_AN.md`.
+- **Báo cáo chính:** `BAO_CAO_DU_AN.md`; báo cáo tái hiện: `BAO_CAO_TAI_HIEN_2012_2020.md`.
 - **Tái hiện 2012–2020:** `BAO_CAO_TAI_HIEN_2012_2020.md`; log `dataset_new/audit/tai_hien/analysis_output_64bit.txt`.
 - **Dữ liệu & kiểm toán:** `dataset_new/audit/du_lieu/quality_report.md`, `manifest.csv`, `priority_ids.csv`, `corpus_sha256_manifest_v1.csv`.
 - **Phương pháp & mã:** `dataset_new/KA_KU_DEFINITIONS.md`, `dataset_new/classify_all_v4.py` … `classify_all_v11.py`.

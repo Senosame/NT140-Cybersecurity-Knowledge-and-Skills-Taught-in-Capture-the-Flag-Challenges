@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NT140 — Demo Phân loại Write-up CTF theo CSEC2017</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-badge">NT140</div>
+        <div>
+          <div class="brand-title">CTF → CSEC2017</div>
+          <div class="brand-sub">Nhóm 9 · NT140.R12.ANTT</div>
+        </div>
+      </div>
+
+      <div class="nav-section-label">LUỒNG DEMO TRỰC QUAN</div>
+      <nav class="nav-menu" id="navMenu">
+        <button class="nav-item active" data-tab="overview">
+          <span class="nav-step">01</span>
+          <span class="nav-text">Tổng quan & Phễu dữ liệu</span>
+        </button>
+        <button class="nav-item" data-tab="classifier">
+          <span class="nav-step">02</span>
+          <span class="nav-text">Phân loại trực tiếp (v4 / v5)</span>
+          <span class="nav-pill live">LIVE</span>
+        </button>
+        <button class="nav-item" data-tab="analytics">
+          <span class="nav-step">03</span>
+          <span class="nav-text">Thống kê G1 & Đối chiếu</span>
+        </button>
+        <button class="nav-item" data-tab="corpus">
+          <span class="nav-step">04</span>
+          <span class="nav-text">Tra cứu Corpus (7.744)</span>
+        </button>
+        <button class="nav-item" data-tab="validation">
+          <span class="nav-step">05</span>
+          <span class="nav-text">Kiểm định G2 & Audit G3</span>
+        </button>
+        <button class="nav-item" data-tab="skills">
+          <span class="nav-step">06</span>
+          <span class="nav-text">Khung 8 KA CSEC2017</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="script-btn" id="openScriptBtn">
+          <span>📋 Kịch bản thuyết trình 6 phút</span>
+        </button>
+        <div class="integrity-mini">
+          <strong>Nguyên tắc liêm chính</strong>
+          <p>Chỉ hiển thị metadata, thống kê & văn bản mẫu tự tạo — không chiếu toàn văn write-up bên thứ ba.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-area">
+      <header class="topbar">
+        <div>
+          <h1 class="page-title" id="pageTitle">Tổng quan & Phễu kiểm toán dữ liệu</h1>
+          <p class="page-subtitle" id="pageSubtitle">Phân tích kiến thức & kỹ năng an ninh mạng trong write-up CTF giai đoạn 2021–2026 theo khung CSEC2017 (8 KA / 55 KU)</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="api-badge" id="apiStatus">
+            <span class="dot"></span>
+            <span>Flask API · v4 + v5</span>
+          </div>
+          <button class="btn btn-primary btn-sm" id="quickClassifyBtn">⚡ Thử phân loại ngay</button>
+        </div>
+      </header>
+
+      <div class="content-scroll">
+        <!-- TAB 1: OVERVIEW -->
+        <section class="tab-panel active" id="tab-overview">
+          <div class="notice-banner warning" id="disclaimerBanner">
+            <div class="notice-icon">!</div>
+            <div>
+              <strong>Ba điểm chốt bắt buộc khi đọc số liệu (Thăm dò — Chưa kiểm định chính thức)</strong>
+              <ul class="notice-list" id="disclaimerList"></ul>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="overviewKpis"></div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Phễu thu thập & Kiểm toán dữ liệu (2021–2026)</h2>
+                  <p class="card-desc">Dữ liệu gốc giữ nguyên; bản dẫn xuất loại <code>ctftimecanary</code> trong bộ nhớ và khóa SHA-256</p>
+                </div>
+                <span class="tag tag-slate">Corpus v1</span>
+              </div>
+              <div id="funnelChart" class="funnel-container"></div>
+              <div class="card-foot-note">
+                11.782/11.836 tệp <code>ok</code> chứa đoạn rác <code>ctftimecanary</code> đã được loại sạch trong bản dẫn xuất · 7.603 hash duy nhất (141 tệp trùng nội dung) · 624 sự kiện CTF.
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Phân bố Corpus ưu tiên & Độ phủ gợi ý v4 theo năm</h2>
+                  <p class="card-desc">7.744 bài = 7.710 Jeopardy (99,56%) + 34 Attack–Defense (0,44%)</p>
+                </div>
+                <span class="tag tag-amber">2026 chưa trọn kỳ</span>
+              </div>
+              <div id="yearlyOverviewChart" class="chart-box"></div>
+              <div class="table-wrap compact-mt">
+                <table class="data-table" id="yearlyOverviewTable"></table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Kiến trúc phương pháp 3 giai đoạn (G1 → G3)</h2>
+                <p class="card-desc">Quy trình có thể kiểm toán, tách biệt rõ nhãn tự động thăm dò, tập phát triển có hỗ trợ AI và audit định tính</p>
+              </div>
+            </div>
+            <div class="pipeline-steps">
+              <div class="pipe-step" data-jump="analytics">
+                <div class="pipe-badge">G1</div>
+                <h3>Thăm dò chủ đề 2021–2026</h3>
+                <p>Từ điển nền 254 từ + 62 luật ngữ cảnh (v4), đa nhãn 8 KA/55 KU. Đối chiếu mô tả tách biệt với Švábenský et al. (2020).</p>
+              </div>
+              <div class="pipe-step" data-jump="validation" data-sub="g2">
+                <div class="pipe-badge">G2</div>
+                <h3>Tập phát triển 100 case</h3>
+                <p>Seed <code>14020261221</code>, assisted review (LLM gợi ý + người rà chốt), khóa SHA-256. V4 đạt 96/100 <em>in-sample</em>.</p>
+              </div>
+              <div class="pipe-step" data-jump="validation" data-sub="g3">
+                <div class="pipe-badge">G3</div>
+                <h3>Audit 34 bài Attack–Defense → v5</h3>
+                <p>Chẩn đoán sai khác với nhãn AI full review; cải tiến luật v5 nhận diện bản vá, lỗi cấu hình và tra cứu <code>teams.json</code>.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: LIVE CLASSIFIER -->
+        <section class="tab-panel" id="tab-classifier">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Demo Phân loại Write-up Trực tiếp (POST <code>/api/classify</code>)</h2>
+                <p class="card-desc">Gọi trực tiếp engine Python <code>classify_all_v4.py</code> và <code>classify_all_v5.py</code> trên văn bản bạn nhập hoặc chọn kịch bản mẫu an toàn bên dưới</p>
+              </div>
+              <span class="tag tag-emerald">Chạy thật theo bộ luật v4 & v5</span>
+            </div>
+
+            <div class="sample-chips" id="sampleChips"></div>
+
+            <div class="classifier-input-wrap">
+              <textarea id="classifyInput" rows="9" placeholder="Dán nội dung một write-up CTF (tiếng Anh/Việt) vào đây hoặc bấm chọn một ví dụ ở trên..."></textarea>
+              <div class="classifier-toolbar">
+                <div class="input-meta" id="inputCharInfo">0 ký tự · Sẵn sàng gọi API</div>
+                <div class="toolbar-btns">
+                  <button class="btn btn-ghost" id="clearClassifyBtn">Xóa văn bản</button>
+                  <button class="btn btn-primary" id="runClassifyBtn">▶ Chạy phân loại v4 & v5</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="classifyResultArea" class="classify-results hidden">
+            <div class="status-strip" id="classifyStatsStrip"></div>
+            <div id="classifyDiffBanner"></div>
+            <div class="grid-2">
+              <div class="card version-card" id="v4ResultCard"></div>
+              <div class="card version-card" id="v5ResultCard"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: ANALYTICS G1 -->
+        <section class="tab-panel" id="tab-analytics">
+          <div class="toolbar-card card">
+            <div class="filter-row">
+              <div class="segmented" id="analyticsVerToggle">
+                <button class="seg-btn active" data-ver="v4">Bộ luật v4 (mốc báo cáo)</button>
+                <button class="seg-btn" data-ver="v5">Bộ luật v5 (sau audit G3)</button>
+              </div>
+              <div class="filter-group">
+                <label for="analyticsGroupSelect">Phạm vi năm:</label>
+                <select id="analyticsGroupSelect" class="select-input"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Phân bố 8 Knowledge Area (KA)</h2>
+                  <p class="card-desc">Tỷ lệ % bài mang nhãn KA (đa nhãn — một bài có thể thuộc nhiều KA)</p>
+                </div>
+                <span class="tag tag-blue" id="analyticsKaTag">v4 · overall</span>
+              </div>
+              <div id="kaBarChart" class="bar-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Top 15 Knowledge Unit (KU) phổ biến nhất</h2>
+                  <p class="card-desc">Số bài gợi ý mang KU và tỷ lệ trên tổng tập ưu tiên</p>
+                </div>
+                <span class="tag tag-emerald" id="analyticsKuTag">Top 15 / 55 KU</span>
+              </div>
+              <div id="kuBarChart" class="bar-list"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Biến động tỷ lệ gợi ý KA theo năm (2021–2026, v4 thăm dò)</h2>
+                <p class="card-desc">Mỗi điểm là % bài ưu tiên cùng năm mang nhãn v4 · Đoạn 2025 → 2026 vẽ <strong>nét đứt</strong> do 2026 chưa trọn kỳ (n = 218)</p>
+              </div>
+              <span class="tag tag-amber">Chưa phải xu hướng kiểm định</span>
+            </div>
+            <div id="yearlyLineChart" class="line-chart-wrap"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Tác động của cải tiến v5 so với v4 trên cùng 7.744 bài</h2>
+                <p class="card-desc">Tổng cộng 21 bài thay đổi tập KU hoặc cờ OSINT giữa v4 và v5</p>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="jumpToChangedBtn">Xem danh sách 21 bài đổi nhãn →</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="v4v5CompareTable"></table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Đối chiếu MÔ TẢ hai giai đoạn (KHÔNG cùng phép đo — Không gộp chung trục)</h2>
+                <p class="card-desc">Đặt song song để tham khảo cách biểu hiện chủ đề; tuyệt đối không lấy hiệu hai % để kết luận tăng/giảm</p>
+              </div>
+              <span class="tag tag-rose">Không so sánh trực tiếp %</span>
+            </div>
+            <div class="grid-2" id="paperCompareGrid"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: CORPUS EXPLORER -->
+        <section class="tab-panel" id="tab-corpus">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Tra cứu Metadata & Kết quả phân loại (7.744 bài Corpus v1)</h2>
+                <p class="card-desc">Dữ liệu trích trực tiếp từ <code>classified_all_v4.csv</code>, <code>classified_all_v5.csv</code> & <code>manifest.csv</code> — không lưu/hiển thị toàn văn bên thứ ba</p>
+              </div>
+              <span class="tag tag-slate" id="corpusCountBadge">7.744 bài</span>
+            </div>
+
+            <div class="corpus-filters">
+              <input type="text" id="corpusSearch" class="text-input" placeholder="Tìm theo ID, event ID, KU, hoặc tín hiệu (vd: ghidra, sqli, 39632)..." />
+              <select id="corpusVersion" class="select-input">
+                <option value="v4">Nhãn v4 (mốc)</option>
+                <option value="v5">Nhãn v5 (cải tiến)</option>
+              </select>
+              <select id="corpusYear" class="select-input">
+                <option value="">Tất cả năm</option>
+                <option value="2021">2021</option>
+                <option value="2022">2022</option>
+                <option value="2023">2023</option>
+                <option value="2024">2024</option>
+                <option value="2025">2025</option>
+                <option value="2026">2026</option>
+              </select>
+              <select id="corpusFormat" class="select-input">
+                <option value="">Tất cả thể thức</option>
+                <option value="Jeopardy">Jeopardy (7.710)</option>
+                <option value="Attack-Defense">Attack-Defense (34)</option>
+              </select>
+              <select id="corpusKa" class="select-input">
+                <option value="">Tất cả 8 KA</option>
+              </select>
+              <select id="corpusStatus" class="select-input">
+                <option value="">Tất cả trạng thái</option>
+                <option value="automatic_exploratory">Có ≥1 KU</option>
+                <option value="unclassified">Không có KU</option>
+              </select>
+              <label class="checkbox-pill">
+                <input type="checkbox" id="corpusChangedOnly" />
+                <span>Chỉ 21 bài đổi nhãn v4→v5</span>
+              </label>
+              <label class="checkbox-pill">
+                <input type="checkbox" id="corpusOsintOnly" />
+                <span>Chỉ có OSINT</span>
+              </label>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table interactive-rows" id="corpusTable"></table>
+            </div>
+
+            <div class="pagination-bar" id="corpusPagination"></div>
+          </div>
+        </section>
+
+        <!-- TAB 5: VALIDATION G2 & G3 -->
+        <section class="tab-panel" id="tab-validation">
+          <div class="subtab-bar">
+            <button class="subtab-btn active" data-subtab="g2">G2 — Tập phát triển 100 case (in-sample)</button>
+            <button class="subtab-btn" data-subtab="g3">G3 — Audit 34 bài Attack–Defense & Cải tiến v5</button>
+          </div>
+
+          <!-- G2 Panel -->
+          <div class="subtab-panel active" id="subtab-g2">
+            <div class="notice-banner info" id="g2Notice"></div>
+            <div class="kpi-grid" id="g2Kpis"></div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Bảng đối chiếu 100 case G2 (Người rà chốt vs v4)</h2>
+                  <p class="card-desc">Seed <code>14020261221</code> · Khóa SHA-256 <code>bca873e8...14f0d</code> · Phân bổ năm 45/19/18/10/5/3</p>
+                </div>
+                <div class="filter-row">
+                  <button class="btn btn-rose btn-sm" id="g2MismatchToggle">Chỉ xem 4 ca sai khác</button>
+                  <select id="g2QualityFilter" class="select-input">
+                    <option value="">Tất cả chất lượng văn bản</option>
+                    <option value="full_enough">full_enough (83)</option>
+                    <option value="summary_or_link">summary_or_link (8)</option>
+                    <option value="unclear">unclear (7)</option>
+                    <option value="unreadable_or_blocked">unreadable_or_blocked (2)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="g2Table"></table>
+              </div>
+            </div>
+          </div>
+
+          <!-- G3 Panel -->
+          <div class="subtab-panel" id="subtab-g3">
+            <div class="notice-banner warning" id="g3Notice"></div>
+            <div class="kpi-grid" id="g3Kpis"></div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Đối chiếu sai khác theo từng KU trên 34 bài Attack–Defense (v4 vs v5 vs AI)</h2>
+                  <p class="card-desc">Trực quan hóa bước nhảy của v5: <code>Deployment and Maintenance</code> 0 → 15; giảm FP ở <code>Network Defense</code> (4 → 0) & <code>Systems Administration</code> (2 → 0)</p>
+                </div>
+                <span class="tag tag-amber">AI chưa qua người rà chốt</span>
+              </div>
+              <div id="g3KuChart" class="g3-ku-chart"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Chi tiết toàn bộ 34 bài Attack–Defense</h2>
+                  <p class="card-desc">Bấm vào từng bài để xem tóm tắt tiếng Việt, bằng chứng trích ngắn & so sánh nhãn v4 / v5 / AI</p>
+                </div>
+                <div class="filter-row">
+                  <button class="btn btn-ghost btn-sm" id="g3HighlightBtn">Nổi bật case 39632 & 28789</button>
+                  <select id="g3Filter" class="select-input">
+                    <option value="all">Tất cả 34 bài</option>
+                    <option value="improved">Các bài v5 cải thiện so với v4</option>
+                    <option value="defense">Bài có bản vá / phòng thủ (yes/partial)</option>
+                    <option value="osint">Bài có tín hiệu OSINT</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table interactive-rows" id="g3Table"></table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: CSEC2017 SCHEMA -->
+        <section class="tab-panel" id="tab-skills">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Khung CSEC2017 (8 KA / 55 KU) & Từ điển / Luật phân loại</h2>
+                <p class="card-desc" id="schemaDesc"></p>
+              </div>
+              <input type="text" id="schemaSearch" class="text-input sm" placeholder="Lọc KA, KU hoặc từ khóa..." />
+            </div>
+            <div id="schemaGrid" class="schema-grid"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Detail Modal (for Corpus & G3 rows) -->
+  <div class="modal-backdrop hidden" id="detailModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle">Chi tiết Write-up</h2>
+        <button class="modal-close" id="modalCloseBtn">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- 6-Minute Presentation Guide Modal -->
+  <div class="modal-backdrop hidden" id="scriptModal">
+    <div class="modal-card wide">
+      <div class="modal-header">
+        <h2>📋 Kịch bản Demo 6 phút trước Hội đồng (theo HUONG_DAN_DEMO.md)</h2>
+        <button class="modal-close" id="scriptCloseBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="script-timeline">
+          <div class="script-step">
+            <div class="script-time">0:00 – 0:40</div>
+            <div>
+              <strong>Mở đầu & Bài toán</strong>
+              <p>Nêu câu hỏi nghiên cứu: write-up CTF 2021–2026 thể hiện KA/KU nào theo CSEC2017, và phép ánh xạ tự động có đáng tin hay không?</p>
+              <button class="btn btn-ghost btn-xs" data-script-jump="overview">Mở Tab 01</button>
+            </div>
+          </div>
+          <div class="script-step">
+            <div class="script-time">0:40 – 2:00</div>
+            <div>
+              <strong>Dữ liệu & Phễu kiểm toán</strong>
+              <p>Trình bày phễu 14.713 URL → 11.836 tệp <code>ok</code> → 7.744 ứng viên ưu tiên; nhấn mạnh đã lọc <code>ctftimecanary</code> (11.782 tệp) và khóa SHA-256.</p>
+              <button class="btn btn-ghost btn-xs" data-script-jump="overview">Xem Phễu dữ liệu</button>
+            </div>
+          </div>
+          <div class="script-step">
+            <div class="script-time">2:00 – 3:00</div>
+            <div>
+              <strong>Demo phân loại trực tiếp (v4 vs v5)</strong>
+              <p>Chạy trực tiếp trên ví dụ Web SQLi + Patch hoặc Forensics + <code>teams.json</code> để hội đồng thấy cơ chế từ điển 254 từ + 62 luật ngữ cảnh, đa nhãn và khác biệt v4 → v5.</p>
+              <button class="btn btn-primary btn-xs" data-script-jump="classifier">Mở Tab 02 Live</button>
+            </div>
+          </div>
+          <div class="script-step">
+            <div class="script-time">3:00 – 4:05</div>
+            <div>
+              <strong>Kết quả thăm dò v4 & G1</strong>
+              <p>Nhấn mạnh <strong>5.248/7.744 (67,77%) là độ phủ gợi ý</strong>; xem biểu đồ theo năm (2026 nét đứt) và bảng đối chiếu tách biệt với bài báo 2012–2020.</p>
+              <button class="btn btn-ghost btn-xs" data-script-jump="analytics">Mở Tab 03 G1</button>
+            </div>
+          </div>
+          <div class="script-step">
+            <div class="script-time">4:05 – 5:25</div>
+            <div>
+              <strong>G2 Tập phát triển & G3 Audit Attack–Defense</strong>
+              <p>Nêu rõ G2 96/100 là <em>in-sample</em>; chuyển sang G3 chỉ dòng <code>Deployment and Maintenance</code> (0 → 15) và mở case <code>39632</code>, <code>28789</code>.</p>
+              <button class="btn btn-ghost btn-xs" data-script-jump="validation" data-script-sub="g3">Mở Tab 05 G3</button>
+            </div>
+          </div>
+          <div class="script-step">
+            <div class="script-time">5:25 – 6:00</div>
+            <div>
+              <strong>Khung CSEC2017 & Giới hạn liêm chính</strong>
+              <p>Cho xem khung 8 KA/55 KU, nhấn mạnh đây là đối chiếu thăm dò; nhãn AI chưa qua người rà chốt và không suy rộng cho 7.744 bài.</p>
+              <button class="btn btn-ghost btn-xs" data-script-jump="skills">Mở Tab 06 CSEC2017</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

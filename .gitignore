@@ -1,4 +1,8 @@
 # Third-party write-up text is kept locally for research, not publication.
 dataset_new/downloaded/
 dataset_new/analysis_ready/
+repro_2012_2020/data/writeups/
+repro_2012_2020/data/download_logs/
+repro_2012_2020/data_no_payload/
+repro_2012_2020/src/failed_urls.txt
 __pycache__/

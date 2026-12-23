@@ -6,7 +6,7 @@
 - `Mô tả KU`: dịch/tóm sát câu mô tả KU trong bảng CSEC2017;
 - `Topic`: CSEC2017 không có câu định nghĩa riêng ở cấp KU cho KU đó, nên định nghĩa được tổng hợp từ **các topic chính thức** của KU trong bảng CSEC2017. Đây không phải văn bản trích nguyên văn.
 
-Tài liệu này chỉ để **tra định nghĩa**. Quy ước áp dụng khi đọc write-up CTF (ví dụ encoding → Cryptography; từ v4, OSINT được gộp vào Human Security / Social Engineering) nằm trong báo cáo phương pháp [`NT140.md`](../NT140.md) và mã bộ phân loại [`classify_all_v11.py`](classify_all_v11.py). `OSINT` **không phải** KU thứ 56.
+Tài liệu này chỉ để **tra định nghĩa**. Quy ước áp dụng khi đọc write-up CTF (ví dụ encoding → Cryptography; từ v4, OSINT được gộp vào Human Security / Social Engineering) nằm trong báo cáo phương pháp [`BAO_CAO_DU_AN.md`](../BAO_CAO_DU_AN.md) và mã bộ phân loại [`classify_all_v11.py`](classify_all_v11.py). `OSINT` **không phải** KU thứ 56.
 
 ## Tổng quan
 
@@ -154,5 +154,5 @@ Tài liệu này chỉ để **tra định nghĩa**. Quy ước áp dụng khi �
 ## Ghi chú sử dụng
 
 - **Không dùng định nghĩa ở đây để tự động gán nhãn:** đây là tài liệu tham chiếu của con người; quy trình G2 100 case mới (assisted review) nằm ở [`audit/kiem_dinh/g2_assisted_100_summary.md`](audit/kiem_dinh/g2_assisted_100_summary.md).
-- **Phân biệt với quy ước của nhóm:** quy ước CTF (encoding → Cryptography, web content discovery → Implementation, OSINT → Human Security / Social Engineering) được ghi trong [`NT140.md`](../NT140.md) và `classify_all_v11.py`; đây không phải định nghĩa gốc CSEC2017.
+- **Phân biệt với quy ước của nhóm:** quy ước CTF (encoding → Cryptography, web content discovery → Implementation, OSINT → Human Security / Social Engineering) được ghi trong [`BAO_CAO_DU_AN.md`](../BAO_CAO_DU_AN.md) và `classify_all_v11.py`; đây không phải định nghĩa gốc CSEC2017.
 - **Tên và số lượng KU** khớp danh mục 8 KA/55 KU trong [`keywords_team_pilot_v0.json`](keywords_team_pilot_v0.json).

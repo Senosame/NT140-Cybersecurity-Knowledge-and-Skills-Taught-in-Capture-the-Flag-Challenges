@@ -11,7 +11,7 @@ final_exact_KU: 34/100 (28/93 labeled-only; 25/82 full_enough)
 final_TP_FP_FN_KU: 71/28/69
 final_micro_P_R_F1: 0.7172 / 0.5071 / 0.5941
 note: 34/100 and 59.41% are exploratory comparisons against unverified AI labels, not official accuracy; do not extrapolate to 7,744 or infer trends
-md_cleanup: deleted guide/plan/README/outdated files and G4; only report, slide content and reference files retained
+md_cleanup: merged remote demo_web + repro_2012_2020 additions; removed old guides/outdated docs and G4 from project reports
 files:
 dataset_new/classify_all_v11.py: sha256 4ddcf3ec7bd29efd8d6a0505225ef2cc5a8a778072eadf86bd705f513770d463 bytes 2929
 dataset_new/keywords_team_pilot_v0.json: sha256 58ce26dd8854721db915aa6a172dea5ffa9938b4ab2a50a54b9962df8b8ebe43 bytes 20858
@@ -25,11 +25,9 @@ dataset_new/audit/v9_eval/v9_eval_ai_review.csv: sha256 ee9646b1683fad45304c252c
 dataset_new/audit/v9_eval/v9_eval_human_check.csv: sha256 5b723c32968fac5182fe593e4b012115c7d9f9b03ab80107d040efc897bcc92a bytes 51294
 dataset_new/audit/CHOT_DU_AN.md: sha256 fb01c2f4c7243c41114427a6ff095917607af224c4b266d99758cb23cc9fb6a2 bytes 12032
 dataset_new/audit/KET_QUA_BENCHMARK_100_ID_CUOI.md: sha256 2c30421bfa3702b1cd2c24a6aa97aedebff299487b60d3145ef1647d50414295 bytes 4362
-BAO_CAO_DU_AN.md: sha256 ba9ae4dd87ea51403fa7c0e101da8fdbf4e3a51565cdac67efab43bd3fda6946 bytes 17327
-BAO_CAO_TONG_HOP_DU_AN.md: sha256 e62533413e8c19802c16f8df9c168f1cced74bfb359622dc3acdbb681dd9f7d3 bytes 3799
-BAO_CAO_TAI_HIEN_2012_2020.md: sha256 076ea135d68981cb78fdcf7a42c9f19bd2fbb8b23a0a9b561663a5409688b90c bytes 46766
-NT140.md: sha256 0bb93861fd70fd96236595b8a95362698ba83236d2fd69a70ef5dcb0c4b9e2b8 bytes 15214
-SLIDE_CHOT_NT140.md: sha256 e4bf48e79d84e7ca6a4c3c076201a7dfd06b5d83886173b60c2f5dfd7953dbb9 bytes 35123
+BAO_CAO_DU_AN.md: sha256 36f39a63fd86604c37a8e8861f706f40fb1405888c3877f9d2cde13bfd750bf8 bytes 50476
+BAO_CAO_TAI_HIEN_2012_2020.md: sha256 283d17eb2e710450326df840e8a81590900c1604189969d0e85bafb4e68807e6 bytes 64604
+SLIDE_CHOT_NT140.md: sha256 046d506ca4c2df4130aed895e32ea63e9d09677781525d0f2ddb221bca84a790 bytes 35120
 dataset_new/audit/du_lieu/quality_report.md: sha256 175fe7e3db32429557872b75c67d7e73b5faae3b5c94cfa91649f878dca13170 bytes 10056
 dataset_new/audit/g1/g1_doi_chieu_mo_ta_bai_bao.md: sha256 bb9942fa62c0c87966fce8b82fd33226649b0386963cd91e04beb2453ce99735 bytes 2783
 dataset_new/audit/g1/g1_exploratory_v11.md: sha256 23eee2575f5a5d4015938915ad15f35523dde36096e38f0103ee06796bc75956 bytes 3845
@@ -40,4 +38,4 @@ dataset_new/audit/kiem_dinh/g2_assisted_100_summary.md: sha256 2111464ac3e017cdd
 dataset_new/audit/phan_loai/classified_all_v11.md: sha256 cbff83c7e4c732cd77fdd1977b14140753bd7fd5dc6bf724f66ede9da483b61d bytes 3242
 dataset_new/audit/phuong_phap/so_sanh_loc_writeup_voi_bai_bao.md: sha256 9c155648a97f969bc28354e9dcfa2e845aefb4a959572b3edd042dfde1d7697e bytes 6319
 dataset_new/comparability_audit.md: sha256 72abf07479191a1efef5ba180f78e40e67f2947b412624e4e7adcf1339b57545 bytes 6031
-dataset_new/KA_KU_DEFINITIONS.md: sha256 a90642d70646ca3b97fc2f770047ced3b01e761ad63a246f087e016229ed9e37 bytes 23527
+dataset_new/KA_KU_DEFINITIONS.md: sha256 1718d14a143dd749e970bcf63f3a9384912dca2c6c7403b9c6d4fca901e88ed1 bytes 23559
