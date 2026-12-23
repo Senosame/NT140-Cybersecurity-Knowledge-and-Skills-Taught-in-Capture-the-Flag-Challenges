@@ -688,6 +688,94 @@ code {
   color: var(--text);
 }
 
+.dropzone {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 2px dashed var(--border-strong);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.dropzone:hover, .dropzone:focus {
+  border-color: var(--primary);
+  background: #eff6ff;
+  outline: none;
+}
+
+.dropzone.drag-over {
+  border-color: var(--primary);
+  background: #dbeafe;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+.dropzone-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.dropzone-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.dropzone-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.dropzone-link {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.dropzone-sub {
+  font-size: 0.77rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.file-pill-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  border-radius: 9px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  font-size: 0.82rem;
+}
+
+.file-pill-info {
+  font-weight: 600;
+  color: #1e3a8a;
+}
+
+.file-pill-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkbox-pill.compact {
+  padding: 4px 9px;
+  font-size: 0.77rem;
+}
+
+.classifier-input-wrap textarea.drag-over {
+  border-color: var(--primary);
+  background: #eff6ff;
+}
+
 .classifier-input-wrap textarea {
   width: 100%;
   border: 1px solid var(--border-strong);

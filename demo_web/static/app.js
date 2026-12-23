@@ -1,43 +1,34 @@
-/* NT140 Demo Web Frontend — connects to Flask REST APIs */
+/* NT140 Demo Web Frontend — v11 finalized (4 focused tabs) */
 
 const state = {
-  overview: null,
+  meta: null,
   analytics: null,
-  analyticsVer: "v4",
+  analyticsVer: "v11",
   analyticsGroup: "overall",
   corpusPage: 1,
+  v11Final: null,
   g2: null,
   g2MismatchOnly: false,
   g3: null,
-  g3HighlightDemo: false,
-  schema: null,
   kaColors: {},
 };
 
 const TAB_TITLES = {
-  overview: [
-    "Tổng quan & Phễu kiểm toán dữ liệu",
-    "Phân tích kiến thức & kỹ năng an ninh mạng trong write-up CTF giai đoạn 2021–2026 theo khung CSEC2017 (8 KA / 55 KU)",
-  ],
   classifier: [
-    "Demo Phân loại Write-up Trực tiếp (v4 vs v5)",
-    "Chạy bộ luật Python trực tiếp qua POST /api/classify — hiển thị đa nhãn KA/KU, tín hiệu giải thích và lọc ctftimecanary",
+    "Phân loại Write-up Trực tiếp (v4 vs v11)",
+    "Chạy trực tiếp engine Python classify_all_v4 (62 luật) và bản chốt classify_all_v11 (122 luật) qua POST /api/classify",
   ],
   analytics: [
-    "Thống kê thăm dò G1 & Đối chiếu mô tả bài báo",
-    "Phân bố KA/KU theo năm (2021–2026*), so sánh tác động v4 → v5 và đặt cạnh mốc Švábenský et al. (2020) tách biệt phép đo",
+    "Thống kê thăm dò G1 & Đối chiếu mô tả bài báo (v11)",
+    "Phân bố KA/KU theo năm (2021–2026*), so sánh v4 → v11 trên 7.744 bài và đối chiếu tách biệt với Švábenský et al. (2020)",
   ],
   corpus: [
     "Tra cứu Corpus v1 (7.744 write-up ưu tiên)",
-    "Lọc theo năm, thể thức, KA, trạng thái phân loại, cờ OSINT và 21 bài thay đổi nhãn giữa v4 → v5",
+    "Lọc theo năm, thể thức, 8 KA, trạng thái phân loại, cờ OSINT và các bài thay đổi nhãn giữa v4 → v11",
   ],
   validation: [
-    "Kiểm định G2 (100 case) & Audit G3 (34 Attack–Defense)",
-    "Tách biệt rõ tập phát triển in-sample G2 và chẩn đoán sai khác G3 dùng để phát triển luật v5",
-  ],
-  skills: [
-    "Khung tham chiếu CSEC2017",
-    "Bản đồ 8 KA / 55 KU, từ điển nền và luật ngữ cảnh của bộ phân loại",
+    "Đánh giá bản chốt v11 (100 ID cuối), G2 & G3",
+    "Tách bạch kết quả đối chiếu 1 lần trên 100 ID cuối đã khóa với hai tập phát triển in-sample G2 và G3",
   ],
 };
 
@@ -92,12 +83,10 @@ function switchTab(tabId, subTab = null) {
   if (tabId === "analytics" && !state.analytics) loadAnalytics();
   if (tabId === "corpus") loadCorpus();
   if (tabId === "validation") {
+    if (!state.v11Final) loadV11Final();
     if (!state.g2) loadG2();
     if (!state.g3) loadG3();
     if (subTab) switchSubTab(subTab);
-  }
-  if (tabId === "skills") {
-    if (!state.schema) loadSchema();
   }
 }
 
@@ -110,145 +99,29 @@ function switchSubTab(subId) {
   });
 }
 
-/* ==================== Tab 1: Overview ==================== */
-async function loadOverview() {
-  const data = await fetchJson("/api/overview");
-  state.overview = data;
+/* ==================== Initial Metadata & Tab 1: Live Classifier ==================== */
+async function loadMeta() {
+  const data = await fetchJson("/api/meta");
+  state.meta = data;
   state.kaColors = data.ka_meta || {};
-
-  // Populate corpus KA dropdown
-  const kaSelect = document.getElementById("corpusKa");
-  kaSelect.innerHTML =
-    '<option value="">Tất cả 8 KA</option>' +
-    data.ka_order.map((ka) => `<option value="${esc(ka)}">${esc(ka)}</option>`).join("");
 
   // Disclaimers
   document.getElementById("disclaimerList").innerHTML = data.disclaimers
     .map((d) => `<li>${esc(d)}</li>`)
     .join("");
 
-  // KPI cards
-  const cs = data.corpus_summary;
-  const f = data.funnel;
-  document.getElementById("overviewKpis").innerHTML = `
-    <div class="kpi-card accent-blue">
-      <div class="kpi-label">Corpus ưu tiên v1</div>
-      <div class="kpi-value">${fmtNum(cs.total)}</div>
-      <div class="kpi-sub">${fmtNum(cs.jeopardy)} Jeopardy · ${fmtNum(cs.attack_defense)} Attack–Defense · ${fmtNum(f.events_count)} sự kiện</div>
-    </div>
-    <div class="kpi-card accent-emerald">
-      <div class="kpi-label">Độ phủ gợi ý v4 (≠ độ đúng)</div>
-      <div class="kpi-value">${cs.v4_coverage_pct}%</div>
-      <div class="kpi-sub">${fmtNum(cs.v4_with_ku)} có ≥1 KU · ${fmtNum(cs.v4_without_ku)} chưa có KU · OSINT: ${fmtNum(cs.v4_osint)}</div>
-    </div>
-    <div class="kpi-card accent-violet">
-      <div class="kpi-label">Cải tiến luật v5 sau Audit G3</div>
-      <div class="kpi-value">${cs.v5_coverage_pct}%</div>
-      <div class="kpi-sub">${fmtNum(cs.v5_changed_count)} bài đổi nhãn/OSINT so với v4 · ${fmtNum(cs.v5_with_ku)} bài có ≥1 KU</div>
-    </div>
-    <div class="kpi-card accent-amber">
-      <div class="kpi-label">Từ điển & Luật ngữ cảnh</div>
-      <div class="kpi-value">${data.project.base_dictionary_terms} từ + ${data.project.v4_context_rules} luật</div>
-      <div class="kpi-sub">Khung ${esc(data.project.framework)} · V5 có ${data.project.v5_context_rules} luật ngữ cảnh</div>
-    </div>
-  `;
+  // Corpus KA dropdown & changed label
+  const kaSelect = document.getElementById("corpusKa");
+  kaSelect.innerHTML =
+    '<option value="">Tất cả 8 KA</option>' +
+    data.ka_order.map((ka) => `<option value="${esc(ka)}">${esc(ka)}</option>`).join("");
+  document.getElementById("corpusChangedLabel").textContent =
+    `Chỉ ${fmtNum(data.corpus_summary.v11_changed_count)} bài đổi nhãn v4→v11`;
 
-  // Funnel
-  const steps = [
-    { label: "1. URL write-up xử lý", sub: "Thu thập CTFtime ID ≥ 25000", val: f.total_urls, color: "#64748b" },
-    { label: "2. Tải có văn bản (ok)", sub: `Loại ${fmtNum(f.no_full_text)} no_full_text, ${fmtNum(f.outside_year_range)} ngoài năm, ${fmtNum(f.http_error)} lỗi HTTP`, val: f.downloaded_ok, color: "#3b82f6" },
-    { label: "3. Ứng viên thô sau lọc rác", sub: `Bỏ ${fmtNum(f.reject_link_stub)} link stub, ${fmtNum(f.reject_short)} <40 ký tự, ${fmtNum(f.review_short)} ngắn cần duyệt`, val: f.candidate_raw, color: "#0891b2" },
-    { label: "4. Corpus ưu tiên v1 (SHA-256)", sub: "Loại thêm 2 mẫu không phải lời giải (33968, 32537)", val: f.priority_corpus_v1, color: "#2563eb" },
-    { label: "5. Có ≥1 KU gợi ý (v4)", sub: "Độ phủ gợi ý 67,77% — chưa phải nhãn chuẩn vàng", val: cs.v4_with_ku, color: "#059669" },
-  ];
-  document.getElementById("funnelChart").innerHTML = steps
-    .map((s) => {
-      const pct = Math.max(8, (s.val / f.total_urls) * 100);
-      return `
-        <div class="funnel-row">
-          <div class="funnel-label">${esc(s.label)}<small>${esc(s.sub)}</small></div>
-          <div class="funnel-bar-bg">
-            <div class="funnel-bar-fill" style="width:${pct.toFixed(1)}%;background:${s.color}">
-              ${((s.val / f.total_urls) * 100).toFixed(1)}%
-            </div>
-          </div>
-          <div class="funnel-val">${fmtNum(s.val)}</div>
-        </div>
-      `;
-    })
-    .join("");
-
-  // Yearly overview mini-chart + table
-  renderYearlyOverview(data.yearly_overview);
-
-  // Live classifier sample presets
+  // Render live demo sample chips and pre-run sample 1 so screen is immediately rich
   renderSampleChips(data.demo_samples);
 }
 
-function renderYearlyOverview(rows) {
-  const maxVal = Math.max(...rows.map((r) => r.selected_articles), 1);
-  const w = 520, h = 165, padL = 38, padB = 26, padT = 16;
-  const barW = 46;
-  const gap = (w - padL - 20 - barW * rows.length) / Math.max(rows.length - 1, 1);
-
-  const bars = rows
-    .map((r, i) => {
-      const x = padL + i * (barW + gap);
-      const totalH = (r.selected_articles / maxVal) * (h - padT - padB);
-      const kuH = (r.selected_with_any_KU / maxVal) * (h - padT - padB);
-      const yTotal = h - padB - totalH;
-      const yKu = h - padB - kuH;
-      const dash = r.incomplete_year ? 'stroke-dasharray="4 3" stroke="#d97706" stroke-width="1.5"' : "";
-      return `
-        <g>
-          <rect x="${x}" y="${yTotal}" width="${barW}" height="${totalH}" rx="4" fill="#cbd5e1" ${dash}></rect>
-          <rect x="${x}" y="${yKu}" width="${barW}" height="${kuH}" rx="4" fill="${r.incomplete_year ? "#f59e0b" : "#2563eb"}"></rect>
-          <text x="${x + barW / 2}" y="${yTotal - 5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">${fmtNum(r.selected_articles)}</text>
-          <text x="${x + barW / 2}" y="${h - 8}" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">${r.year}${r.incomplete_year ? "*" : ""}</text>
-        </g>
-      `;
-    })
-    .join("");
-
-  document.getElementById("yearlyOverviewChart").innerHTML = `
-    <svg viewBox="0 0 ${w} ${h}" width="100%" style="max-height:185px">
-      ${bars}
-    </svg>
-    <div class="line-legend">
-      <span class="legend-item"><span class="legend-swatch" style="background:#2563eb;height:10px"></span>Có ≥1 KU (v4)</span>
-      <span class="legend-item"><span class="legend-swatch" style="background:#cbd5e1;height:10px"></span>Chưa có KU</span>
-      <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b;height:10px"></span>2026* chưa trọn kỳ</span>
-    </div>
-  `;
-
-  document.getElementById("yearlyOverviewTable").innerHTML = `
-    <thead>
-      <tr>
-        <th>Năm</th>
-        <th class="num">URL</th>
-        <th class="num">Ứng viên</th>
-        <th class="num">≥1 KU (v4)</th>
-        <th class="num">Độ phủ</th>
-      </tr>
-    </thead>
-    <tbody>
-      ${rows
-        .map(
-          (r) => `
-        <tr>
-          <td><strong>${r.year}${r.incomplete_year ? "*" : ""}</strong></td>
-          <td class="num">${fmtNum(r.known_year_urls)}</td>
-          <td class="num">${fmtNum(r.selected_articles)}</td>
-          <td class="num">${fmtNum(r.selected_with_any_KU)}</td>
-          <td class="num"><strong>${r.selected_with_any_KU_pct.toFixed(2)}%</strong></td>
-        </tr>`
-        )
-        .join("")}
-    </tbody>
-  `;
-}
-
-/* ==================== Tab 2: Live Classifier ==================== */
 function renderSampleChips(samples) {
   const container = document.getElementById("sampleChips");
   container.innerHTML = samples
@@ -268,6 +141,7 @@ function renderSampleChips(samples) {
       container.querySelectorAll(".sample-chip").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       const ta = document.getElementById("classifyInput");
+      clearLoadedFileBadge();
       ta.value = s.text;
       updateCharInfo();
       runLiveClassification();
@@ -280,12 +154,59 @@ function updateCharInfo() {
   document.getElementById("inputCharInfo").textContent = `${fmtNum(len)} ký tự · Sẵn sàng gọi POST /api/classify`;
 }
 
+function fmtBytes(bytes) {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function clearLoadedFileBadge() {
+  document.getElementById("loadedFileBar").classList.add("hidden");
+  document.getElementById("loadedFileInfo").textContent = "";
+  document.getElementById("fileInput").value = "";
+  document.getElementById("hideFileTextToggle").checked = false;
+  document.getElementById("classifyInput").classList.remove("hidden");
+}
+
+async function handleFileUpload(file) {
+  if (!file) return;
+  const btn = document.getElementById("runClassifyBtn");
+  btn.disabled = true;
+  btn.textContent = "Đang đọc & phân loại tệp...";
+  document.querySelectorAll(".sample-chip").forEach((b) => b.classList.remove("active"));
+
+  const formData = new FormData();
+  formData.append("file", file);
+
+  try {
+    const res = await fetchJson("/api/classify-file", {
+      method: "POST",
+      body: formData,
+    });
+    const ta = document.getElementById("classifyInput");
+    ta.value = res.text || "";
+    updateCharInfo();
+
+    const meta = res.file || { name: file.name, size_bytes: file.size };
+    document.getElementById("loadedFileInfo").innerHTML =
+      `📄 <strong>${esc(meta.name)}</strong> · ${fmtBytes(meta.size_bytes)} · ${esc(meta.encoding || "utf-8")}` +
+      (meta.truncated ? ' <span class="tag tag-amber">Đã cắt tại 200.000 ký tự</span>' : "");
+    document.getElementById("loadedFileBar").classList.remove("hidden");
+    renderClassifyResult(res);
+  } catch (err) {
+    alert("Lỗi nạp tệp: " + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "▶ Chạy phân loại v4 & v11";
+  }
+}
+
 async function runLiveClassification() {
   const text = document.getElementById("classifyInput").value;
   if (!text.trim()) return;
   const btn = document.getElementById("runClassifyBtn");
   btn.disabled = true;
-  btn.textContent = "Đang chạy v4 & v5...";
+  btn.textContent = "Đang chạy v4 & v11...";
   try {
     const res = await fetchJson("/api/classify", {
       method: "POST",
@@ -297,7 +218,7 @@ async function runLiveClassification() {
     alert("Lỗi gọi API phân loại: " + err.message);
   } finally {
     btn.disabled = false;
-    btn.textContent = "▶ Chạy phân loại v4 & v5";
+    btn.textContent = "▶ Chạy phân loại v4 & v11";
   }
 }
 
@@ -319,14 +240,14 @@ function renderClassifyResult(res) {
   const diffBox = document.getElementById("classifyDiffBanner");
   if (diff.changed) {
     const parts = [];
-    if (diff.added_in_v5.length) parts.push(`<strong>V5 thêm KU:</strong> ${diff.added_in_v5.map(esc).join(", ")}`);
-    if (diff.removed_in_v5.length) parts.push(`<strong>V5 loại KU:</strong> ${diff.removed_in_v5.map(esc).join(", ")}`);
-    if (diff.osint_changed) parts.push(`<strong>Cờ OSINT:</strong> ${res.v4.osint_signal ? "1" : "0"} → ${res.v5.osint_signal ? "1" : "0"}`);
+    if (diff.added_in_v11.length) parts.push(`<strong>v11 thêm KU:</strong> ${diff.added_in_v11.map(esc).join(", ")}`);
+    if (diff.removed_in_v11.length) parts.push(`<strong>v11 loại KU:</strong> ${diff.removed_in_v11.map(esc).join(", ")}`);
+    if (diff.osint_changed) parts.push(`<strong>Cờ OSINT:</strong> ${res.v4.osint_signal ? "1" : "0"} → ${res.v11.osint_signal ? "1" : "0"}`);
     diffBox.innerHTML = `
       <div class="notice-banner success">
         <div class="notice-icon">Δ</div>
         <div>
-          <strong>Phát hiện khác biệt giữa bộ luật v4 và v5!</strong>
+          <strong>Phát hiện khác biệt giữa mốc v4 (${res.v4_rules_count} luật) và bản chốt v11 (${res.v11_rules_count} luật)!</strong>
           <div style="margin-top:4px">${parts.join(" &nbsp;·&nbsp; ")}</div>
         </div>
       </div>
@@ -335,13 +256,13 @@ function renderClassifyResult(res) {
     diffBox.innerHTML = `
       <div class="notice-banner info">
         <div class="notice-icon">=</div>
-        <div><strong>V4 và V5 cho cùng tập nhãn KU và cờ OSINT trên văn bản này.</strong></div>
+        <div><strong>v4 và v11 cho cùng tập nhãn KU và cờ OSINT trên văn bản này.</strong></div>
       </div>
     `;
   }
 
-  renderVersionCard("v4ResultCard", "Bộ phân loại v4 (mốc hiện hành)", res.v4_version, res.v4, "tag-slate");
-  renderVersionCard("v5ResultCard", "Bộ phân loại v5 (cải tiến sau audit G3)", res.v5_version, res.v5, "tag-blue");
+  renderVersionCard("v4ResultCard", `Mốc v4 (${res.v4_rules_count} luật ngữ cảnh)`, res.v4_version, res.v4, "tag-slate");
+  renderVersionCard("v11ResultCard", `Bản chốt v11 (${res.v11_rules_count} luật ngữ cảnh)`, res.v11_version, res.v11, "tag-blue");
 }
 
 function renderVersionCard(elId, title, verCode, data, tagClass) {
@@ -394,14 +315,13 @@ function renderVersionCard(elId, title, verCode, data, tagClass) {
   `;
 }
 
-/* ==================== Tab 3: Analytics G1 ==================== */
+/* ==================== Tab 2: Analytics G1 ==================== */
 async function loadAnalytics() {
   const data = await fetchJson(
     `/api/analytics?version=${encodeURIComponent(state.analyticsVer)}&group=${encodeURIComponent(state.analyticsGroup)}`
   );
   state.analytics = data;
 
-  // Populate group select once
   const sel = document.getElementById("analyticsGroupSelect");
   if (!sel.options.length) {
     sel.innerHTML = data.available_groups
@@ -411,6 +331,10 @@ async function loadAnalytics() {
   sel.value = data.group;
 
   document.getElementById("analyticsKaTag").textContent = `${data.version} · ${data.group}`;
+  document.getElementById("yearlyChartTitle").textContent =
+    `Biến động tỷ lệ gợi ý KA theo năm (2021–2026, ${data.version} thăm dò)`;
+  document.getElementById("v4v11ChangedDesc").textContent =
+    `Tổng cộng ${fmtNum(data.v11_changed_count)}/7.744 bài thay đổi tập KU hoặc cờ OSINT giữa v4 và v11`;
 
   // KA Bars
   const maxKa = Math.max(...data.ka.map((r) => r.prevalence_all_pct), 1);
@@ -446,27 +370,27 @@ async function loadAnalytics() {
   // Yearly Multi-line SVG Chart
   renderYearlyLineChart(data.yearly_ka_series);
 
-  // v4 vs v5 highlights table
-  document.getElementById("v4v5CompareTable").innerHTML = `
+  // v4 vs v11 highlights table
+  document.getElementById("v4v11CompareTable").innerHTML = `
     <thead>
       <tr>
         <th>Chỉ tiêu / Nhãn KU</th>
-        <th class="num">v4</th>
-        <th class="num">v5</th>
+        <th class="num">v4 (62 luật)</th>
+        <th class="num">v11 (122 luật)</th>
         <th class="num">Chênh lệch</th>
         <th>Ghi chú kỹ thuật</th>
       </tr>
     </thead>
     <tbody>
-      ${data.v4_vs_v5_highlights
+      ${data.v4_vs_v11_highlights
         .map((row) => {
-          const d = row.v5 - row.v4;
+          const d = row.v11 - row.v4;
           const badge = d > 0 ? `<span class="tag tag-emerald">+${d}</span>` : d < 0 ? `<span class="tag tag-rose">${d}</span>` : '<span class="tag tag-slate">0</span>';
           return `
             <tr>
               <td><strong>${esc(row.label)}</strong></td>
               <td class="num">${fmtNum(row.v4)}</td>
-              <td class="num"><strong>${fmtNum(row.v5)}</strong></td>
+              <td class="num"><strong>${fmtNum(row.v11)}</strong></td>
               <td class="num">${badge}</td>
               <td>${esc(row.note)}</td>
             </tr>`;
@@ -475,7 +399,7 @@ async function loadAnalytics() {
     </tbody>
   `;
 
-  // Side-by-side Paper vs Group comparison (strictly separate!)
+  // Side-by-side Paper vs Group v11 comparison (strictly separate!)
   const p = data.paper_reference;
   const g = data.group_reference;
   document.getElementById("paperCompareGrid").innerHTML = `
@@ -483,44 +407,44 @@ async function loadAnalytics() {
       <h3>Bài báo gốc — Švábenský et al. (2020)</h3>
       <dl class="compare-kv">
         <dt>Giai đoạn</dt><dd>${esc(p.period)}</dd>
-        <dt>Đầu vào</dt><dd><strong>${fmtNum(p.input_count)}</strong> write-up (${fmtNum(p.matched_articles)} có ≥1 từ khóa)</dd>
+        <dt>Đầu vào</dt><dd><strong>${fmtNum(p.input_count)}</strong> write-up (${fmtNum(p.matched_articles)} có ≥1 từ khóa — 54,43%)</dd>
         <dt>Từ điển</dt><dd>${fmtNum(p.dictionary_size)} từ khóa (không công bố toàn bộ)</dd>
         <dt>Phép đo riêng</dt><dd>${esc(p.metric_description)}</dd>
       </dl>
-      <div style="font-size:0.78rem;font-weight:700;color:#475569;margin-bottom:6px">KA nổi bật (theo tỷ trọng lượt từ khóa — Hình 7)</div>
+      <div style="font-size:0.78rem;font-weight:700;color:#475569;margin-bottom:6px">8 KA theo tỷ trọng NTF (Hình 7)</div>
       ${p.top_ka
         .map(
           (item) => `
-        <div class="bar-row" style="grid-template-columns:150px 1fr 70px;margin-bottom:5px">
+        <div class="bar-row" style="grid-template-columns:155px 1fr 68px;margin-bottom:5px">
           <div class="bar-name">${esc(item.name)}</div>
-          <div class="bar-track"><div class="bar-fill" style="width:${(item.value / 35) * 100}%;background:#64748b"></div></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${(item.value / 40) * 100}%;background:#64748b"></div></div>
           <div class="bar-num"><strong>${item.value}%</strong></div>
         </div>`
         )
         .join("")}
-      <div class="card-foot-note">KU Cryptography: <strong>${p.crypto_ku_pct}%</strong> (tỷ trọng lượt từ khóa chuẩn hóa, Bảng 3).</div>
+      <div class="card-foot-note">KU Cryptography: <strong>${p.crypto_ku_pct}%</strong> (tỷ trọng lượt khớp từ khóa chuẩn hóa, Bảng 3).</div>
     </div>
 
     <div class="compare-box group">
-      <h3>Nhóm 9 — Corpus mới (v4 thăm dò)</h3>
+      <h3>Nhóm 9 — Bản chốt v11 (thăm dò)</h3>
       <dl class="compare-kv">
         <dt>Giai đoạn</dt><dd>${esc(g.period)}</dd>
-        <dt>Đầu vào</dt><dd><strong>${fmtNum(g.input_count)}</strong> ứng viên ưu tiên (${fmtNum(g.matched_articles)} có ≥1 KU v4)</dd>
-        <dt>Từ điển + Luật</dt><dd>${g.dictionary_size} từ/cụm từ + ${g.context_rules} luật ngữ cảnh (đa nhãn)</dd>
+        <dt>Đầu vào</dt><dd><strong>${fmtNum(g.input_count)}</strong> tệp ưu tiên (${fmtNum(g.matched_articles)} có ≥1 KU v11 — 70,56%)</dd>
+        <dt>Từ điển + Luật</dt><dd>${g.dictionary_size} từ nền + <strong>${g.context_rules} luật ngữ cảnh</strong> (đa nhãn)</dd>
         <dt>Phép đo riêng</dt><dd>${esc(g.metric_description)}</dd>
       </dl>
-      <div style="font-size:0.78rem;font-weight:700;color:#1d4ed8;margin-bottom:6px">KA nổi bật (theo % bài mang nhãn v4 / 7.744)</div>
+      <div style="font-size:0.78rem;font-weight:700;color:#1d4ed8;margin-bottom:6px">8 KA theo % bài mang nhãn v11 / 7.744</div>
       ${g.top_ka
         .map(
           (item) => `
-        <div class="bar-row" style="grid-template-columns:150px 1fr 115px;margin-bottom:5px">
+        <div class="bar-row" style="grid-template-columns:155px 1fr 115px;margin-bottom:5px">
           <div class="bar-name">${esc(item.name)}</div>
-          <div class="bar-track"><div class="bar-fill" style="width:${(item.value / 35) * 100}%;background:${kaColor(item.name)}"></div></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${(item.value / 40) * 100}%;background:${kaColor(item.name)}"></div></div>
           <div class="bar-num"><strong>${item.value}%</strong> (${fmtNum(item.count)})</div>
         </div>`
         )
         .join("")}
-      <div class="card-foot-note">KU Cryptography: <strong>${g.crypto_ku_pct}%</strong> (${fmtNum(g.crypto_ku_count)}/7.744 bài) — <em>không trừ với 14,9% của bài báo!</em></div>
+      <div class="card-foot-note">KU Cryptography: <strong>${g.crypto_ku_pct}%</strong> (${fmtNum(g.crypto_ku_count)} bài) · Implementation: <strong>${g.impl_ku_pct}%</strong> (${fmtNum(g.impl_ku_count)} bài) — <em>không trừ với % bài báo!</em></div>
     </div>
   `;
 }
@@ -540,7 +464,6 @@ function renderYearlyLineChart(seriesMap) {
   const xPos = (y) => padL + ((y - 2021) / 5) * (W - padL - padR);
   const yPos = (p) => H - padB - (p / maxPct) * (H - padT - padB);
 
-  // Gridlines
   const grid = [0, 10, 20, 30, 40]
     .map((v) => {
       const y = yPos(v);
@@ -560,7 +483,6 @@ function renderYearlyLineChart(seriesMap) {
     )
     .join("");
 
-  // Vertical shaded region for 2026 incomplete year
   const x2025 = xPos(2025);
   const x2026 = xPos(2026);
   const incompleteShade = `<rect x="${x2025}" y="${padT}" width="${x2026 - x2025 + 14}" height="${H - padT - padB}" fill="#fef3c7" opacity="0.35"></rect>`;
@@ -614,7 +536,7 @@ function renderYearlyLineChart(seriesMap) {
   `;
 }
 
-/* ==================== Tab 4: Corpus Explorer ==================== */
+/* ==================== Tab 3: Corpus Explorer ==================== */
 async function loadCorpus() {
   const params = new URLSearchParams({
     version: document.getElementById("corpusVersion").value,
@@ -640,7 +562,7 @@ async function loadCorpus() {
         <tr data-id="${esc(r.id)}">
           <td>
             <strong>#${esc(r.id)}</strong>
-            ${r.changed_in_v5 ? '<span class="tag tag-amber" style="margin-left:4px">Δ v5</span>' : ""}
+            ${r.changed_in_v11 ? '<span class="tag tag-amber" style="margin-left:4px">Δ v11</span>' : ""}
           </td>
           <td>${r.year}</td>
           <td><span class="tag ${r.format === "Attack-Defense" ? "tag-violet" : "tag-slate"}">${esc(r.format)}</span></td>
@@ -698,24 +620,33 @@ async function openCorpusDetail(id) {
   document.getElementById("modalTitle").textContent = `Hồ sơ kiểm toán Write-up #${r.id} (${r.year} · ${r.format})`;
 
   let changeHtml = "";
-  if (r.v5_change) {
-    const ch = r.v5_change;
+  if (r.v11_change) {
+    const ch = r.v11_change;
     changeHtml = `
       <div class="notice-banner success" style="margin-bottom:14px">
         <div class="notice-icon">Δ</div>
         <div>
-          <strong>Thay đổi nhãn từ v4 → v5</strong><br/>
+          <strong>Thay đổi nhãn từ v4 → v11</strong><br/>
           ${ch.added_ku.length ? `Thêm KU: ${renderKuBadges(ch.added_ku, {}, "added")}<br/>` : ""}
           ${ch.removed_ku.length ? `Loại KU: ${renderKuBadges(ch.removed_ku, {}, "removed")}<br/>` : ""}
-          OSINT: ${ch.v4_osint ? "1" : "0"} → ${ch.v5_osint ? "1" : "0"}
+          OSINT: ${ch.v4_osint ? "1" : "0"} → ${ch.v11_osint ? "1" : "0"}
         </div>
       </div>`;
   }
 
-  let g3Html = "";
+  let extraReviewHtml = "";
+  if (data.v11_eval) {
+    const ev = data.v11_eval;
+    extraReviewHtml += `
+      <div class="signal-item" style="border-left:4px solid #2563eb;margin-top:14px">
+        <strong>100 ID cuối đã khóa (Case #${ev.case} · AI tham chiếu chưa qua người rà chốt)</strong>
+        <div style="margin:6px 0"><strong>KU AI:</strong> ${renderKuBadges(ev.ai.ku)}</div>
+        <div style="font-size:0.79rem;color:#475569">Chất lượng: <code>${esc(ev.text_quality)}</code> · Khớp trọn KU v11: <strong>${ev.exact_ku ? "Có" : "Không"}</strong></div>
+      </div>`;
+  }
   if (data.g3_review) {
     const g3 = data.g3_review;
-    g3Html = `
+    extraReviewHtml += `
       <div class="signal-item" style="border-left:4px solid #7c3aed;margin-top:14px">
         <strong>G3 — Phiếu AI Full Review (chưa qua người rà chốt)</strong>
         <p style="margin:6px 0">${esc(g3.summary_vi)}</p>
@@ -736,7 +667,7 @@ async function openCorpusDetail(id) {
     ${changeHtml}
     <div class="grid-2">
       <div class="signal-item">
-        <strong>Kết quả v4 (mốc)</strong>
+        <strong>Mốc v4 (62 luật)</strong>
         <div style="margin:8px 0">${renderKuBadges(r.v4.ku)}</div>
         <div style="font-size:0.76rem;color:#64748b;margin-bottom:5px">OSINT: <strong>${r.v4.osint ? "Có" : "Không"}</strong></div>
         <div class="signal-pills">
@@ -744,21 +675,115 @@ async function openCorpusDetail(id) {
         </div>
       </div>
       <div class="signal-item">
-        <strong>Kết quả v5 (cải tiến)</strong>
-        <div style="margin:8px 0">${renderKuBadges(r.v5.ku)}</div>
-        <div style="font-size:0.76rem;color:#64748b;margin-bottom:5px">OSINT: <strong>${r.v5.osint ? "Có" : "Không"}</strong></div>
+        <strong>Bản chốt v11 (122 luật)</strong>
+        <div style="margin:8px 0">${renderKuBadges(r.v11.ku)}</div>
+        <div style="font-size:0.76rem;color:#64748b;margin-bottom:5px">OSINT: <strong>${r.v11.osint ? "Có" : "Không"}</strong></div>
         <div class="signal-pills">
-          ${r.v5.signals.map((s) => `<span class="sig-pill ${s.startsWith("rule:") ? "rule" : "term"}">${esc(s)}</span>`).join("") || '<span class="tag tag-slate">Không có tín hiệu</span>'}
+          ${r.v11.signals.map((s) => `<span class="sig-pill ${s.startsWith("rule:") ? "rule" : "term"}">${esc(s)}</span>`).join("") || '<span class="tag tag-slate">Không có tín hiệu</span>'}
         </div>
       </div>
     </div>
-    ${g3Html}
-    <div class="card-foot-note"><em>Ghi chú liêm chính: Toàn văn write-up gốc được giữ cục bộ ngoài Git và không hiển thị trong công cụ demo công khai.</em></div>
+    ${extraReviewHtml}
+    <div class="card-foot-note"><em>Ghi chú liêm chính: Toàn văn write-up gốc được giữ cục bộ ngoài Git và không hiển thị trong công cụ demo.</em></div>
   `;
   document.getElementById("detailModal").classList.remove("hidden");
 }
 
-/* ==================== Tab 5: Validation G2 & G3 ==================== */
+/* ==================== Tab 4: Validation (100 ID Final v11, G2, G3) ==================== */
+async function loadV11Final() {
+  const data = await fetchJson("/api/validation/v11_final");
+  state.v11Final = data;
+
+  document.getElementById("v11FinalNotice").innerHTML = `
+    <div class="notice-icon">!</div>
+    <div><strong>Kết quả đối chiếu 100 ID cuối đã khóa (v11):</strong> ${esc(data.metadata.status_note)}</div>
+  `;
+
+  const mAll = data.all_metrics;
+  const mFull = data.full_enough_metrics;
+  document.getElementById("v11FinalKpis").innerHTML = `
+    <div class="kpi-card accent-blue">
+      <div class="kpi-label">Khớp trọn tập KU (100 bài)</div>
+      <div class="kpi-value">${mAll.exact_ku}/100</div>
+      <div class="kpi-sub">Trên ${mAll.non_empty_ref} bài có KU: <strong>${mAll.non_empty_exact_ku}/${mAll.non_empty_ref} (${mAll.non_empty_exact_ku_pct}%)</strong> · ${mAll.both_empty} cặp rỗng–rỗng</div>
+    </div>
+    <div class="kpi-card accent-emerald">
+      <div class="kpi-label">Chỉ 82 bài full_enough</div>
+      <div class="kpi-value">${mFull.exact_ku}/${mFull.n} KU</div>
+      <div class="kpi-sub">Khớp trọn KA: ${mFull.exact_ka}/${mFull.n} · Toàn tập KA: ${mAll.exact_ka}/100</div>
+    </div>
+    <div class="kpi-card accent-violet">
+      <div class="kpi-label">TP / FP / FN & Micro F1</div>
+      <div class="kpi-value">${(mAll.micro_f1 * 100).toFixed(2)}%</div>
+      <div class="kpi-sub">TP/FP/FN: ${mAll.tp}/${mAll.fp}/${mAll.fn} · P: ${mAll.micro_precision} / R: ${mAll.micro_recall}</div>
+    </div>
+    <div class="kpi-card accent-amber">
+      <div class="kpi-label">Độ ổn định v9 / v10 / v11</div>
+      <div class="kpi-value">0/100 đổi nhãn</div>
+      <div class="kpi-sub">OSINT đồng thuận ${mAll.osint_agree}/100 · ${data.metadata.empty_1ku_misses} bài 1-KU bị bỏ rỗng</div>
+    </div>
+  `;
+
+  renderV11FinalTable();
+}
+
+function renderV11FinalTable() {
+  if (!state.v11Final) return;
+  const f = document.getElementById("v11FinalFilter").value;
+  const rows = state.v11Final.cases.filter((c) => {
+    if (f === "match") return c.exact_ku;
+    if (f === "mismatch") return !c.exact_ku;
+    if (f === "empty1ku") return c.is_empty_1ku_miss;
+    if (f === "full_enough") return c.text_quality === "full_enough";
+    return true;
+  });
+
+  document.getElementById("v11FinalTable").innerHTML = `
+    <thead>
+      <tr>
+        <th>Case</th>
+        <th>ID</th>
+        <th>Năm</th>
+        <th>Chất lượng</th>
+        <th>AI tham chiếu (KU)</th>
+        <th>v11 dự đoán (KU)</th>
+        <th>Đối chiếu</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${rows
+        .map(
+          (c) => `
+        <tr class="${c.exact_ku ? "" : c.is_empty_1ku_miss ? "row-highlight" : "row-mismatch"}" data-eval-id="${esc(c.id)}">
+          <td>#${c.case}</td>
+          <td>
+            <strong>${esc(c.id)}</strong>
+            ${c.is_empty_1ku_miss ? '<div class="tag tag-amber" style="margin-top:2px">1-KU rỗng</div>' : ""}
+          </td>
+          <td>${c.year}</td>
+          <td><code>${esc(c.text_quality)}</code></td>
+          <td>${renderKuBadges(c.ai.ku)}</td>
+          <td>${renderKuBadges(c.v11.ku)}</td>
+          <td>
+            ${
+              c.exact_ku
+                ? '<span class="tag tag-emerald">Khớp trọn</span>'
+                : `<span class="tag tag-rose">Sai khác</span>
+                   ${c.fp_ku.length ? `<div style="font-size:0.73rem;color:#be123c">FP: ${esc(c.fp_ku.join(", "))}</div>` : ""}
+                   ${c.fn_ku.length ? `<div style="font-size:0.73rem;color:#b45309">FN: ${esc(c.fn_ku.join(", "))}</div>` : ""}`
+            }
+          </td>
+        </tr>`
+        )
+        .join("")}
+    </tbody>
+  `;
+
+  document.querySelectorAll("#v11FinalTable tbody tr[data-eval-id]").forEach((tr) => {
+    tr.addEventListener("click", () => openCorpusDetail(tr.dataset.evalId));
+  });
+}
+
 async function loadG2() {
   const data = await fetchJson("/api/validation/g2");
   state.g2 = data;
@@ -768,27 +793,28 @@ async function loadG2() {
     <div><strong>Lưu ý G2 (In-sample Development Set):</strong> ${esc(data.metadata.status_note)}</div>
   `;
 
-  const mAll = data.all_metrics;
-  const mFull = data.full_enough_metrics;
+  const m4 = data.v4_metrics;
+  const m11 = data.v11_metrics;
+  const mFull = data.v11_full_enough_metrics;
   document.getElementById("g2Kpis").innerHTML = `
     <div class="kpi-card accent-blue">
-      <div class="kpi-label">Khớp đúng tập KU (100 case)</div>
-      <div class="kpi-value">${mAll.exact_ku}/100 (${mAll.exact_ku_pct}%)</div>
-      <div class="kpi-sub">Khớp tập KA: ${mAll.exact_ka}/100 · In-sample</div>
+      <div class="kpi-label">Khớp trọn KU (v4 → v11)</div>
+      <div class="kpi-value">${m4.exact_ku} → ${m11.exact_ku}/100</div>
+      <div class="kpi-sub">Trên ${m11.non_empty_ref} bài có KU: <strong>${m11.non_empty_exact_ku}/${m11.non_empty_ref}</strong> · In-sample</div>
     </div>
     <div class="kpi-card accent-emerald">
-      <div class="kpi-label">Chỉ 83 case full_enough</div>
+      <div class="kpi-label">Chỉ 83 case full_enough (v11)</div>
       <div class="kpi-value">${mFull.exact_ku}/${mFull.n} (${mFull.exact_ku_pct}%)</div>
-      <div class="kpi-sub">Khớp tập KA: ${mFull.exact_ka}/${mFull.n} (${mFull.exact_ka_pct}%)</div>
+      <div class="kpi-sub">Khớp trọn KA: ${mFull.exact_ka}/${mFull.n}</div>
     </div>
     <div class="kpi-card accent-violet">
-      <div class="kpi-label">TP / FP / FN (tham khảo)</div>
-      <div class="kpi-value">${mAll.tp} / ${mAll.fp} / ${mAll.fn}</div>
-      <div class="kpi-sub">Micro P/R/F1: ${mAll.micro_precision} / ${mAll.micro_recall} / ${mAll.micro_f1}</div>
+      <div class="kpi-label">TP / FP / FN (v11 in-sample)</div>
+      <div class="kpi-value">${m11.tp} / ${m11.fp} / ${m11.fn}</div>
+      <div class="kpi-sub">Micro P/R/F1: ${m11.micro_precision} / ${m11.micro_recall} / ${m11.micro_f1}</div>
     </div>
     <div class="kpi-card accent-amber">
-      <div class="kpi-label">Đồng thuận cờ OSINT</div>
-      <div class="kpi-value">${mAll.osint_agree}/100</div>
+      <div class="kpi-label">Đồng thuận cờ OSINT (v11)</div>
+      <div class="kpi-value">${m11.osint_agree}/100</div>
       <div class="kpi-sub">Tag: ${esc(data.metadata.review_tag)}</div>
     </div>
   `;
@@ -800,7 +826,7 @@ function renderG2Table() {
   if (!state.g2) return;
   const qFilter = document.getElementById("g2QualityFilter").value;
   const rows = state.g2.cases.filter((c) => {
-    if (state.g2MismatchOnly && c.exact_ku_match) return false;
+    if (state.g2MismatchOnly && c.v11_exact_ku) return false;
     if (qFilter && c.text_quality !== qFilter) return false;
     return true;
   });
@@ -813,28 +839,28 @@ function renderG2Table() {
         <th>Năm</th>
         <th>Chất lượng</th>
         <th>Người rà chốt (KU)</th>
-        <th>V4 dự đoán (KU)</th>
-        <th>Kết quả</th>
+        <th>v11 dự đoán (KU)</th>
+        <th>Kết quả v11</th>
       </tr>
     </thead>
     <tbody>
       ${rows
         .map(
           (c) => `
-        <tr class="${c.exact_ku_match ? "" : "row-mismatch"}">
+        <tr class="${c.v11_exact_ku ? "" : "row-mismatch"}" data-g2-id="${esc(c.id)}">
           <td>#${c.case}</td>
           <td><strong>${esc(c.id)}</strong></td>
           <td>${c.year}</td>
           <td><code>${esc(c.text_quality)}</code></td>
-          <td>${renderKuBadges(c.user_ku)}</td>
-          <td>${renderKuBadges(c.v4_ku)}</td>
+          <td>${renderKuBadges(c.user.ku)}</td>
+          <td>${renderKuBadges(c.v11.ku)}</td>
           <td>
             ${
-              c.exact_ku_match
+              c.v11_exact_ku
                 ? '<span class="tag tag-emerald">Khớp</span>'
                 : `<span class="tag tag-rose">Sai khác</span>
-                   ${c.fp_ku.length ? `<div style="font-size:0.73rem;color:#be123c">FP: ${esc(c.fp_ku.join(", "))}</div>` : ""}
-                   ${c.fn_ku.length ? `<div style="font-size:0.73rem;color:#b45309">FN: ${esc(c.fn_ku.join(", "))}</div>` : ""}`
+                   ${c.v11_fp_ku.length ? `<div style="font-size:0.73rem;color:#be123c">FP: ${esc(c.v11_fp_ku.join(", "))}</div>` : ""}
+                   ${c.v11_fn_ku.length ? `<div style="font-size:0.73rem;color:#b45309">FN: ${esc(c.v11_fn_ku.join(", "))}</div>` : ""}`
             }
           </td>
         </tr>`
@@ -842,6 +868,10 @@ function renderG2Table() {
         .join("")}
     </tbody>
   `;
+
+  document.querySelectorAll("#g2Table tbody tr[data-g2-id]").forEach((tr) => {
+    tr.addEventListener("click", () => openCorpusDetail(tr.dataset.g2Id));
+  });
 }
 
 async function loadG3() {
@@ -850,39 +880,39 @@ async function loadG3() {
 
   document.getElementById("g3Notice").innerHTML = `
     <div class="notice-icon">!</div>
-    <div><strong>Lưu ý Audit G3:</strong> ${esc(data.metadata.status_note)}</div>
+    <div><strong>Lưu ý G3 (In-sample):</strong> ${esc(data.metadata.status_note)}</div>
   `;
 
-  const s = data.summary;
+  const s4 = data.summary.v4;
+  const s11 = data.summary.v11;
   document.getElementById("g3Kpis").innerHTML = `
     <div class="kpi-card accent-blue">
-      <div class="kpi-label">Cặp (ID, KU) chung với AI</div>
-      <div class="kpi-value">${s.v4.shared_pairs} → ${s.v5.shared_pairs}</div>
-      <div class="kpi-sub">Chỉ luật: ${s.v4.rule_only_pairs} → ${s.v5.rule_only_pairs} · Chỉ AI: ${s.v4.ai_only_pairs} → ${s.v5.ai_only_pairs}</div>
+      <div class="kpi-label">Khớp trọn tập KU (v4 → v11)</div>
+      <div class="kpi-value">${s4.exact_ku} → ${s11.exact_ku}/34</div>
+      <div class="kpi-sub">Trên 30 bài có KU: <strong>${s11.non_empty_exact_ku}/${s11.non_empty_ref}</strong> · 4 cặp rỗng–rỗng</div>
     </div>
     <div class="kpi-card accent-emerald">
-      <div class="kpi-label">Khớp trọn tập KA (34 bài)</div>
-      <div class="kpi-value">${s.v4.exact_ka}/34 → ${s.v5.exact_ka}/34</div>
-      <div class="kpi-sub">Khớp trọn tập KU giữ ở ${s.v5.exact_ku}/34 (4 cùng trống)</div>
+      <div class="kpi-label">Cặp (ID, KU) chung với AI</div>
+      <div class="kpi-value">${s4.tp} → ${s11.tp}</div>
+      <div class="kpi-sub">v11 TP/FP/FN: ${s11.tp}/${s11.fp}/${s11.fn} (v4: ${s4.tp}/${s4.fp}/${s4.fn})</div>
     </div>
     <div class="kpi-card accent-violet">
-      <div class="kpi-label">Deployment & Maintenance</div>
-      <div class="kpi-value">0 → 15 / 15</div>
-      <div class="kpi-sub">V5 nhận diện đủ 15 bài có bản vá / lỗi cấu hình (in-sample)</div>
+      <div class="kpi-label">Micro P / R / F1 (v11 in-sample)</div>
+      <div class="kpi-value">${(s11.micro_f1 * 100).toFixed(2)}%</div>
+      <div class="kpi-sub">P: ${s11.micro_precision} · R: ${s11.micro_recall} · Khớp KA: ${s11.exact_ka}/34</div>
     </div>
     <div class="kpi-card accent-amber">
-      <div class="kpi-label">Đồng thuận cờ OSINT</div>
-      <div class="kpi-value">${s.v4.osint_agree}/34 → ${s.v5.osint_agree}/34</div>
-      <div class="kpi-sub">V5 phát hiện thêm <code>teams.json</code> trong URL (cần rà ID 28789)</div>
+      <div class="kpi-label">Còn sai khác ở v11</div>
+      <div class="kpi-value">4 / 34 bài</div>
+      <div class="kpi-sub"><code>28789</code>, <code>38238</code>, <code>38625</code>, <code>40107</code></div>
     </div>
   `;
 
-  // KU breakdown bars
-  const maxC = Math.max(...data.ku_breakdown.map((x) => Math.max(x.v4, x.v5, x.ai)), 1);
+  const maxC = Math.max(...data.ku_breakdown.map((x) => Math.max(x.v4, x.v11, x.ai)), 1);
   document.getElementById("g3KuChart").innerHTML =
     `<div class="line-legend" style="margin:0 0 10px">
-      <span class="legend-item"><span class="legend-swatch" style="background:#94a3b8;height:9px"></span>v4 tự động</span>
-      <span class="legend-item"><span class="legend-swatch" style="background:#2563eb;height:9px"></span>v5 cải tiến</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#94a3b8;height:9px"></span>v4 (62 luật)</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#2563eb;height:9px"></span>v11 (122 luật)</span>
       <span class="legend-item"><span class="legend-swatch" style="background:#10b981;height:9px"></span>AI full review (tham chiếu)</span>
     </div>` +
     data.ku_breakdown
@@ -892,10 +922,10 @@ async function loadG3() {
         <div class="bar-name" title="${esc(k.ku)}">${esc(k.ku)}</div>
         <div class="g3-bars">
           <div class="g3-bar-line"><div class="g3-bar-seg v4" style="width:${(k.v4 / maxC) * 100}%"></div><span>${k.v4}</span></div>
-          <div class="g3-bar-line"><div class="g3-bar-seg v5" style="width:${(k.v5 / maxC) * 100}%"></div><span>${k.v5}</span></div>
+          <div class="g3-bar-line"><div class="g3-bar-seg v5" style="width:${(k.v11 / maxC) * 100}%"></div><span>${k.v11}</span></div>
           <div class="g3-bar-line"><div class="g3-bar-seg ai" style="width:${(k.ai / maxC) * 100}%"></div><span>${k.ai}</span></div>
         </div>
-        <div class="bar-num">v4: <b>${k.v4}</b> · v5: <b style="color:#2563eb">${k.v5}</b> · AI: <b style="color:#059669">${k.ai}</b></div>
+        <div class="bar-num">v4: <b>${k.v4}</b> · v11: <b style="color:#2563eb">${k.v11}</b> · AI: <b style="color:#059669">${k.ai}</b></div>
       </div>`
       )
       .join("");
@@ -907,9 +937,9 @@ function renderG3Table() {
   if (!state.g3) return;
   const f = document.getElementById("g3Filter").value;
   const rows = state.g3.cases.filter((c) => {
-    if (f === "improved" && !c.v5_improved) return false;
-    if (f === "defense" && c.has_defense_or_patch === "no") return false;
-    if (f === "osint" && !(c.ai.osint || c.v5.osint)) return false;
+    if (f === "mismatch") return !c.v11_exact_ku;
+    if (f === "improved") return c.v11_improved;
+    if (f === "defense") return c.has_defense_or_patch !== "no";
     return true;
   });
 
@@ -921,32 +951,30 @@ function renderG3Table() {
         <th>Chủ đề & Tóm tắt</th>
         <th>Patch</th>
         <th>v4 (KU)</th>
-        <th>v5 (KU)</th>
+        <th>v11 (KU)</th>
         <th>AI Review (KU)</th>
       </tr>
     </thead>
     <tbody>
       ${rows
-        .map((c) => {
-          const isDemoCase = c.id === "39632" || c.id === "28789";
-          const hl = state.g3HighlightDemo && isDemoCase ? "row-highlight" : "";
-          return `
-            <tr class="${hl}" data-g3-id="${esc(c.id)}">
-              <td>
-                <strong>#${esc(c.id)}</strong>
-                ${isDemoCase ? '<div class="tag tag-amber" style="margin-top:3px">Case demo</div>' : ""}
-              </td>
-              <td>${c.year}</td>
-              <td>
-                <strong>${esc(c.theme_group)}</strong>
-                <div style="font-size:0.76rem;color:#475569;margin-top:2px">${esc(c.summary_vi.slice(0, 145))}${c.summary_vi.length > 145 ? "…" : ""}</div>
-              </td>
-              <td><span class="tag ${c.has_defense_or_patch === "yes" ? "tag-emerald" : c.has_defense_or_patch === "partial" ? "tag-amber" : "tag-slate"}">${esc(c.has_defense_or_patch)}</span></td>
-              <td>${renderKuBadges(c.v4.ku)}</td>
-              <td>${renderKuBadges(c.v5.ku)}</td>
-              <td>${renderKuBadges(c.ai.ku)}</td>
-            </tr>`;
-        })
+        .map(
+          (c) => `
+        <tr class="${c.v11_exact_ku ? "" : "row-mismatch"}" data-g3-id="${esc(c.id)}">
+          <td>
+            <strong>#${esc(c.id)}</strong>
+            ${c.v11_exact_ku ? '<div class="tag tag-emerald" style="margin-top:3px">Khớp v11</div>' : '<div class="tag tag-rose" style="margin-top:3px">Sai khác</div>'}
+          </td>
+          <td>${c.year}</td>
+          <td>
+            <strong>${esc(c.theme_group)}</strong>
+            <div style="font-size:0.76rem;color:#475569;margin-top:2px">${esc(c.summary_vi.slice(0, 145))}${c.summary_vi.length > 145 ? "…" : ""}</div>
+          </td>
+          <td><span class="tag ${c.has_defense_or_patch === "yes" ? "tag-emerald" : c.has_defense_or_patch === "partial" ? "tag-amber" : "tag-slate"}">${esc(c.has_defense_or_patch)}</span></td>
+          <td>${renderKuBadges(c.v4.ku)}</td>
+          <td>${renderKuBadges(c.v11.ku)}</td>
+          <td>${renderKuBadges(c.ai.ku)}</td>
+        </tr>`
+        )
         .join("")}
     </tbody>
   `;
@@ -956,55 +984,6 @@ function renderG3Table() {
   });
 }
 
-/* ==================== Tab 6: CSEC2017 Schema ==================== */
-async function loadSchema() {
-  const data = await fetchJson("/api/schema");
-  state.schema = data;
-  document.getElementById("schemaDesc").textContent = `${data.total_ka} KA / ${data.total_ku} KU · ${data.base_terms} từ nền + ${data.v4_rules} luật ngữ cảnh (v4) / ${data.v5_rules} luật (v5). ${data.osint_convention}`;
-  renderSchemaGrid("");
-}
-
-function renderSchemaGrid(query) {
-  if (!state.schema) return;
-  const q = query.trim().toLowerCase();
-  const html = state.schema.areas
-    .map((area) => {
-      const kus = area.kus.filter((ku) => {
-        if (!q) return true;
-        const text = [area.name, area.vi, ku.name, ...ku.base_keywords, ...ku.extra_terms].join(" ").toLowerCase();
-        return text.includes(q);
-      });
-      if (!kus.length) return "";
-      return `
-        <div class="ka-card" style="border-top:4px solid ${area.color}">
-          <div class="ka-card-head">
-            <div>
-              <strong>${esc(area.name)}</strong>
-              <div style="font-size:0.76rem;color:#64748b">${esc(area.vi)} · ${area.ku_count} KU</div>
-            </div>
-            ${area.rule_gated_ka ? '<span class="tag tag-amber">Rule-gated KA</span>' : '<span class="tag tag-blue">Term + Rule</span>'}
-          </div>
-          ${kus
-            .map(
-              (ku) => `
-            <div class="ku-row-card">
-              <div class="ku-row-head">
-                <span>${esc(ku.name)}</span>
-                <span class="tag ${ku.v4_articles ? "tag-emerald" : "tag-slate"}">v4: ${fmtNum(ku.v4_articles)} · v5: ${fmtNum(ku.v5_articles)}</span>
-              </div>
-              <div class="ku-kw-list">
-                ${ku.base_keywords.slice(0, 8).map((kw) => `<span class="kw-chip">${esc(kw)}</span>`).join("")}
-                ${ku.v5_rules_count ? `<span class="tag tag-violet">${ku.v5_rules_count} luật ngữ cảnh</span>` : ""}
-              </div>
-            </div>`
-            )
-            .join("")}
-        </div>`;
-    })
-    .join("");
-  document.getElementById("schemaGrid").innerHTML = html || '<div class="card-foot-note">Không tìm thấy KU/từ khóa phù hợp.</div>';
-}
-
 /* ==================== Event Wiring ==================== */
 document.addEventListener("DOMContentLoaded", () => {
   // Sidebar navigation
@@ -1012,24 +991,66 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => switchTab(btn.dataset.tab));
   });
 
-  // Topbar quick jump
-  document.getElementById("quickClassifyBtn").addEventListener("click", () => {
-    switchTab("classifier");
-    if (!document.getElementById("classifyInput").value && state.overview?.demo_samples?.length) {
-      document.querySelector(".sample-chip")?.click();
+  // Classifier controls & File Upload / Drag-and-Drop
+  const dropzone = document.getElementById("fileDropzone");
+  const fileInput = document.getElementById("fileInput");
+  const classifyTa = document.getElementById("classifyInput");
+
+  document.getElementById("browseFileBtn").addEventListener("click", (e) => {
+    e.stopPropagation();
+    fileInput.click();
+  });
+  dropzone.addEventListener("click", () => fileInput.click());
+  dropzone.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      fileInput.click();
+    }
+  });
+  fileInput.addEventListener("change", () => {
+    if (fileInput.files && fileInput.files[0]) {
+      handleFileUpload(fileInput.files[0]);
     }
   });
 
-  // Overview pipeline cards jump
-  document.querySelectorAll(".pipe-step").forEach((card) => {
-    card.addEventListener("click", () => switchTab(card.dataset.jump, card.dataset.sub || null));
+  [dropzone, classifyTa].forEach((target) => {
+    ["dragenter", "dragover"].forEach((evt) => {
+      target.addEventListener(evt, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        target.classList.add("drag-over");
+      });
+    });
+    ["dragleave", "drop"].forEach((evt) => {
+      target.addEventListener(evt, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        target.classList.remove("drag-over");
+      });
+    });
+    target.addEventListener("drop", (e) => {
+      const files = e.dataTransfer && e.dataTransfer.files;
+      if (files && files[0]) {
+        handleFileUpload(files[0]);
+      }
+    });
   });
 
-  // Classifier controls
-  document.getElementById("classifyInput").addEventListener("input", updateCharInfo);
+  document.getElementById("hideFileTextToggle").addEventListener("change", (e) => {
+    classifyTa.classList.toggle("hidden", e.target.checked);
+  });
+  document.getElementById("removeFileBtn").addEventListener("click", () => {
+    clearLoadedFileBadge();
+    classifyTa.value = "";
+    document.getElementById("classifyResultArea").classList.add("hidden");
+    updateCharInfo();
+  });
+
+  classifyTa.addEventListener("input", updateCharInfo);
   document.getElementById("runClassifyBtn").addEventListener("click", runLiveClassification);
   document.getElementById("clearClassifyBtn").addEventListener("click", () => {
-    document.getElementById("classifyInput").value = "";
+    clearLoadedFileBadge();
+    classifyTa.value = "";
     document.getElementById("classifyResultArea").classList.add("hidden");
     document.querySelectorAll(".sample-chip").forEach((b) => b.classList.remove("active"));
     updateCharInfo();
@@ -1050,7 +1071,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.getElementById("jumpToChangedBtn").addEventListener("click", () => {
     document.getElementById("corpusChangedOnly").checked = true;
-    document.getElementById("corpusVersion").value = "v5";
+    document.getElementById("corpusVersion").value = "v11";
     state.corpusPage = 1;
     switchTab("corpus");
   });
@@ -1077,47 +1098,24 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".subtab-btn").forEach((b) => {
     b.addEventListener("click", () => switchSubTab(b.dataset.subtab));
   });
+  document.getElementById("v11FinalFilter").addEventListener("change", renderV11FinalTable);
   document.getElementById("g2MismatchToggle").addEventListener("click", (e) => {
     state.g2MismatchOnly = !state.g2MismatchOnly;
     e.currentTarget.classList.toggle("active", state.g2MismatchOnly);
-    e.currentTarget.textContent = state.g2MismatchOnly ? "Đang lọc 4 ca sai khác (Bấm để hiện tất cả)" : "Chỉ xem 4 ca sai khác";
+    e.currentTarget.textContent = state.g2MismatchOnly ? "Đang lọc 3 ca sai khác v11 (Bấm để hiện tất cả)" : "Chỉ xem 3 ca sai khác v11";
     renderG2Table();
   });
   document.getElementById("g2QualityFilter").addEventListener("change", renderG2Table);
-
   document.getElementById("g3Filter").addEventListener("change", renderG3Table);
-  document.getElementById("g3HighlightBtn").addEventListener("click", (e) => {
-    state.g3HighlightDemo = !state.g3HighlightDemo;
-    e.currentTarget.classList.toggle("active", state.g3HighlightDemo);
-    renderG3Table();
-  });
 
-  // Schema search
-  document.getElementById("schemaSearch").addEventListener("input", (e) => {
-    renderSchemaGrid(e.target.value);
-  });
-
-  // Modals
+  // Detail Modal
   const detailModal = document.getElementById("detailModal");
   document.getElementById("modalCloseBtn").addEventListener("click", () => detailModal.classList.add("hidden"));
   detailModal.addEventListener("click", (e) => {
     if (e.target === detailModal) detailModal.classList.add("hidden");
   });
 
-  const scriptModal = document.getElementById("scriptModal");
-  document.getElementById("openScriptBtn").addEventListener("click", () => scriptModal.classList.remove("hidden"));
-  document.getElementById("scriptCloseBtn").addEventListener("click", () => scriptModal.classList.add("hidden"));
-  scriptModal.addEventListener("click", (e) => {
-    if (e.target === scriptModal) scriptModal.classList.add("hidden");
-  });
-  document.querySelectorAll("[data-script-jump]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      scriptModal.classList.add("hidden");
-      switchTab(btn.dataset.scriptJump, btn.dataset.scriptSub || null);
-    });
-  });
-
-  loadOverview().catch((err) => {
+  loadMeta().catch((err) => {
     document.getElementById("apiStatus").innerHTML = `<span class="dot" style="background:#ef4444"></span><span>Lỗi API: ${esc(err.message)}</span>`;
   });
 });
